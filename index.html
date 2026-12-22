@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Build roads, place cities, and lay out borders in a browser map sandbox.">
-<title>Cedarmille · 3.10.0 · CedarAI</title>
+<title>Cedarmille · 3.10.2 · CedarAI</title>
 <style>
 :root{color-scheme:light;--ink:#203431;--soft:#52645b;--line:#d9dfd6;--paper:#f5f6f0;--white:#fff;--green:#214c41;--accent:#a7542d;font:15px "Segoe UI",system-ui,sans-serif;color:var(--ink);background:#e8ece5}
 *{box-sizing:border-box}body{margin:0}button,input,select{font:inherit;color:inherit}button,select,input{border:1px solid var(--line);border-radius:8px;background:var(--white);min-height:38px}button{cursor:pointer;font-weight:600;padding:7px 11px}button:hover:not(:disabled){background:#edf2e9}button:disabled{opacity:.5;cursor:default}button[aria-pressed=true],.primary{background:var(--green);color:white;border-color:var(--green)}button[aria-pressed=true]:hover,.primary:hover:not(:disabled){background:#346655}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible,summary:focus-visible{outline:2px solid #b06439;outline-offset:2px}
@@ -204,14 +204,14 @@ body.riding40 #ride40{max-height:30dvh;overflow:auto}
 </style>
 <details id="cedar"><summary>CedarAI · <span id="caCount">0 bots</span></summary>
 <section>
-<div style="margin-bottom:10px">Free · 20 bots<br><a style="color:#bff5dc" href="https://cedarmille-ai.coolsmile256.chatgpt.site/signin-with-chatgpt?return_to=%2F" target="_top">Sign in for account benefits</a><div>49 bots · $5 once · Checkout coming soon</div></div><b>Cedar</b> · Command console
+<div style="margin-bottom:10px">Free · 50 players · 50 bots</div><b>Cedar</b> · Command console
 <select id="caMode" aria-label="Command mode"><option value="code">Code</option><option value="chat">English</option></select>
 <div class="quickRow" id="caOrders"></div><select id="caRecipes" aria-label="Cedar example programs"><option>Load a Cedar example…</option><option>Odd-numbered patrol</option><option>Stop one at a time</option><option>Match my speed</option><option>Reverse countdown</option><option>Split turret bearings</option><option>Wait for speed</option></select><textarea id="caText" rows="5" maxlength="1800" aria-label="CedarAI program" spellcheck="false">.bots(12)
 .follow()
 bots.bot1-3.patrol()</textarea>
 <button id="caRun">Run</button> <button id="caStop">Stop all</button> <button id="caClear">Clear box</button> <button id="caHelp" aria-expanded="false">Help</button>
 <div class="quickRow"><button id="caCheck">Check code</button><button id="caSave">Save code</button><button id="caLoad">Load code</button><button id="caTrip">Bridge run</button></div><a id="caDownload" download="Cedar.txt" style="color:#a4f7ce">Download manual (.txt)</a><output id="caLog" aria-live="polite">Choose Drive and click the map. Turn off Road lock to start off-road.</output>
-<div id="caGuide" hidden style="margin-top:12px">
+<div id="caGuide" hidden style="margin-top:12px"><p>Mixed fleet · .bots(2) then bots.bot1.plane(1) or bots.bot2.boat(8). See manual sections 24–25 for all orders and model numbers.</p>
 <b>Cedar · Quick guide</b>
 <pre>.action()           .fire()
 .action(number)     .bots(12)
@@ -222,7 +222,7 @@ map.generatemap.l10()</pre>
 <button id="caOpen" type="button">Open file</button> 
 <pre id="caManual" hidden style="max-height:42vh;overflow:auto;background:#072d2a;padding:10px" tabindex="0"></pre>
 <p>Start small. Clear the box, type one command and click Run. Or click a shortcut below to add it to your code.</p>
-<pre>.bots(20)
+<pre>.bots(50)
 .follow()
 bots.bot1-5.patrol()
 .wait(3)
@@ -246,9 +246,9 @@ end</pre>Use $i for the current bot. Try repeat 3, for i from 6 to 1, until movi
 <b>Long commands</b><p>Write function.subfunction.option() on each line. The first word names the system, the second tells it what to do, and the third chooses one allowed setting or target. Finish with empty parentheses. Use # for comments.</p>
 <pre>map.generatemap.l10()</pre>
 Map is the system. Generatemap builds a new world. The lowercase letter l means detail level, from l1 to l10. Level 10 makes the busiest map. Save your old map first. Run map generation alone.
-<pre>bots.create.n20()</pre>
-Set the total from n0 to n20. Zero removes all bots. Start Drive to see them. You can also create bots while driving.
-<p>You can put the target first too. Use bots.bot3.stop() for one bot or bots.bot1-20.follow() for a range. Replace follow with any action below. The final () is optional in target-first form. The blank action clears orders and parks the selected bots.</p><pre>bots.bot1-8.slow()</pre><p>For each action below, replace all with b3 for one bot or b2to6 for a range. Only existing bot numbers work.</p>
+<pre>bots.create.n50()</pre>
+Set the total from n0 to n50. Zero removes all bots. Start Drive to see them. You can also create bots while driving.
+<p>You can put the target first too. Use bots.bot3.stop() for one bot or bots.bot1-50.follow() for a range. Replace follow with any action below. The final () is optional in target-first form. The blank action clears orders and parks the selected bots.</p><pre>bots.bot1-8.slow()</pre><p>For each action below, replace all with b3 for one bot or b2to6 for a range. Only existing bot numbers work.</p>
 <div id="caActions"></div>
 <pre>bots.goto.x10000y15000()
 bots.speed.v160()
@@ -257,7 +257,7 @@ Goto sends all bots to coordinates x0–20000 and y0–30000 from the upper left
 <p>Run with Ctrl+Enter. Up to 80 instructions. English uses a 200M transformer with a trained classifier and fixed seeded layers. It may use about 200 MB of memory. A compact model handles fallback. English mode accepts one request per line, like “bots 2-6 circle me”. Start with “bots 12” if no bots exist. The transformer recognizes the seven movement actions (blank is code only). Use Code for precise control.</p>
 <button id="caDemo">Load example</button></div></section></details>
 <header>
-  <div class="brand"><span class="logo" aria-hidden="true">↗</span><h1>Cedarmille <small style="font-size:.55em;font-weight:500">v3.10.0</small></h1></div>
+  <div class="brand"><span class="logo" aria-hidden="true">↗</span><h1>Cedarmille <small style="font-size:.55em;font-weight:500">v3.10.2</small></h1></div>
   <div class="metrics" aria-label="Project costs">
     <div>Base cost<strong id="base">$0.00</strong></div>
     <div>Terrain surcharge<strong id="surcharge">$0.00</strong></div>
@@ -462,7 +462,7 @@ body.drivingFocus #dash36{display:block}
 </svg>
 <div class="startCopy"><h2>Take the bridge run</h2><p>Lead six cars from West Market to Cedar Mill. Pass three checkpoints and beat your best time.</p>
 <div class="startButtons"><button id="quickTrip" type="button">Start guided drive</button><button value="sandbox">Build freely</button><button type="button" id="quickRoom">Play with friends</button></div>
-<small>Online rooms and sign-in open on the hosted game. Play responsibly. Use the sandbox fairly and respectfully.</small></div></form></dialog>
+<small>Online rooms open on the hosted game. Play responsibly. Use the sandbox fairly and respectfully.</small></div></form></dialog>
 
 <dialog id="logo-dialog" aria-labelledby="logo-title">
   <form method="dialog">
@@ -956,10 +956,11 @@ function draw(){
   if(window.V3)V3.drawGround();
   drawSandboxObjects();
   if(window.V3?.drawTrains)V3.drawTrains();
+  for(const g of V3.fleet42?.()||[]){V3.drawGuest41(g);const p=screen(g.free.point);ctx.save();ctx.fillStyle='#0a382d';ctx.fillRect(p.x-13,p.y-29,30,15);ctx.fillStyle='white';ctx.font='bold 11px sans-serif';ctx.fillText('B'+(g.id-1),p.x-11,p.y-17);ctx.restore()}
   if(state.drive){window.cedarFleet?.draw();drawCar(state.drive);}
   if(guests.size){
     for(const car of guests.values()){
-      drawCar(car);
+      if(car.mode==='road')drawCar(car);else V3.drawGuest41(car);
       const p=screen(car.free.point);
       mapLabel('P'+car.id,{x:p.x,y:p.y-19},'#642b93');
     }
@@ -1411,7 +1412,7 @@ function setMode(mode){
 function stopDrive(){window.V3?.exit40?.();if(document.body.classList.contains('wide39'))$('expand39').click();
   window.cedarView?.reset();
   window.cedarFleet?.reset();
-  guests.clear();
+  if(!hosting)guests.clear();
   if(partner)endDuo();
   if(state.driveFrame!==null)cancelAnimationFrame(state.driveFrame);
   state.drive=null;state.driveFrame=null;state.driveKeys.clear();resetPursuit();
@@ -1932,7 +1933,7 @@ let hosting=false,roomZoom=1,occupied=0;
 const broadcast=document.createElement('canvas');
 const hostButton=$('host-room');
 async function roomPost(path,body){
-  const response=await fetch('/'+path,{method:'POST',headers:{'X-Room':location.pathname.slice(1)},body});
+  const response=await fetch('/'+path,{method:'POST',headers:{'X-Room':location.pathname.slice(1),...(path==='sync'?Object.fromEntries([...guests.values()].map(g=>['X-Ride-'+g.id,encodeURIComponent(JSON.stringify(V3.report41(g)))])):{})},body});
   const result=await response.json();
   if(!response.ok)throw Error(result.error||'Room unavailable');
   return result;
@@ -1984,20 +1985,7 @@ async function syncRoom(){
     occupied=people.length;
     $('room-count').textContent=(occupied+1+Number($('duo').checked))+'/8 · '+(state.drive?'Driving':'Choose Drive and click the map');
     for(const id of guests.keys())if(!people.some(p=>p.id===id))guests.delete(id);
-    if(hosting)for(const person of people){
-      const current=guests.get(person.id);
-      const old=current?.session===person.session?current:null;
-      const car=(!old||($('guest-reset').checked&&old.reset!==person.reset))?newGuest(person.id):old;
-      if(old&&old.turn!==person.turn){car.free.angle+=Math.PI;car.speed=0;}
-      car.session=person.session;
-      car.paused=person.paused;
-      car.turn=person.turn;car.reset=person.reset;
-      car.keys=new Set(person.keys);
-      car.model=$('partner-model').options[person.model].value;
-      car.towRequest=Boolean(old&&old.towCounter!==person.tow);
-      car.towCounter=person.tow;
-      guests.set(person.id,car);
-    }
+    if(hosting)for(const p of people)V3.input41(p.id,p.keys,p.turn,p.reset,p.model,p.tow,p.session,p.paused);
   }catch{
     $('room-count').textContent='Reconnecting…';
     for(const car of guests.values())car.keys.clear();
@@ -2008,23 +1996,11 @@ function newGuest(id){
   const ride=V3.ride40;
   const {point,angle}=state.drive?.free||ride?.free||(V3.f?{point:V3.f,angle:V3.f.hdg}:{point:world({x:view.w/2,y:view.h/2}),angle:0});
   const offset=distanceAlong(angle+(id-1)*Math.PI/4,Math.min(350,55/scale()));
-  const start=worldPoint(point.x+offset.x,point.y+offset.y);
-  return {id,free:{point:ride&&!ride.train&&!V3.wet40(start)?{...point}:start,angle},speed:0,damage:0,water:0,impactUntil:0};
+  let start=worldPoint(point.x+offset.x,point.y+offset.y);
+  if(V3.wet40(start))for(let i=1;i<360;i++){const a=i*2.4,r=40+i*18,q=worldPoint(point.x+r*Math.cos(a),point.y+r*Math.sin(a));if(!V3.wet40(q)){start=q;break}}
+  return {id,free:{point:start,angle},speed:0,damage:0,water:0,impactUntil:0};
 }
-function driveGuests40(){
- if(!hosting||state.drive||!guests.size||V3.paused)return;
- for(const g of guests.values()){
- if(V3.ride40&&!V3.ride40.train){
- V3.guestBoat40(g,V3.ride40);const a=g.free;
- g.speed+=(Number(g.keys.has('ArrowUp'))*166-Number(g.keys.has('ArrowDown'))*62-g.speed)*.07;
- if(g.keys.has('k'))g.speed=0;
- a.angle+=(Number(g.keys.has('ArrowRight'))-Number(g.keys.has('ArrowLeft')))*.042;
- const p={x:a.point.x+Math.cos(a.angle)*g.speed*.033,y:a.point.y+Math.sin(a.angle)*g.speed*.033};
- if(V3.wet40(p))a.point=p;else g.speed=0
- }else movePartner(.033,performance.now(),g,g.keys)
- }
- repaint()
-}
+function driveGuests40(){if(!hosting||!guests.size||V3.paused)return;const now=performance.now();for(const g of guests.values())V3.simulate41(g,.033,now);repaint()}
 setInterval(driveGuests40,33);
 function followRoom(point){
   const points=[point,...Array.from(guests.values(),car=>car.free.point)];
@@ -2249,7 +2225,7 @@ function tickDrive(now){
   }
   window.cedarFleet?.tick(dt);
   if(partner)movePartner(dt,now);
-  for(const car of guests.values())movePartner(dt,now,car,car.keys);
+  
   const focus=guests.size?followRoom(point):partner?followPair(point):point;
   view.x=view.w/2-focus.x*scale();view.y=view.h/2-focus.y*scale();boundView();
   const message=`${road?.name||road?.kind.name||'Off-road'} · ${speedLabel(drive.speed)} · Water ${Math.floor(100*drive.water/WATER_LIMIT)}% · ${weather} · ${lawMessage} · ${drive.towNotice??drive.trailerNotice??''} · Damage ${damage}${road?' · Road wear '+Math.round(roadWear(road))+'%':''} · Speed tax ${Math.round(speedTax)} mph · U turn around · Q/E lanes${militaryVehicles[$('vehicle').value]?' · F fire · loaded / reserve':''}`;
@@ -4245,13 +4221,13 @@ function approachInfo(f){
 V3.approachInfo=approachInfo;
 /* ---------- Main physics step ---------- */
 function stepFlight(f,dt,now){
-  const s=f.s,K=V3.keys,has=(...n)=>n.some(k=>K.has(k));
+  const s=f.s,K=f.keys41||V3.keys,has=(...n)=>n.some(k=>K.has(k));
   const pos={x:f.x,y:f.y};
   f.t+=dt;
   // wind
   const wb=WIND_BASE[weather]??6;
-  V3.wind.kt=lerp(V3.wind.kt,wb*(.85+.3*Math.sin(f.t*.31)*Math.cos(f.t*.13)),Math.min(1,dt*.2));
-  V3.wind.from+=Math.sin(f.t*.05)*.01*dt;
+  if(!f.guest41){V3.wind.kt=lerp(V3.wind.kt,wb*(.85+.3*Math.sin(f.t*.31)*Math.cos(f.t*.13)),Math.min(1,dt*.2));
+  V3.wind.from+=Math.sin(f.t*.05)*.01*dt;}
   // inputs
   const pitchUp=has('ArrowUp','q','lane-left'),pitchDn=has('ArrowDown','e','lane-right');
   const left=has('a','ArrowLeft','left'),right=has('d','ArrowRight','right');
@@ -6127,7 +6103,7 @@ function trainHorn(t,now,pattern){
 function stepTrain(t,dt,now){
   if(t.lost40||closed40(t.rail)||now<t.wait40){t.v=0;return}
   if(t.wait40)t.wait40=0;
-  const cab=V3.ride40?.train===t?V3.ride40:null;
+  const cab=V3.ride40?.train===t?V3.ride40:assigned41(t);
  if(cab&&t.state==='dwell'){cab.power=0;return}
  if(t.state==='dwell'){if(now>=t.dwellUntil)reverseTrain(t,now);else return;}
   let info=railData(t.rail);
@@ -6507,8 +6483,8 @@ function board40(){
  if(!rail||railData(rail).len<1200||closed40(rail)||$('rail-traffic').value==='Off'){
  $('cost40').textContent='Choose an open line at least 1,200 px long and enable trains.';return
  }
- let train=railTrains.find(t=>t.rail===rail&&!t.lost40);
- if(!train&&spawnTrain(rail))train=railTrains.at(-1);
+ let train=railTrains.find(t=>t.rail===rail&&!t.lost40&&!assigned41(t));
+ if(!train&&railTrains.filter(t=>t.rail===rail).length<rail.tracks&&spawnTrain(rail))train=railTrains.at(-1);
  if(!train){$('cost40').textContent='No train fits. Try a longer line.';return}
  enter40({train,free:{point:trainPoint(train,0),angle:0},speed:train.v})
 }
@@ -6624,6 +6600,7 @@ function ocean40(r,dt,now){
  const impact=Math.abs(r.speed)+n.speed;
  damage40(r,Math.round(22+impact*.47),'Boat collision',now);n.free.angle+=Math.PI;r.power=0;pursuit40(r);break
  }}
+ if(r.guest41&&!$('guest-impact').checked)return;
  for(const t of railTrains){
  if(t.lost40||closed40(t.rail))continue;
  if((t.segs||trainSegments(t)).some(([a,b])=>project(f.point,a,b).distance<r.size+9)){
@@ -6689,6 +6666,7 @@ function stepDeck40(r,dt,now){
  }
  r.shells40=(r.shells40||[]).filter(s=>s.left>0);
  r.npcs=r.npcs.filter(n=>!n.disabled40||n.disabled40>now);
+ if(r.guest41)return;
  const armed=r.id>=25&&!r.split;
  $('deck40').hidden=!armed;
  if(armed){
@@ -6717,6 +6695,179 @@ function wireDeck40(){
  };
  $('fire40').onclick=()=>{const r=V3.ride40;if(r)deckShot40(r,r,r.selected40,performance.now())}
 }
+
+const road41=["Hatchback", "Sports car", "Pickup", "Delivery van", "Compact sedan", "Station wagon", "Minivan", "Crossover", "SUV", "Hybrid sedan", "Taxi", "Limousine", "Camper van", "Muscle car", "Hot hatch", "Rally car", "Supercar", "Electric coupe", "Convertible", "Hypercar", "Track racer", "Off-road 4\u00d74", "Box truck", "18-wheeler", "Tow truck", "Flatbed truck", "City bus", "Tractor unit", "Ambulance", "Fire engine", "Garbage truck", "Cement mixer", "School bus", "Police interceptor", "Recon buggy", "Military 4\u00d74", "Armored assault truck", "Armored carrier", "Light tank", "Main battle tank", "Heavy tank", "Self-propelled artillery", "Rocket launcher truck", "Missile carrier", "Anti-aircraft gun truck", "Mortar carrier", "Motorcycle", "Scooter", "Sport bike", "Quad bike"],air41=["Light prop plane", "Bush plane", "Vintage biplane", "Twin turboprop", "Business jet", "Regional jet", "Narrow-body airliner", "Wide-body jumbo jet", "Cargo freighter", "Military transport", "Trainer jet", "Warbird fighter-bomber", "Fighter jet", "Strike fighter", "Close-support attack plane", "Flying-wing bomber", "Heavy bomber", "Stealth fighter", "Aerobatic plane", "Crop duster", "Single turboprop", "Firefighting air tanker", "Double-deck superjumbo", "Supersonic airliner"];
+function assigned41(t){return [...guests.values(),...(V3.fleet42?.()||[])].find(g=>g.train===t)}
+function train41(rail){
+ if(!rail||closed40(rail)||railData(rail).len<1200||$('rail-traffic').value==='Off')return null;
+ const t=railTrains.find(o=>o.rail===rail&&!o.lost40&&V3.ride40?.train!==o&&!assigned41(o));
+ if(t)return t;
+ if(railTrains.length<30&&railTrains.filter(o=>o.rail===rail).length<rail.tracks&&spawnTrain(rail))return railTrains.at(-1);
+ return null
+}
+function near41(){
+ return state.drive?.free?.point||V3.ride40?.free.point||V3.f||world({x:view.w/2,y:view.h/2})
+}
+function switch41(g,model,now){
+ let mode='road',name=road41[model],train,boat,flight,free=newGuest(g.id).free;
+ const p=near41();
+ if(model>=300){
+ const line=state.rails[model-300];
+ if(g.train&&!g.train.lost40&&g.train.rail===line&&railTrains.includes(g.train))train=g.train;
+ else train=train41(line);
+ if(!train)return 'No free train. Try another line or ask the host to open a second track.';
+ mode='rail';name=train.name;free={point:trainPoint(train,0),angle:0}
+ }else if(model>=200){
+ const i=model-200;if(!hulls40[i])return 'Unknown boat';
+ const q=waterSpot40(p);if(!q)return 'No water. Ask the host for a map with water.';
+ let a=0,best=-1;
+ for(let k=0;k<16;k++){let l=0;while(l<1300&&wet40(advance40(q,k*Math.PI/8,l)))l+=25;if(l>best){best=l;a=k*Math.PI/8}}
+ const start=advance40(q,a,Math.min(best*.22,55*(g.id-1)));
+ boat=vessel40(i,wet40(start)?start:q,a);free=boat.free;
+ Object.assign(boat,{home:{...free.point},power:0,turn:0,brake:0,npcs:[],guest41:true});
+ for(let j=0;j<5;j++){const pos=advance40(free.point,a+.055*(j%2?1:-1),490+j*310);if(wet40(pos)){const n=vessel40(j*3,pos,a+Math.PI);n.speed=23+j*3;boat.npcs.push(n)}}
+ mode='boat';name=hulls40[i]
+ }else if(model>=100){
+ name=air41[model-100];if(!name||!AIRCRAFT[name])return 'Unknown aircraft';
+ const s=AIRCRAFT[name],x=clamp(p.x+g.id*60,100,W-100),y=clamp(p.y+g.id*35,100,H-100),hdg=Math.atan2(H/2-y,W/2-x);
+ flight=newFlight(name,x,y,hdg,groundElev({x,y})+2500,false);
+ Object.assign(flight,{guest41:true,agl:2500,v:s.vc*.72,thr:.62,gear:!!s.fixed,gearPos:s.fixed?1:0,airT:30});
+ mode='air';free={point:{x,y},angle:hdg}
+ }else if(!name||!vehicles[name])return 'Unknown vehicle';
+ if(g.train&&g.train!==train)g.train.v=0;
+ Object.assign(g,{mode,name,model:name,choice:model,boat,flight,train,free,power:0,brake:0,route:0,turn:0,speed:0,water:0,damage:0,respawn:0,load:null,towRequest:false,prev41:new Set(),stamp:now,error:''});
+ return ''
+}
+const allowed41=new Set(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','k','pitchUp','pitchDown','gear','flapUp','flapDown','boost','horn','route','reverse','emergency','sos','trigger','rocket','bomb','deck0','deck1','deck2','aimL','aimR','supply']);
+function input41(id,pressed,turn,reset,model,tow,session,paused){
+ if(!Number.isInteger(id)||id<2||id>50||!Array.isArray(pressed)||pressed.length>24||![turn,reset,model,tow].every(Number.isSafeInteger))return;
+ let g=guests.get(id);const now=performance.now();
+ if(!g||g.session!==session){
+ g=Object.assign(newGuest(id),{session,mode:'road',model:road41[0],name:road41[0],choice:0,prev41:new Set(),stock41:new Map(),request:-1,reset,turnCount:turn,towCounter:tow});
+ guests.set(id,g)
+ }
+ g.paused=!!paused;g.last=now;
+ if(!g.paused&&(g.request!==model||g.reset!==reset)&&(now-(g.at41??-1000)>450)){
+ const retry=g.request===model;
+ g.request=model;g.reset=reset;g.at41=now;
+ if(!retry||g.error||$('guest-reset').checked)g.error=switch41(g,model,now);
+ else g.error='Regroup disabled by host'
+ }
+ if(g.turnCount!==turn&&g.mode==='road'&&!g.paused){g.free.angle+=Math.PI;g.speed=0}
+ g.turnCount=turn;g.towRequest ||= !g.paused&&g.towCounter!==tow;g.towCounter=tow;
+ g.keys=new Set(g.paused?[]:pressed.filter(k=>allowed41.has(k)));
+ return g
+}
+function simulate41(g,dt,now){
+ const k=g.keys,has=v=>k.has(v),tap=v=>has(v)&&!g.prev41.has(v);
+ if(g.paused||now-g.last>1000){g.speed=0;if(g.train){g.power=0;g.brake=1}return}
+ if(g.train){
+ const t=g.train;
+ if(!railTrains.includes(t)||t.lost40){g.train=null;g.mode='idle';g.error='Train unavailable. Select a line and board again.';return}
+ if(tap('ArrowUp')||tap('ArrowDown')){g.power=clamp(g.power+(tap('ArrowUp')?1:-1),0,8);g.brake=0}
+ if(has('k')||has('emergency')){g.power=0;g.brake=has('emergency')?2:1}
+ if(tap('horn'))trainHorn(t,now,'urgent');
+ if(tap('route'))g.route++;
+ if(tap('reverse')&&t.v<.5&&!closed40(t.rail)&&!(t.wait40>now)){reverseTrain(t,now);g.power=g.route=0}
+ const h=trainHeading(t);g.free={point:h.head,angle:Math.atan2(h.hy,h.hx)};g.speed=t.v
+ }else if(g.flight){
+ const f=g.flight;
+ f.keys41=new Set();
+ for(const [a,b] of [['ArrowUp','w'],['ArrowDown','s'],['ArrowLeft','a'],['ArrowRight','d'],['k',' '],['boost','Shift'],['pitchUp','q'],['pitchDown','e']])if(has(a))f.keys41.add(b);
+ if(!f.crashed){
+ if(tap('gear'))toggleGear(f);
+ if(tap('flapUp'))setFlaps(f,-1);
+ if(tap('flapDown'))setFlaps(f,1);
+ if((g.bot42||$('guest-impact').checked)&&!peaceful()){
+ if(has('trigger'))f.keys41.add('f');
+ if(tap('rocket'))fireRocket(f,now);if(tap('bomb'))dropBomb(f,now)
+ }
+ stepFlight(f,dt,now)
+ }
+ g.free={point:{x:f.x,y:f.y},angle:f.hdg};g.speed=f.v*f.s.k
+ }else if(g.boat){
+ const b=g.boat;
+ if(tap('ArrowUp')||tap('ArrowDown')){b.power=clamp(b.power+(tap('ArrowUp')?1:-1),-3,8);b.brake=0}
+ if(has('k')){b.power=0;b.brake=1}
+ b.turn=Number(has('ArrowRight'))-Number(has('ArrowLeft'));
+ if(tap('sos')&&b.swim&&!b.sos)b.sos=b.timeLeft;
+ const gun=[0,1,2].find(i=>has('deck'+i));
+ if(tap('trigger')&&gun!=null)deckShot40(b,b,gun,now);
+ ocean40(b,dt,now);stepDeck40(b,dt,now);
+ g.free=b.free;g.speed=b.speed
+ }else if(g.mode==='road'){
+ movePartner(dt,now,g,k);
+ if(militaryVehicles[g.model]){
+ g.turret=(g.turret??g.free.angle)+(Number(has('aimR'))-Number(has('aimL')))*dt*1.5;
+ const ammo=g.stock41.get(g.model)||{rounds:30,ready:0};
+ if(tap('supply')&&Math.abs(g.speed)<.5)ammo.until=now+8000;
+ if(ammo.until&&Math.abs(g.speed)>=.5)ammo.until=0;
+ if(ammo.until&&now>=ammo.until){ammo.rounds=30;ammo.until=0}
+ if(has('trigger')&&$('guest-impact').checked&&!peaceful()&&ammo.rounds&&!ammo.until&&now>=ammo.ready){
+ const w=militaryVehicles[g.model];shots.push({point:advance40(g.free.point,g.turret,18),angle:g.turret,remaining:w.range,speed:w.velocity,power:w.power,radius:w.radius});
+ ammo.rounds--;ammo.ready=now+w.reload
+ }
+ g.stock41.set(g.model,ammo)
+ }
+ }
+ g.prev41=new Set(k)
+}
+function report41(g){
+ const f=g.flight,b=g.boat,t=g.train;
+ let text=g.error||'';
+ if(!text&&t){
+ const branches=connections(t.rail,t.dir>0?1:0),branch=branches[g.route%branches.length];
+ text='L'+(state.rails.indexOf(t.rail)+1)+' · '+(g.brake?'Brake '+g.brake:'Power '+g.power)+' · '+(closed40(t.rail)?'Closed':t.wait40>performance.now()?'Changing gauge':branch?'Next L'+(state.rails.indexOf(branch.rail)+1):'Terminal · reverse at stop')
+ }else if(!text&&f)text=f.crashed?'Crashed · Regroup':Math.round(f.v)+' kt · '+Math.round(f.alt)+' ft · Throttle '+Math.round(f.thr*100)+'% · Gear '+(f.gear?'down':'up')+' · Flaps '+f.flaps;
+ else if(!text&&b)text=rideText40(b)||'Power '+b.power+' · Hull '+b.hp+'%'+(b.id>=25?' · '+b.rounds40.join('/')+' rounds':'')+(b.guard?' · Pursuit':'');
+ else if(!text&&g.stock41.has(g.model)){const a=g.stock41.get(g.model);text=a.until?'Resupplying':a.rounds+' rounds'}
+ const p=g.free.point,point=q=>[Math.round((q.x-p.x)/10),Math.round((q.y-p.y)/10)];
+ const lines=[];
+ for(const [rs,kind] of [[state.rails,1],[state.lines,0]]){
+ for(const r of rs){
+ if(lines.length>=23)break;
+ for(let i=1;i<r.points.length&&lines.length<23;i++){
+ const a=r.points[i-1],z=r.points[i];
+ if(project(p,a,z).distance<1200)lines.push([kind,...point(a),...point(z)])
+ }}}
+ const water=[];
+ if(b)for(let y=-5;y<=5;y++)for(let x=-5;x<=5;x++)if(wet40({x:p.x+x*120,y:p.y+y*120}))water.push((y+5)*11+x+5);
+ return {id:g.id,mode:g.mode,name:g.name,speed:Math.round(g.speed*.36),text:g.paused?'Paused':text,heading:g.free.angle,lines,water,positions:[...guests.values()].filter(o=>o!==g).map(o=>point(o.free.point)),count:state.rails.length,impact:$('guest-impact').checked&&!peaceful()}
+}
+V3.input41=input41;V3.report41=report41;V3.simulate41=simulate41;
+V3.drawGuest41=g=>{
+ if(g.flight)drawAircraftAt(g.flight);
+ if(g.boat){const p=screen(g.free.point);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(g.free.angle);ctx.fillStyle=g.boat.paint;ctx.beginPath();ctx.moveTo(16,0);ctx.lineTo(-11,-7);ctx.lineTo(-11,7);ctx.fill();ctx.restore();
+ for(const n of g.boat.npcs)circle(screen(n.free.point),4,n.guard?'#fc6323':'#147483','#fff');
+ for(const shot of g.boat.shells40||[])circle(screen(shot.p),3,'#ffcf47','#fff')}
+};
+
+V3.road42=road41;V3.switch42=switch41;
+V3.order42=(g,op,n)=>{
+ const b=g.boat,t=g.train,f=g.flight,r=b||g,now=performance.now();
+ switch(op){
+ case 'power':if(t&&n<0)throw Error('Train power is 0 to 8.');r.power=n;r.brake=0;break;
+ case 'brake':r.brake=1;r.power=0;break;
+ case 'emergency':r.brake=2;r.power=0;break;
+ case 'route':g.route=n-1;break;
+ case 'horn':trainHorn(t,now,'urgent');break;
+ case 'reverse':if(t.v>=.5||closed40(t.rail)||t.wait40>now)throw Error('Stop on open track before reversing.');reverseTrain(t,now);g.power=g.route=0;break;
+ case 'turn':b.free.angle+=n*Math.PI/180;break;
+ case 'paint':case 'trim':b[op]=pigment40(n);break;
+ case 'sos':if(!b.swim)throw Error('SOS requires a swimmer.');b.sos??=b.timeLeft;break;
+ case 'mount':if(b.id<25)throw Error('Choose a warship first.');g.mount=n-1;break;
+ case 'fire':if(peaceful())throw Error('Peaceful mode blocks firing.');
+ if(b){if(g.mount==null||!deckShot40(b,b,g.mount,now))throw Error('Select a ready mount with ammo.');}
+ else {g.keys=new Set(['trigger']);g.until42=now+180}break;
+ case 'throttle':f.thr=n/100;break;
+ case 'gear':toggleGear(f);break;
+ case 'flaps':setFlaps(f,n);break;
+ case 'rocket':case 'bomb':if(peaceful())throw Error('Peaceful mode blocks weapons.');(op==='rocket'?fireRocket:dropBomb)(f,now);break;
+ case 'pitch':case 'bank':g.keys=new Set([op==='pitch'?(n>0?'pitchUp':'pitchDown'):(n>0?'ArrowRight':'ArrowLeft')]);g.until42=now+Math.abs(n)*1000;break;
+ default:throw Error('Unsupported action')
+ }
+};
+
 
 function wireRide40(){wireDeck40();
  $('ship40').replaceChildren(...hulls40.map((h,i)=>new Option(h,i)));
@@ -7328,7 +7479,7 @@ const cedarAI=(()=>{
 const panel=$('cedar'),box=$('caText'),log=$('caLog'),cars=[];
 let queue=[],delay=0,clock=0,runId=0;
 const tell=t=>log.textContent=t;
-const guideText="CEDAR\nCommand manual for Cedarmille 3.10.0 and CedarAI\n================================================\n\nQUICK INDEX\n  1\u20133     Getting started, syntax and building\n  4\u20136     Driving, firing and weather\n  7\u20139     Bots, coordinates and English commands\n  10\u201313   Troubleshooting, loops and decisions\n  14\u201315   3D driving and turret bearings\n  16\u201318   Named numbers, event waits and checking code\n\n1. Your first drive\n\nOpen CedarAI in the lower-right corner. Select Code, click Clear box,\ntype one instruction on each line, and press Run or Ctrl+Enter.\n\n.unlock()\n.drive()\n.bots(12)\n.follow()\nbots.bot1-3.patrol()\n\nClick dry land on the map to start driving. Use W, A, S and D to drive.\nThe first three bots circle you. The rest follow your car. B1 means bot 1.\nClose the panel by clicking its heading. Reopen it to change the orders.\nCommands run only when you click Run. Clear box only erases the text.\nStop all cancels delayed orders and parks the bots. Use .resume() to\ncontinue their routes. Use .brake() for your own vehicle.\n\n2. How to write Cedar\n\n.shortcut()                   Do one thing.\n.shortcut(number)             Give the command a number.\nbots.bot3.action()            Tell bot 3 what to do.\nbots.bot1-8.action()          Tell bots 1 through 8, including both ends.\nfunction.subfunction.option() Use the longer form with a fixed option.\n\nThe dot separates words. Use parentheses at the end. The target-first\nform also accepts bots.bot3.stop without parentheses. You can use\nupper or lower case. Use whole numbers without spaces inside a command.\nWrite # before a comment. Use up to 80 instructions and 1,800 characters.\nRun replaces pending waits. Already executed changes remain in the game.\n\n3. Maps and building\n\n.map(5)       Generate a new world at detail 5. Run this alone.\nmap.generatemap.l10()         Same as .map(10). The l is a lowercase L.\n\nDetail ranges from 1 to 10. Higher levels add more towns, roads and\nrailways. Level 10 may run slowly. Save your build before replacing it.\nIf the game asks for confirmation, Cancel keeps your existing map.\n\n.save()       Export the map as a JSON file. Use Load map to restore it.\n              Bot orders are separate. Save your code as text to reuse it.\n.cities()     Add settlements where space and terrain allow.\n.finish()     Finish a road or roundabout after placing waypoints.\n.undo()       Undo the most recent supported build change.\n.pan()        Switch to moving the map.\n.zoomin()     Zoom closer.\n.zoomout()    Zoom farther away.\n.fit()        Fit the map to the screen.\n.drive()      Choose Drive mode. Click the map to place your vehicle.\n.lock()       Turn Road lock on. Choose a road when you start driving.\n.unlock()     Turn Road lock off to start on open land.\n\n4. Your vehicle\n\nThese actions work during a drive. Each pedal lasts one second by\ndefault. Give it a whole number from 1 to 10 for a longer press.\nFor example, .forward(3) holds the accelerator for three seconds.\n\n.forward()    Accelerate. Also .go()\n.reverse()    Back up. Also .back() and .revernd()\n.left()       Steer left while moving.\n.right()      Steer right while moving.\n.brake()      Hold the brake.\n.boost()      Accelerate faster.\n.laneleft()   Move left on a road with lanes.\n.laneright()  Move right on a road with lanes.\n\n.turnaround() Reverse direction. Also .turn() and .uturn()\n.tow()        Ask the current vehicle to attach or release a tow.\n.drop()       Request a trailer drop. You need a trailer attached.\n\nCommands on consecutive lines begin together unless you use a wait.\nFor a short drive, start the vehicle first, then run this example.\n\n.forward(3)\n.wait(1)\n.left()\n.wait(2)\n.brake()\n\n5. Turrets and game controls\n\nSelect a military vehicle such as Recon buggy and start driving.\nThe game blocks firing in peaceful mode and during reload.\n\n.fire()             Fire once, like F. Also .f() and .shoot()\n.turretrotate()     Turn your aim 45 degrees clockwise.\n.turretrotate(90)   Rotate right by 90 degrees.\n.turretrotate(-90)  Rotate left by 90 degrees.\n.aimreset()         Return control of aiming to the mouse.\n\nChoose any angle from -360 to 360. The player turret takes\ntime to turn. Wait before firing. Heavy vehicles rotate more slowly.\n\n.turretrotate(45)\n.wait(2)\n.fire()\n.aimreset()\n\n.pause()      Pause the simulation. Press P or Resume to return.\n.play()       Resume the simulation.\n.help()       Display the quick reference.\n.status()     Report the number of bots and how many are stopped.\n\n6. Weather and traffic\n\nFor weather use .clear(), .cloudy(), .rain(), .snow() or .auto().\nAuto lets the game change weather. Rain and snow reduce road grip.\nFor traffic use .quiet() for none, .light(), .medium() or .heavy().\nTraffic vehicles are separate from CedarAI bots.\n\n7. Your fleet\n\n.bots(20) or bots.create.n20() sets the total to 20. You can also use\n.spawn(20). The number is a total, not an amount to add. Choose 0 to 20.\nReducing the count removes the highest numbers. .bots(0) clears the fleet.\n\nUse these actions for all bots or add a target in front.\n\n.follow()     Form a convoy behind you.\n.patrol()     Circle your vehicle.\n.explore()    Roam independently.\n.stop()       Park and remember the current route.\n.blank()      Clear the route, park, and reset the speed limit to 240.\n.resume()     Resume at the default limit of 240. After blank, follow.\n.slow()       Limit speed to 90 map units per second.\n.fast()       Raise the limit to 450. A stopped bot still needs resume.\n\nTwo ways to target a group and one way to target everyone\n\nbots.bot2-6.follow()\nbots.follow.b2to6()\nbots.follow.all()      This one includes everyone, even outside 2-6.\n\nFor one bot use bots.bot2.follow() or bots.follow.b2().\nReplace follow with patrol, explore, stop, blank, resume, slow or fast.\nThe first and last numbers must both exist. Use ascending order.\n\nAdditional target-first actions\n\nbots.bot1.forward()       Move 250 map units ahead.\nbots.bot2.reverse()       Turn and go 250 units behind the starting point.\nbots.bot3.left()          Head 250 units to the left.\nbots.bot4.right()         Head 250 units to the right.\nbots.bot5.turnaround()    Take the same route as reverse.\nbots.bot1-5.turretrotate() Rotate each bot turret 45 degrees clockwise.\nbots.bot1-5.aimreset()    Point the turrets straight ahead.\nbots.bot1-5.fire()        Fire once from each ready bot.\n\nBot turrets use the Recon buggy. Start driving before firing. Peaceful\nmode and reload times apply. Bots use simple steering and avoid water.\nThey can get stuck near shorelines. Following bots regroup if very far\naway. These are computer drivers, not new people joining a network room.\n\n8. Destinations, speed and time\n\nbots.goto.x10000y15000()   Send all bots toward the middle of the map.\nbots.speed.v160()          Set the fleet speed limit to 160 map units/s.\ntime.wait.s5()             Wait five driving seconds. Same as .wait(5).\n\nX runs from 0 to 20000 to the right. Y runs from 0 to 30000 downward.\nSpeed accepts 10 to 500. Wait accepts 0 to 60 seconds. The wait clock\nadvances only while driving and unpaused. Speed is a limit, not a promise.\nA new Run cancels leftover steps. Use short programs to try things out.\n\n.bots(20)\n.follow()\nbots.bot1-6.patrol()\nbots.bot7-10.explore()\n.wait(5)\nbots.bot1-10.stop()\n.wait(3)\nbots.bot1-10.resume()\n\n9. English mode\n\nSwitch Code to English for short driving requests. Use one action per\nline. Skip dots and parentheses. For example, try these three lines.\n\nbots 12\nall follow me\nbots 1-3 circle me\n\nThe classifier recognizes follow, stop, patrol, explore, fast, slow and\nresume. It can misunderstand unfamiliar wording. Check the response\nafter Run. Use Code for exact commands, map tools, turrets and firing.\nCedarAI runs locally. Its 200M transformer has fixed seeded layers and\na classifier trained on 111 command examples. A smaller model handles\nfallback or batches over eight interpreted requests. It is not a chatbot.\n\n10. Troubleshooting\n\nNo bots visible? Create bots, select Drive and click dry land. Turn off\nRoad lock if there is no road. Zoom out or use .follow() to regroup.\nUnknown command? Check the dots, final parentheses and Code mode.\nNo movement? Check pause, speed, water and whether you are in Drive.\nA program stopped? Read the message under Run. Fix the reported line.\nNeed a clean start? Click Stop all, clear the box, then run .bots(0).\n11. Loops\n\nUse for when you know how many times to repeat something. This example\ntells the first three bots to patrol, then follow you, three times.\n\n.bots(12)\nfor 3\n  bots.bot1-3.patrol()\n  .wait(4)\n  bots.bot1-3.follow()\n  .wait(4)\nend\n\nUse while when you want to keep going as long as something is true.\nStart driving before you run this example.\n\nwhile driving\n  .turretrotate(45)\n  .wait(2)\nend\n\nUse while moving for a moving vehicle or while stopped for a stationary\none. Each condition is checked at the start of a pass. If it is false,\nthe program skips to the line after end. Stop all cancels the program.\n\nChoose a repeat count from 1 to 50. Use up to four nested blocks, with end\non its own line. Multiple loops can follow each other. Indentation is\noptional. There is a short pause between passes. Create your bots\nbefore a loop. Put map generation, saving, pausing and mode changes\noutside loops. Leaving Drive cancels unfinished loops.\n\n12. Bridge Run and quick controls\n\nChoose Start guided drive to take six cars from West Market across\nCedar Bridge. Hold W or the Forward button. Road lock steers for you.\nPass the three yellow markers in order. Timing starts when you move.\nYour best time stays on this device. Exit hides the challenge. Show tools returns to the builder layout.\n\nOpen CedarAI and choose Follow, Patrol, Explore or Resume for the\nwhole fleet. These buttons start six bots if you have none. Save code\nstores one program in this browser. Load code puts it back in the box.\nRun starts it. Bridge run loads the starter map. Save your map first.\n\n13. More ways to repeat and decide\n\nCount up, down or skip numbers. The last number is included if the\nstep reaches it. $i inserts the current number. Use it for a bot number,\na wait time or a turn angle. Choose one letter per range.\n\n.bots(8)\nfor i from 1 to 8 step 2\n  bots.bot$i.patrol()\nend\n\nfor i from 8 to 2 step -2\n  bots.bot$i.follow()\nend\n\nTo visit every bot, use for each bot. This uses $i automatically.\nRepeat is another name for a counted loop. Nest up to four blocks.\nCreate bots before the loop. Use different letters for nested ranges.\n\n.bots(6)\nrepeat 2\n  for each bot\n    bots.bot$i.stop()\n  end\n  .wait(1)\n  .resume()\nend\n\nUse if and else to make a decision once. While repeats while a test\nis true. Until repeats while the test is false and may run zero times.\nBreak exits the nearest loop. Continue skips to its next pass.\n\n.bots(6)\nwhile driving\n  if time >= 30\n    break\n  end\n  if speed > 30\n    .fast()\n  else\n    .slow()\n  end\n  .wait(1)\nend\n\nConditions include driving, moving, stopped, raining and snowing.\nCompare speed (mph), time (driving seconds since Run), bots (fleet size)\nor a loop letter such as i with a whole number. Use <, >, <=, >=, == or !=.\nFor example, if i == 3 followed by continue and end skips bot 3.\nUse $i in commands but just i in tests. Each range allows up to 50\npasses. Programs have an 80-instruction limit before range expansion\nand a 1,500-step limit after it. Stop all ends a running program.\n\n14. Driving in 3D\n\nBuild roads and place objects on the 2D map as usual. Choose Drive\nand click a road. Your vehicle now has a 3D chase camera. In reverse,\nthe camera looks behind you. The inset map on wide screens stays north\nup. Use 2D view to see your route from above and 3D view to return.\nShow tools restores the toolbar. Exit Drive to build again in 2D.\n\nThe road geometry and vehicles come from your current map. Buildings\nand scenery are representative. The overhead map shows additional\ndetails such as service activity and hazards. Use that view for a\nprecise overview or to locate another player. Aircraft use a 3D chase view. Press H for flight controls. The camera does not change vehicle physics.\n\n15. Set a turret angle\n\nThe turret points along the vehicle at 0 degrees. Think of a clock\nface with the front of the vehicle at 12. Angles are in degrees.\n\n             0 or 360  front\n                      |\n     -90 or 270  -----+-----  90  right\n                      |\n               180  behind\n\nPositive angles go clockwise. Negative angles go counterclockwise.\nUse values from -360 through 360. Decimals such as 22.5 are valid.\nLeave off the degree symbol. The angle readout wraps at 360 degrees.\n\n.turretset(90)       Aim right relative to the vehicle.\n.turretset(90)       Still right. Setting the same angle twice is safe.\n.turretrotate(-30)   Subtract 30 from the target. Now aim at 60.\n.turretrotate()      Add the default 45 degrees. Now aim at 105.\n.turretset(0)        Point straight ahead and keep that bearing.\n.aimreset()          Release the locked bearing and return to mouse aim.\n\nSelect a military vehicle and start a drive before aiming your turret.\nA set angle stays relative to your vehicle as it turns. The player\nturret moves toward the target at its mechanical rate. Use wait until\naimed to wait for it to settle. A 360-degree target equals zero. An\nangle command sets a destination and does not force a complete spin.\n\n.turretset(45)\nwait until aimed\n.wait(1)\n.turretset(-45)\nwait until aimed\n.aimreset()\n\nUse the same numbers for individual bots, groups, or everyone.\n\n.bots(8)\nbots.bot1.turretset(0)\nbots.bot2-4.turretset(90)\nbots.bot5-8.turretset(-90)\nbots.all.turretrotate(22.5)\n\nA bot changes to the Recon buggy when given a turret command.\nIts turret turns immediately. You can give these orders before a drive.\nbots.bot1-8.aimreset() returns the selected turrets to the front.\nOnly the player turret uses wait until aimed. Wait for reload before\nusing fire again. Peaceful mode continues to block firing.\n\n16. Reuse numbers with let\n\nChoose a short name starting with a letter. Letters, numbers and\nunderscores are allowed. Define it once at the start, before using it.\nA $ before a name inserts its value in the command. You can use a\ndifferent name in each program. Names are not shared between runs.\n\nlet count = 6\nlet angle = 22.5\n.bots($count)\nfor i from 1 to $count\n  bots.bot$i.turretset($angle)\nend\n\nEdit count to change the fleet. Edit angle to change all bearings.\nThe rules for the command still apply after substitution. For example,\na bot count must be a whole number within your current limit. Let binds\na number, not an arbitrary expression. Use a different loop letter from\nany name you have already declared.\n\n17. Wait for an event\n\n.wait(3) always waits three driving seconds. Wait until checks the game\nrepeatedly and continues only after the test becomes true. It does not\nneed end. Unlike until, it has no body. Do not put an action needed to\nmake the condition true after the wait.\n\n.bots(6)\n.follow()\nwait until speed >= 15\n.fast()\nwait until stopped\n.stop()\n\nStart driving and accelerate to 15 mph. The bots speed up. Brake to\na stop and the bots park. If you never stop, the last step waits.\nUse Stop all to cancel. The same tests work with if and while.\nSupported events include driving, moving, stopped, raining, snowing,\naimed, and comparisons on speed, bots, or time.\n\n18. Check code and learn from mistakes\n\nClick Check code before Run. The checker reads your code without\nstarting a drive, replacing the map, issuing orders or saving anything.\nIt catches misspelled commands, unknown names, bad ranges, and missing\nend lines. It cannot predict traffic, timeouts, a vehicle change or\nwhether a wait will ever finish. Check code applies to Code mode.\n\nTry fixing each example before pressing Run.\n\n.bots(0) followed by .follow()     Create at least one bot first.\nbots.bot7-2.stop()                 Use bots.bot2-7.stop().\n.turretset()                       Supply an angle, even for zero.\n.turretrotate(400)                 Use an angle from -360 to 360.\n.wait($delay)                      Write let delay = 2 above it.\nfor 3 followed by .slow()          Add end on the next line.\n\nFor a fresh start, press Stop all. Clear box only clears your editor.\nChoose an example in the dropdown to load it without running it. Save\ncode stores one program on this device. Save your game map separately.\nThe Download manual link saves this guide as a plain UTF-8 text file.\n\n19. Views and equipment\nChoose First person or Cockpit, then Chase view to return. Low use reduces distance and detail.\nF and .fire() use the current ground mount and round. The numbers show loaded rounds / reserve.\nTriple shots cost three. Select a single shot to use leftovers. Empty magazines reload automatically.\nStop for eight seconds after pressing Resupply. Moving cancels it. Bots carry 60 rounds each.\nAircraft keep their own stores and rearm at airports. Press H for flight controls.\n\n20. Railways and gauge changes\nOpen Railways and turn Trains off while you learn. Build at least two long\nlines. Snap the end of the second line to the first. A crossing in the middle\ndoes not connect the lines. Try Standard to Irish, then Russian to Imperial.\nSelect your junction. A red marker means trains can derail. Install a layout\nyourself and look for green before turning Trains back to Normal.\n\nThree running rails share a rail. The game requires a difference of at least\n125 mm. This is a game rule. A powered third rail does not change gauge.\nFour rails give each gauge a pair. Use them for close sizes such as 1520 and\n1524 mm. Both layouts equip both connected lines with a second running gauge.\nA train keeps its wheels. Check that the next line also accepts them.\nBogie exchange changes the wheel assemblies after an 8.5 second stop.\nA gauge changer adjusts the wheels in 3 seconds. The game assumes compatible\nequipment. Both station options work at either end of a junction in either\ndirection. Use a station where a third gauge enters an existing dual line.\n\nOne daily incident can occur in each local half-day, midnight to noon and\nnoon to midnight, with active trains. Incompatible transitions cause additional\nderailments. A recovery crew closes the affected lines for 45 seconds, rerails\nthe cars and checks the track. Cleanup does not install missing equipment.\nFor a single route with two gauges, set Gauge and End gauge before building.\nChoose where the first ends with the Change at slider (5 to 95 percent).\nThe length follows your curve. The red marker is the junction. Finish the\nroute, open Railways and install equipment. Undo removes both sections.\nFor more changes, snap additional sections to the ends.\n21. Conductor, Harbor and rescue\nIn Railways choose the numbered line. Convert changes its gauge and replaces\nits extra rails. Parallel builds a separate line on the selected side. Set\nTrack for the new track count. Check the preview and both ends. Undo works\non either change. Enable trains and choose an open line at least 1200 px long.\nDrive train takes control. W and S change power. B brakes. Space is emergency.\nJ cycles routes. H sounds the horn if sound is on. R reverses at a stop.\n\nTry in Cedar code mode on Cedar Crossing\ntrain.board(1)\ntrain.power(4)\n.wait(3)\ntrain.brake()\n\ntrain.power(0) coasts. Power goes to 8. train.route(1) takes the first branch,\ntrain.route(2) the second and so on. Other commands are train.horn(),\ntrain.emergency(), train.reverse() and train.exit().\n\nUse Harbor to launch in water near the center of the map. W and S adjust\npower from -3 (reverse) to 8. A and D steer. B stops. Cedar examples follow.\nboat.launch(8)\nboat.paint(100)\nboat.trim(31)\nboat.power(3)\n.wait(2)\nboat.turn(-15)\nboat.brake()\n\nBoat IDs 1 to 31 follow the Harbor menu from top to bottom. Color values\nrange from 0 to 199. Turns use signed degrees between -360 and 360.\nboat.exit() ends the ride. Try conditions such as hull < 50, flood > 10,\npower == 4, pursuit, aboard, sinking and swimming in if or wait until.\nAfter a hull split, swim with W S A D. Reach shore or another boat, or use\nSOS for rescue in 15 seconds. Avoid sharks. After 60 seconds without rescue\nthe game ends. Exit and launch again. To request rescue automatically use\nwait until swimming\nboat.sos()\n\nSigns adds numbered visual labels. Select Road, Rail or Water and a type.\nChoose a number and optional name, press Place on map and click. Water\nmarkers require water. Advance number increments after each placement.\nIn multiplayer, guests see the shared canvas. WASD moves their own vehicle,\nSpace brakes. Hosting, construction and the conductor remain host controls.\n22. Warships\nHarbor numbers 26 through 31 are the patrol cutter, corvette, frigate,\ndestroyer, cruiser and battleship. Turn off peaceful mode for naval combat.\nSelect Bow cannon, Port or Starboard, then press Fire or F. Each mount has\na separate reserve and a cooldown. Shots can hit NPC boats and trigger\nCoast Guard pursuit. Guests choose Harbor in the Player menu while the\nhost sails. Select a mount and use Fire. Host permissions remain separate.\n\n";
+const guideText="CEDAR\nCommand manual for Cedarmille 3.10.2 and CedarAI\n================================================\n\nQUICK INDEX\n  1\u20133     Getting started, syntax and building\n  4\u20136     Driving, firing and weather\n  7\u20139     Bots, coordinates and English commands\n  10\u201313   Troubleshooting, loops and decisions\n  14\u201315   3D driving and turret bearings\n  16\u201318   Named numbers, event waits and checking code\n\n1. Your first drive\n\nOpen CedarAI in the lower-right corner. Select Code, click Clear box,\ntype one instruction on each line, and press Run or Ctrl+Enter.\n\n.unlock()\n.drive()\n.bots(12)\n.follow()\nbots.bot1-3.patrol()\n\nClick dry land on the map to start driving. Use W, A, S and D to drive.\nThe first three bots circle you. The rest follow your car. B1 means bot 1.\nClose the panel by clicking its heading. Reopen it to change the orders.\nCommands run only when you click Run. Clear box only erases the text.\nStop all cancels delayed orders and parks the bots. Use .resume() to\ncontinue their routes. Use .brake() for your own vehicle.\n\n2. How to write Cedar\n\n.shortcut()                   Do one thing.\n.shortcut(number)             Give the command a number.\nbots.bot3.action()            Tell bot 3 what to do.\nbots.bot1-8.action()          Tell bots 1 through 8, including both ends.\nfunction.subfunction.option() Use the longer form with a fixed option.\n\nThe dot separates words. Use parentheses at the end. The target-first\nform also accepts bots.bot3.stop without parentheses. You can use\nupper or lower case. Use whole numbers without spaces inside a command.\nWrite # before a comment. Use up to 80 instructions and 1,800 characters.\nRun replaces pending waits. Already executed changes remain in the game.\n\n3. Maps and building\n\n.map(5)       Generate a new world at detail 5. Run this alone.\nmap.generatemap.l10()         Same as .map(10). The l is a lowercase L.\n\nDetail ranges from 1 to 10. Higher levels add more towns, roads and\nrailways. Level 10 may run slowly. Save your build before replacing it.\nIf the game asks for confirmation, Cancel keeps your existing map.\n\n.save()       Export the map as a JSON file. Use Load map to restore it.\n              Bot orders are separate. Save your code as text to reuse it.\n.cities()     Add settlements where space and terrain allow.\n.finish()     Finish a road or roundabout after placing waypoints.\n.undo()       Undo the most recent supported build change.\n.pan()        Switch to moving the map.\n.zoomin()     Zoom closer.\n.zoomout()    Zoom farther away.\n.fit()        Fit the map to the screen.\n.drive()      Choose Drive mode. Click the map to place your vehicle.\n.lock()       Turn Road lock on. Choose a road when you start driving.\n.unlock()     Turn Road lock off to start on open land.\n\n4. Your vehicle\n\nThese actions work during a drive. Each pedal lasts one second by\ndefault. Give it a whole number from 1 to 10 for a longer press.\nFor example, .forward(3) holds the accelerator for three seconds.\n\n.forward()    Accelerate. Also .go()\n.reverse()    Back up. Also .back() and .revernd()\n.left()       Steer left while moving.\n.right()      Steer right while moving.\n.brake()      Hold the brake.\n.boost()      Accelerate faster.\n.laneleft()   Move left on a road with lanes.\n.laneright()  Move right on a road with lanes.\n\n.turnaround() Reverse direction. Also .turn() and .uturn()\n.tow()        Ask the current vehicle to attach or release a tow.\n.drop()       Request a trailer drop. You need a trailer attached.\n\nCommands on consecutive lines begin together unless you use a wait.\nFor a short drive, start the vehicle first, then run this example.\n\n.forward(3)\n.wait(1)\n.left()\n.wait(2)\n.brake()\n\n5. Turrets and game controls\n\nSelect a military vehicle such as Recon buggy and start driving.\nThe game blocks firing in peaceful mode and during reload.\n\n.fire()             Fire once, like F. Also .f() and .shoot()\n.turretrotate()     Turn your aim 45 degrees clockwise.\n.turretrotate(90)   Rotate right by 90 degrees.\n.turretrotate(-90)  Rotate left by 90 degrees.\n.aimreset()         Return control of aiming to the mouse.\n\nChoose any angle from -360 to 360. The player turret takes\ntime to turn. Wait before firing. Heavy vehicles rotate more slowly.\n\n.turretrotate(45)\n.wait(2)\n.fire()\n.aimreset()\n\n.pause()      Pause the simulation. Press P or Resume to return.\n.play()       Resume the simulation.\n.help()       Display the quick reference.\n.status()     Report the number of bots and how many are stopped.\n\n6. Weather and traffic\n\nFor weather use .clear(), .cloudy(), .rain(), .snow() or .auto().\nAuto lets the game change weather. Rain and snow reduce road grip.\nFor traffic use .quiet() for none, .light(), .medium() or .heavy().\nTraffic vehicles are separate from CedarAI bots.\n\n7. Your fleet\n\n.bots(50) or bots.create.n50() sets the total to 50. You can also use\n.spawn(50). The number is a total, not an amount to add. Choose 0 to 50.\nReducing the count removes the highest numbers. .bots(0) clears the fleet.\n\nUse these actions for all bots or add a target in front.\n\n.follow()     Form a convoy behind you.\n.patrol()     Circle your vehicle.\n.explore()    Roam independently.\n.stop()       Park and remember the current route.\n.blank()      Clear the route, park, and reset the speed limit to 240.\n.resume()     Resume at the default limit of 240. After blank, follow.\n.slow()       Limit speed to 90 map units per second.\n.fast()       Raise the limit to 450. A stopped bot still needs resume.\n\nTwo ways to target a group and one way to target everyone\n\nbots.bot2-6.follow()\nbots.follow.b2to6()\nbots.follow.all()      This one includes everyone, even outside 2-6.\n\nFor one bot use bots.bot2.follow() or bots.follow.b2().\nReplace follow with patrol, explore, stop, blank, resume, slow or fast.\nThe first and last numbers must both exist. Use ascending order.\n\nAdditional target-first actions\n\nbots.bot1.forward()       Move 250 map units ahead.\nbots.bot2.reverse()       Turn and go 250 units behind the starting point.\nbots.bot3.left()          Head 250 units to the left.\nbots.bot4.right()         Head 250 units to the right.\nbots.bot5.turnaround()    Take the same route as reverse.\nbots.bot1-5.turretrotate() Rotate each bot turret 45 degrees clockwise.\nbots.bot1-5.aimreset()    Point the turrets straight ahead.\nbots.bot1-5.fire()        Fire once from each ready bot.\n\nBot turrets use the Recon buggy. Start driving before firing. Peaceful\nmode and reload times apply. Bots use simple steering and avoid water.\nThey can get stuck near shorelines. Following bots regroup if very far\naway. These are computer drivers, not new people joining a network room.\n\n8. Destinations, speed and time\n\nbots.goto.x10000y15000()   Send all bots toward the middle of the map.\nbots.speed.v160()          Set the fleet speed limit to 160 map units/s.\ntime.wait.s5()             Wait five driving seconds. Same as .wait(5).\n\nX runs from 0 to 20000 to the right. Y runs from 0 to 30000 downward.\nSpeed accepts 10 to 500. Wait accepts 0 to 60 seconds. The wait clock\nadvances only while driving and unpaused. Speed is a limit, not a promise.\nA new Run cancels leftover steps. Use short programs to try things out.\n\n.bots(50)\n.follow()\nbots.bot1-6.patrol()\nbots.bot7-10.explore()\n.wait(5)\nbots.bot1-10.stop()\n.wait(3)\nbots.bot1-10.resume()\n\n9. English mode\n\nSwitch Code to English for short driving requests. Use one action per\nline. Skip dots and parentheses. For example, try these three lines.\n\nbots 12\nall follow me\nbots 1-3 circle me\n\nThe classifier recognizes follow, stop, patrol, explore, fast, slow and\nresume. It can misunderstand unfamiliar wording. Check the response\nafter Run. Use Code for exact commands, map tools, turrets and firing.\nCedarAI runs locally. Its 200M transformer has fixed seeded layers and\na classifier trained on 111 command examples. A smaller model handles\nfallback or batches over eight interpreted requests. It is not a chatbot.\n\n10. Troubleshooting\n\nNo bots visible? Create bots, select Drive and click dry land. Turn off\nRoad lock if there is no road. Zoom out or use .follow() to regroup.\nUnknown command? Check the dots, final parentheses and Code mode.\nNo movement? Check pause, speed, water and whether you are in Drive.\nA program stopped? Read the message under Run. Fix the reported line.\nNeed a clean start? Click Stop all, clear the box, then run .bots(0).\n11. Loops\n\nUse for when you know how many times to repeat something. This example\ntells the first three bots to patrol, then follow you, three times.\n\n.bots(12)\nfor 3\n  bots.bot1-3.patrol()\n  .wait(4)\n  bots.bot1-3.follow()\n  .wait(4)\nend\n\nUse while when you want to keep going as long as something is true.\nStart driving before you run this example.\n\nwhile driving\n  .turretrotate(45)\n  .wait(2)\nend\n\nUse while moving for a moving vehicle or while stopped for a stationary\none. Each condition is checked at the start of a pass. If it is false,\nthe program skips to the line after end. Stop all cancels the program.\n\nChoose a repeat count from 1 to 50. Use up to four nested blocks, with end\non its own line. Multiple loops can follow each other. Indentation is\noptional. There is a short pause between passes. Create your bots\nbefore a loop. Put map generation, saving, pausing and mode changes\noutside loops. Leaving Drive cancels unfinished loops.\n\n12. Bridge Run and quick controls\n\nChoose Start guided drive to take six cars from West Market across\nCedar Bridge. Hold W or the Forward button. Road lock steers for you.\nPass the three yellow markers in order. Timing starts when you move.\nYour best time stays on this device. Exit hides the challenge. Show tools returns to the builder layout.\n\nOpen CedarAI and choose Follow, Patrol, Explore or Resume for the\nwhole fleet. These buttons start six bots if you have none. Save code\nstores one program in this browser. Load code puts it back in the box.\nRun starts it. Bridge run loads the starter map. Save your map first.\n\n13. More ways to repeat and decide\n\nCount up, down or skip numbers. The last number is included if the\nstep reaches it. $i inserts the current number. Use it for a bot number,\na wait time or a turn angle. Choose one letter per range.\n\n.bots(8)\nfor i from 1 to 8 step 2\n  bots.bot$i.patrol()\nend\n\nfor i from 8 to 2 step -2\n  bots.bot$i.follow()\nend\n\nTo visit every bot, use for each bot. This uses $i automatically.\nRepeat is another name for a counted loop. Nest up to four blocks.\nCreate bots before the loop. Use different letters for nested ranges.\n\n.bots(6)\nrepeat 2\n  for each bot\n    bots.bot$i.stop()\n  end\n  .wait(1)\n  .resume()\nend\n\nUse if and else to make a decision once. While repeats while a test\nis true. Until repeats while the test is false and may run zero times.\nBreak exits the nearest loop. Continue skips to its next pass.\n\n.bots(6)\nwhile driving\n  if time >= 30\n    break\n  end\n  if speed > 30\n    .fast()\n  else\n    .slow()\n  end\n  .wait(1)\nend\n\nConditions include driving, moving, stopped, raining and snowing.\nCompare speed (mph), time (driving seconds since Run), bots (fleet size)\nor a loop letter such as i with a whole number. Use <, >, <=, >=, == or !=.\nFor example, if i == 3 followed by continue and end skips bot 3.\nUse $i in commands but just i in tests. Each range allows up to 50\npasses. Programs have an 80-instruction limit before range expansion\nand a 1,500-step limit after it. Stop all ends a running program.\n\n14. Driving in 3D\n\nBuild roads and place objects on the 2D map as usual. Choose Drive\nand click a road. Your vehicle now has a 3D chase camera. In reverse,\nthe camera looks behind you. The inset map on wide screens stays north\nup. Use 2D view to see your route from above and 3D view to return.\nShow tools restores the toolbar. Exit Drive to build again in 2D.\n\nThe road geometry and vehicles come from your current map. Buildings\nand scenery are representative. The overhead map shows additional\ndetails such as service activity and hazards. Use that view for a\nprecise overview or to locate another player. Aircraft use a 3D chase view. Press H for flight controls. The camera does not change vehicle physics.\n\n15. Set a turret angle\n\nThe turret points along the vehicle at 0 degrees. Think of a clock\nface with the front of the vehicle at 12. Angles are in degrees.\n\n             0 or 360  front\n                      |\n     -90 or 270  -----+-----  90  right\n                      |\n               180  behind\n\nPositive angles go clockwise. Negative angles go counterclockwise.\nUse values from -360 through 360. Decimals such as 22.5 are valid.\nLeave off the degree symbol. The angle readout wraps at 360 degrees.\n\n.turretset(90)       Aim right relative to the vehicle.\n.turretset(90)       Still right. Setting the same angle twice is safe.\n.turretrotate(-30)   Subtract 30 from the target. Now aim at 60.\n.turretrotate()      Add the default 45 degrees. Now aim at 105.\n.turretset(0)        Point straight ahead and keep that bearing.\n.aimreset()          Release the locked bearing and return to mouse aim.\n\nSelect a military vehicle and start a drive before aiming your turret.\nA set angle stays relative to your vehicle as it turns. The player\nturret moves toward the target at its mechanical rate. Use wait until\naimed to wait for it to settle. A 360-degree target equals zero. An\nangle command sets a destination and does not force a complete spin.\n\n.turretset(45)\nwait until aimed\n.wait(1)\n.turretset(-45)\nwait until aimed\n.aimreset()\n\nUse the same numbers for individual bots, groups, or everyone.\n\n.bots(8)\nbots.bot1.turretset(0)\nbots.bot2-4.turretset(90)\nbots.bot5-8.turretset(-90)\nbots.all.turretrotate(22.5)\n\nA bot changes to the Recon buggy when given a turret command.\nIts turret turns immediately. You can give these orders before a drive.\nbots.bot1-8.aimreset() returns the selected turrets to the front.\nOnly the player turret uses wait until aimed. Wait for reload before\nusing fire again. Peaceful mode continues to block firing.\n\n16. Reuse numbers with let\n\nChoose a short name starting with a letter. Letters, numbers and\nunderscores are allowed. Define it once at the start, before using it.\nA $ before a name inserts its value in the command. You can use a\ndifferent name in each program. Names are not shared between runs.\n\nlet count = 6\nlet angle = 22.5\n.bots($count)\nfor i from 1 to $count\n  bots.bot$i.turretset($angle)\nend\n\nEdit count to change the fleet. Edit angle to change all bearings.\nThe rules for the command still apply after substitution. For example,\na bot count must be a whole number within your current limit. Let binds\na number, not an arbitrary expression. Use a different loop letter from\nany name you have already declared.\n\n17. Wait for an event\n\n.wait(3) always waits three driving seconds. Wait until checks the game\nrepeatedly and continues only after the test becomes true. It does not\nneed end. Unlike until, it has no body. Do not put an action needed to\nmake the condition true after the wait.\n\n.bots(6)\n.follow()\nwait until speed >= 15\n.fast()\nwait until stopped\n.stop()\n\nStart driving and accelerate to 15 mph. The bots speed up. Brake to\na stop and the bots park. If you never stop, the last step waits.\nUse Stop all to cancel. The same tests work with if and while.\nSupported events include driving, moving, stopped, raining, snowing,\naimed, and comparisons on speed, bots, or time.\n\n18. Check code and learn from mistakes\n\nClick Check code before Run. The checker reads your code without\nstarting a drive, replacing the map, issuing orders or saving anything.\nIt catches misspelled commands, unknown names, bad ranges, and missing\nend lines. It cannot predict traffic, timeouts, a vehicle change or\nwhether a wait will ever finish. Check code applies to Code mode.\n\nTry fixing each example before pressing Run.\n\n.bots(0) followed by .follow()     Create at least one bot first.\nbots.bot7-2.stop()                 Use bots.bot2-7.stop().\n.turretset()                       Supply an angle, even for zero.\n.turretrotate(400)                 Use an angle from -360 to 360.\n.wait($delay)                      Write let delay = 2 above it.\nfor 3 followed by .slow()          Add end on the next line.\n\nFor a fresh start, press Stop all. Clear box only clears your editor.\nChoose an example in the dropdown to load it without running it. Save\ncode stores one program on this device. Save your game map separately.\nThe Download manual link saves this guide as a plain UTF-8 text file.\n\n19. Views and equipment\nChoose First person or Cockpit, then Chase view to return. Low use reduces distance and detail.\nF and .fire() use the current ground mount and round. The numbers show loaded rounds / reserve.\nTriple shots cost three. Select a single shot to use leftovers. Empty magazines reload automatically.\nStop for eight seconds after pressing Resupply. Moving cancels it. Bots carry 60 rounds each.\nAircraft keep their own stores and rearm at airports. Press H for flight controls.\n\n20. Railways and gauge changes\nOpen Railways and turn Trains off while you learn. Build at least two long\nlines. Snap the end of the second line to the first. A crossing in the middle\ndoes not connect the lines. Try Standard to Irish, then Russian to Imperial.\nSelect your junction. A red marker means trains can derail. Install a layout\nyourself and look for green before turning Trains back to Normal.\n\nThree running rails share a rail. The game requires a difference of at least\n125 mm. This is a game rule. A powered third rail does not change gauge.\nFour rails give each gauge a pair. Use them for close sizes such as 1520 and\n1524 mm. Both layouts equip both connected lines with a second running gauge.\nA train keeps its wheels. Check that the next line also accepts them.\nBogie exchange changes the wheel assemblies after an 8.5 second stop.\nA gauge changer adjusts the wheels in 3 seconds. The game assumes compatible\nequipment. Both station options work at either end of a junction in either\ndirection. Use a station where a third gauge enters an existing dual line.\n\nOne daily incident can occur in each local half-day, midnight to noon and\nnoon to midnight, with active trains. Incompatible transitions cause additional\nderailments. A recovery crew closes the affected lines for 45 seconds, rerails\nthe cars and checks the track. Cleanup does not install missing equipment.\nFor a single route with two gauges, set Gauge and End gauge before building.\nChoose where the first ends with the Change at slider (5 to 95 percent).\nThe length follows your curve. The red marker is the junction. Finish the\nroute, open Railways and install equipment. Undo removes both sections.\nFor more changes, snap additional sections to the ends.\n21. Conductor, Harbor and rescue\nIn Railways choose the numbered line. Convert changes its gauge and replaces\nits extra rails. Parallel builds a separate line on the selected side. Set\nTrack for the new track count. Check the preview and both ends. Undo works\non either change. Enable trains and choose an open line at least 1200 px long.\nDrive train takes control. W and S change power. B brakes. Space is emergency.\nJ cycles routes. H sounds the horn if sound is on. R reverses at a stop.\n\nTry in Cedar code mode on Cedar Crossing\ntrain.board(1)\ntrain.power(4)\n.wait(3)\ntrain.brake()\n\ntrain.power(0) coasts. Power goes to 8. train.route(1) takes the first branch,\ntrain.route(2) the second and so on. Other commands are train.horn(),\ntrain.emergency(), train.reverse() and train.exit().\n\nUse Harbor to launch in water near the center of the map. W and S adjust\npower from -3 (reverse) to 8. A and D steer. B stops. Cedar examples follow.\nboat.launch(8)\nboat.paint(100)\nboat.trim(31)\nboat.power(3)\n.wait(2)\nboat.turn(-15)\nboat.brake()\n\nBoat IDs 1 to 31 follow the Harbor menu from top to bottom. Color values\nrange from 0 to 199. Turns use signed degrees between -360 and 360.\nboat.exit() ends the ride. Try conditions such as hull < 50, flood > 10,\npower == 4, pursuit, aboard, sinking and swimming in if or wait until.\nAfter a hull split, swim with W S A D. Reach shore or another boat, or use\nSOS for rescue in 15 seconds. Avoid sharks. After 60 seconds without rescue\nthe game ends. Exit and launch again. To request rescue automatically use\nwait until swimming\nboat.sos()\n\nSigns adds numbered visual labels. Select Road, Rail or Water and a type.\nChoose a number and optional name, press Place on map and click. Water\nmarkers require water. Advance number increments after each placement.\nIn multiplayer, guests see the shared canvas. WASD moves their own vehicle,\nSpace brakes. Hosting and construction remain host controls.\n22. Warships\nHarbor numbers 26 through 31 are the patrol cutter, corvette, frigate,\ndestroyer, cruiser and battleship. Turn off peaceful mode for naval combat.\nSelect Bow cannon, Port or Starboard, then press Fire or F. Each mount has\na separate reserve and a cooldown. Shots can hit NPC boats and trigger\nCoast Guard pursuit. Guests choose Harbor in the Player menu independently of the host. Select a mount and use Fire. Host permissions remain separate.\n\n\n23. Free multiplayer\nRooms support one host and up to 49 guests. No purchase is required.\nOpen Player menu, choose Road, Railways, Aircraft or Harbor, then select\nyour vehicle or line and confirm. Each player controls one ride at a time.\nSwitching releases your previous train. Choose another line if it is full.\nThe host manages construction, room access and permissions.\nTap your navigation map to enlarge it. Your arrow is green. W/S change\npower, A/D steer and B brakes. Aircraft begin airborne. Use Q/E to pitch.\nOn trains use J for routes and R to reverse at rest. Select a warship\nmount before firing. Peaceful mode and host permissions still apply.\n\n24. Cedar for mixed fleets\nUse Code mode in CedarAI on the host. Run one command per line. Try this\non a map with water. B1 is a boat and B2 is an aircraft.\n\n.bots(2)\nbots.bot1.boat(8)\nbots.bot1.power(3)\nbots.bot2.plane(1)\nbots.bot2.throttle(65)\nfor 3\n  bots.bot1.turn(30)\n  bots.bot2.bank(1)\n  .wait(2)\nend\nbots.bot1.brake()\n\nUse bots.bot1-3 for a range or bots.all for everyone. Choose a matching\nride first. Only send a shared action to compatible bots. Commands run\nin order. An error stops the remaining orders. Earlier changes stay.\nA new ride releases the previous one. .bots(0) removes every bot.\n.stop() freezes boat and aircraft bots and brakes train bots. .resume()\nresumes them. Set train power again. Return to .vehicle(1) on a bot\nbefore using road follow, patrol, speed, aiming or destination orders.\nRoad driving uses the host drive clock. Air and water rides also run\non the building map. Use the overhead map to find your fleet.\n\nCommand reference\nReplace N with one whole number in the stated range. Empty parentheses\nmean no number. Air means aircraft. Rail means trains.\n\nbots.bot1.vehicle(N)   select   1 to 50\nSelect a road model and follow the driver. Start a road drive to move.\n\nbots.bot1.plane(N)   select   1 to 24\nStart airborne near the host with 62% throttle.\n\nbots.bot1.boat(N)   select   1 to 31\nLaunch near water at rest. A map with water is required.\n\nbots.bot1.train(N)   select   1 to 9999\nBoard a free train on this line. Turn trains on first. A full or closed line cannot be boarded.\n\nbots.bot1.power(N)   rail boat   -3 to 8\nSet power and release brakes. Boats reverse at -3 to -1. Trains accept 0 to 8. Zero coasts.\n\nbots.bot1.brake()   rail boat\nCut power and apply service brakes. Set power again to release.\n\nbots.bot1.emergency()   rail\nApply the strongest train brake and cut power.\n\nbots.bot1.route(N)   rail   1 to 99\nChoose a branch at the next junction. Counting starts at 1 and wraps. The choice resets after crossing.\n\nbots.bot1.horn()   rail\nSound the train horn. Enable sound to hear it.\n\nbots.bot1.reverse()   rail\nChange direction when stationary on open track. Set power again after reversing.\n\nbots.bot1.turn(N)   boat   -360 to 360\nChange heading by this many degrees. Positive is clockwise. This also steers a swimmer.\n\nbots.bot1.paint(N)   boat   0 to 199\nSelect a color for the hull.\n\nbots.bot1.trim(N)   boat   0 to 199\nSelect a color for the accents.\n\nbots.bot1.sos()   boat\nCall for rescue while swimming. Rescue takes 15 seconds. Sharks and the survival timer remain active.\n\nbots.bot1.mount(N)   boat   1 to 3\nSelect a warship gun. 1 is bow, 2 port, 3 starboard. Each has separate ammunition.\n\nbots.bot1.fire()   boat air\nFire the selected deck gun or a short aircraft gun burst. Requires weapons, ammo, reload time and peaceful mode off. Road bots use their usual turret.\n\nbots.bot1.throttle(N)   air   0 to 100\nSet engine throttle as a percentage. Speed changes gradually.\n\nbots.bot1.gear()   air\nToggle retractable landing gear within aircraft limits. Fixed gear stays down.\n\nbots.bot1.flaps(N)   air   -1 to 1\nMove one flap setting. Use 1 to extend, -1 to retract or 0 to hold.\n\nbots.bot1.pitch(N)   air   -10 to 10\nPositive raises the nose, negative lowers it. The number is seconds of input, not degrees. Zero releases input. Pitch, bank and gun bursts replace one another. Use .wait() between them.\n\nbots.bot1.bank(N)   air   -10 to 10\nPositive rolls right, negative rolls left. The number is seconds of input, not degrees. Zero releases input. Pitch, bank and gun bursts replace one another. Use .wait() between them.\n\nbots.bot1.rocket()   air\nRequest one rocket on an equipped aircraft. Peaceful mode, cooldowns and empty stores can prevent release.\n\nbots.bot1.bomb()   air\nRequest one bomb on an equipped aircraft. Peaceful mode, cooldowns and empty stores can prevent release.\n\n25. Guests and vehicle numbers\nIn the Player menu, choose a ride or enter one selection in Cedar and\npress Run Cedar. Try .vehicle(2), .plane(1), .boat(8) or .train(1).\nThese commands affect your own seat. Use the on-screen controls to drive.\nRoom management and fleet scripts stay with the host. The shared view\nshows the host camera. The personal map is centered on your green arrow.\nRed dots show other guests. Blue squares show nearby water while boating.\nUse Regroup to retry when permitted. Trains use the current map's line\nnumbers. A line needs at least 1200 map units and an available train.\nBoat numbers 26 to 31 have deck guns. Select one before using Fire.\nFor a plane, W/S change throttle, Q/E pitch and A/D bank. Gear toggles\nthe landing gear. Flaps + extends one step and Flaps - retracts one.\nFor road vehicles, U turns around and R requests towing. On a military\nvehicle stop for eight seconds to resupply. The host controls impacts.\n\nVEHICLE\n.vehicle(1)  Hatchback\n.vehicle(2)  Sports car\n.vehicle(3)  Pickup\n.vehicle(4)  Delivery van\n.vehicle(5)  Compact sedan\n.vehicle(6)  Station wagon\n.vehicle(7)  Minivan\n.vehicle(8)  Crossover\n.vehicle(9)  SUV\n.vehicle(10)  Hybrid sedan\n.vehicle(11)  Taxi\n.vehicle(12)  Limousine\n.vehicle(13)  Camper van\n.vehicle(14)  Muscle car\n.vehicle(15)  Hot hatch\n.vehicle(16)  Rally car\n.vehicle(17)  Supercar\n.vehicle(18)  Electric coupe\n.vehicle(19)  Convertible\n.vehicle(20)  Hypercar\n.vehicle(21)  Track racer\n.vehicle(22)  Off-road 4\u00d74\n.vehicle(23)  Box truck\n.vehicle(24)  18-wheeler\n.vehicle(25)  Tow truck\n.vehicle(26)  Flatbed truck\n.vehicle(27)  City bus\n.vehicle(28)  Tractor unit\n.vehicle(29)  Ambulance\n.vehicle(30)  Fire engine\n.vehicle(31)  Garbage truck\n.vehicle(32)  Cement mixer\n.vehicle(33)  School bus\n.vehicle(34)  Police interceptor\n.vehicle(35)  Recon buggy\n.vehicle(36)  Military 4\u00d74\n.vehicle(37)  Armored assault truck\n.vehicle(38)  Armored carrier\n.vehicle(39)  Light tank\n.vehicle(40)  Main battle tank\n.vehicle(41)  Heavy tank\n.vehicle(42)  Self-propelled artillery\n.vehicle(43)  Rocket launcher truck\n.vehicle(44)  Missile carrier\n.vehicle(45)  Anti-aircraft gun truck\n.vehicle(46)  Mortar carrier\n.vehicle(47)  Motorcycle\n.vehicle(48)  Scooter\n.vehicle(49)  Sport bike\n.vehicle(50)  Quad bike\n\nPLANE\n.plane(1)  Light prop plane\n.plane(2)  Bush plane\n.plane(3)  Vintage biplane\n.plane(4)  Twin turboprop\n.plane(5)  Business jet\n.plane(6)  Regional jet\n.plane(7)  Narrow-body airliner\n.plane(8)  Wide-body jumbo jet\n.plane(9)  Cargo freighter\n.plane(10)  Military transport\n.plane(11)  Trainer jet\n.plane(12)  Warbird fighter-bomber\n.plane(13)  Fighter jet\n.plane(14)  Strike fighter\n.plane(15)  Close-support attack plane\n.plane(16)  Flying-wing bomber\n.plane(17)  Heavy bomber\n.plane(18)  Stealth fighter\n.plane(19)  Aerobatic plane\n.plane(20)  Crop duster\n.plane(21)  Single turboprop\n.plane(22)  Firefighting air tanker\n.plane(23)  Double-deck superjumbo\n.plane(24)  Supersonic airliner\n\nBOAT\n.boat(1)  Kayak\n.boat(2)  Canoe\n.boat(3)  Rowboat\n.boat(4)  Dinghy\n.boat(5)  Jet ski\n.boat(6)  Inflatable\n.boat(7)  Runabout\n.boat(8)  Speedboat\n.boat(9)  Fishing skiff\n.boat(10)  Bass boat\n.boat(11)  Cabin cruiser\n.boat(12)  Sailboat\n.boat(13)  Catamaran\n.boat(14)  Ferry\n.boat(15)  Tugboat\n.boat(16)  Pilot boat\n.boat(17)  Rescue boat\n.boat(18)  Patrol boat\n.boat(19)  Yacht\n.boat(20)  Trawler\n.boat(21)  River barge\n.boat(22)  Container ship\n.boat(23)  Tanker\n.boat(24)  Cruise ship\n.boat(25)  Ocean liner\n.boat(26)  Patrol cutter\n.boat(27)  Corvette\n.boat(28)  Frigate\n.boat(29)  Destroyer\n.boat(30)  Cruiser\n.boat(31)  Battleship\n";
 $('caDownload').href=URL.createObjectURL(new Blob([guideText],{type:'text/plain;charset=utf-8'}));
 $('caOpen').onclick=async()=>{
  if(location.hostname==='127.0.0.1'&&location.pathname.length>10){
@@ -7340,7 +7491,45 @@ $('caOpen').onclick=async()=>{
 };
 
 
-const sample='bots.create.n20()\nbots.follow.all()\nbots.patrol.b1to8()\nbots.explore.b9()\nbots.speed.v140()\ntime.wait.s5()\nbots.stop.all()\ntime.wait.s2()\nbots.resume.all()';
+const sample='bots.create.n50()\nbots.follow.all()\nbots.patrol.b1to8()\nbots.explore.b9()\nbots.speed.v140()\ntime.wait.s5()\nbots.stop.all()\ntime.wait.s2()\nbots.resume.all()';
+const controls42={"vehicle": [1, 50, "pick", "Select a road model and follow the driver. Start a road drive to move."], "plane": [1, 24, "pick", "Start airborne near the host with 62% throttle."], "boat": [1, 31, "pick", "Launch near water at rest. A map with water is required."], "train": [1, 9999, "pick", "Board a free train on this line. Turn trains on first. A full or closed line cannot be boarded."], "power": [-3, 8, "rail boat", "Set power and release brakes. Boats reverse at -3 to -1. Trains accept 0 to 8. Zero coasts."], "brake": [null, null, "rail boat", "Cut power and apply service brakes. Set power again to release."], "emergency": [null, null, "rail", "Apply the strongest train brake and cut power."], "route": [1, 99, "rail", "Choose a branch at the next junction. Counting starts at 1 and wraps. The choice resets after crossing."], "horn": [null, null, "rail", "Sound the train horn. Enable sound to hear it."], "reverse": [null, null, "rail", "Change direction when stationary on open track. Set power again after reversing."], "turn": [-360, 360, "boat", "Change heading by this many degrees. Positive is clockwise. This also steers a swimmer."], "paint": [0, 199, "boat", "Select a color for the hull."], "trim": [0, 199, "boat", "Select a color for the accents."], "sos": [null, null, "boat", "Call for rescue while swimming. Rescue takes 15 seconds. Sharks and the survival timer remain active."], "mount": [1, 3, "boat", "Select a warship gun. 1 is bow, 2 port, 3 starboard. Each has separate ammunition."], "fire": [null, null, "boat air", "Fire the selected deck gun or a short aircraft gun burst. Requires weapons, ammo, reload time and peaceful mode off. Road bots use their usual turret."], "throttle": [0, 100, "air", "Set engine throttle as a percentage. Speed changes gradually."], "gear": [null, null, "air", "Toggle retractable landing gear within aircraft limits. Fixed gear stays down."], "flaps": [-1, 1, "air", "Move one flap setting. Use 1 to extend, -1 to retract or 0 to hold."], "pitch": [-10, 10, "air", "Positive raises the nose, negative lowers it. The number is seconds of input, not degrees. Zero releases input. Pitch, bank and gun bursts replace one another. Use .wait() between them."], "bank": [-10, 10, "air", "Positive rolls right, negative rolls left. The number is seconds of input, not degrees. Zero releases input. Pitch, bank and gun bursts replace one another. Use .wait() between them."], "rocket": [null, null, "air", "Request one rocket on an equipped aircraft. Peaceful mode, cooldowns and empty stores can prevent release."], "bomb": [null, null, "air", "Request one bomb on an equipped aircraft. Peaceful mode, cooldowns and empty stores can prevent release."]};
+function order42(c,op,n){
+ const [lo,hi,kind]=controls42[op];
+ if(kind==='pick'){
+ const id=({vehicle:0,plane:100,boat:200,train:300})[op]+n-1;
+ if(op==='vehicle'){
+ if(c.pilot?.train)c.pilot.train.v=0;
+ c.pilot=null;c.model=V3.road42[n-1];c.free=null;c.stopped=false;c.mode='follow';c.next=0;c.goal=null;return
+ }
+ const g=c.pilot||{id:c.id+1,bot42:true,stock41:new Map(),keys:new Set()};
+ const err=V3.switch42(g,id,performance.now());if(err)throw Error('Bot '+c.id+' · '+err);
+ g.keys.clear();g.mount=null;g.until42=0;c.pilot=g;c.free=null;c.stopped=false;return
+ }
+ const g=c.pilot;
+ if(!g||!kind.split(' ').includes(g.mode))throw Error('Bot '+c.id+' needs '+kind+' first.');
+ V3.order42(g,op,n)
+}
+V3.fleet42=()=>cars.filter(c=>c.pilot).map(c=>c.pilot);
+setInterval(()=>{
+ if(V3.paused)return;
+ const now=performance.now();
+ if(!state.drive&&!V3.ride40&&cars.some(c=>c.pilot)){
+ clock+=.05;delay-=.05;try{advance()}catch(e){queue=[];tell(e.message)}
+ }
+ let refresh=false;
+ for(const c of cars){
+ const g=c.pilot;if(!g)continue;
+ if(c.stopped){if(g.train){g.brake=1;g.power=0}continue}
+ if(g.until42<=now)g.keys.clear();
+ g.last=now;
+ V3.simulate41(g,.05,now);
+ if(g.error){tell('Bot '+c.id+' · '+g.error);c.pilot=null;c.stopped=true}
+ refresh=true
+ }
+ if(refresh&&!state.drive)repaint()
+},50);
+
+
 const botOps=['forward','reverse','left','right','turnaround','turretrotate','turretset','aimreset','fire'];
 const actions={blank:'Clear orders and park',follow:'Form a convoy behind you',stop:'Brake and hold position',patrol:'Circle your vehicle',explore:'Roam independently',fast:'Set speed limit to 450',slow:'Set speed limit to 90',resume:'Continue route at default limit 240'};
 for(const [name,desc] of Object.entries(actions)){
@@ -7540,6 +7729,12 @@ function stepBlock(s){
 function parseCode(src){
  const lines=src.toLowerCase().replace(/#.*$/gm,'').split(/[;\n]/).map(x=>x.trim()).filter(Boolean);
  return lines.map((line,i)=>{
+ const request=line.match(/^bots\.(all|bot\d+(?:-\d+)?)\.([a-z]+)\((-?\d+)?\)$/);
+ if(request&&Object.hasOwn(controls42,request[2])){
+ const [,who,op,value]=request,[min,max]=controls42[op];
+ if(min===null?value!=null:value==null||+value<min||+value>max)fail(min===null?'Use empty parentheses.':'Use '+min+' to '+max);
+ return who.replace('bot','')+' ride42 '+op+' '+(value||0)
+ }
  const craft=line.match(/^(boat|train)\.([a-z]+)\((-?\d+)?\)$/);
  if(craft){
  const [,kind,op,arg]=craft;
@@ -7594,14 +7789,16 @@ function compile(src,n=cars.length){
  for(let line of src.toLowerCase().replace(/#.*$/gm,'').split(/[;\n]/)){
  line=line.trim().replace(/[–—]/g,'-');if(!line)continue;
  let m=line.match(/^(bots|wait) (\d+)$/);
- if(m){let value=+m[2];if(value>(m[1]==='bots'?20:60))throw Error('Your limit is 20 bots. Wait accepts up to 60 seconds.');
+ if(m){let value=+m[2];if(value>(m[1]==='bots'?50:60))throw Error('Your limit is 50 bots. Wait accepts up to 60 seconds.');
  if(m[1]==='bots')n=value;steps.push({action:m[1],value});continue}
  if(line.startsWith('@')){const [key,t]=line.slice(1).split(' ');steps.push({action:'control',key,value:+t});continue}
- if(!n)throw Error('Start with bots 12 or another count from 1 to 20.');
+ if(!n)throw Error('Start with bots 12 or another count from 1 to 50.');
  m=line.match(/^(?:(?:bots?\s+)?(\d+)(?:\s*-\s*(\d+))?|all(?: bots)?|everyone)\s+(.+)$/);
  const lo=m?.[1]?+m[1]:1,hi=m?.[2]?+m[2]:m?.[1]?lo:n,cmd=m?m[3]:line;
  if(lo<1||hi<lo||hi>n)throw Error('Choose bots 1 to '+n+'.');
  let op={lo,hi,action:cmd};
+ const ride=cmd.match(/^ride42 ([a-z]+) (-?\d+)$/);
+ if(ride){const rule=controls42[ride[1]],value=+ride[2];if(!Array.isArray(rule)||value<rule[0]||value>rule[1])throw Error('Invalid ride command');steps.push({lo,hi,action:'ride42',key:ride[1],value});continue}
  const bearing=cmd.match(/^(turretset|turretrotate) (-?\d+(?:\.\d+)?)$/);
  if(bearing){if(Math.abs(+bearing[2])>360)throw Error('Angle out of range.');steps.push({lo,hi,action:bearing[1],value:+bearing[2]});continue}
  if(/^speed \d+$/.test(cmd)){op.action='speed';op.value=+cmd.slice(6);if(op.value<10||op.value>500)throw Error('Speed must be 10–500.')}
@@ -7741,6 +7938,9 @@ function advance(){
  while(cars.length<s.value)cars.push({fleet:true,id:cars.length+1,model:'Off-road 4×4',mode:'follow',limit:240,speed:0,damage:0,water:0});
  $('caCount').textContent=cars.length+' bots';continue}
  for(const c of cars.slice(s.lo-1,s.hi)){
+ if(s.action==='ride42'&&!(['fire','reverse'].includes(s.key)&&!c.pilot)){order42(c,s.key,s.value);continue}
+ if(c.pilot&&!['stop','resume','blank'].includes(s.action))throw Error('Select a road vehicle first.');
+ if(s.action==='ride42'){if(s.key==='fire'&&(!c.free||peaceful()))throw Error('Drive and disable peaceful mode first.');botControl(c,{action:s.key});continue}
  if(botOps.includes(s.action)){if(s.action==='fire'&&(!c.free||peaceful()))throw Error('Start driving and turn off peaceful mode to fire.');botControl(c,s)}
  else if(s.action==='blank'){c.stopped=true;c.speed=0;c.goal=null;c.mode='follow';c.limit=240;c.next=0}
  else if(s.action==='stop'){c.stopped=true;c.speed=0}
@@ -7783,6 +7983,7 @@ function tick(dt){
  const {point:p,angle:a}=state.drive.free;
  tripStep(dt,p);recordTrail(p,a);dashUpdate();
  for(const c of cars){
+ if(c.pilot)continue;
  if(!c.free)start(c,p);
  if(c.stopped)continue;
  const q=c.free.point,i=c.id-1;
@@ -8387,7 +8588,7 @@ const part=(x,y,z,l,b,r,c=color)=>box(t,x,y,z,l,b,r,c,'#374957','#596b79');
  let hero;
  const fleet=window.cedarFleet;
  for(const c of fleet?.drivers()||[])if(c.free)vehicle(c.free.point,c.free.angle,c,['#39ac97','#5795d3','#dc774c','#c5a75c'][c.id%4],c.model);
- for(const c of guests.values())if(c.free&&(!ride||ride.train))vehicle(c.free.point,c.free.angle,c,'#b080d2',c.model);
+ for(const c of guests.values())if(c.free&&c.mode==='road')vehicle(c.free.point,c.free.angle,c,'#b080d2',c.model);
  if(partner?.free)vehicle(partner.free.point,partner.free.angle,partner,'#ed6b51',partner.model);
  for(const car of traffic)if(car.point&&easy(car.point.x,car.point.y)){
  const angle=car.points?.length>1&&car.distances?roadPose(car,car.position).angle:car.angle||0;
@@ -8440,9 +8641,10 @@ for(const [train,segs] of V3.segments40()){
  box(t,-l*.41,-width*.85,unit*7+1,l*.82,width*1.7,unit*1.3,'#c8d3cc','#223847','#284252')
  })
  }}
+for(const n of [...guests.values(),...(V3.fleet42?.()||[])])if(n.boat)object(n.free.point.x,n.free.point.y,40,()=>boat40(n.boat));
+for(const n of [...guests.values(),...(V3.fleet42?.()||[])])if(n.flight){const a=n.flight;object(a.x,a.y,a.s.lenU,()=>renderPlane42(a,a,a.hdg,a.s.lenU,a.onGround?0:540*Math.log1p(Math.max(0,a.agl)/540)))}
 if(ride&&!ride.train){
  for(const n of ride.npcs)object(n.free.point.x,n.free.point.y,n.size*unit,()=>boat40(n));
- for(const n of guests.values())object(n.free.point.x,n.free.point.y,40,()=>boat40({...n,id:n.ship40??7,size:7+(n.ship40??7)*.52,paint:'#a959d2',trim:'#fff'}));
  for(const s of ride.shells40||[]){const q=world3(s.p.x,s.p.y,unit*4);if(visible(q)){const p=project3(q);disk(...p,s.heavy?6:4,'#ffbd49');disk(...p,2,'#fff')}}
  hero=()=>boat40(ride)
 }
@@ -8473,7 +8675,8 @@ if(ride?.train&&!first)hero=()=>{
  const mist=ctx.createLinearGradient(0,sky,0,sky+h*.24);
  mist.addColorStop(0,dark?'#b1c5cdd9':'#ffedc999');mist.addColorStop(1,'#cceafe00');ctx.fillStyle=mist;ctx.fillRect(0,sky,w,h*.24);
  if(hero&&!first){hero();if(trail)trailers39()}
- if(air&&!first){ const s=air.s,g=s.geo,roll=air.bank*pi/180,pitch=air.onGround?0:clamp(Math.atan2(air.vs,Math.max(1,air.v)*101),-.34,.34);
+ if(air&&!first)renderPlane42(air,P,hull,length,alt);
+ function renderPlane42(air,P,hull,length,alt){const s=air.s,g=s.geo,roll=air.bank*pi/180,pitch=air.onGround?0:clamp(Math.atan2(air.vs,Math.max(1,air.v)*101),-.34,.34);
  const tr=local(P.x,P.y,hull,length),height=alt/length+.14;
  function t(x,y,z=0){
  const u=y*sin(-roll)+z*cos(roll);
