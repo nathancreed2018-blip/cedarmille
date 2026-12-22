@@ -1,0 +1,751 @@
+CEDAR
+Command manual for Cedarmille 3.10.2 and CedarAI
+================================================
+
+QUICK INDEX
+  1–3     Getting started, syntax and building
+  4–6     Driving, firing and weather
+  7–9     Bots, coordinates and English commands
+  10–13   Troubleshooting, loops and decisions
+  14–15   3D driving and turret bearings
+  16–18   Named numbers, event waits and checking code
+
+1. Your first drive
+
+Open CedarAI in the lower-right corner. Select Code, click Clear box,
+type one instruction on each line, and press Run or Ctrl+Enter.
+
+.unlock()
+.drive()
+.bots(12)
+.follow()
+bots.bot1-3.patrol()
+
+Click dry land on the map to start driving. Use W, A, S and D to drive.
+The first three bots circle you. The rest follow your car. B1 means bot 1.
+Close the panel by clicking its heading. Reopen it to change the orders.
+Commands run only when you click Run. Clear box only erases the text.
+Stop all cancels delayed orders and parks the bots. Use .resume() to
+continue their routes. Use .brake() for your own vehicle.
+
+2. How to write Cedar
+
+.shortcut()                   Do one thing.
+.shortcut(number)             Give the command a number.
+bots.bot3.action()            Tell bot 3 what to do.
+bots.bot1-8.action()          Tell bots 1 through 8, including both ends.
+function.subfunction.option() Use the longer form with a fixed option.
+
+The dot separates words. Use parentheses at the end. The target-first
+form also accepts bots.bot3.stop without parentheses. You can use
+upper or lower case. Use whole numbers without spaces inside a command.
+Write # before a comment. Use up to 80 instructions and 1,800 characters.
+Run replaces pending waits. Already executed changes remain in the game.
+
+3. Maps and building
+
+.map(5)       Generate a new world at detail 5. Run this alone.
+map.generatemap.l10()         Same as .map(10). The l is a lowercase L.
+
+Detail ranges from 1 to 10. Higher levels add more towns, roads and
+railways. Level 10 may run slowly. Save your build before replacing it.
+If the game asks for confirmation, Cancel keeps your existing map.
+
+.save()       Export the map as a JSON file. Use Load map to restore it.
+              Bot orders are separate. Save your code as text to reuse it.
+.cities()     Add settlements where space and terrain allow.
+.finish()     Finish a road or roundabout after placing waypoints.
+.undo()       Undo the most recent supported build change.
+.pan()        Switch to moving the map.
+.zoomin()     Zoom closer.
+.zoomout()    Zoom farther away.
+.fit()        Fit the map to the screen.
+.drive()      Choose Drive mode. Click the map to place your vehicle.
+.lock()       Turn Road lock on. Choose a road when you start driving.
+.unlock()     Turn Road lock off to start on open land.
+
+4. Your vehicle
+
+These actions work during a drive. Each pedal lasts one second by
+default. Give it a whole number from 1 to 10 for a longer press.
+For example, .forward(3) holds the accelerator for three seconds.
+
+.forward()    Accelerate. Also .go()
+.reverse()    Back up. Also .back() and .revernd()
+.left()       Steer left while moving.
+.right()      Steer right while moving.
+.brake()      Hold the brake.
+.boost()      Accelerate faster.
+.laneleft()   Move left on a road with lanes.
+.laneright()  Move right on a road with lanes.
+
+.turnaround() Reverse direction. Also .turn() and .uturn()
+.tow()        Ask the current vehicle to attach or release a tow.
+.drop()       Request a trailer drop. You need a trailer attached.
+
+Commands on consecutive lines begin together unless you use a wait.
+For a short drive, start the vehicle first, then run this example.
+
+.forward(3)
+.wait(1)
+.left()
+.wait(2)
+.brake()
+
+5. Turrets and game controls
+
+Select a military vehicle such as Recon buggy and start driving.
+The game blocks firing in peaceful mode and during reload.
+
+.fire()             Fire once, like F. Also .f() and .shoot()
+.turretrotate()     Turn your aim 45 degrees clockwise.
+.turretrotate(90)   Rotate right by 90 degrees.
+.turretrotate(-90)  Rotate left by 90 degrees.
+.aimreset()         Return control of aiming to the mouse.
+
+Choose any angle from -360 to 360. The player turret takes
+time to turn. Wait before firing. Heavy vehicles rotate more slowly.
+
+.turretrotate(45)
+.wait(2)
+.fire()
+.aimreset()
+
+.pause()      Pause the simulation. Press P or Resume to return.
+.play()       Resume the simulation.
+.help()       Display the quick reference.
+.status()     Report the number of bots and how many are stopped.
+
+6. Weather and traffic
+
+For weather use .clear(), .cloudy(), .rain(), .snow() or .auto().
+Auto lets the game change weather. Rain and snow reduce road grip.
+For traffic use .quiet() for none, .light(), .medium() or .heavy().
+Traffic vehicles are separate from CedarAI bots.
+
+7. Your fleet
+
+.bots(50) or bots.create.n50() sets the total to 50. You can also use
+.spawn(50). The number is a total, not an amount to add. Choose 0 to 50.
+Reducing the count removes the highest numbers. .bots(0) clears the fleet.
+
+Use these actions for all bots or add a target in front.
+
+.follow()     Form a convoy behind you.
+.patrol()     Circle your vehicle.
+.explore()    Roam independently.
+.stop()       Park and remember the current route.
+.blank()      Clear the route, park, and reset the speed limit to 240.
+.resume()     Resume at the default limit of 240. After blank, follow.
+.slow()       Limit speed to 90 map units per second.
+.fast()       Raise the limit to 450. A stopped bot still needs resume.
+
+Two ways to target a group and one way to target everyone
+
+bots.bot2-6.follow()
+bots.follow.b2to6()
+bots.follow.all()      This one includes everyone, even outside 2-6.
+
+For one bot use bots.bot2.follow() or bots.follow.b2().
+Replace follow with patrol, explore, stop, blank, resume, slow or fast.
+The first and last numbers must both exist. Use ascending order.
+
+Additional target-first actions
+
+bots.bot1.forward()       Move 250 map units ahead.
+bots.bot2.reverse()       Turn and go 250 units behind the starting point.
+bots.bot3.left()          Head 250 units to the left.
+bots.bot4.right()         Head 250 units to the right.
+bots.bot5.turnaround()    Take the same route as reverse.
+bots.bot1-5.turretrotate() Rotate each bot turret 45 degrees clockwise.
+bots.bot1-5.aimreset()    Point the turrets straight ahead.
+bots.bot1-5.fire()        Fire once from each ready bot.
+
+Bot turrets use the Recon buggy. Start driving before firing. Peaceful
+mode and reload times apply. Bots use simple steering and avoid water.
+They can get stuck near shorelines. Following bots regroup if very far
+away. These are computer drivers, not new people joining a network room.
+
+8. Destinations, speed and time
+
+bots.goto.x10000y15000()   Send all bots toward the middle of the map.
+bots.speed.v160()          Set the fleet speed limit to 160 map units/s.
+time.wait.s5()             Wait five driving seconds. Same as .wait(5).
+
+X runs from 0 to 20000 to the right. Y runs from 0 to 30000 downward.
+Speed accepts 10 to 500. Wait accepts 0 to 60 seconds. The wait clock
+advances only while driving and unpaused. Speed is a limit, not a promise.
+A new Run cancels leftover steps. Use short programs to try things out.
+
+.bots(50)
+.follow()
+bots.bot1-6.patrol()
+bots.bot7-10.explore()
+.wait(5)
+bots.bot1-10.stop()
+.wait(3)
+bots.bot1-10.resume()
+
+9. English mode
+
+Switch Code to English for short driving requests. Use one action per
+line. Skip dots and parentheses. For example, try these three lines.
+
+bots 12
+all follow me
+bots 1-3 circle me
+
+The classifier recognizes follow, stop, patrol, explore, fast, slow and
+resume. It can misunderstand unfamiliar wording. Check the response
+after Run. Use Code for exact commands, map tools, turrets and firing.
+CedarAI runs locally. Its 200M transformer has fixed seeded layers and
+a classifier trained on 111 command examples. A smaller model handles
+fallback or batches over eight interpreted requests. It is not a chatbot.
+
+10. Troubleshooting
+
+No bots visible? Create bots, select Drive and click dry land. Turn off
+Road lock if there is no road. Zoom out or use .follow() to regroup.
+Unknown command? Check the dots, final parentheses and Code mode.
+No movement? Check pause, speed, water and whether you are in Drive.
+A program stopped? Read the message under Run. Fix the reported line.
+Need a clean start? Click Stop all, clear the box, then run .bots(0).
+11. Loops
+
+Use for when you know how many times to repeat something. This example
+tells the first three bots to patrol, then follow you, three times.
+
+.bots(12)
+for 3
+  bots.bot1-3.patrol()
+  .wait(4)
+  bots.bot1-3.follow()
+  .wait(4)
+end
+
+Use while when you want to keep going as long as something is true.
+Start driving before you run this example.
+
+while driving
+  .turretrotate(45)
+  .wait(2)
+end
+
+Use while moving for a moving vehicle or while stopped for a stationary
+one. Each condition is checked at the start of a pass. If it is false,
+the program skips to the line after end. Stop all cancels the program.
+
+Choose a repeat count from 1 to 50. Use up to four nested blocks, with end
+on its own line. Multiple loops can follow each other. Indentation is
+optional. There is a short pause between passes. Create your bots
+before a loop. Put map generation, saving, pausing and mode changes
+outside loops. Leaving Drive cancels unfinished loops.
+
+12. Bridge Run and quick controls
+
+Choose Start guided drive to take six cars from West Market across
+Cedar Bridge. Hold W or the Forward button. Road lock steers for you.
+Pass the three yellow markers in order. Timing starts when you move.
+Your best time stays on this device. Exit hides the challenge. Show tools returns to the builder layout.
+
+Open CedarAI and choose Follow, Patrol, Explore or Resume for the
+whole fleet. These buttons start six bots if you have none. Save code
+stores one program in this browser. Load code puts it back in the box.
+Run starts it. Bridge run loads the starter map. Save your map first.
+
+13. More ways to repeat and decide
+
+Count up, down or skip numbers. The last number is included if the
+step reaches it. $i inserts the current number. Use it for a bot number,
+a wait time or a turn angle. Choose one letter per range.
+
+.bots(8)
+for i from 1 to 8 step 2
+  bots.bot$i.patrol()
+end
+
+for i from 8 to 2 step -2
+  bots.bot$i.follow()
+end
+
+To visit every bot, use for each bot. This uses $i automatically.
+Repeat is another name for a counted loop. Nest up to four blocks.
+Create bots before the loop. Use different letters for nested ranges.
+
+.bots(6)
+repeat 2
+  for each bot
+    bots.bot$i.stop()
+  end
+  .wait(1)
+  .resume()
+end
+
+Use if and else to make a decision once. While repeats while a test
+is true. Until repeats while the test is false and may run zero times.
+Break exits the nearest loop. Continue skips to its next pass.
+
+.bots(6)
+while driving
+  if time >= 30
+    break
+  end
+  if speed > 30
+    .fast()
+  else
+    .slow()
+  end
+  .wait(1)
+end
+
+Conditions include driving, moving, stopped, raining and snowing.
+Compare speed (mph), time (driving seconds since Run), bots (fleet size)
+or a loop letter such as i with a whole number. Use <, >, <=, >=, == or !=.
+For example, if i == 3 followed by continue and end skips bot 3.
+Use $i in commands but just i in tests. Each range allows up to 50
+passes. Programs have an 80-instruction limit before range expansion
+and a 1,500-step limit after it. Stop all ends a running program.
+
+14. Driving in 3D
+
+Build roads and place objects on the 2D map as usual. Choose Drive
+and click a road. Your vehicle now has a 3D chase camera. In reverse,
+the camera looks behind you. The inset map on wide screens stays north
+up. Use 2D view to see your route from above and 3D view to return.
+Show tools restores the toolbar. Exit Drive to build again in 2D.
+
+The road geometry and vehicles come from your current map. Buildings
+and scenery are representative. The overhead map shows additional
+details such as service activity and hazards. Use that view for a
+precise overview or to locate another player. Aircraft use a 3D chase view. Press H for flight controls. The camera does not change vehicle physics.
+
+15. Set a turret angle
+
+The turret points along the vehicle at 0 degrees. Think of a clock
+face with the front of the vehicle at 12. Angles are in degrees.
+
+             0 or 360  front
+                      |
+     -90 or 270  -----+-----  90  right
+                      |
+               180  behind
+
+Positive angles go clockwise. Negative angles go counterclockwise.
+Use values from -360 through 360. Decimals such as 22.5 are valid.
+Leave off the degree symbol. The angle readout wraps at 360 degrees.
+
+.turretset(90)       Aim right relative to the vehicle.
+.turretset(90)       Still right. Setting the same angle twice is safe.
+.turretrotate(-30)   Subtract 30 from the target. Now aim at 60.
+.turretrotate()      Add the default 45 degrees. Now aim at 105.
+.turretset(0)        Point straight ahead and keep that bearing.
+.aimreset()          Release the locked bearing and return to mouse aim.
+
+Select a military vehicle and start a drive before aiming your turret.
+A set angle stays relative to your vehicle as it turns. The player
+turret moves toward the target at its mechanical rate. Use wait until
+aimed to wait for it to settle. A 360-degree target equals zero. An
+angle command sets a destination and does not force a complete spin.
+
+.turretset(45)
+wait until aimed
+.wait(1)
+.turretset(-45)
+wait until aimed
+.aimreset()
+
+Use the same numbers for individual bots, groups, or everyone.
+
+.bots(8)
+bots.bot1.turretset(0)
+bots.bot2-4.turretset(90)
+bots.bot5-8.turretset(-90)
+bots.all.turretrotate(22.5)
+
+A bot changes to the Recon buggy when given a turret command.
+Its turret turns immediately. You can give these orders before a drive.
+bots.bot1-8.aimreset() returns the selected turrets to the front.
+Only the player turret uses wait until aimed. Wait for reload before
+using fire again. Peaceful mode continues to block firing.
+
+16. Reuse numbers with let
+
+Choose a short name starting with a letter. Letters, numbers and
+underscores are allowed. Define it once at the start, before using it.
+A $ before a name inserts its value in the command. You can use a
+different name in each program. Names are not shared between runs.
+
+let count = 6
+let angle = 22.5
+.bots($count)
+for i from 1 to $count
+  bots.bot$i.turretset($angle)
+end
+
+Edit count to change the fleet. Edit angle to change all bearings.
+The rules for the command still apply after substitution. For example,
+a bot count must be a whole number within your current limit. Let binds
+a number, not an arbitrary expression. Use a different loop letter from
+any name you have already declared.
+
+17. Wait for an event
+
+.wait(3) always waits three driving seconds. Wait until checks the game
+repeatedly and continues only after the test becomes true. It does not
+need end. Unlike until, it has no body. Do not put an action needed to
+make the condition true after the wait.
+
+.bots(6)
+.follow()
+wait until speed >= 15
+.fast()
+wait until stopped
+.stop()
+
+Start driving and accelerate to 15 mph. The bots speed up. Brake to
+a stop and the bots park. If you never stop, the last step waits.
+Use Stop all to cancel. The same tests work with if and while.
+Supported events include driving, moving, stopped, raining, snowing,
+aimed, and comparisons on speed, bots, or time.
+
+18. Check code and learn from mistakes
+
+Click Check code before Run. The checker reads your code without
+starting a drive, replacing the map, issuing orders or saving anything.
+It catches misspelled commands, unknown names, bad ranges, and missing
+end lines. It cannot predict traffic, timeouts, a vehicle change or
+whether a wait will ever finish. Check code applies to Code mode.
+
+Try fixing each example before pressing Run.
+
+.bots(0) followed by .follow()     Create at least one bot first.
+bots.bot7-2.stop()                 Use bots.bot2-7.stop().
+.turretset()                       Supply an angle, even for zero.
+.turretrotate(400)                 Use an angle from -360 to 360.
+.wait($delay)                      Write let delay = 2 above it.
+for 3 followed by .slow()          Add end on the next line.
+
+For a fresh start, press Stop all. Clear box only clears your editor.
+Choose an example in the dropdown to load it without running it. Save
+code stores one program on this device. Save your game map separately.
+The Download manual link saves this guide as a plain UTF-8 text file.
+
+19. Views and equipment
+Choose First person or Cockpit, then Chase view to return. Low use reduces distance and detail.
+F and .fire() use the current ground mount and round. The numbers show loaded rounds / reserve.
+Triple shots cost three. Select a single shot to use leftovers. Empty magazines reload automatically.
+Stop for eight seconds after pressing Resupply. Moving cancels it. Bots carry 60 rounds each.
+Aircraft keep their own stores and rearm at airports. Press H for flight controls.
+
+20. Railways and gauge changes
+Open Railways and turn Trains off while you learn. Build at least two long
+lines. Snap the end of the second line to the first. A crossing in the middle
+does not connect the lines. Try Standard to Irish, then Russian to Imperial.
+Select your junction. A red marker means trains can derail. Install a layout
+yourself and look for green before turning Trains back to Normal.
+
+Three running rails share a rail. The game requires a difference of at least
+125 mm. This is a game rule. A powered third rail does not change gauge.
+Four rails give each gauge a pair. Use them for close sizes such as 1520 and
+1524 mm. Both layouts equip both connected lines with a second running gauge.
+A train keeps its wheels. Check that the next line also accepts them.
+Bogie exchange changes the wheel assemblies after an 8.5 second stop.
+A gauge changer adjusts the wheels in 3 seconds. The game assumes compatible
+equipment. Both station options work at either end of a junction in either
+direction. Use a station where a third gauge enters an existing dual line.
+
+One daily incident can occur in each local half-day, midnight to noon and
+noon to midnight, with active trains. Incompatible transitions cause additional
+derailments. A recovery crew closes the affected lines for 45 seconds, rerails
+the cars and checks the track. Cleanup does not install missing equipment.
+For a single route with two gauges, set Gauge and End gauge before building.
+Choose where the first ends with the Change at slider (5 to 95 percent).
+The length follows your curve. The red marker is the junction. Finish the
+route, open Railways and install equipment. Undo removes both sections.
+For more changes, snap additional sections to the ends.
+21. Conductor, Harbor and rescue
+In Railways choose the numbered line. Convert changes its gauge and replaces
+its extra rails. Parallel builds a separate line on the selected side. Set
+Track for the new track count. Check the preview and both ends. Undo works
+on either change. Enable trains and choose an open line at least 1200 px long.
+Drive train takes control. W and S change power. B brakes. Space is emergency.
+J cycles routes. H sounds the horn if sound is on. R reverses at a stop.
+
+Try in Cedar code mode on Cedar Crossing
+train.board(1)
+train.power(4)
+.wait(3)
+train.brake()
+
+train.power(0) coasts. Power goes to 8. train.route(1) takes the first branch,
+train.route(2) the second and so on. Other commands are train.horn(),
+train.emergency(), train.reverse() and train.exit().
+
+Use Harbor to launch in water near the center of the map. W and S adjust
+power from -3 (reverse) to 8. A and D steer. B stops. Cedar examples follow.
+boat.launch(8)
+boat.paint(100)
+boat.trim(31)
+boat.power(3)
+.wait(2)
+boat.turn(-15)
+boat.brake()
+
+Boat IDs 1 to 31 follow the Harbor menu from top to bottom. Color values
+range from 0 to 199. Turns use signed degrees between -360 and 360.
+boat.exit() ends the ride. Try conditions such as hull < 50, flood > 10,
+power == 4, pursuit, aboard, sinking and swimming in if or wait until.
+After a hull split, swim with W S A D. Reach shore or another boat, or use
+SOS for rescue in 15 seconds. Avoid sharks. After 60 seconds without rescue
+the game ends. Exit and launch again. To request rescue automatically use
+wait until swimming
+boat.sos()
+
+Signs adds numbered visual labels. Select Road, Rail or Water and a type.
+Choose a number and optional name, press Place on map and click. Water
+markers require water. Advance number increments after each placement.
+In multiplayer, guests see the shared canvas. WASD moves their own vehicle,
+Space brakes. Hosting and construction remain host controls.
+22. Warships
+Harbor numbers 26 through 31 are the patrol cutter, corvette, frigate,
+destroyer, cruiser and battleship. Turn off peaceful mode for naval combat.
+Select Bow cannon, Port or Starboard, then press Fire or F. Each mount has
+a separate reserve and a cooldown. Shots can hit NPC boats and trigger
+Coast Guard pursuit. Guests choose Harbor in the Player menu independently of the host. Select a mount and use Fire. Host permissions remain separate.
+
+
+23. Free multiplayer
+Rooms support one host and up to 49 guests. No purchase is required.
+Open Player menu, choose Road, Railways, Aircraft or Harbor, then select
+your vehicle or line and confirm. Each player controls one ride at a time.
+Switching releases your previous train. Choose another line if it is full.
+The host manages construction, room access and permissions.
+Tap your navigation map to enlarge it. Your arrow is green. W/S change
+power, A/D steer and B brakes. Aircraft begin airborne. Use Q/E to pitch.
+On trains use J for routes and R to reverse at rest. Select a warship
+mount before firing. Peaceful mode and host permissions still apply.
+
+24. Cedar for mixed fleets
+Use Code mode in CedarAI on the host. Run one command per line. Try this
+on a map with water. B1 is a boat and B2 is an aircraft.
+
+.bots(2)
+bots.bot1.boat(8)
+bots.bot1.power(3)
+bots.bot2.plane(1)
+bots.bot2.throttle(65)
+for 3
+  bots.bot1.turn(30)
+  bots.bot2.bank(1)
+  .wait(2)
+end
+bots.bot1.brake()
+
+Use bots.bot1-3 for a range or bots.all for everyone. Choose a matching
+ride first. Only send a shared action to compatible bots. Commands run
+in order. An error stops the remaining orders. Earlier changes stay.
+A new ride releases the previous one. .bots(0) removes every bot.
+.stop() freezes boat and aircraft bots and brakes train bots. .resume()
+resumes them. Set train power again. Return to .vehicle(1) on a bot
+before using road follow, patrol, speed, aiming or destination orders.
+Road driving uses the host drive clock. Air and water rides also run
+on the building map. Use the overhead map to find your fleet.
+
+Command reference
+Replace N with one whole number in the stated range. Empty parentheses
+mean no number. Air means aircraft. Rail means trains.
+
+bots.bot1.vehicle(N)   select   1 to 50
+Select a road model and follow the driver. Start a road drive to move.
+
+bots.bot1.plane(N)   select   1 to 24
+Start airborne near the host with 62% throttle.
+
+bots.bot1.boat(N)   select   1 to 31
+Launch near water at rest. A map with water is required.
+
+bots.bot1.train(N)   select   1 to 9999
+Board a free train on this line. Turn trains on first. A full or closed line cannot be boarded.
+
+bots.bot1.power(N)   rail boat   -3 to 8
+Set power and release brakes. Boats reverse at -3 to -1. Trains accept 0 to 8. Zero coasts.
+
+bots.bot1.brake()   rail boat
+Cut power and apply service brakes. Set power again to release.
+
+bots.bot1.emergency()   rail
+Apply the strongest train brake and cut power.
+
+bots.bot1.route(N)   rail   1 to 99
+Choose a branch at the next junction. Counting starts at 1 and wraps. The choice resets after crossing.
+
+bots.bot1.horn()   rail
+Sound the train horn. Enable sound to hear it.
+
+bots.bot1.reverse()   rail
+Change direction when stationary on open track. Set power again after reversing.
+
+bots.bot1.turn(N)   boat   -360 to 360
+Change heading by this many degrees. Positive is clockwise. This also steers a swimmer.
+
+bots.bot1.paint(N)   boat   0 to 199
+Select a color for the hull.
+
+bots.bot1.trim(N)   boat   0 to 199
+Select a color for the accents.
+
+bots.bot1.sos()   boat
+Call for rescue while swimming. Rescue takes 15 seconds. Sharks and the survival timer remain active.
+
+bots.bot1.mount(N)   boat   1 to 3
+Select a warship gun. 1 is bow, 2 port, 3 starboard. Each has separate ammunition.
+
+bots.bot1.fire()   boat air
+Fire the selected deck gun or a short aircraft gun burst. Requires weapons, ammo, reload time and peaceful mode off. Road bots use their usual turret.
+
+bots.bot1.throttle(N)   air   0 to 100
+Set engine throttle as a percentage. Speed changes gradually.
+
+bots.bot1.gear()   air
+Toggle retractable landing gear within aircraft limits. Fixed gear stays down.
+
+bots.bot1.flaps(N)   air   -1 to 1
+Move one flap setting. Use 1 to extend, -1 to retract or 0 to hold.
+
+bots.bot1.pitch(N)   air   -10 to 10
+Positive raises the nose, negative lowers it. The number is seconds of input, not degrees. Zero releases input. Pitch, bank and gun bursts replace one another. Use .wait() between them.
+
+bots.bot1.bank(N)   air   -10 to 10
+Positive rolls right, negative rolls left. The number is seconds of input, not degrees. Zero releases input. Pitch, bank and gun bursts replace one another. Use .wait() between them.
+
+bots.bot1.rocket()   air
+Request one rocket on an equipped aircraft. Peaceful mode, cooldowns and empty stores can prevent release.
+
+bots.bot1.bomb()   air
+Request one bomb on an equipped aircraft. Peaceful mode, cooldowns and empty stores can prevent release.
+
+25. Guests and vehicle numbers
+In the Player menu, choose a ride or enter one selection in Cedar and
+press Run Cedar. Try .vehicle(2), .plane(1), .boat(8) or .train(1).
+These commands affect your own seat. Use the on-screen controls to drive.
+Room management and fleet scripts stay with the host. The shared view
+shows the host camera. The personal map is centered on your green arrow.
+Red dots show other guests. Blue squares show nearby water while boating.
+Use Regroup to retry when permitted. Trains use the current map's line
+numbers. A line needs at least 1200 map units and an available train.
+Boat numbers 26 to 31 have deck guns. Select one before using Fire.
+For a plane, W/S change throttle, Q/E pitch and A/D bank. Gear toggles
+the landing gear. Flaps + extends one step and Flaps - retracts one.
+For road vehicles, U turns around and R requests towing. On a military
+vehicle stop for eight seconds to resupply. The host controls impacts.
+
+VEHICLE
+.vehicle(1)  Hatchback
+.vehicle(2)  Sports car
+.vehicle(3)  Pickup
+.vehicle(4)  Delivery van
+.vehicle(5)  Compact sedan
+.vehicle(6)  Station wagon
+.vehicle(7)  Minivan
+.vehicle(8)  Crossover
+.vehicle(9)  SUV
+.vehicle(10)  Hybrid sedan
+.vehicle(11)  Taxi
+.vehicle(12)  Limousine
+.vehicle(13)  Camper van
+.vehicle(14)  Muscle car
+.vehicle(15)  Hot hatch
+.vehicle(16)  Rally car
+.vehicle(17)  Supercar
+.vehicle(18)  Electric coupe
+.vehicle(19)  Convertible
+.vehicle(20)  Hypercar
+.vehicle(21)  Track racer
+.vehicle(22)  Off-road 4×4
+.vehicle(23)  Box truck
+.vehicle(24)  18-wheeler
+.vehicle(25)  Tow truck
+.vehicle(26)  Flatbed truck
+.vehicle(27)  City bus
+.vehicle(28)  Tractor unit
+.vehicle(29)  Ambulance
+.vehicle(30)  Fire engine
+.vehicle(31)  Garbage truck
+.vehicle(32)  Cement mixer
+.vehicle(33)  School bus
+.vehicle(34)  Police interceptor
+.vehicle(35)  Recon buggy
+.vehicle(36)  Military 4×4
+.vehicle(37)  Armored assault truck
+.vehicle(38)  Armored carrier
+.vehicle(39)  Light tank
+.vehicle(40)  Main battle tank
+.vehicle(41)  Heavy tank
+.vehicle(42)  Self-propelled artillery
+.vehicle(43)  Rocket launcher truck
+.vehicle(44)  Missile carrier
+.vehicle(45)  Anti-aircraft gun truck
+.vehicle(46)  Mortar carrier
+.vehicle(47)  Motorcycle
+.vehicle(48)  Scooter
+.vehicle(49)  Sport bike
+.vehicle(50)  Quad bike
+
+PLANE
+.plane(1)  Light prop plane
+.plane(2)  Bush plane
+.plane(3)  Vintage biplane
+.plane(4)  Twin turboprop
+.plane(5)  Business jet
+.plane(6)  Regional jet
+.plane(7)  Narrow-body airliner
+.plane(8)  Wide-body jumbo jet
+.plane(9)  Cargo freighter
+.plane(10)  Military transport
+.plane(11)  Trainer jet
+.plane(12)  Warbird fighter-bomber
+.plane(13)  Fighter jet
+.plane(14)  Strike fighter
+.plane(15)  Close-support attack plane
+.plane(16)  Flying-wing bomber
+.plane(17)  Heavy bomber
+.plane(18)  Stealth fighter
+.plane(19)  Aerobatic plane
+.plane(20)  Crop duster
+.plane(21)  Single turboprop
+.plane(22)  Firefighting air tanker
+.plane(23)  Double-deck superjumbo
+.plane(24)  Supersonic airliner
+
+BOAT
+.boat(1)  Kayak
+.boat(2)  Canoe
+.boat(3)  Rowboat
+.boat(4)  Dinghy
+.boat(5)  Jet ski
+.boat(6)  Inflatable
+.boat(7)  Runabout
+.boat(8)  Speedboat
+.boat(9)  Fishing skiff
+.boat(10)  Bass boat
+.boat(11)  Cabin cruiser
+.boat(12)  Sailboat
+.boat(13)  Catamaran
+.boat(14)  Ferry
+.boat(15)  Tugboat
+.boat(16)  Pilot boat
+.boat(17)  Rescue boat
+.boat(18)  Patrol boat
+.boat(19)  Yacht
+.boat(20)  Trawler
+.boat(21)  River barge
+.boat(22)  Container ship
+.boat(23)  Tanker
+.boat(24)  Cruise ship
+.boat(25)  Ocean liner
+.boat(26)  Patrol cutter
+.boat(27)  Corvette
+.boat(28)  Frigate
+.boat(29)  Destroyer
+.boat(30)  Cruiser
+.boat(31)  Battleship
