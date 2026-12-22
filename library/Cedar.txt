@@ -1,5 +1,5 @@
 CEDAR
-Command manual for Cedarmille 3.10.2 and CedarAI
+Command manual for Cedarmille 3.11.0 and CedarAI
 ================================================
 
 QUICK INDEX
@@ -9,6 +9,9 @@ QUICK INDEX
   10–13   Troubleshooting, loops and decisions
   14–15   3D driving and turret bearings
   16–18   Named numbers, event waits and checking code
+  19–23   Equipment, railways, rescue, warships and multiplayer
+  24–25   Mixed fleets, guest commands and vehicle numbers
+  26      Cameras, handling and travel log
 
 1. Your first drive
 
@@ -504,7 +507,7 @@ boat.sos()
 Signs adds numbered visual labels. Select Road, Rail or Water and a type.
 Choose a number and optional name, press Place on map and click. Water
 markers require water. Advance number increments after each placement.
-In multiplayer, guests see the shared canvas. WASD moves their own vehicle,
+In multiplayer, guests see their own 3D camera. WASD moves their own vehicle,
 Space brakes. Hosting and construction remain host controls.
 22. Warships
 Harbor numbers 26 through 31 are the patrol cutter, corvette, frigate,
@@ -628,8 +631,7 @@ Request one bomb on an equipped aircraft. Peaceful mode, cooldowns and empty sto
 In the Player menu, choose a ride or enter one selection in Cedar and
 press Run Cedar. Try .vehicle(2), .plane(1), .boat(8) or .train(1).
 These commands affect your own seat. Use the on-screen controls to drive.
-Room management and fleet scripts stay with the host. The shared view
-shows the host camera. The personal map is centered on your green arrow.
+Room management and fleet scripts stay with the host. Your view follows your own ride. The personal map is centered on your green arrow.
 Red dots show other guests. Blue squares show nearby water while boating.
 Use Regroup to retry when permitted. Trains use the current map's line
 numbers. A line needs at least 1200 map units and an available train.
@@ -749,3 +751,35 @@ BOAT
 .boat(29)  Destroyer
 .boat(30)  Cruiser
 .boat(31)  Battleship
+
+26. Your own view and travel log
+
+Guests see a live camera following their own vehicle. Use First person
+to move inside, or Chase view to move outside. The small navigation
+map still works. Changing a guest camera never moves another camera.
+The host draws the camera feeds, so large rooms need more processing
+power and upload bandwidth. Low use lowers the drawing detail.
+
+Turn early on slippery surfaces. Steering builds gradually and tires
+slide when you corner too fast. Trucks need extra braking distance.
+Road lock still guides your route. Large ships respond more slowly to
+rudder and throttle. Reduce speed before a narrow bend or dock.
+
+Open Log to review your road, rail, sea and air distance. Each discipline
+has targets at 250, 1000, 3000 and 7500 meters. Each milestone awards
+100 XP. Rank advances at 100, 300, 600, 1000, 1300 and 1600 XP.
+There are no vehicle locks. Progress uses local browser storage for
+each site and role. It does not sync to a profile or other devices.
+
+27. News and Friends
+
+Open News on the welcome screen or map toolbar for release notes.
+Friends opens the multiplayer site. Sign in with ChatGPT, then select
+Create free profile. Share your code privately. Enter a friend's code
+and choose Add friend. Refresh Friends to see requests and Accept or
+Decline. Accepted friends can exchange quick messages. Host a room
+before choosing Invite to room. The recipient refreshes Friends and
+chooses Join invited room. The latest message replaces the previous
+one. Remove ends the friendship. Block prevents future requests.
+Never post room links publicly. Direct connections share network
+addresses. Friends do not receive administrator access.
