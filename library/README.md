@@ -1,0 +1,32 @@
+# Cedarmille Python library
+
+[Play online](https://cedarmill.space/) · [Host a room](https://cedarmille-ai.coolsmile256.chatgpt.site/) · [Read the Cedar manual](Cedar.txt)
+
+## Run the current edition
+
+1. Open [Cedarmille 3.10.2](Cedarmille-3.10.2.py) and choose **Download raw file**.
+2. On Windows with Python 3 and Tkinter installed, open a terminal in your download folder.
+3. Run `py Cedarmille-3.10.2.py`. The game and command manual are included in the file.
+
+## Choose a version
+
+| Python file | Notes |
+| --- | --- |
+| [3.10.2](Cedarmille-3.10.2.py) | Current master. Free rooms for up to 50 people, independent guest vehicles and Cedar orders for mixed fleets. |
+| [3.10.1-preview](Cedarmille-3.10.1-preview.py) | Preview. This was an intermediate multiplayer build. Use 3.10.2 for mixed fleets. |
+| [3.10.0](Cedarmille-3.10.0.py) | Railway gauges, conductor mode, boats, warships and rescue. |
+| [3.9.0](Cedarmille-3.9.0.py) | Cockpits, first-person driving, vehicle equipment and ammunition. |
+| [3.8.0](Cedarmille-3.8.0.py) | 3D flight and driving. |
+| [3.7.0](Cedarmille-3.7.0.py) | 3D driving, turret angles and Cedar scripting. |
+| [3.6.0](Cedarmille-3.6.0.py) | CedarAI desktop master with the guided drive. |
+| [3.5.1-CedarAI](Cedarmille-3.5.1-CedarAI.py) | Early CedarAI edition. |
+| [3.5.1-original](Cedarmille-3.5.1-original.py) | The supplied file was named cedarmille3_5_1.py and identifies itself as 3.5.0 inside. |
+| [3.5.0-alternate](Cedarmille-3.5.0-alternate.py) | Second saved copy, originally cedarmille3_5_0 (1).py. |
+| [3.5.0](Cedarmille-3.5.0.py) | Original cedarmille3_5_0.py. |
+
+## Archive notes
+
+The 3.5 files come from saved copies. The masters from 3.6.0 through the 3.10.1 preview were rebuilt from the saved version scripts. They passed the local launch check. Their exact contents may differ from earlier downloads. The 3.10.2 master matches the current desktop release.
+
+The manual covers 3.10.2. Older versions support fewer commands. Online links in older masters may open the current multiplayer service. Keep separate map backups when trying older versions.
+
