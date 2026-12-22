@@ -4,16 +4,17 @@
 
 ## Run the current edition
 
-1. Open [Cedarmille 3.10.2](Cedarmille-3.10.2.py) and choose **Download raw file**.
+1. Open [Cedarmille 3.11.0](Cedarmille-3_11_0.py) and choose **Download raw file**.
 2. On Windows with Python 3 and Tkinter installed, open a terminal in your download folder.
-3. Run `py Cedarmille-3.10.2.py`. The game and command manual are included in the file.
+3. Run `py Cedarmille-3_11_0.py`. The game and command manual are included in the file.
 
 ## Choose a version
 
 | Python file | Notes |
 | --- | --- |
-| [3.10.2](Cedarmille-3.10.2.py) | Current master. Free rooms for up to 50 people, independent guest vehicles and Cedar orders for mixed fleets. |
-| [3.10.1-preview](Cedarmille-3.10.1-preview.py) | Preview. This was an intermediate multiplayer build. Use 3.10.2 for mixed fleets. |
+| [3.11.0](Cedarmille-3_11_0.py) | Current master. Personal cameras, handling improvements, travel badges, News and Friends. |
+| [3.10.2](Cedarmille-3.10.2.py) | Free rooms for up to 50 people, independent guest vehicles and Cedar orders for mixed fleets. |
+| [3.10.1-preview](Cedarmille-3.10.1-preview.py) | Preview. This was an intermediate multiplayer build. Use 3.11.0 for mixed fleets. |
 | [3.10.0](Cedarmille-3.10.0.py) | Railway gauges, conductor mode, boats, warships and rescue. |
 | [3.9.0](Cedarmille-3.9.0.py) | Cockpits, first-person driving, vehicle equipment and ammunition. |
 | [3.8.0](Cedarmille-3.8.0.py) | 3D flight and driving. |
@@ -26,7 +27,6 @@
 
 ## Archive notes
 
-The 3.5 files come from saved copies. The masters from 3.6.0 through the 3.10.1 preview were rebuilt from the saved version scripts. They passed the local launch check. Their exact contents may differ from earlier downloads. The 3.10.2 master matches the current desktop release.
+The 3.5 files come from saved copies. The masters from 3.6.0 through the 3.10.1 preview were rebuilt from the saved version scripts. They passed the local launch check. Their exact contents may differ from earlier downloads. The 3.10.2 master was archived from the previous release. The 3.11.0 master matches the current desktop release.
 
-The manual covers 3.10.2. Older versions support fewer commands. Online links in older masters may open the current multiplayer service. Keep separate map backups when trying older versions.
-
+The manual covers 3.11.0. Older versions support fewer commands. Online links in older masters may open the current multiplayer service. Keep separate map backups when trying older versions.
