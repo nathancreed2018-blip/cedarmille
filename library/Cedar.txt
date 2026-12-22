@@ -434,7 +434,7 @@ code stores one program on this device. Save your game map separately.
 The Download manual link saves this guide as a plain UTF-8 text file.
 
 19. Views and equipment
-Choose First person or Cockpit, then Chase view to return. Low use reduces distance and detail.
+Choose First person or Cockpit, then Chase view to return. Lower consumption reduces distance and detail.
 F and .fire() use the current ground mount and round. The numbers show loaded rounds / reserve.
 Triple shots cost three. Select a single shot to use leftovers. Empty magazines reload automatically.
 Stop for eight seconds after pressing Resupply. Moving cancels it. Bots carry 60 rounds each.
@@ -758,7 +758,7 @@ Guests see a live camera following their own vehicle. Use First person
 to move inside, or Chase view to move outside. The small navigation
 map still works. Changing a guest camera never moves another camera.
 The host draws the camera feeds, so large rooms need more processing
-power and upload bandwidth. Low use lowers the drawing detail.
+power and upload bandwidth. Use the checkboxes in section 28 to reduce the workload.
 
 Turn early on slippery surfaces. Steering builds gradually and tires
 slide when you corner too fast. Trucks need extra braking distance.
@@ -783,3 +783,20 @@ chooses Join invited room. The latest message replaces the previous
 one. Remove ends the friendship. Block prevents future requests.
 Never post room links publicly. Direct connections share network
 addresses. Friends do not receive administrator access.
+
+
+28. Lower consumption and Ultra low consumption
+
+Select a checkbox on the welcome screen, map toolbar or camera bar.
+Guests can change their own stream in Player menu. Check one option
+at a time. Clear both for normal rendering. The browser saves your
+choice locally when storage is available.
+
+Lower consumption limits host drawing to about 30 frames per second,
+reduces scenery and limits guest camera feeds to 640 x 360 or smaller.
+Ultra low consumption targets about 15 frames per second on the host,
+uses a smaller image and shorter viewing distance, skips decorative
+trees and the host's 3D inset map, and limits guest feeds to 384 x 216.
+Use the 2D view for a full map. The host's setting limits all streams.
+A guest can reduce their own stream further. Neither checkbox changes
+simulation rules, vehicle controls, friend access or XP rewards.
