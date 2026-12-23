@@ -1,4 +1,3 @@
-"""Cedarmille desktop edition for Windows. Run with Python 3 and Tkinter."""
 import base64
 from collections import deque
 import ctypes as ct
@@ -35,7 +34,6 @@ def com_call(interface, slot, result_type, argument_types=(), *arguments):
     method = ct.WINFUNCTYPE(result_type, POINTER, *argument_types)(table[slot])
     return method(interface, *arguments)
 class CompletionHandler:
-    """An IUnknown-compatible callback kept alive by the Tk window."""
     def __init__(self, interface_id, complete, completions, returns_text, event):
         self.interface_ids = {
             UUID(interface_id).bytes_le,
@@ -57,7 +55,7 @@ class CompletionHandler:
     def query(self, this, interface_id, output):
         output[0] = None
         if ct.string_at(interface_id, 16) not in self.interface_ids:
-            return -2147467262  # E_NOINTERFACE
+            return -2147467262
         output[0] = this
         self.add_ref(this)
         return 0
@@ -73,7 +71,7 @@ class CompletionHandler:
             if self.returns_text:
                 value = ct.wstring_at(value)
             else:
-                com_call(value, 1, ULONG)  # Keep the interface until Tk can consume it.
+                com_call(value, 1, ULONG)
                 release = value
         self.completions.append((self.complete, result, value, release))
         return 0
@@ -88,7 +86,6 @@ def materialize(path, data):
     finally:
         staged_path.unlink(missing_ok=True)
 def load_webview2(directory):
-    # Read the PE machine field to match the current Python process, including emulation.
     with open(sys.executable, "rb") as executable:
         executable.seek(60)
         header = int.from_bytes(executable.read(4), "little")
@@ -109,9 +106,8 @@ import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 class _RoomHTTPServer(ThreadingHTTPServer):
-    # Windows lets two programs share a port when address reuse is on.
     allow_reuse_address = os.name != "nt"
-    request_queue_size = 128   # 50 guests can join at once; the default backlog of 5 drops them
+    request_queue_size = 128
 class Room:
     def __init__(self, directory=None):
         self.ban_file = directory / "blocked-addresses.json" if directory else None
@@ -120,7 +116,6 @@ class Room:
             try:
                 self.bans = set(json.loads(self.ban_file.read_text(encoding="utf8")))
             except (OSError, ValueError, TypeError):
-                # Keep a copy of an unreadable list and start instead of closing with an error.
                 try:
                     self.ban_file.replace(self.ban_file.with_suffix(".damaged"))
                 except OSError:
@@ -132,7 +127,6 @@ class Room:
         self.players = {}
         self.frame = b""
         self.attempts = {}
-        # Browser storage belongs to one port. Reuse it so settings and autosaves survive a restart.
         try:
             self.local = self.listen("127.0.0.1", 47613)
         except OSError:
@@ -149,8 +143,6 @@ class Room:
                 addresses = socket.gethostbyname_ex(socket.gethostname())[2]
             except OSError:
                 addresses = []
-            # Ask Windows which local interface routes off-subnet traffic.
-            # UDP connect selects a route without sending any game data.
             try:
                 with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as route:
                     route.connect(("192.0.2.1", 9))
@@ -347,7 +339,7 @@ class RoomRequest(BaseHTTPRequestHandler):
         except (ValueError,TypeError,OSError) as error:
             status,data = 400,dict(error=str(error))
         self.reply(status,data)
-GUEST_HTML = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<title>Cedarmille · Local play</title>\n<style>\n*{box-sizing:border-box}body{margin:0;background:#132e2a;color:#fff;font:16px system-ui;text-align:center}form{margin:15vh auto;width:min(92%,360px);padding:24px;background:#21463d;border-radius:18px}input,button,select{border:none;border-radius:8px;background:#f5f4ea;color:#17352f;font:600 16px system-ui;padding:11px}input{width:100%;font-size:28px;letter-spacing:6px;text-align:center;margin:12px 0}button{touch-action:none;user-select:none;cursor:pointer}button:active,form button{background:#ffce71}form button{width:100%}header,footer{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;padding:8px}img{width:100%;height:calc(100dvh - 184px);object-fit:contain;background:#10231f}footer button{min-width:13%;font-size:20px}small{color:#b7d9ca}#notice{margin:6px}\n#game:not([hidden]){display:grid;grid-template-rows:auto minmax(0,1fr) auto;position:fixed;inset:0;width:100%;height:100dvh;background:#10231f}#game img{height:100%;min-height:0;width:100%;object-fit:contain}#game header,#game footer{padding:4px}#game button,#game select{font-size:clamp(12px,2vw,18px);padding:7px}@media(max-height:500px){#game header,#game footer{position:absolute;left:0;right:0;z-index:2}#game footer{bottom:0}#game img{grid-row:1/4}}#guestMenu summary{cursor:pointer;padding:8px;color:#ffda87}#guestMenu section{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#123835;padding:18px;border:1px solid #548678;box-shadow:0 10px 38px #0005;width:min(375px,94vw);max-height:72dvh;overflow:auto;border-radius:14px;z-index:10;text-align:left}\n #guestMenu label{display:grid;gap:4px;margin:10px 0}#guestMenu select{width:100%}#use41{background:#ffcd70;width:100%}\n #game footer button{min-width:40px;touch-action:none}#game footer{background:#102f33ed;max-height:31dvh;overflow:auto}#game header{background:#143934;z-index:6}\n #game button[aria-pressed=true]{background:#ffc55b}#game button:disabled{opacity:.45}#info41{flex-basis:100%;font-size:13px;color:#ffd87a}\n #radar41{position:absolute;right:10px;top:72px;width:min(24vw,24vh,190px);border:2px solid #66bdac;border-radius:14px;cursor:pointer}\n #radar41.big{width:min(65vw,54vh,455px)}\n #seat{font-size:clamp(11px,1.8vw,15px)}\n </style>\n<form id="login"><h1>Cedarmille</h1><label>Room code<input id="code" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required autofocus></label><button>Join drive</button></form>\n<div id="notice" role="status"></div>\n<main hidden id="game"><header><b id="seat"></b>\n <details id="guestMenu"><summary>Player menu</summary><section><a style="color:inherit" target="_blank" rel="noopener noreferrer" href="https://github.com/nathancreed2018-blip/cedarmille/issues/new?title=%5B3.14.15%20Guest%5D%20">Report issue</a>\n <label><input type="checkbox" id="consent50"> Join host crew</label><label>Position<select id="job50"><option>passenger</option><option>driver</option><option>commander</option><option>gunner</option><option>loader</option><option>conductor</option></select></label><label>Seat view<select id="view50"><option value="">Driver</option><option value="rear50">Rear if fitted</option><option value="turret50">Turret if fitted</option></select></label><strong>Choose your ride</strong>\n <label>Mode<select id="category41"><option value="road">Road</option><option value="rail">Railways</option><option value="air">Aircraft</option><option value="boat">Harbor</option></select></label>\n <label>Vehicle or line<select id="model"></select></label>\n <button id="use41">Drive</button><p id="tips41"></p>\n <label>Cedar<input id="guestCode42" maxlength="42" placeholder=".plane(1)"></label><button id="run42">Run Cedar</button><p id="hint42">.vehicle(2) · .plane(1) · .boat(8) · .train(1)</p>\n <small>Personal camera · Your arrow is green. Orange lines are railways. Tap your navigation map to enlarge it.</small>\n </section></details><button id="seat43">First person</button><button id="leave">Leave</button></header>\n<img id="screenView" alt="Waiting for the host to start driving">\n<footer><div id="info41"></div>\n <button data-key="ArrowLeft" data-for="road boat air">←</button>\n <button data-key="ArrowRight" data-for="road boat air">→</button>\n <button data-key="ArrowDown">−</button><button data-key="ArrowUp">+</button>\n <button data-key="k">Brake</button><button id="turnBtn">U-turn</button>\n <button id="resetBtn">Regroup</button>\n <button hidden data-for="rail" data-tap="route">Route</button>\n <button hidden data-for="rail" data-tap="reverse">Reverse</button>\n <button hidden data-for="rail" data-tap="horn">Horn</button>\n <button hidden data-for="rail" data-tap="emergency">Emergency</button>\n <button hidden data-for="road boat" data-tap="sos">Bail out / SOS</button>\n <button hidden data-for="ship" data-mount="0">Bow</button>\n <button hidden data-for="ship" data-mount="1">Port</button>\n <button hidden data-for="ship" data-mount="2">Starboard</button>\n <button hidden data-for="air" data-key="pitchUp">Pitch up</button>\n <button hidden data-for="air" data-key="pitchDown">Pitch down</button>\n <button hidden data-for="air" data-tap="gear">Gear</button>\n <button hidden data-for="air" data-tap="flapUp">Flaps −</button>\n <button hidden data-for="air" data-tap="flapDown">Flaps +</button>\n <button hidden data-for="air" data-key="boost">Boost</button>\n <button hidden data-for="air" data-tap="rocket">Rocket</button>\n <button hidden data-for="air" data-tap="bomb">Bomb</button>\n <button hidden data-for="armed" data-tap="cycle45">Next round</button><button hidden data-for="armed" data-key="lower45">Gun −</button><button hidden data-for="armed" data-key="higher45">Gun +</button><button hidden data-for="armed" data-key="aimL">Turret ←</button>\n <button hidden data-for="armed" data-key="aimR">Turret →</button>\n <button hidden data-for="armed" data-tap="supply">Resupply</button>\n <button hidden id="fire41" data-key="trigger">Fire</button>\n </footer><canvas id="radar41" width="192" height="192" aria-label="Personal navigation map"></canvas></main>\n<script>\nconst $=id=>document.getElementById(id), keys=new Set();\nlet token=\'\',turn=0,reset=0,frame=\'\',tow=0;\n$(\'model\').add(new Option(\'Tow truck\'));\nconst hook=document.createElement(\'button\');\nhook.textContent=\'Tow / drop\';\nhook.hidden=true;\nhook.onclick=()=>tow++;\ndocument.querySelector(\'footer\').append(hook);\n$(\'model\').onchange=()=>{hook.hidden=$(\'model\').value!==\'Tow truck\';};\nfunction post(path,body=\'\'){\n  return fetch(\'/\'+path,{method:\'POST\',headers:{\'X-Room\':token},body,signal:AbortSignal.timeout(3500)});\n}\nfunction exitRoom(message){\n  token=\'\';keys.clear();$(\'game\').hidden=true;$(\'login\').hidden=false;$(\'notice\').textContent=message;\n}\n$(\'login\').onsubmit=async event=>{\n  event.preventDefault();\n  const button=event.target.querySelector(\'button\');\n  button.disabled=true;\n  try{\n    const data=await (await post(\'join\',$(\'code\').value)).json();\n    if(!data.token)return exitRoom(data.error||\'Room closed\');\n    token=data.token;turn=reset=0;\n    $(\'seat\').textContent=\'Player \'+data.id;\n    $(\'notice\').textContent=\'\';$(\'game\').hidden=false;$(\'login\').hidden=true;\n    poll(token);\n  }catch{exitRoom(\'Check your Wi-Fi and the host address.\');}\n  finally{button.disabled=false;}\n};\nasync function poll(session){\n  if(session!==token)return;\n  try{\n    const response=await post(\'drive\',JSON.stringify([[...keys,...($(\'consent50\').checked?[\'crew50\',\'seat\'+$(\'job50\').value]:[]),...(first43?[\'cab43\',$(\'view50\').value].filter(Boolean):[]),...(guestLevel44()===2?[\'tiny44\']:guestLevel44()===1?[\'save44\']:[])],turn,reset,choice41,tow]));\n    if(session!==token)return;\n    if(!response.ok)return exitRoom(\'Session ended. Join again.\');\n    const report=response.headers.get(\'X-Ride\');if(report)report41(report);const blob=await response.blob();\n    if(blob.size){\n      const previous=frame;\n      frame=URL.createObjectURL(blob);$(\'screenView\').src=frame;\n      if(previous)URL.revokeObjectURL(previous);\n    }\n    $(\'notice\').textContent=\'\';\n  }catch{$(\'notice\').textContent=\'Reconnecting…\';}\n  if(token===session)setTimeout(()=>poll(session),55);\n}\n$(\'leave\').onclick=()=>{post(\'leave\').catch(()=>{});exitRoom(\'Left room\');};\n$(\'turnBtn\').onclick=()=>turn++;\nfunction logbook43(parent,role){\n const key=\'cedarmille.career.v1.\'+role;\n const stages=[250,1000,3000,7500],names={road:\'Road\',rail:\'Rail\',boat:\'Sea\',air:\'Air\'};\n const ranks=[\'Rookie\',\'Scout\',\'Operator\',\'Navigator\',\'Captain\',\'Veteran\',\'Master\'];\n let data={},last=null,dirty=false,lastSave=0;\n try{data=JSON.parse(localStorage.getItem(key))||{}}catch{}\n const totals={};for(const k in names)totals[k]=Math.max(0,Math.min(1e8,Number(data[k])||0));\n const open=document.createElement(\'button\'),panel=document.createElement(\'dialog\');\n open.type=\'button\';open.style.cssText=\'font:600 12px system-ui;color:#aaf3db;background:#143637;border:1px solid #50837a;border-radius:9px;padding:7px 10px;white-space:nowrap\';\n panel.style.cssText=\'background:#102d32;color:#f7f4e9;border:1px solid #69978c;border-radius:18px;box-shadow:0 20px 80px #00171ccc;padding:22px;width:min(410px,91vw);max-height:82dvh;overflow:auto;font:14px/1.5 system-ui;margin:auto\';\n panel.innerHTML=\'<button style="float:right;background:#ffcf78;color:#122e32;padding:6px 12px;border-radius:10px">Close</button><strong style="color:#80e2c5;letter-spacing:2px">TRAVEL LOG</strong><h2 style="color:#fff;margin:10px 0"></h2><div></div><p style="color:#c6d7d7;margin-bottom:0">Each milestone earns 100 XP. Earn four badges per discipline. Progress stays in this browser when storage is available.</p>\';\n parent.append(open);document.body.append(panel);panel.querySelector(\'button\').onclick=()=>panel.close();\n open.onclick=()=>{render();panel.showModal()};\n function render(){\n let xp=0,html=\'\';\n for(const [k,label] of Object.entries(names)){\n const n=Math.floor(totals[k]),i=stages.filter(v=>v<=n).length;xp+=100*i;\n html+=\'<div style="margin:16px 0"><b>\'+label+\'</b> <span style="color:#f6c56d">\'+(\'◆\'.repeat(i)+\'◇\'.repeat(4-i))+\'</span><span style="float:right">\'+n+\' m\'+(i<4?\' / \'+stages[i]+\' m\':\' · Complete\')+\'</span><div style="background:#395359;height:6px;margin-top:6px;border-radius:6px"><div style="background:#74ddbb;height:100%;width:\'+(i<4?100*n/stages[i]:100)+\'%;border-radius:6px"></div></div></div>\'\n }\n const level=[100,300,600,1000,1300,1600].filter(v=>v<=xp).length;\n open.textContent=\'Log · \'+xp+\' XP\';open.title=ranks[level]+\' · View milestones\';\n panel.querySelector(\'h2\').textContent=ranks[level]+\' · \'+xp+\' XP\';panel.querySelector(\'div\').innerHTML=html\n }\n function save(){if(dirty)try{localStorage.setItem(key,JSON.stringify(totals));dirty=false}catch{}}\n addEventListener(\'pagehide\',save);render();\n return (mode,p,speed,ride)=>{\n const now=performance.now(),old=last;\n last=p?{mode,x:p.x,y:p.y,ride,now}:null;\n if(!old||!last||old.mode!==mode||old.ride!==ride||!(mode in totals)||!Number.isFinite(speed)||Math.abs(speed)<.1)return;\n const dt=(now-old.now)/1000,d=Math.hypot(p.x-old.x,p.y-old.y);\n if(!(dt>0&&dt<1.5&&d>0&&d<=Math.abs(speed)*dt*1.65+6))return;\n const before=totals[mode];totals[mode]+=d*.1;dirty=true;\n const badge=stages.find(x=>before<x&&totals[mode]>=x);\n if(badge||now-lastSave>2000){render();save();lastSave=now}\n if(badge){const note=document.createElement(\'div\');note.style.cssText=\'position:fixed;top:18%;left:50%;transform:translateX(-50%);z-index:9999;padding:12px 20px;border-radius:12px;background:#123538;color:#ffd480;font:bold 16px system-ui;pointer-events:none\';note.textContent=\'◆ \'+names[mode]+\' · \'+badge+\' m   +100 XP\';document.body.append(note);setTimeout(()=>note.remove(),3200)}\n }\n}\n\nlet first43=false;\n$(\'view50\').onchange=()=>{first43=true;$(\'seat43\').textContent=\'Chase view\'};\n$(\'consent50\').onchange=()=>{keys.clear();if($(\'consent50\').checked){first43=true;$(\'seat43\').textContent=\'Chase view\'}};\n$(\'seat43\').onclick=()=>{first43=!first43;$(\'seat43\').textContent=first43?\'Chase view\':\'First person\'};\nconst journey43=logbook43(document.querySelector(\'#game footer\'),\'guest\');\nconst catalogs={"road": ["Hatchback", "Sports car", "Pickup", "Delivery van", "Compact sedan", "Station wagon", "Minivan", "Crossover", "SUV", "Hybrid sedan", "Taxi", "Limousine", "Camper van", "Muscle car", "Hot hatch", "Rally car", "Supercar", "Electric coupe", "Convertible", "Hypercar", "Track racer", "Off-road 4\\u00d74", "Box truck", "18-wheeler", "Tow truck", "Flatbed truck", "City bus", "Tractor unit", "Ambulance", "Fire engine", "Garbage truck", "Cement mixer", "School bus", "Police interceptor", "Recon buggy", "Military 4\\u00d74", "Armored assault truck", "Armored carrier", "Light tank", "Main battle tank", "Heavy tank", "Self-propelled artillery", "Rocket launcher truck", "Missile carrier", "Anti-aircraft gun truck", "Mortar carrier", "Motorcycle", "Scooter", "Sport bike", "Quad bike", "Kestrel scout trike", "Dune raider 6\\u00d76", "Tundra half-track", "Osprey tank destroyer", "Bison assault gun", "Viper gun car 8\\u00d78", "Lynx infantry fighting vehicle", "Manta amphibious carrier", "Atlas siege tank", "Wasp tracked air defense", "Comet mobile launcher", "Glacier missile rover"], "air": ["Light prop plane", "Bush plane", "Vintage biplane", "Twin turboprop", "Business jet", "Regional jet", "Narrow-body airliner", "Wide-body jumbo jet", "Cargo freighter", "Military transport", "Trainer jet", "Warbird fighter-bomber", "Fighter jet", "Strike fighter", "Close-support attack plane", "Flying-wing bomber", "Heavy bomber", "Stealth fighter", "Aerobatic plane", "Crop duster", "Single turboprop", "Firefighting air tanker", "Double-deck superjumbo", "Supersonic airliner"], "boat": ["Kayak", "Canoe", "Rowboat", "Dinghy", "Jet ski", "Inflatable", "Runabout", "Speedboat", "Fishing skiff", "Bass boat", "Cabin cruiser", "Sailboat", "Catamaran", "Ferry", "Tugboat", "Pilot boat", "Rescue boat", "Patrol boat", "Yacht", "Trawler", "River barge", "Container ship", "Tanker", "Cruise ship", "Ocean liner", "Patrol cutter", "Corvette", "Frigate", "Destroyer", "Cruiser", "Battleship"], "armed": ["Kestrel scout trike", "Dune raider 6\\u00d76", "Tundra half-track", "Osprey tank destroyer", "Bison assault gun", "Viper gun car 8\\u00d78", "Lynx infantry fighting vehicle", "Manta amphibious carrier", "Atlas siege tank", "Wasp tracked air defense", "Comet mobile launcher", "Glacier missile rover", "Recon buggy", "Military 4\\u00d74", "Armored assault truck", "Armored carrier", "Light tank", "Main battle tank", "Heavy tank", "Self-propelled artillery", "Rocket launcher truck", "Missile carrier", "Anti-aircraft gun truck", "Mortar carrier"]};\nlet choice41=0,active41=\'road\',armed41=\'\',list41=-1;\nconst mode41=$(\'category41\'),select41=$(\'model\'),map41=$(\'radar41\');\nfunction menu41(){\n const kind=mode41.value;\n const options=kind===\'rail\'?Array.from({length:Math.max(1,list41)},(_,i)=>\'Line \'+(i+1)):catalogs[kind];\n select41.replaceChildren(...options.map((v,i)=>new Option(v,i)));\n $(\'use41\').textContent={road:\'Drive\',air:\'Fly\',boat:\'Launch\',rail:\'Board train\'}[kind];\n $(\'tips41\').textContent={road:\'WASD to drive. Space brakes. Guns show bore diameter (mm/in) and game weight (lb). Negative gun angles bring shots closer.\',air:\'Airborne start. W/S throttle, A/D bank, Q/E pitch, G gear.\',boat:\'W/S change power, A/D steer. Select a deck gun before firing.\',rail:\'W/S adjust power. B brakes. Space emergency. J route. R reverse at a stop. H horn.\'}[kind]\n}\nmode41.onchange=menu41;menu41();\n$(\'use41\').onclick=()=>{\n $(\'consent50\').checked=false;choice41=({road:0,air:100,boat:200,rail:300})[mode41.value]+select41.selectedIndex;\n reset++;keys.clear();armed41=\'\';$(\'guestMenu\').open=false;$(\'use41\').blur()\n};\n$(\'resetBtn\').onclick=()=>reset++;\nfunction report41(data){\n const msg=typeof data===\'string\'?JSON.parse(data):data;\n if(!msg?.mode)return;\n if(msg.pos43)journey43(msg.mode,{x:msg.pos43[0],y:msg.pos43[1]},msg.motion43,msg.stamp43);\n const {mode,name,speed,id,text,count}=msg;\n $(\'seat\').textContent=\'P\'+id+\' · \'+name+\' · \'+speed+\' km/h\';\n $(\'info41\').textContent=text;\n if(list41!==count){list41=count;if(mode41.value===\'rail\')menu41()}\n if(active41!==mode){keys.clear();armed41=\'\';active41=mode}\n const military=catalogs.armed.includes(name),ship=catalogs.boat.indexOf(name)>=25;\n for(const el of document.querySelectorAll(\'[data-for]\')){\n el.hidden=!el.dataset.for.split(\' \').includes(mode)&&!(military&&el.dataset.for===\'armed\')&&!(ship&&el.dataset.for===\'ship\')\n }\n $(\'turnBtn\').hidden=mode!==\'road\';\n $(\'fire41\').hidden=!(military||ship||mode===\'air\');\n $(\'fire41\').disabled=ship?!armed41:!msg.impact;\n $(\'fire41\').title=ship?\'Select a gun first\':\'Requires host-enabled guest impact and peaceful mode off\';\n for(const el of document.querySelectorAll(\'[data-mount]\'))el.setAttribute(\'aria-pressed\',String(armed41===\'deck\'+el.dataset.mount));\n const c=map41.getContext(\'2d\');c.save();c.fillStyle=\'#102f39\';c.fillRect(0,0,192,192);c.translate(96,96);\n c.fillStyle=\'#206d8a\';for(const k of msg.water)c.fillRect((k%11-5)*18-9,(Math.floor(k/11)-5)*18-9,19,19);\n for(const [type,x,y,a,b] of msg.lines){c.strokeStyle=type?\'#ffbf60\':\'#88aab0\';c.lineWidth=type?3:5;c.beginPath();c.moveTo(x*1.5,y*1.5);c.lineTo(a*1.5,b*1.5);c.stroke()}\n c.fillStyle=\'#ff966d\';for(const [x,y] of msg.positions)c.fillRect(x*1.5-3,y*1.5-3,6,6);\n c.rotate(msg.heading);c.fillStyle=\'#79ffce\';c.beginPath();c.moveTo(12,0);c.lineTo(-7,-7);c.lineTo(-4,0);c.lineTo(-7,7);c.fill();c.restore()\n}\nconst timers41={};\nfunction pulse41(key){keys.add(key);clearTimeout(timers41[key]);timers41[key]=setTimeout(()=>keys.delete(key),key===\'cycle45\'?400:210)}\nfor(const b of document.querySelectorAll(\'[data-key]\')){\n b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);clearTimeout(timers41[b.dataset.key]);b.at41=performance.now();keys.add(b.dataset.key)};\n b.onlostpointercapture=()=>{const key=b.dataset.key;timers41[key]=setTimeout(()=>keys.delete(key),Math.max(0,210-performance.now()+b.at41))}\n}\nfor(const el of document.querySelectorAll(\'[data-mount]\'))el.onclick=()=>{\n keys.delete(armed41);armed41=\'deck\'+el.dataset.mount;keys.add(armed41);$(\'fire41\').disabled=false;\n for(const b of document.querySelectorAll(\'[data-mount]\'))b.setAttribute(\'aria-pressed\',String(b===el))\n};\nfor(const el of document.querySelectorAll(\'[data-tap]\'))el.onclick=()=>pulse41(el.dataset.tap);\nconst controls41={w:\'ArrowUp\',s:\'ArrowDown\',a:\'ArrowLeft\',d:\'ArrowRight\',arrowup:\'ArrowUp\',arrowdown:\'ArrowDown\',arrowleft:\'ArrowLeft\',arrowright:\'ArrowRight\',b:\'k\',q:\'pitchUp\',e:\'pitchDown\',g:\'gear\',h:\'horn\',f:\'trigger\',shift:\'boost\'};\nfor(const evt of [\'keydown\',\'keyup\'])window.addEventListener(evt,e=>{\n if(!token||e.altKey||e.ctrlKey||e.metaKey||$(\'guestMenu\').open)return;\n const k=e.key.toLowerCase(),key=k===\' \'?active41===\'rail\'?\'emergency\':\'k\':k===\'j\'&&active41===\'rail\'?\'route\':k===\'r\'&&active41===\'rail\'?\'reverse\':controls41[k];\n if(key){e.preventDefault();if(evt===\'keydown\'){if(!e.repeat){clearTimeout(timers41[key]);keys.add(key)}}else keys.delete(key)}\n else if(evt===\'keydown\'&&!e.repeat){if(k===\'u\')turn++;if(k===\'j\')reset++;if(k===\'r\')tow++}\n});\nwindow.onblur=()=>{keys.clear();armed41=\'\'};\n$(\'guestMenu\').ontoggle=()=>{if($(\'guestMenu\').open){keys.clear();armed41=\'\'}};\n$(\'radar41\').onclick=()=>map41.classList.toggle(\'big\');\n\n$(\'run42\').onclick=()=>{\n const m=$(\'guestCode42\').value.trim().toLowerCase().match(/^\\.(vehicle|boat|train|plane)\\((\\d+)\\)$/);\n if(!m){$(\'hint42\').textContent=\'Try .vehicle(2), .plane(1), .boat(8) or .train(1)\';return}\n const kind={vehicle:\'road\',boat:\'boat\',train:\'rail\',plane:\'air\'}[m[1]],n=+m[2],max=kind===\'rail\'?list41:catalogs[kind].length;\n if(n<1||n>max){$(\'hint42\').textContent=max>0?\'Choose 1 to \'+max:\'No lines available\';return}\n mode41.value=kind;menu41();select41.selectedIndex=n-1;$(\'use41\').click()\n};\n$(\'guestCode42\').onkeydown=e=>{if(e.key===\'Enter\')$(\'run42\').click()};\n\nfunction energy44(roots,changed){\n const css=document.createElement(\'style\');\n css.textContent=\'.energy44{display:flex;align-items:center;gap:5px 12px;flex-wrap:wrap;padding:5px 9px;border:1px solid #678f87;border-radius:9px;background:#113639;color:white;grid-column:1/-1}.energy44 label,#guestMenu .energy44 label{cursor:pointer;display:flex;gap:5px;align-items:center;margin:0;font:600 12px/1.3 system-ui;color:#f5fbf9;white-space:nowrap}.energy44 input[type=checkbox]{appearance:auto;cursor:pointer;accent-color:#65ddae;min-width:15px;width:15px;height:15px;margin:0;padding:0}#bar39 .energy44{border:0;background:none;padding:4px}#guestMenu .energy44{display:grid;margin:10px 0}.map-modes .energy44{margin:2px}\';\n document.head.append(css);\n let level=0;const all=[];\n function choose(v,save){\n level=v;\n for(const el of all)el.checked=+el.value===level;\n if(save)try{localStorage.setItem(\'cedar.power.311\',String(v))}catch{}\n changed(v)\n }\n for(const parent of roots){\n const area=document.createElement(\'div\');area.className=\'energy44\';\n for(let i=1;i<=2;i++){\n const label=document.createElement(\'label\'),el=document.createElement(\'input\');el.type=\'checkbox\';el.value=String(i);\n if(parent.id===\'bar39\')el.id=i===1?\'low39\':\'ultra44\';\n label.title=i===1?\'Less scenery and fewer frames\':\'Smallest rendering size and shortest draw distance\';\n label.append(el,i===1?\'Lower consumption\':\'Ultra low consumption\');area.append(label);all.push(el);\n el.onchange=()=>choose(el.checked?i:0,true)\n }\n parent.append(area)\n }\n let saved=0;try{saved=Number(localStorage.getItem(\'cedar.power.311\'))}catch{}\n choose([1,2].includes(saved)?saved:0,false);\n return ()=>level\n}\n\nconst guestLevel44=energy44([document.querySelector(\'#guestMenu section\')],()=>{});\n;(()=>{\nconst el=(name,cls,text)=>{const e=document.createElement(name);if(cls)e.className=cls;if(text)e.textContent=text;return e};\nconst by=id=>document.getElementById(id),guest=!!by(\'guestMenu\'),dialog=el(\'dialog\');dialog.id=\'settings51\';dialog.setAttribute(\'aria-labelledby\',\'settingsTitle51\');\nconst style=el(\'style\');style.textContent=`\n#settings51{width:min(720px,94vw);max-width:94vw;max-height:90dvh;margin:auto;background:#0e222b;color:#eff8f7;border:1px solid #4a6971;box-shadow:0 28px 100px #03111987;padding:0;border-radius:18px;font:14px/1.4 system-ui;overflow:auto;text-align:left}\n#settings51::backdrop{background:#041521a6}\n#settings51 .head51{position:sticky;top:0;z-index:2;padding:18px 20px 12px;background:#122e39;border-bottom:1px solid #36505a}\n#settings51 h2{font:bold 23px system-ui;color:white;margin:0 0 12px}\n#settings51 button{position:static;width:auto;font:600 13px system-ui;padding:8px 12px;border:1px solid #57777e;border-radius:9px;color:#ecfafa;background:#1e404a;cursor:pointer}\n#settings51 button.active{background:#a1edda;color:#0b3833}\n#settings51 nav{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}\n#settings51 input[type=search]{display:block;box-sizing:border-box;width:100%;font:15px system-ui;padding:10px;background:#091e28;color:white;border:1px solid #436370;border-radius:9px}\n#settings51 .list51{padding:4px 20px 22px}\n#settings51 section{background:none;padding:0;border:0;display:block;margin:0}\n#settings51 h3{font:700 12px system-ui;color:#96e6ce;letter-spacing:1.2px;text-transform:uppercase;margin:17px 0 7px}\n#settings51 label{display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;margin:0;padding:12px 0;font:600 15px system-ui;width:100%;border-bottom:1px solid #28434f;color:#eff8f7;cursor:pointer;white-space:normal}\n#settings51 small{display:block;font:400 13px/1.45 system-ui;color:#adc6cd;margin-top:3px}\n#settings51 input[type=checkbox]{appearance:auto;position:static;order:2;flex:none;opacity:1;width:20px;height:20px;accent-color:#6fe1bb;margin:0}\n#settings51 [hidden]{display:none!important}\n#settings51 button:focus-visible,#settings51 input:focus-visible{outline:2px solid #ffe392;outline-offset:2px}\n#stage #bar39 .open51,.open51{background:#133f48;color:#fff;border:1px solid #78aaad;border-radius:9px;white-space:nowrap;padding:8px 11px;font:600 13px system-ui;cursor:pointer}\n@media(max-height:510px){#settings51 .head51{position:static}}\n`;document.head.append(style);\nconst top=el(\'div\',\'head51\'),title=el(\'h2\',\'\',\'Settings\'),close=el(\'button\',\'\',\'Done\'),search=el(\'input\'),nav=el(\'nav\'),list=el(\'div\',\'list51\'),empty=el(\'p\',\'\',\'No matching settings. Try another word.\');\ntitle.id=\'settingsTitle51\';close.style.float=\'right\';close.onclick=()=>dialog.close();search.type=\'search\';search.placeholder=\'Search settings\';search.setAttribute(\'aria-label\',\'Search settings\');top.append(close,title,search,nav);dialog.append(top,list);document.body.append(dialog);\nconst groups=new Map(),rows=[];\nfunction add(input,group,name,desc){\n if(!input)return;\n const old=input.closest(\'label\'),label=el(\'label\'),body=el(\'span\',\'\',name||old.textContent.trim()),hint=desc||old.title;\n if(hint)body.append(el(\'small\',\'\',hint));\n label.append(body,input);old.remove();\n if(!groups.has(group)){const sec=el(\'section\');sec.append(el(\'h3\',\'\',group));list.append(sec);groups.set(group,sec)}\n groups.get(group).append(label);rows.push({group,label,words:(group+\' \'+body.textContent+\' \'+input.id).toLowerCase()})\n}\nconst perf=guest?[...document.querySelectorAll(\'#guestMenu .energy44 input\')]:[by(\'low39\'),by(\'ultra44\')];\nfor(const box of perf)add(box,\'Graphics\');\ndocument.querySelectorAll(\'.energy44\').forEach(e=>e.remove());\nif(guest)add(by(\'consent50\'),\'Crew\',\'Join host crew\',\'Choose your requested job in Player menu. Turn off to return to your own ride.\');\nelse{\n add(by(\'roles50\'),\'Play\',\'Roles\',\'Separate driving, weapons and other crew jobs. Choose your seat while riding.\');\n add(by(\'peaceful\'),\'Play\',\'Peaceful mode\',\'Block weapons and damage between vehicles. Floods and ordinary traffic still pose risks.\');\n add(by(\'road-lock\'),\'Play\',\'Road lock\',\'Keep your vehicle on the road.\');\n add(by(\'police-enabled\'),\'Play\',\'Police\');\n add(by(\'duo\'),\'Play\',\'2 players\',\'Local play on one device.\');\n for(const id of [\'auto-crews\',\'service-lots\',\'auto40\',\'roundabout\',\'join\',\'name\'])add(by(id),\'Build\',id===\'auto40\'?\'Advance marker number\':null);\n for(const box of [...by(\'traffic-vehicles\').querySelectorAll(\'input\')])add(box,\'Traffic\');\n for(const id of [\'locked\',\'guest-impact\',\'guest-towing\',\'guest-reset\'])add(by(id),\'Room\');\n by(\'traffic-vehicles\').closest(\'details\').remove();\n const admin=by(\'admin\');admin.querySelector(\'p\')?.remove();\n}\nlist.append(empty);\nlet group=\'All\';\nfunction filter(){\n const q=search.value.trim().toLowerCase();let count=0;\n for(const row of rows){row.label.hidden=!(group===\'All\'||row.group===group)||!row.words.includes(q);if(!row.label.hidden)count++}\n for(const [key,section] of groups)section.hidden=!rows.some(r=>r.group===key&&!r.label.hidden);\n for(const b of nav.children){b.classList.toggle(\'active\',b.textContent===group);b.setAttribute(\'aria-pressed\',String(b.textContent===group))}\n empty.hidden=!!count\n}\nfor(const key of [\'All\',...groups.keys()]){const b=el(\'button\',\'\',key);b.onclick=()=>{group=key;search.value=\'\';filter();dialog.scrollTop=0};nav.append(b)}\nsearch.oninput=()=>{group=\'All\';filter();dialog.scrollTop=0};\ndialog.addEventListener(\'keydown\',e=>e.stopPropagation());\nfunction open(key=\'All\'){group=key;search.value=\'\';filter();dialog.showModal();dialog.scrollTop=0;close.focus()}\nfunction button(root,key=\'All\'){if(!root)return;const b=el(\'button\',\'open51\',\'⚙ Settings\');b.type=\'button\';b.onclick=()=>open(key);root.prepend(b)}\nif(guest)button(by(\'seat43\').parentElement);\nelse{button(document.querySelector(\'.startButtons\'));button(document.querySelector(\'.map-modes\'));button(by(\'bar39\'));button(by(\'admin\'),\'Room\')}\n})();\n\n</script>\n'
+GUEST_HTML = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<title>Cedarmille · Local play</title>\n<style>\n*{box-sizing:border-box}body{margin:0;background:#132e2a;color:#fff;font:16px system-ui;text-align:center}form{margin:15vh auto;width:min(92%,360px);padding:24px;background:#21463d;border-radius:18px}input,button,select{border:none;border-radius:8px;background:#f5f4ea;color:#17352f;font:600 16px system-ui;padding:11px}input{width:100%;font-size:28px;letter-spacing:6px;text-align:center;margin:12px 0}button{touch-action:none;user-select:none;cursor:pointer}button:active,form button{background:#ffce71}form button{width:100%}header,footer{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;padding:8px}img{width:100%;height:calc(100dvh - 184px);object-fit:contain;background:#10231f}footer button{min-width:13%;font-size:20px}small{color:#b7d9ca}#notice{margin:6px}\n#game:not([hidden]){display:grid;grid-template-rows:auto minmax(0,1fr) auto;position:fixed;inset:0;width:100%;height:100dvh;background:#10231f}#game img{height:100%;min-height:0;width:100%;object-fit:contain}#game header,#game footer{padding:4px}#game button,#game select{font-size:clamp(12px,2vw,18px);padding:7px}@media(max-height:500px){#game header,#game footer{position:absolute;left:0;right:0;z-index:2}#game footer{bottom:0}#game img{grid-row:1/4}}#guestMenu summary{cursor:pointer;padding:8px;color:#ffda87}#guestMenu section{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#123835;padding:18px;border:1px solid #548678;box-shadow:0 10px 38px #0005;width:min(375px,94vw);max-height:72dvh;overflow:auto;border-radius:14px;z-index:10;text-align:left}\n #guestMenu label{display:grid;gap:4px;margin:10px 0}#guestMenu select{width:100%}#use41{background:#ffcd70;width:100%}\n #game footer button{min-width:40px;touch-action:none}#game footer{background:#102f33ed;max-height:31dvh;overflow:auto}#game header{background:#143934;z-index:6}\n #game button[aria-pressed=true]{background:#ffc55b}#game button:disabled{opacity:.45}#info41{flex-basis:100%;font-size:13px;color:#ffd87a}\n #radar41{position:absolute;right:10px;top:72px;width:min(24vw,24vh,190px);border:2px solid #66bdac;border-radius:14px;cursor:pointer}\n #radar41.big{width:min(65vw,54vh,455px)}\n #seat{font-size:clamp(11px,1.8vw,15px)}\n </style>\n<form id="login"><h1>Cedarmille</h1><label>Room code<input id="code" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required autofocus></label><button>Join drive</button></form>\n<div id="notice" role="status"></div>\n<main hidden id="game"><header><b id="seat"></b>\n <details id="guestMenu"><summary>Player menu</summary><section><a style="color:inherit" target="_blank" rel="noopener noreferrer" href="https://github.com/nathancreed2018-blip/cedarmille/issues/new?title=%5B3.14.15%20Guest%5D%20">Report issue</a>\n <label><input type="checkbox" id="consent50"> Join host crew</label><label>Position<select id="job50"><option>passenger</option><option>driver</option><option>commander</option><option>gunner</option><option>loader</option><option>conductor</option></select></label><label>Seat view<select id="view50"><option value="">Driver</option><option value="rear50">Rear if fitted</option><option value="turret50">Turret if fitted</option></select></label><strong>Choose your ride</strong>\n <label>Mode<select id="category41"><option value="road">Road</option><option value="rail">Railways</option><option value="air">Aircraft</option><option value="boat">Harbor</option></select></label>\n <label>Vehicle or line<select id="model"></select></label>\n <button id="use41">Drive</button><p id="tips41"></p>\n <label>Cedar<input id="guestCode42" maxlength="42" placeholder=".plane(1)"></label><button id="run42">Run Cedar</button><p id="hint42">.vehicle(2) · .plane(1) · .boat(8) · .train(1)</p>\n <small>Personal camera · Your arrow is green. Orange lines are railways. Tap your navigation map to enlarge it.</small>\n </section></details><button id="seat43">First person</button><button id="leave">Leave</button></header>\n<img id="screenView" alt="Waiting for the host to start driving">\n<footer><div id="info41"></div>\n <button data-key="ArrowLeft" data-for="road boat air">←</button>\n <button data-key="ArrowRight" data-for="road boat air">→</button>\n <button data-key="ArrowDown">−</button><button data-key="ArrowUp">+</button>\n <button data-key="k">Brake</button><button id="turnBtn">U-turn</button>\n <button id="resetBtn">Regroup</button>\n <button hidden data-for="rail" data-tap="route">Route</button>\n <button hidden data-for="rail" data-tap="reverse">Reverse</button>\n <button hidden data-for="rail" data-tap="horn">Horn</button>\n <button hidden data-for="rail" data-tap="emergency">Emergency</button>\n <button hidden data-for="road boat" data-tap="sos">Bail out / SOS</button>\n <button hidden data-for="ship" data-mount="0">Bow</button>\n <button hidden data-for="ship" data-mount="1">Port</button>\n <button hidden data-for="ship" data-mount="2">Starboard</button>\n <button hidden data-for="air" data-key="pitchUp">Pitch up</button>\n <button hidden data-for="air" data-key="pitchDown">Pitch down</button>\n <button hidden data-for="air" data-tap="gear">Gear</button>\n <button hidden data-for="air" data-tap="flapUp">Flaps −</button>\n <button hidden data-for="air" data-tap="flapDown">Flaps +</button>\n <button hidden data-for="air" data-key="boost">Boost</button>\n <button hidden data-for="air" data-tap="rocket">Rocket</button>\n <button hidden data-for="air" data-tap="bomb">Bomb</button>\n <button hidden data-for="armed" data-tap="cycle45">Next round</button><button hidden data-for="armed" data-key="lower45">Gun −</button><button hidden data-for="armed" data-key="higher45">Gun +</button><button hidden data-for="armed" data-key="aimL">Turret ←</button>\n <button hidden data-for="armed" data-key="aimR">Turret →</button>\n <button hidden data-for="armed" data-tap="supply">Resupply</button>\n <button hidden id="fire41" data-key="trigger">Fire</button>\n </footer><canvas id="radar41" width="192" height="192" aria-label="Personal navigation map"></canvas></main>\n<script>\nconst $=id=>document.getElementById(id), keys=new Set();\nlet token=\'\',turn=0,reset=0,frame=\'\',tow=0;\n$(\'model\').add(new Option(\'Tow truck\'));\nconst hook=document.createElement(\'button\');\nhook.textContent=\'Tow / drop\';\nhook.hidden=true;\nhook.onclick=()=>tow++;\ndocument.querySelector(\'footer\').append(hook);\n$(\'model\').onchange=()=>{hook.hidden=$(\'model\').value!==\'Tow truck\';};\nfunction post(path,body=\'\'){\n  return fetch(\'/\'+path,{method:\'POST\',headers:{\'X-Room\':token},body,signal:AbortSignal.timeout(3500)});\n}\nfunction exitRoom(message){\n  token=\'\';keys.clear();$(\'game\').hidden=true;$(\'login\').hidden=false;$(\'notice\').textContent=message;\n}\n$(\'login\').onsubmit=async event=>{\n  event.preventDefault();\n  const button=event.target.querySelector(\'button\');\n  button.disabled=true;\n  try{\n    const data=await (await post(\'join\',$(\'code\').value)).json();\n    if(!data.token)return exitRoom(data.error||\'Room closed\');\n    token=data.token;turn=reset=0;\n    $(\'seat\').textContent=\'Player \'+data.id;\n    $(\'notice\').textContent=\'\';$(\'game\').hidden=false;$(\'login\').hidden=true;\n    poll(token);\n  }catch{exitRoom(\'Check your Wi-Fi and the host address.\');}\n  finally{button.disabled=false;}\n};\nasync function poll(session){\n  if(session!==token)return;\n  try{\n    const response=await post(\'drive\',JSON.stringify([[...keys,...($(\'consent50\').checked?[\'crew50\',\'seat\'+$(\'job50\').value]:[]),...(first43?[\'cab43\',$(\'view50\').value].filter(Boolean):[]),...(guestLevel44()===2?[\'tiny44\']:guestLevel44()===1?[\'save44\']:[])],turn,reset,choice41,tow]));\n    if(session!==token)return;\n    if(!response.ok)return exitRoom(\'Session ended. Join again.\');\n    const report=response.headers.get(\'X-Ride\');if(report)report41(report);const blob=await response.blob();\n    if(blob.size){\n      const previous=frame;\n      frame=URL.createObjectURL(blob);$(\'screenView\').src=frame;\n      if(previous)URL.revokeObjectURL(previous);\n    }\n    $(\'notice\').textContent=\'\';\n  }catch{$(\'notice\').textContent=\'Reconnecting…\';}\n  if(token===session)setTimeout(()=>poll(session),55);\n}\n$(\'leave\').onclick=()=>{post(\'leave\').catch(()=>{});exitRoom(\'Left room\');};\n$(\'turnBtn\').onclick=()=>turn++;\nfunction logbook43(parent,role){\n const key=\'cedarmille.career.v1.\'+role;\n const stages=[250,1000,3000,7500],names={road:\'Road\',rail:\'Rail\',boat:\'Sea\',air:\'Air\'};\n const ranks=[\'Rookie\',\'Scout\',\'Operator\',\'Navigator\',\'Captain\',\'Veteran\',\'Master\'];\n let data={},last=null,dirty=false,lastSave=0;\n try{data=JSON.parse(localStorage.getItem(key))||{}}catch{}\n const totals={};for(const k in names)totals[k]=Math.max(0,Math.min(1e8,Number(data[k])||0));\n const open=document.createElement(\'button\'),panel=document.createElement(\'dialog\');\n open.type=\'button\';open.style.cssText=\'font:600 12px system-ui;color:#aaf3db;background:#143637;border:1px solid #50837a;border-radius:9px;padding:7px 10px;white-space:nowrap\';\n panel.style.cssText=\'background:#102d32;color:#f7f4e9;border:1px solid #69978c;border-radius:18px;box-shadow:0 20px 80px #00171ccc;padding:22px;width:min(410px,91vw);max-height:82dvh;overflow:auto;font:14px/1.5 system-ui;margin:auto\';\n panel.innerHTML=\'<button style="float:right;background:#ffcf78;color:#122e32;padding:6px 12px;border-radius:10px">Close</button><strong style="color:#80e2c5;letter-spacing:2px">TRAVEL LOG</strong><h2 style="color:#fff;margin:10px 0"></h2><div></div><p style="color:#c6d7d7;margin-bottom:0">Each milestone earns 100 XP. Earn four badges per discipline. Progress stays in this browser when storage is available.</p>\';\n parent.append(open);document.body.append(panel);panel.querySelector(\'button\').onclick=()=>panel.close();\n open.onclick=()=>{render();panel.showModal()};\n function render(){\n let xp=0,html=\'\';\n for(const [k,label] of Object.entries(names)){\n const n=Math.floor(totals[k]),i=stages.filter(v=>v<=n).length;xp+=100*i;\n html+=\'<div style="margin:16px 0"><b>\'+label+\'</b> <span style="color:#f6c56d">\'+(\'◆\'.repeat(i)+\'◇\'.repeat(4-i))+\'</span><span style="float:right">\'+n+\' m\'+(i<4?\' / \'+stages[i]+\' m\':\' · Complete\')+\'</span><div style="background:#395359;height:6px;margin-top:6px;border-radius:6px"><div style="background:#74ddbb;height:100%;width:\'+(i<4?100*n/stages[i]:100)+\'%;border-radius:6px"></div></div></div>\'\n }\n const level=[100,300,600,1000,1300,1600].filter(v=>v<=xp).length;\n open.textContent=\'Log · \'+xp+\' XP\';open.title=ranks[level]+\' · View milestones\';\n panel.querySelector(\'h2\').textContent=ranks[level]+\' · \'+xp+\' XP\';panel.querySelector(\'div\').innerHTML=html\n }\n function save(){if(dirty)try{localStorage.setItem(key,JSON.stringify(totals));dirty=false}catch{}}\n addEventListener(\'pagehide\',save);render();\n return (mode,p,speed,ride)=>{\n const now=performance.now(),old=last;\n last=p?{mode,x:p.x,y:p.y,ride,now}:null;\n if(!old||!last||old.mode!==mode||old.ride!==ride||!(mode in totals)||!Number.isFinite(speed)||Math.abs(speed)<.1)return;\n const dt=(now-old.now)/1000,d=Math.hypot(p.x-old.x,p.y-old.y);\n if(!(dt>0&&dt<1.5&&d>0&&d<=Math.abs(speed)*dt*1.65+6))return;\n const before=totals[mode];totals[mode]+=d*.1;dirty=true;\n const badge=stages.find(x=>before<x&&totals[mode]>=x);\n if(badge||now-lastSave>2000){render();save();lastSave=now}\n if(badge){const note=document.createElement(\'div\');note.style.cssText=\'position:fixed;top:18%;left:50%;transform:translateX(-50%);z-index:9999;padding:12px 20px;border-radius:12px;background:#123538;color:#ffd480;font:bold 16px system-ui;pointer-events:none\';note.textContent=\'◆ \'+names[mode]+\' · \'+badge+\' m   +100 XP\';document.body.append(note);setTimeout(()=>note.remove(),3200)}\n }\n}\nlet first43=false;\n$(\'view50\').onchange=()=>{first43=true;$(\'seat43\').textContent=\'Chase view\'};\n$(\'consent50\').onchange=()=>{keys.clear();if($(\'consent50\').checked){first43=true;$(\'seat43\').textContent=\'Chase view\'}};\n$(\'seat43\').onclick=()=>{first43=!first43;$(\'seat43\').textContent=first43?\'Chase view\':\'First person\'};\nconst journey43=logbook43(document.querySelector(\'#game footer\'),\'guest\');\nconst catalogs={"road": ["Hatchback", "Sports car", "Pickup", "Delivery van", "Compact sedan", "Station wagon", "Minivan", "Crossover", "SUV", "Hybrid sedan", "Taxi", "Limousine", "Camper van", "Muscle car", "Hot hatch", "Rally car", "Supercar", "Electric coupe", "Convertible", "Hypercar", "Track racer", "Off-road 4\\u00d74", "Box truck", "18-wheeler", "Tow truck", "Flatbed truck", "City bus", "Tractor unit", "Ambulance", "Fire engine", "Garbage truck", "Cement mixer", "School bus", "Police interceptor", "Recon buggy", "Military 4\\u00d74", "Armored assault truck", "Armored carrier", "Light tank", "Main battle tank", "Heavy tank", "Self-propelled artillery", "Rocket launcher truck", "Missile carrier", "Anti-aircraft gun truck", "Mortar carrier", "Motorcycle", "Scooter", "Sport bike", "Quad bike", "Kestrel scout trike", "Dune raider 6\\u00d76", "Tundra half-track", "Osprey tank destroyer", "Bison assault gun", "Viper gun car 8\\u00d78", "Lynx infantry fighting vehicle", "Manta amphibious carrier", "Atlas siege tank", "Wasp tracked air defense", "Comet mobile launcher", "Glacier missile rover"], "air": ["Light prop plane", "Bush plane", "Vintage biplane", "Twin turboprop", "Business jet", "Regional jet", "Narrow-body airliner", "Wide-body jumbo jet", "Cargo freighter", "Military transport", "Trainer jet", "Warbird fighter-bomber", "Fighter jet", "Strike fighter", "Close-support attack plane", "Flying-wing bomber", "Heavy bomber", "Stealth fighter", "Aerobatic plane", "Crop duster", "Single turboprop", "Firefighting air tanker", "Double-deck superjumbo", "Supersonic airliner"], "boat": ["Kayak", "Canoe", "Rowboat", "Dinghy", "Jet ski", "Inflatable", "Runabout", "Speedboat", "Fishing skiff", "Bass boat", "Cabin cruiser", "Sailboat", "Catamaran", "Ferry", "Tugboat", "Pilot boat", "Rescue boat", "Patrol boat", "Yacht", "Trawler", "River barge", "Container ship", "Tanker", "Cruise ship", "Ocean liner", "Patrol cutter", "Corvette", "Frigate", "Destroyer", "Cruiser", "Battleship"], "armed": ["Kestrel scout trike", "Dune raider 6\\u00d76", "Tundra half-track", "Osprey tank destroyer", "Bison assault gun", "Viper gun car 8\\u00d78", "Lynx infantry fighting vehicle", "Manta amphibious carrier", "Atlas siege tank", "Wasp tracked air defense", "Comet mobile launcher", "Glacier missile rover", "Recon buggy", "Military 4\\u00d74", "Armored assault truck", "Armored carrier", "Light tank", "Main battle tank", "Heavy tank", "Self-propelled artillery", "Rocket launcher truck", "Missile carrier", "Anti-aircraft gun truck", "Mortar carrier"]};\nlet choice41=0,active41=\'road\',armed41=\'\',list41=-1;\nconst mode41=$(\'category41\'),select41=$(\'model\'),map41=$(\'radar41\');\nfunction menu41(){\n const kind=mode41.value;\n const options=kind===\'rail\'?Array.from({length:Math.max(1,list41)},(_,i)=>\'Line \'+(i+1)):catalogs[kind];\n select41.replaceChildren(...options.map((v,i)=>new Option(v,i)));\n $(\'use41\').textContent={road:\'Drive\',air:\'Fly\',boat:\'Launch\',rail:\'Board train\'}[kind];\n $(\'tips41\').textContent={road:\'WASD to drive. Space brakes. Guns show bore diameter (mm/in) and game weight (lb). Negative gun angles bring shots closer.\',air:\'Airborne start. W/S throttle, A/D bank, Q/E pitch, G gear.\',boat:\'W/S change power, A/D steer. Select a deck gun before firing.\',rail:\'W/S adjust power. B brakes. Space emergency. J route. R reverse at a stop. H horn.\'}[kind]\n}\nmode41.onchange=menu41;menu41();\n$(\'use41\').onclick=()=>{\n $(\'consent50\').checked=false;choice41=({road:0,air:100,boat:200,rail:300})[mode41.value]+select41.selectedIndex;\n reset++;keys.clear();armed41=\'\';$(\'guestMenu\').open=false;$(\'use41\').blur()\n};\n$(\'resetBtn\').onclick=()=>reset++;\nfunction report41(data){\n const msg=typeof data===\'string\'?JSON.parse(data):data;\n if(!msg?.mode)return;\n if(msg.pos43)journey43(msg.mode,{x:msg.pos43[0],y:msg.pos43[1]},msg.motion43,msg.stamp43);\n const {mode,name,speed,id,text,count}=msg;\n $(\'seat\').textContent=\'P\'+id+\' · \'+name+\' · \'+speed+\' km/h\';\n $(\'info41\').textContent=text;\n if(list41!==count){list41=count;if(mode41.value===\'rail\')menu41()}\n if(active41!==mode){keys.clear();armed41=\'\';active41=mode}\n const military=catalogs.armed.includes(name),ship=catalogs.boat.indexOf(name)>=25;\n for(const el of document.querySelectorAll(\'[data-for]\')){\n el.hidden=!el.dataset.for.split(\' \').includes(mode)&&!(military&&el.dataset.for===\'armed\')&&!(ship&&el.dataset.for===\'ship\')\n }\n $(\'turnBtn\').hidden=mode!==\'road\';\n $(\'fire41\').hidden=!(military||ship||mode===\'air\');\n $(\'fire41\').disabled=ship?!armed41:!msg.impact;\n $(\'fire41\').title=ship?\'Select a gun first\':\'Requires host-enabled guest impact and peaceful mode off\';\n for(const el of document.querySelectorAll(\'[data-mount]\'))el.setAttribute(\'aria-pressed\',String(armed41===\'deck\'+el.dataset.mount));\n const c=map41.getContext(\'2d\');c.save();c.fillStyle=\'#102f39\';c.fillRect(0,0,192,192);c.translate(96,96);\n c.fillStyle=\'#206d8a\';for(const k of msg.water)c.fillRect((k%11-5)*18-9,(Math.floor(k/11)-5)*18-9,19,19);\n for(const [type,x,y,a,b] of msg.lines){c.strokeStyle=type?\'#ffbf60\':\'#88aab0\';c.lineWidth=type?3:5;c.beginPath();c.moveTo(x*1.5,y*1.5);c.lineTo(a*1.5,b*1.5);c.stroke()}\n c.fillStyle=\'#ff966d\';for(const [x,y] of msg.positions)c.fillRect(x*1.5-3,y*1.5-3,6,6);\n c.rotate(msg.heading);c.fillStyle=\'#79ffce\';c.beginPath();c.moveTo(12,0);c.lineTo(-7,-7);c.lineTo(-4,0);c.lineTo(-7,7);c.fill();c.restore()\n}\nconst timers41={};\nfunction pulse41(key){keys.add(key);clearTimeout(timers41[key]);timers41[key]=setTimeout(()=>keys.delete(key),key===\'cycle45\'?400:210)}\nfor(const b of document.querySelectorAll(\'[data-key]\')){\n b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);clearTimeout(timers41[b.dataset.key]);b.at41=performance.now();keys.add(b.dataset.key)};\n b.onlostpointercapture=()=>{const key=b.dataset.key;timers41[key]=setTimeout(()=>keys.delete(key),Math.max(0,210-performance.now()+b.at41))}\n}\nfor(const el of document.querySelectorAll(\'[data-mount]\'))el.onclick=()=>{\n keys.delete(armed41);armed41=\'deck\'+el.dataset.mount;keys.add(armed41);$(\'fire41\').disabled=false;\n for(const b of document.querySelectorAll(\'[data-mount]\'))b.setAttribute(\'aria-pressed\',String(b===el))\n};\nfor(const el of document.querySelectorAll(\'[data-tap]\'))el.onclick=()=>pulse41(el.dataset.tap);\nconst controls41={w:\'ArrowUp\',s:\'ArrowDown\',a:\'ArrowLeft\',d:\'ArrowRight\',arrowup:\'ArrowUp\',arrowdown:\'ArrowDown\',arrowleft:\'ArrowLeft\',arrowright:\'ArrowRight\',b:\'k\',q:\'pitchUp\',e:\'pitchDown\',g:\'gear\',h:\'horn\',f:\'trigger\',shift:\'boost\'};\nfor(const evt of [\'keydown\',\'keyup\'])window.addEventListener(evt,e=>{\n if(!token||e.altKey||e.ctrlKey||e.metaKey||$(\'guestMenu\').open)return;\n const k=e.key.toLowerCase(),key=k===\' \'?active41===\'rail\'?\'emergency\':\'k\':k===\'j\'&&active41===\'rail\'?\'route\':k===\'r\'&&active41===\'rail\'?\'reverse\':controls41[k];\n if(key){e.preventDefault();if(evt===\'keydown\'){if(!e.repeat){clearTimeout(timers41[key]);keys.add(key)}}else keys.delete(key)}\n else if(evt===\'keydown\'&&!e.repeat){if(k===\'u\')turn++;if(k===\'j\')reset++;if(k===\'r\')tow++}\n});\nwindow.onblur=()=>{keys.clear();armed41=\'\'};\n$(\'guestMenu\').ontoggle=()=>{if($(\'guestMenu\').open){keys.clear();armed41=\'\'}};\n$(\'radar41\').onclick=()=>map41.classList.toggle(\'big\');\n$(\'run42\').onclick=()=>{\n const m=$(\'guestCode42\').value.trim().toLowerCase().match(/^\\.(vehicle|boat|train|plane)\\((\\d+)\\)$/);\n if(!m){$(\'hint42\').textContent=\'Try .vehicle(2), .plane(1), .boat(8) or .train(1)\';return}\n const kind={vehicle:\'road\',boat:\'boat\',train:\'rail\',plane:\'air\'}[m[1]],n=+m[2],max=kind===\'rail\'?list41:catalogs[kind].length;\n if(n<1||n>max){$(\'hint42\').textContent=max>0?\'Choose 1 to \'+max:\'No lines available\';return}\n mode41.value=kind;menu41();select41.selectedIndex=n-1;$(\'use41\').click()\n};\n$(\'guestCode42\').onkeydown=e=>{if(e.key===\'Enter\')$(\'run42\').click()};\nfunction energy44(roots,changed){\n const css=document.createElement(\'style\');\n css.textContent=\'.energy44{display:flex;align-items:center;gap:5px 12px;flex-wrap:wrap;padding:5px 9px;border:1px solid #678f87;border-radius:9px;background:#113639;color:white;grid-column:1/-1}.energy44 label,#guestMenu .energy44 label{cursor:pointer;display:flex;gap:5px;align-items:center;margin:0;font:600 12px/1.3 system-ui;color:#f5fbf9;white-space:nowrap}.energy44 input[type=checkbox]{appearance:auto;cursor:pointer;accent-color:#65ddae;min-width:15px;width:15px;height:15px;margin:0;padding:0}#bar39 .energy44{border:0;background:none;padding:4px}#guestMenu .energy44{display:grid;margin:10px 0}.map-modes .energy44{margin:2px}\';\n document.head.append(css);\n let level=0;const all=[];\n function choose(v,save){\n level=v;\n for(const el of all)el.checked=+el.value===level;\n if(save)try{localStorage.setItem(\'cedar.power.311\',String(v))}catch{}\n changed(v)\n }\n for(const parent of roots){\n const area=document.createElement(\'div\');area.className=\'energy44\';\n for(let i=1;i<=2;i++){\n const label=document.createElement(\'label\'),el=document.createElement(\'input\');el.type=\'checkbox\';el.value=String(i);\n if(parent.id===\'bar39\')el.id=i===1?\'low39\':\'ultra44\';\n label.title=i===1?\'Less scenery and fewer frames\':\'Smallest rendering size and shortest draw distance\';\n label.append(el,i===1?\'Lower consumption\':\'Ultra low consumption\');area.append(label);all.push(el);\n el.onchange=()=>choose(el.checked?i:0,true)\n }\n parent.append(area)\n }\n let saved=0;try{saved=Number(localStorage.getItem(\'cedar.power.311\'))}catch{}\n choose([1,2].includes(saved)?saved:0,false);\n return ()=>level\n}\nconst guestLevel44=energy44([document.querySelector(\'#guestMenu section\')],()=>{});\n;(()=>{\nconst el=(name,cls,text)=>{const e=document.createElement(name);if(cls)e.className=cls;if(text)e.textContent=text;return e};\nconst by=id=>document.getElementById(id),guest=!!by(\'guestMenu\'),dialog=el(\'dialog\');dialog.id=\'settings51\';dialog.setAttribute(\'aria-labelledby\',\'settingsTitle51\');\nconst style=el(\'style\');style.textContent=`\n#settings51{width:min(720px,94vw);max-width:94vw;max-height:90dvh;margin:auto;background:#0e222b;color:#eff8f7;border:1px solid #4a6971;box-shadow:0 28px 100px #03111987;padding:0;border-radius:18px;font:14px/1.4 system-ui;overflow:auto;text-align:left}\n#settings51::backdrop{background:#041521a6}\n#settings51 .head51{position:sticky;top:0;z-index:2;padding:18px 20px 12px;background:#122e39;border-bottom:1px solid #36505a}\n#settings51 h2{font:bold 23px system-ui;color:white;margin:0 0 12px}\n#settings51 button{position:static;width:auto;font:600 13px system-ui;padding:8px 12px;border:1px solid #57777e;border-radius:9px;color:#ecfafa;background:#1e404a;cursor:pointer}\n#settings51 button.active{background:#a1edda;color:#0b3833}\n#settings51 nav{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}\n#settings51 input[type=search]{display:block;box-sizing:border-box;width:100%;font:15px system-ui;padding:10px;background:#091e28;color:white;border:1px solid #436370;border-radius:9px}\n#settings51 .list51{padding:4px 20px 22px}\n#settings51 section{background:none;padding:0;border:0;display:block;margin:0}\n#settings51 h3{font:700 12px system-ui;color:#96e6ce;letter-spacing:1.2px;text-transform:uppercase;margin:17px 0 7px}\n#settings51 label{display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;margin:0;padding:12px 0;font:600 15px system-ui;width:100%;border-bottom:1px solid #28434f;color:#eff8f7;cursor:pointer;white-space:normal}\n#settings51 small{display:block;font:400 13px/1.45 system-ui;color:#adc6cd;margin-top:3px}\n#settings51 input[type=checkbox]{appearance:auto;position:static;order:2;flex:none;opacity:1;width:20px;height:20px;accent-color:#6fe1bb;margin:0}\n#settings51 [hidden]{display:none!important}\n#settings51 button:focus-visible,#settings51 input:focus-visible{outline:2px solid #ffe392;outline-offset:2px}\n#stage #bar39 .open51,.open51{background:#133f48;color:#fff;border:1px solid #78aaad;border-radius:9px;white-space:nowrap;padding:8px 11px;font:600 13px system-ui;cursor:pointer}\n@media(max-height:510px){#settings51 .head51{position:static}}\n`;document.head.append(style);\nconst top=el(\'div\',\'head51\'),title=el(\'h2\',\'\',\'Settings\'),close=el(\'button\',\'\',\'Done\'),search=el(\'input\'),nav=el(\'nav\'),list=el(\'div\',\'list51\'),empty=el(\'p\',\'\',\'No matching settings. Try another word.\');\ntitle.id=\'settingsTitle51\';close.style.float=\'right\';close.onclick=()=>dialog.close();search.type=\'search\';search.placeholder=\'Search settings\';search.setAttribute(\'aria-label\',\'Search settings\');top.append(close,title,search,nav);dialog.append(top,list);document.body.append(dialog);\nconst groups=new Map(),rows=[];\nfunction add(input,group,name,desc){\n if(!input)return;\n const old=input.closest(\'label\'),label=el(\'label\'),body=el(\'span\',\'\',name||old.textContent.trim()),hint=desc||old.title;\n if(hint)body.append(el(\'small\',\'\',hint));\n label.append(body,input);old.remove();\n if(!groups.has(group)){const sec=el(\'section\');sec.append(el(\'h3\',\'\',group));list.append(sec);groups.set(group,sec)}\n groups.get(group).append(label);rows.push({group,label,words:(group+\' \'+body.textContent+\' \'+input.id).toLowerCase()})\n}\nconst perf=guest?[...document.querySelectorAll(\'#guestMenu .energy44 input\')]:[by(\'low39\'),by(\'ultra44\')];\nfor(const box of perf)add(box,\'Graphics\');\ndocument.querySelectorAll(\'.energy44\').forEach(e=>e.remove());\nif(guest)add(by(\'consent50\'),\'Crew\',\'Join host crew\',\'Choose your requested job in Player menu. Turn off to return to your own ride.\');\nelse{\n add(by(\'roles50\'),\'Play\',\'Roles\',\'Separate driving, weapons and other crew jobs. Choose your seat while riding.\');\n add(by(\'peaceful\'),\'Play\',\'Peaceful mode\',\'Block weapons and damage between vehicles. Floods and ordinary traffic still pose risks.\');\n add(by(\'road-lock\'),\'Play\',\'Road lock\',\'Keep your vehicle on the road.\');\n add(by(\'police-enabled\'),\'Play\',\'Police\');\n add(by(\'duo\'),\'Play\',\'2 players\',\'Local play on one device.\');\n for(const id of [\'auto-crews\',\'service-lots\',\'auto40\',\'roundabout\',\'join\',\'name\'])add(by(id),\'Build\',id===\'auto40\'?\'Advance marker number\':null);\n for(const box of [...by(\'traffic-vehicles\').querySelectorAll(\'input\')])add(box,\'Traffic\');\n for(const id of [\'locked\',\'guest-impact\',\'guest-towing\',\'guest-reset\'])add(by(id),\'Room\');\n by(\'traffic-vehicles\').closest(\'details\').remove();\n const admin=by(\'admin\');admin.querySelector(\'p\')?.remove();\n}\nlist.append(empty);\nlet group=\'All\';\nfunction filter(){\n const q=search.value.trim().toLowerCase();let count=0;\n for(const row of rows){row.label.hidden=!(group===\'All\'||row.group===group)||!row.words.includes(q);if(!row.label.hidden)count++}\n for(const [key,section] of groups)section.hidden=!rows.some(r=>r.group===key&&!r.label.hidden);\n for(const b of nav.children){b.classList.toggle(\'active\',b.textContent===group);b.setAttribute(\'aria-pressed\',String(b.textContent===group))}\n empty.hidden=!!count\n}\nfor(const key of [\'All\',...groups.keys()]){const b=el(\'button\',\'\',key);b.onclick=()=>{group=key;search.value=\'\';filter();dialog.scrollTop=0};nav.append(b)}\nsearch.oninput=()=>{group=\'All\';filter();dialog.scrollTop=0};\ndialog.addEventListener(\'keydown\',e=>e.stopPropagation());\nfunction open(key=\'All\'){group=key;search.value=\'\';filter();dialog.showModal();dialog.scrollTop=0;close.focus()}\nfunction button(root,key=\'All\'){if(!root)return;const b=el(\'button\',\'open51\',\'⚙ Settings\');b.type=\'button\';b.onclick=()=>open(key);root.prepend(b)}\nif(guest)button(by(\'seat43\').parentElement);\nelse{button(document.querySelector(\'.startButtons\'));button(document.querySelector(\'.map-modes\'));button(by(\'bar39\'));button(by(\'admin\'),\'Room\')}\n})();\n</script>\n'
 class RoadBuilder:
     def __init__(self, root, directory):
         self.root = root
@@ -377,8 +369,6 @@ class RoadBuilder:
         self.handlers.append(handler)
         return handler.pointer
     def process_completions(self):
-        # COM can call back while Tcl is dispatching a native message. Run Tk work
-        # from its own timer instead of re-entering Tcl from a foreign callback.
         while self.completions:
             complete, result, value, release = self.completions.popleft()
             try:
@@ -409,16 +399,14 @@ class RoadBuilder:
             return
         check(result, "Starting Microsoft Edge WebView2")
         handler = self.handler("6C4819F3-C9B7-4260-8127-C9F5BDE7F68C", self.controller_ready)
-        # ICoreWebView2Environment::CreateCoreWebView2Controller
         result = com_call(environment, 3, HRESULT, (wt.HWND, POINTER), self.frame.winfo_id(), handler)
         check(result, "Creating the game view")
     def controller_ready(self, result, controller):
         if self.closed:
             return
         check(result, "Creating the game view")
-        com_call(controller, 1, ULONG)  # Retain the controller after the callback returns.
+        com_call(controller, 1, ULONG)
         self.controller = controller
-        # ICoreWebView2Controller::get_CoreWebView2 and ICoreWebView2::Navigate
         check(com_call(controller, 25, HRESULT, (ct.POINTER(POINTER),), ct.byref(self.webview)), "Opening the game view")
         self.resize()
         self.change_visibility()
@@ -434,22 +422,18 @@ class RoadBuilder:
             raise OSError("Cedarmille could not load its game page.")
         if self.loading.winfo_exists():
             self.loading.destroy()
-        # The browser applies its navigation zoom first. Override it once the page loads.
         self.resize()
         check(com_call(self.webview, 29, HRESULT, (wt.LPCWSTR, POINTER), FIT_MAP_TO_WINDOW, None),
-              "Fitting the game to the window")  # ExecuteScript
+              "Fitting the game to the window")
     def resize(self, _event=None):
         if self.controller:
             window = self.frame.winfo_id()
             bounds = wt.RECT()
             if USER.GetClientRect(window, ct.byref(bounds)):
-                # Keep the original desktop toolbar and canvas together on short
-                # or high-DPI screens by scaling the whole page uniformly.
                 dpi_scale = self.rasterization_scale(window)
                 width = bounds.right / dpi_scale
                 height = bounds.bottom / dpi_scale
                 zoom = max(0.50, min(1.0, width / 1180, height / 740))
-                # ICoreWebView2Controller::SetBoundsAndZoomFactor
                 com_call(self.controller, 11, HRESULT, (wt.RECT, ct.c_double), bounds, zoom)
     def rasterization_scale(self, window):
         interface_id = UUID("F9614724-5D2B-41DC-AEF7-73D62B51543B").bytes_le
@@ -459,7 +443,6 @@ class RoadBuilder:
         if result >= 0:
             try:
                 scale = ct.c_double()
-                # ICoreWebView2Controller3::get_RasterizationScale includes text scaling.
                 result = com_call(controller3, 28, HRESULT, (ct.POINTER(ct.c_double),), ct.byref(scale))
                 if result >= 0 and scale.value > 0:
                     return scale.value
@@ -468,11 +451,11 @@ class RoadBuilder:
         return (USER.GetDpiForWindow(window) or 96) / 96
     def move(self, event):
         if self.controller and event.widget == self.root:
-            com_call(self.controller, 23, HRESULT)  # NotifyParentWindowPositionChanged
+            com_call(self.controller, 23, HRESULT)
     def change_visibility(self, event=None):
         if self.controller and (event is None or event.widget == self.root):
             visible = self.root.state() in ("normal", "zoomed")
-            com_call(self.controller, 4, HRESULT, (wt.BOOL,), visible)  # put_IsVisible
+            com_call(self.controller, 4, HRESULT, (wt.BOOL,), visible)
     def fail(self, error):
         if self.error is None and not self.closed:
             self.error = error
@@ -486,9 +469,9 @@ class RoadBuilder:
         self.closed = True
         self.process_completions()
         if self.controller:
-            com_call(self.controller, 24, HRESULT)  # Close
+            com_call(self.controller, 24, HRESULT)
             if self.webview:
-                com_call(self.webview, 2, ULONG)  # Release
+                com_call(self.webview, 2, ULONG)
             com_call(self.controller, 2, ULONG)
             self.controller = None
         if hasattr(self,"room"):
@@ -539,10 +522,8 @@ FIT_MAP_TO_WINDOW = """
     fit();
 })();
 """
-# Microsoft WebView2 SDK loader binaries. Copyright (c) Microsoft Corporation.
-# https://learn.microsoft.com/microsoft-edge/webview2/concepts/distribution
 WEBVIEW2_LOADERS = {
-    0x8664: (  # x64
+    0x8664: (
         "eNrMfXl4VNX58L2zJJOQcAfMYEDAAQYNpmIgLokDOhdm4Fy5gaBsVpa0gbhRjWEGUBGIkyiX4yha++tmf7V20VrbUqtsLsxkIAuL"
         "BHABaSuotXcY0AAaEgTu977n3JlMENs+3x/f8/GQufds79ne827nPedWfHe5IAqCYBN6//MJ//nfcvjre/mWvsJrObuHbRLV3cNm"
         "3HX3Endt3f131n3vB+7q79133/1B9/cXuetC97nvvs/tn3ab+wf3L1w02iMIlQFBWPhYnlA2eXZ1Cl6HMNzdx9JXECZAi86Y7fDD"
@@ -1624,7 +1605,7 @@ WEBVIEW2_LOADERS = {
         "+WjYgYvMxJqgT/0piq8LkqosI3vmL4hT0jvoNnhk1L5SLQ/FTSeWN89YsPnSAM15D9Nqc79I5iZbvM96dTNVcdHsd2PuJdvsnGce"
         "c/6wh0bfwd2PxVrSvxC/aPf/AJ/AXEc="
     ),
-    0x014C: (  # x86
+    0x014C: (
         "eNrsvX18FNW5OD6zO5sMsGGWkMgCQSKsioIaWBDCEk2ATSIluGHJLqkk8QXS7Yo2hhlAJZAwiWU4rrWtfq/22laKvaWtvRdvrQRt"
         "dUMwL0p5/woKbdPb1J64qV0gzQtG5vs8Z2Y3QWzvvZ/P788ffDJz5rw855znPOd5Oy9b8tWtHM9xnMBd/S+f++//bYW/8dPfHM+9"
         "Pua3NzTzK397w5rQ1zdl19R+42u1DzyS/dADjz76DTn7wQ3Ztcqj2V9/NHv5vf7sR76xfsPtLo7zeTluJS9yi4qCDyXgdXEzbhjH"
@@ -2471,7 +2452,7 @@ WEBVIEW2_LOADERS = {
         "UtBxysrgi1X05w8TNjdqKZ4eP5BVu69zI+k4nnLUugrRwZJTBmomN1cFOrTPdJd5L/3qW+H+fX4qdpckfLYNF5ER9eovnqEA9Iwr"
         "vMDDrGDJno1KUmAAwIrTXg=="
     ),
-    0xAA64: (  # arm64
+    0xAA64: (
         "eNrsvXtcVNe5N7727BnYM4ByB9FkBvDCjNFoBJRcygZigmLSI5I2vYraC0iSBjWpxqQM2pNiSFu30tqa0yNqL8y0npoKjdM2EbQX"
         "1LTHS5KmSU8DEttBkkbjbbaK8/s+a+0NwwhJe/r+Pu8/L5/PZu9Ze61nrfWsZz239ay17/vkWiYxxqxs5J/KPvxvLa5xzl+MY+32"
         "32fvlxb9Pruqpna169FVX/riqmUPu1Yse+SRL61xLf+8a9Vjj7hqH3Hd/dElroe/9LnPz5zM2L/NZ+xzfoXNu/fjK0x4Z1mOK84y"
@@ -3284,7 +3265,6 @@ WEBVIEW2_LOADERS = {
         "vt9e6/k6G5pXppc82n5h3FOjS/INrsHDCk/0rJ9ZkBaxzb5Ke43TmFzmXrbTjSkm5I3j/wMrGlME"
     ),
 }
-# Original Cedarmille page, including its stylesheet and game logic.
 GAME_HTML = r'''<!doctype html>
 <html lang="en">
 <head>
@@ -4291,7 +4271,6 @@ function roadLogo(line){
 }
 const cityRadius=city=>city.radius*Math.max(.65,scale());
 function draw(){
-  // In 3D the scene covers this canvas, so draw only the square the minimap copies.
   const focus=mapFocus=window.cedarView?.mapArea()??null;
   if(focus&&(!focus.size||window.level44===2)){window.cedarView.paint();return}
   ctx.setTransform(view.dpr,0,0,view.dpr,0,0);
@@ -4569,7 +4548,6 @@ function cancelPath(){
     state.mode==='build'&&category.startsWith('Infra: ')?'Choose a facility and click to place it.':labels[state.mode]);
   repaint();
 }
-// Three or more ring road points become the circle that fits them best.
 function ringLine53(kind,q){
   if(q.length<3)return null;
   const n=q.length,mx=q.reduce((s,p)=>s+p.x,0)/n,my=q.reduce((s,p)=>s+p.y,0)/n;let uu=0,vv=0,uv=0,ur=0,vr=0,rr=0;
@@ -5076,7 +5054,6 @@ function drawCar(drive){if(drive.swim49)return mapSwimmer49(drive);
   if(militaryVehicles[name]){
     ctx.fillStyle='#333f31';
     if(/tank|artillery/i.test(name)){ctx.fillRect(-length,-width,2*length,3);ctx.fillRect(-length,width-3,2*length,3);}
-    // The whole turret (or launcher rack) swivels on its ring; only the tracks stay with the hull.
     const rack=/launcher|missile/i.test(name),pivot=rack?-length/2+1:-1;
     const swivel=drive===state.drive&&window.V3?V3.updateTurret(drive,now)-pose.angle:(drive.swivel||0);
     ctx.save();ctx.translate(pivot,0);ctx.rotate(swivel);ctx.translate(-pivot,0);
@@ -5198,7 +5175,6 @@ function trailerGap(wreck,p){
   const local=trailerLocal(wreck,p);
   return Math.hypot(Math.max(0,Math.abs(local.x)-wreck.deck/2),Math.max(0,Math.abs(local.y)-6));
 }
-// Clip each swept vehicle path against the trailer in its own coordinate frame.
 function blockedByTrailer(from,to,padding=5,ignore=null){
   return state.wrecks.some((wreck,index)=>{
     if(!wreck.deck||index===ignore)return false;
@@ -5522,7 +5498,6 @@ function rise49(c,now){
  const left=(c.until-now)/1000;
  return clamp(Math.min(((c.seconds||180)-left)/28,left/35),0,1)
 }
-// Distance from the middle of a weather zone to its edge, in the direction of p.
 function shore53(c,p){
  if(!c.shape)return c.r;
  const n=c.shape.length,a=((Math.atan2(p.y-c.y,p.x-c.x)/(Math.PI*2)+1)%1)*n,i=Math.floor(a)%n;
@@ -5575,7 +5550,6 @@ function exitRoad49(d){
  d.swim49={walking:!d.water49,left:60,origin:{...d.free.point},angle:d.free.angle,warning:''};d.speed=0;
  d.tow=null;d.trailerCount=0
 }
-// Is this point on a road deck? With crossing set, only bridges and tunnels count.
 function deck53(p,crossing=false){
  return state.lines.some(line=>{
  if(line.kind.category==='Boundaries'||crossing&&!dry53(line))return false;
@@ -5587,18 +5561,15 @@ function deck53(p,crossing=false){
  }
  return false})
 }
-// Height and deepest safe water in metres. These are game estimates.
 const SIZES53={Hatchback:[1.5,.3],'Hot hatch':[1.5,.3],'Compact sedan':[1.4,.3],'Hybrid sedan':[1.5,.3],Taxi:[1.5,.3],Limousine:[1.5,.3],'Station wagon':[1.5,.3],'Police interceptor':[1.6,.4],'Muscle car':[1.4,.3],Convertible:[1.3,.25],'Electric coupe':[1.4,.35],'Rally car':[1.4,.45],'Sports car':[1.25,.2],Supercar:[1.15,.2],Hypercar:[1.1,.15],'Track racer':[1,.1],Minivan:[1.8,.35],Crossover:[1.65,.4],SUV:[1.8,.5],Pickup:[1.9,.6],'Off-road 4×4':[1.9,.8],'Delivery van':[2.6,.4],'Camper van':[2.7,.4],Ambulance:[2.8,.5],'Construction crew':[2.4,.6],'Box truck':[3.2,.7],'Tow truck':[2.6,.7],'Flatbed truck':[2.7,.7],'Tractor unit':[3.8,.8],'18-wheeler':[4,.8],'City bus':[3.1,.5],'School bus':[3.1,.6],'Fire engine':[3.3,.8],'Garbage truck':[3.5,.8],'Cement mixer':[3.7,.8],Motorcycle:[1.2,.3],Scooter:[1.1,.2],'Sport bike':[1.1,.25],'Quad bike':[1.2,.45],
 'Recon buggy':[1.9,.8],'Military 4×4':[2,.9],'Armored assault truck':[2.9,1.1],'Armored carrier':[2.6,1.3],'Light tank':[2.5,1.1],'Main battle tank':[2.5,1.2],'Heavy tank':[2.9,1.4],'Self-propelled artillery':[3.1,1.1],'Rocket launcher truck':[3.1,1.1],'Missile carrier':[2.9,1.1],'Anti-aircraft gun truck':[2.9,1.1],'Mortar carrier':[2.4,1],'Kestrel scout trike':[1.5,.6],'Dune raider 6×6':[2.2,1],'Tundra half-track':[2.4,1],'Osprey tank destroyer':[2.3,1.1],'Bison assault gun':[2.6,1.2],'Viper gun car 8×8':[2.5,1.2],'Lynx infantry fighting vehicle':[2.9,1.3],'Manta amphibious carrier':[2.7,99],'Atlas siege tank':[3.6,1.7],'Wasp tracked air defense':[2.7,1.1],'Comet mobile launcher':[3.3,1.2],'Glacier missile rover':[2.9,1.2]};
 const size53=name=>SIZES53[name]||[1.6,.35];
 const RIVER53=3;
-// Water depth at a point in metres, ignoring any road deck.
 function meters53(p,now=performance.now()){
  if(wet49(p))return RIVER53;let deep=0;
  for(const c of window.V3?.cells||[])if(c.kind==='flood'){const f=rise49(c,now);deep=Math.max(deep,Math.min(f,(f-distance(p,c)/shore53(c,p))*2.8)*(c.deep||1))}
  return deep
 }
-// Looks along the road, or straight ahead off the road, for the first and deepest water.
 function ahead53(d){
  const now=performance.now();if(d.aheadAt53>now)return d.ahead53;
  d.aheadAt53=now+200;const at=d.free.point,back=d.speed<-1,line=$('road-lock').checked&&d.line;let first=null,deep=0;
@@ -5618,7 +5589,6 @@ const verdict53=(m,limit)=>limit>50?'Your vehicle floats':m>limit?'Too deep':m>l
 const limit53=v=>v>50?'Floats':'Safe water '+metres53(v);
 function soak49(d,road,dt,now){
  const p=d.free.point,river=wet49(p),flood=river?0:depth49(p,now);
- // A road or bridge deck carries you over rivers. Only bridges and tunnels stay clear of floods.
  const shield=dry53(road)||river&&deck53(p)||flood>0&&deck53(p,true);
  const depth=shield?0:river?1:flood,m=depth?meters53(p,now):0,[tall,limit]=size53(d===state.drive?$('vehicle').value:d.model);
  d.water49=depth;d.meters53=m;
@@ -5683,7 +5653,6 @@ function mapSwimmer49(d){
 }
 const jobs50=['driver','commander','gunner','loader','conductor','passenger'];
 const seatFor53={commander:'Cupola',gunner:'Turret',loader:'Loader',passenger:'Rear seat'};
-// Shared controls: every crew position can drive and fire.
 const share53=()=>$('share53')?.checked!==false;
 let rolesOff53=false;
 const role50=document.createElement('label'),myJob50=document.createElement('select'),roles50=document.createElement('input');
@@ -5780,7 +5749,6 @@ function crewInput50(g){
  const request=jobs50.find(k=>g.keys.has('seat'+k))||'passenger';
  if(request!==g.req50||g.ride50!==ride50()){
  g.req50=request;
- // One player per position. If it is taken, offer the next free one.
  const open=[request,...jobsFor50().filter(v=>v!==request&&v!=='passenger'),'passenger'];let problem='';
  for(const job of open){try{join50(g.id,job);if(job!==request)g.info50=request[0].toUpperCase()+request.slice(1)+' is not free';problem='';break}catch(e){problem||=e.message}}
  if(problem)g.info50=problem
@@ -6075,7 +6043,6 @@ function tickDrive(now){
   if(lawMessage==='Arrested'){stopDrive();status('Arrested in the game. Click the map to start a new drive.');repaint();return;}
   const protectedCrossing=road&&(road.kind.category==='Bridges'||road.kind.name==='Tunnel');
   soak49(drive,road,dt,now);roadPanel49();
-  // A stop at a working Repair shop fixes the vehicle.
   const shop=Math.abs(drive.speed)<2&&!drive.swim49&&(damage>0||drive.water>0||(drive.hull50??100)<100)&&state.facilities.some(f=>f.name==='Repair shop'&&facilityDamage(f)<100&&distance(f,point)<=170);
   if(!shop)drive.shop53=0;
   else{
@@ -6548,7 +6515,6 @@ function restoreMap(data){
   const map=data.blank?(Object.keys(paint).length?{cells:new Uint8Array(COLS*ROWS).fill(2),riverCells:new Map(),paint}:null):terrainMap(data.seed,data.varied===true,!data.width45||data.legacy45===true);
   if(map){map.varied=data.varied===true;map.paint=paint}
   const texture=data.blank?null:mapTexture(map);
-  // Everything above only validates, so a bad file leaves the current map alone.
   vehicleLocked=false;
   V3.loadState(data.v3);
   stopDrive();state.mode='build';blankCanvas=data.blank;citySeed=data.seed;
@@ -6616,7 +6582,6 @@ $('unit-battle').onclick=()=>{
 };
 let autoWeather=true,tickets=0,ticketAt=0,stoppedSign=null;
 const span51=()=>20000+Math.floor(Math.random()*10001);
-// What the land in each district is like: this decides how wet, hot or cold it gets.
 let land53={map:0,list:[]};
 function landOf53(i){
  if(land53.map!==state.map){
@@ -6633,7 +6598,6 @@ function smooth53(x,y,seed){
  const a=Math.floor(x),b=Math.floor(y),u=(x-a)*(x-a)*(3-2*(x-a)),v=(y-b)*(y-b)*(3-2*(y-b));
  return (cell(a,b)*(1-u)+cell(a+1,b)*u)*(1-v)+(cell(a,b+1)*(1-u)+cell(a+1,b+1)*u)*v
 }
-// Fronts drift from west to east, so nearby districts share weather and it moves on.
 function climateSample51(i,date){
  const row=Math.floor(i/16),col=i%16,land=landOf53(i),month=date.getMonth()+date.getDate()/31,hour=date.getHours()+date.getMinutes()/60,t=date.getTime()/60000%100000;
  const summer=-Math.cos((month-.7)*Math.PI/6),sun=Math.cos((hour-15)*Math.PI/12),coast=Math.exp(-col*.46),lat=row/11;
@@ -6655,7 +6619,6 @@ function climate45(p=position45()){return autoWeather?window.V3?.shift53?V3.shif
 const temp53=p=>district45(p).temp+(window.V3?.warm53?.(p)||0);
 const middle53=i=>({x:(i%16+.5)*W/16,y:(Math.floor(i/16)+.5)*H/12});
 function grip45(p){const local=climate45(p);return local==='Rain'?.62:local==='Snow'?.36:1}
-// Snow on a road costs grip only where it lies, so a plowed road drives better.
 function roadGrip(p,line){
  const base=grip45(p);
  if(!line||!window.snow53||!$('snowroads53').checked)return base;
@@ -6980,13 +6943,11 @@ function trafficHeadways(){
     lane.sort((a,b)=>a.position-b.position);
     for(let i=0;i<lane.length-1;i++){
       const {position,car}=lane[i];
-      // Faster cars keep a longer following distance, which spreads traffic out.
       if(car)gaps.set(car,Math.max(0,lane[i+1].position-position-buffer(car)-(car.speed||0)*.3));
     }
   }
   return gaps;
 }
-// Player, partner and guest vehicles are solid: traffic brakes for them instead of passing through.
 function playerBlockers(){
   const list=[];
   if(state.drive&&!(window.V3&&V3.f)){const pose=carPose(state.drive);if(pose?.point)list.push(pose.point);}
@@ -7048,8 +7009,6 @@ function advanceTraffic(car,step,now,steer=0){
   }
   car.position=endpoint;
 }
-// Pursuits, military vehicles and persistent road damage.
-// Vehicle, infrastructure and pavement condition.
 const militaryVehicles={
 'Kestrel scout trike':{reload:270,range:410,radius:24,velocity:920,grip:1.65,power:22},
 'Dune raider 6×6':{reload:270,range:410,radius:24,velocity:920,grip:1.65,power:22},
@@ -7313,7 +7272,6 @@ function damageRoad(point,radius=75,power=90){
 function explode(point,radius,fromPlayer=false,power=125,source=null,z=0){
   if(peaceful())return;
   blast50(point,radius,power,source,z);
-  // Existing wrecks vanish; vehicles wrecked by this blast remain for later cleanup.
   vaporizeWrecks(point,radius*.75);
   const damaged=damageRoad(point,radius,power);
   const blastPower=target=>{const gap=distance(target,point);return gap<=radius?power*(1-.72*gap/radius):0;};
@@ -7427,7 +7385,6 @@ function trafficWorks(car,step,now){
 }
 function playerRoadDamage(drive,previous,point,road,speed,now){
   drive.blockedByWorks=false;
-  // Floods no longer stop the driver. The depth message lets you choose.
   if(window.V3&&road&&V3.stormAt(point))speed*=.55;
   if(!road||!roadDamage.length)return speed;
   const site=roadDamage.find(item=>{
@@ -7625,7 +7582,6 @@ setInterval(()=>{
         const distances=roadDistances(line),length=distances.at(-1);
         for(let slot=0;slot<count&&traffic.length<target;slot++){
           if(occupied.get(line)?.has(slot))continue;
-          // Random placement inside each slot and across every lane in the car's direction.
           const position=clamp((slot+.5+(Math.random()-.5)*.6)*length/count,0,length),direction=slot%2===0?1:-1;
           if(traffic.some(other=>!other.crash&&other.line===line&&other.direction===direction&&Math.abs(other.position-position)<60))continue;
           const model=models[Math.floor(Math.random()*models.length)];
@@ -7666,13 +7622,11 @@ setInterval(()=>{
       const playerGap=blockerGap(car,roadPose(car,car.position),blockers);
       car.playerBlocked=playerGap<40;
       if(playerGap<25)car.blockedSince??=now;else car.blockedSince=null;
-      // On a two-way road, pass a stopped player through the oncoming lane once it is clear.
       if(car.line.kind.lanes===2&&car.blockedSince&&now-car.blockedSince>2500&&!(car.passUntil>now)&&
         !traffic.some(o=>o!==car&&!o.crash&&o.line===car.line&&o.direction!==car.direction&&o.point&&distance(o.point,car.point)<220))car.passUntil=now+3500;
       let step=trafficWorks(car,Math.min(speed*.05,(headways.get(car)??Infinity)*.2,playerGap*.2,(window.V3?.railGap?V3.railGap(car,now):Infinity)*.2),now)*(window.V3?V3.trafficSlow(car):1);
       if(playerGap<6)car.flagStop=true;
       if(car.passUntil>now&&car.flagOffset==null)car.flagOffset=-laneWidth(car.line.kind)*.5;
-      // Brake at once, but pull away gradually instead of jumping to full speed.
       if(Number.isFinite(was))step=Math.min(step,was+speed*.05*.06);
       car.lastStep=step;
       if(step>0){
@@ -7781,7 +7735,6 @@ $('map-summary').onclick=()=>{
 };
 (function(){
 'use strict';
-/* ===== Cedarmille 3.0.0 : aircraft, airports, munitions, roadworks, graphics ===== */
 const V3=window.V3={version:'3.0.0',gfx:'real',keys:new Set(),f:null,bombs:[],fx:[],trails:[],
   stats:{landings:0,best:0,bombs:0,takeoffs:0,workPasses:0},wind:{from:rad0(),kt:7},clock:{hour:13,mode:'Auto'}};
 function rad0(){return Math.random()*Math.PI*2;}
@@ -7799,7 +7752,6 @@ function shade(hex,amt){
   const f=c=>Math.round(clamp(amt<0?c*(1+amt):c+(255-c)*amt,0,255));
   return `rgb(${f(r)},${f(g)},${f(b)})`;
 }
-/* ---------- Aircraft ---------- */
 const GEO={fw:.05,nose:.2,tail:.28,wr:0,wc:.18,wt:.08,ws:.6,sw:.2,tx:-.4,tc:.12,tt:.07,ts:.2,tsw:.1,eng:[],props:[],canopy:null,windows:false,twinTail:false,bi:false,wing:false,ramp:false,noTail:false};
 const geo=o=>({...GEO,...o});
 const noseProp={x:.5,y:0,r:.2};
@@ -7856,7 +7808,6 @@ for(const [name,s] of Object.entries(AIRCRAFT)){
 }
 V3.AIRCRAFT=AIRCRAFT;
 V3.isAircraft=name=>!!AIRCRAFT[name];
-/* ---------- Terrain elevation (feet) ---------- */
 const ELEV={0:0,1:8,2:350,3:300,4:450,5:500,6:2300,7:4800,8:8200,9:0};
 function cellElev(i,j){
   i=clamp(i,0,COLS-1);j=clamp(j,0,ROWS-1);
@@ -7872,7 +7823,6 @@ function terrainElev(p){
   const a=cellElev(i,j),b=cellElev(i+1,j),c=cellElev(i,j+1),d=cellElev(i+1,j+1);
   return (a*(1-tx)+b*tx)*(1-ty)+(c*(1-tx)+d*tx)*ty;
 }
-/* ---------- Airfield geometry ---------- */
 const geoCache=new WeakMap();
 function airGeo(f){
   let g=geoCache.get(f);
@@ -7928,7 +7878,6 @@ function groundElev(p){
 }
 V3.surfaceAt=surfaceAt;V3.groundElev=groundElev;V3.terrainElev=terrainElev;
 V3.isClosed=g=>facilityDamage(g.f)>=50;
-/* ---------- Names, wind, helpers ---------- */
 const AIRPORT_NAMES=['Cedarmille Regional','Cedar Valley','Maple Ridge','Riverbend','Lakeview','Stonebrook','Fairhaven','Pinecrest','Harbor Point','Summit Field'];
 V3.title=g=>{
   if(!g.title){const base=AIRPORT_NAMES[g.h%AIRPORT_NAMES.length];g.title=`${base} ${g.mil?'Airbase':g.strip?'Airstrip':'Airport'}`;}
@@ -7942,7 +7891,6 @@ function windVec(){
 }
 function say(f,text,ms=4500,tone='info'){f.msg=text;f.msgTone=tone;f.msgUntil=performance.now()+ms;}
 V3.say=say;
-/* ---------- Starting a flight ---------- */
 function openGround(w,tries=240){
   for(let i=0;i<tries;i++){
     const p={x:w.x+(i?rnd(-1,1)*Math.min(5000,200+i*50):0),y:w.y+(i?rnd(-1,1)*Math.min(5000,200+i*50):0)};
@@ -7958,7 +7906,6 @@ function openGround(w,tries=240){
 function ensureAirfields(w){
   if(airfields().length>=2)return false;
   const placed=airfields().map(f=>({x:f.x,y:f.y}));
-  // Keep searching until two airfields exist, at least 7 km apart and on open land.
   for(let attempt=0;attempt<120&&placed.length<2;attempt++){
     const seed=attempt===0?{x:w.x,y:w.y}:{x:W*rnd(.15,.85),y:H*rnd(.15,.85)};
     const p=openGround(seed,240);
@@ -7988,7 +7935,6 @@ function launch(w,spawnFresh){
   let f;
   if(near&&nd<airGeo(near).L/2+900){
     const g=airGeo(near);
-    // choose the runway end with the best headwind
     const endA=Math.cos(rad(g.hdgA)-V3.wind.from),endB=Math.cos(rad(g.hdgA+180)-V3.wind.from);
     const useA=endA>=endB;
     const p=worldOfLocal(g,useA?-g.L/2+260:g.L/2-260,0);
@@ -8025,7 +7971,6 @@ V3.stopFlight=function(){
   cancelAnimationFrame(V3.raf);V3.f=null;window.cedarView?.reset();V3.keys.clear();showUi(false);if(!state.drive&&document.body.classList.contains('drivingFocus')){window.focus39?.(false);$('focusGame').hidden=true}
 };
 V3.respawn=function(){if(V3.f&&V3.lastWorld)launch(V3.lastWorld);};
-/* ---------- Crash ---------- */
 function crashFlight(f,reason,now){
   if(f.crashed)return;
   crewHit50(f,.74,-.1,.44,155);f.crashed=true;f.v=0;f.vs=0;f.thr=0;f.crashAt=now;
@@ -8037,7 +7982,6 @@ function crashFlight(f,reason,now){
   f.lastCrash=reason;
   say(f,`CRASH: ${reason}. Press R or click the map to try again.`,60000,'bad');
 }
-/* ---------- Touchdown ---------- */
 function touchdown(f,now){
   const s=f.s,pos={x:f.x,y:f.y},surf=surfaceAt(pos),sink=Math.max(0,-f.vs),speed=f.v;
   const tcode=terrainAt(state.map,pos),terr=(TERRAIN_NAMES[tcode]||'ground').toLowerCase();
@@ -8060,7 +8004,6 @@ function touchdown(f,now){
   f.onGround=true;f.vs=0;f.bank=0;f.stalled=false;f.vsCmd=0;
   if(!real)return;
   if(sink>s.sink*.55)f.dmg=Math.min(100,f.dmg+(sink-s.sink*.55)/(s.sink*.45)*38);
-  // Score the landing
   let score=100,notes=[];
   const sinkRate=Math.round(sink);
   score-=clamp((sink-150)/10,0,35);
@@ -8084,14 +8027,12 @@ function touchdown(f,now){
   f.landing={score,label,where,sinkRate,speed:Math.round(speed)};
   say(f,`${label} · ${score}/100 · ${where} · ${sinkRate} ft/min at ${Math.round(speed)} kt${notes.length?' · '+notes.join(', '):''}`,9000,score>=65?'good':'warn');
 }
-/* ---------- Takeoff ---------- */
 function liftoff(f,now){
   f.onGround=false;f.vs=250;f.alt+=1;f.vsCmd=Math.max(f.vsCmd,650);f.airT=0;f.belly=false;
   const surf=surfaceAt({x:f.x,y:f.y});
   if(surf)V3.stats.takeoffs++;
   say(f,`Airborne! ${f.s.fixed?'':'Gear up (G) once you are climbing. '}Keep the nose steady above ${Math.round(f.stallV*1.2)} kt.`,6000,'good');
 }
-/* ---------- Weapons ---------- */
 function weaponsOk(f){
   if(!f.s.mil){say(f,'This aircraft carries no weapons.',2500,'warn');return false;}
   if(peaceful()){say(f,'Peaceful mode is on: weapons are disabled.',2500,'warn');return false;}
@@ -8150,16 +8091,14 @@ function tickBombs(dt,now){
   }
   V3.bombs=V3.bombs.filter(b=>!b.done);
 }
-/* ---------- Approach information ---------- */
 function approachInfo(f){
   let best=null;
   for(const fld of airfields()){
     const g=airGeo(fld),loc=localOf(g,f);
     for(const dir of [1,-1]){
-      // dir=1: landing toward +u, threshold at -L/2
       const hdgR=dir>0?g.theta:g.theta+Math.PI;
       const diff=Math.abs(deg(wrapA(f.hdg-hdgR)));
-      const along=dir>0?(-g.L/2-loc.a):(loc.a-g.L/2);   // distance before the threshold (positive when approaching)
+      const along=dir>0?(-g.L/2-loc.a):(loc.a-g.L/2);
       const lat=dir>0?loc.b:-loc.b;
       if(diff>45||along<-g.L||along>14000)continue;
       if(Math.abs(lat)>Math.max(500,along*.55))continue;
@@ -8175,16 +8114,13 @@ function approachInfo(f){
   return best;
 }
 V3.approachInfo=approachInfo;
-/* ---------- Main physics step ---------- */
 function stepFlight(f,dt,now){
   const s=f.s,K=f.keys41||jobKeys50('driver',V3.keys),has=(...n)=>n.some(k=>K.has(k));
   const pos={x:f.x,y:f.y};
   f.t+=dt;
-  // wind
   const wb=WIND_BASE[climate45(f)]??6;
   if(!f.guest41){V3.wind.kt=lerp(V3.wind.kt,wb*(.85+.3*Math.sin(f.t*.31)*Math.cos(f.t*.13)),Math.min(1,dt*.2));
   V3.wind.from+=Math.sin(f.t*.05)*.01*dt;}
-  // inputs
   const pitchUp=has('ArrowUp','q','lane-left'),pitchDn=has('ArrowDown','e','lane-right');
   const left=has('a','ArrowLeft','left'),right=has('d','ArrowRight','right');
   const thrUp=has('w','forward'),thrDn=has('s','reverse');
@@ -8196,21 +8132,18 @@ function stepFlight(f,dt,now){
   if(f.fuel<=0&&!f.fuelOut){f.fuelOut=true;say(f,'FUEL EXHAUSTED: engine out! Glide to a landing.',8000,'bad');}
   if(f.fuel>0)f.fuelOut=false;
   const pw=(f.fuel>0?f.thr:0)*(f.ab?1.9:1)*(1-f.dmg/250);
-  // gear and flaps animation
   if(!s.fixed)f.gearPos=clamp(f.gearPos+(f.gear?1:-1)*dt/3,0,1);
   f.flapsPos+=clamp(f.flaps-f.flapsPos,-dt/1.5,dt/1.5);
-  // stall speed
   const flapF=f.flapsPos/3,cb=Math.max(.45,Math.cos(rad(Math.abs(f.bank))));
   const stallV=lerp(s.vs1,s.vs0,flapF)/Math.sqrt(cb)*(1+f.dmg/500);
   f.stallV=stallV;
-  // forces
   const gearDrag=s.fixed?.2:f.gearPos*.55;
   const dragMul=1+gearDrag+f.flapsPos*.25+(braking&&!f.onGround?(s.prop?1.2:3):0)+f.dmg/150;
   const drag=s.dc*(f.v/s.vc)**2*dragMul;
   let thrust=s.Tm*pw*(1-Math.min(1,(f.v/s.vTmax)**2));
   if(pw<.12)thrust-=s.Tm*.5*(.12-pw)/.12*Math.min(1,f.v/s.vc)*.6;
   thrust*=clamp(1.15-f.alt/s.ceil*.6,.35,1.05);
-  if(f.onGround&&f.fuel>0)thrust*=4.2;  // ground roll: engines at takeoff power
+  if(f.onGround&&f.fuel>0)thrust*=4.2;
   const edge=60;
   if(!f.onGround){
     f.airT+=dt;
@@ -8229,13 +8162,11 @@ function stepFlight(f,dt,now){
     f.vs+=clamp(vsT-f.vs,-2400*dt,2400*dt);
     const sinG=clamp(f.vs/60/(Math.max(f.v,30)*1.688),-.6,.6);
     f.v=Math.max(0,f.v+(thrust-drag-19.07*sinG)*dt);
-    // turning
     const bankT=((right?1:0)-(left?1:0))*s.bank*(f.stalled?.3:1);
     f.bank+=clamp(bankT-f.bank,-s.roll*dt,s.roll*dt);
     const tf=Math.tan(rad(f.bank))/Math.tan(rad(s.bank));
     let wz=rad(s.turn)*tf*clamp(Math.pow(s.vc/Math.max(f.v,s.vs1),.7),.7,1.5);
     if(f.stalled)wz*=.4;
-    // airspace edge: gently steer back
     const toCenter=Math.atan2(H/2-f.y,W/2-f.x);
     const outside=Math.max(edge-f.x,f.x-(W-edge),edge-f.y,f.y-(H-edge));
     if(outside>-700){
@@ -8249,29 +8180,22 @@ function stepFlight(f,dt,now){
     f.x=clamp(f.x,0,W);f.y=clamp(f.y,0,H);
     f.alt+=f.vs/60*dt;
     f.spin+=dt;
-    // overspeed
     if(f.v>s.vne){
       f.dmg=Math.min(100,f.dmg+(f.v/s.vne-1)*45*dt);
       if(now>f.warnAt){say(f,'OVERSPEED: reduce power or raise the nose.',2000,'bad');f.warnAt=now+2100;}
       if(f.v>s.vne*1.18){crashFlight(f,'Structural failure from overspeed',now);return;}
     }
-    // gear checks
     if(!s.fixed&&f.gear&&f.v>s.vne*.7&&now>f.warnAt){say(f,'Gear down at high speed: slow down.',2000,'warn');f.warnAt=now+2200;}
-    // terrain warning
     if(now>(f.tAt||0)){
       f.tAt=now+160;
       const ahead=t=>{const g=f.v*s.k*t;return {x:clamp(f.x+Math.cos(f.hdg)*g,0,W),y:clamp(f.y+Math.sin(f.hdg)*g,0,H)};};
       const e5=groundElev(ahead(5)),e9=groundElev(ahead(9));
       f.terrainWarn=!f.onGround&&agl>40&&(f.alt+f.vs/60*5<e5+250||f.alt+f.vs/60*9<e9+250)&&Math.max(e5,e9)>ge+250;
     }
-    // ground contact
     const ge2=groundElev({x:f.x,y:f.y});
     if(f.alt<=ge2){f.alt=ge2;f.approachSink=f.approachSink||0;touchdown(f,now);}
-    // track approach sink rate for stable-approach scoring
     if(f.agl<110&&f.agl>85)f.approachSink=Math.max(0,-f.vs);
-    // contrails
     if(s.jet&&f.alt>24000&&Math.random()<dt*12)V3.trails.push({x:f.x-Math.cos(f.hdg)*s.lenU*.45,y:f.y-Math.sin(f.hdg)*s.lenU*.45,age:0});
-    // approach callouts
     if(now>f.lastTower+30000){
       const ap=approachInfo(f);
       if(ap&&ap.along<9000&&ap.along>1500&&Math.abs(ap.lat)<500){
@@ -8302,7 +8226,6 @@ function stepFlight(f,dt,now){
       if([1,4,6,7,8].includes(tcode)&&f.v>6){crashFlight(f,`Rolled into ${(TERRAIN_NAMES[tcode]||'rough ground').toLowerCase()}`,now);return;}
     }
     if(surf&&surf.kind==='runway'&&V3.isClosed(surf.g)&&f.v>25){crashFlight(f,'Hit bomb craters on the closed runway',now);return;}
-    // parking and servicing
     if(f.v<1.2&&surf?.kind==='apron'&&f.thr<.12){
       f.service+=dt;
       if(f.service>2.5&&!f.serviced){
@@ -8313,10 +8236,8 @@ function stepFlight(f,dt,now){
     if(f.v<1.2&&surf?.kind==='runway'&&f.airT>0&&f.thr<.12&&now>f.warnAt){say(f,'Stopped on the runway. Taxi clear of it to the apron.',3000,'warn');f.warnAt=now+6000;}
     f.airT=Math.max(0,f.airT);
   }
-  // continuous weapons
   if(f!==V3.f?has('f','gun'):mine50('gunner')&&(V3.keys.has('f')||V3.keys.has('gun'))||$('guest-impact').checked&&roles50.checked&&jobKeys50('gunner',new Set()).has('f'))fireGun(f,now);
 }
-/* ---------- Camera ---------- */
 function updateCamera(f,dt){
   const s=f.s,gs=f.v*s.k,agl=Math.max(0,f.alt-groundElev(f));
   let st=.22/Math.pow(1+agl/2500,.6);
@@ -8340,7 +8261,6 @@ function flightLoop(now){
   if(now-f.hudAt>90){f.hudAt=now;updateHud(f,now);}
   repaint();
 }
-/* ---------- Input ---------- */
 const FLIGHT_KEYS=new Set(['w','s','a','d','q','e','f','r','b','g','z','x','c','t','h','m','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Shift',' ']);
 function flightActive(){return V3.f&&state.mode==='drive'&&!$('logo-dialog').open&&!$('admin').open&&!$('use-notice').open;}
 window.addEventListener('keydown',event=>{
@@ -8386,7 +8306,6 @@ function setFlaps(f,d){
 V3.actions={gear:()=>V3.f&&!V3.f.crashed&&toggleGear(V3.f),flapsDn:()=>V3.f&&!V3.f.crashed&&setFlaps(V3.f,1),flapsUp:()=>V3.f&&!V3.f.crashed&&setFlaps(V3.f,-1),
   rocket:()=>V3.f&&!V3.f.crashed&&fireRocket(V3.f,performance.now()),bomb:()=>V3.f&&!V3.f.crashed&&dropBomb(V3.f,performance.now()),
   level:()=>{if(V3.f){V3.f.vsCmd=0;}},respawn:()=>V3.respawn(),help:()=>toggleHelp()};
-/* ---------- Drawing: ground (airfields) ---------- */
 function polyScreen(pts,fill,stroke,lw){
   ctx.beginPath();
   pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));
@@ -8404,29 +8323,23 @@ V3.drawGround=function(){
     const c=screen(f);
     if(c.x<-r||c.y<-r||c.x>view.w+r||c.y>view.h+r)continue;
     const L=g.L/2,Wh=g.Wd/2,sc=scale();
-    // grass infield
     polyScreen(rectWorld(g,-L-260,L+260,-Wh-180,Wh+180),'#a9b98a','#7d8d62',Math.max(.5,sc*8));
-    // apron
     const ap=g.apron;
     polyScreen(rectWorld(g,ap.t-ap.hl,ap.t+ap.hl,g.side*ap.off-ap.hw,g.side*ap.off+ap.hw),'#8a8f92','#5b6063',Math.max(.5,sc*6));
     if(!g.strip){
-      // parking stands with small aircraft silhouettes
       for(let k=0;k<4;k++){
         const a=ap.t-ap.hl*.6+k*ap.hl*.4,c2=worldOfLocal(g,a,g.side*ap.off);
         const s=screen(c2);ctx.save();ctx.translate(s.x,s.y);ctx.rotate(g.theta);
         ctx.fillStyle=k%2?'#dfe4e6':'#c7ccd0';ctx.fillRect(-sc*180,-sc*90,sc*360,sc*180);ctx.restore();
       }
     }
-    // taxiways
     if(g.taxiW){
       const cx=worldOfLocal(g,0,g.side*g.taxiOff);
       polyScreen(rectWorld(g,-g.L*.42-40,g.L*.42+40,g.side*g.taxiOff-g.taxiW/2,g.side*g.taxiOff+g.taxiW/2),'#4a4f52');
       const cl=[worldOfLocal(g,-g.L*.42,g.side*g.taxiOff),worldOfLocal(g,g.L*.42,g.side*g.taxiOff)].map(screen);
       stroke(cl,'#f2c230',Math.max(1,sc*14),[sc*40,sc*40]);
     }
-    // runway
     polyScreen(rectWorld(g,-L,L,-Wh,Wh),'#3b4042','#22262a',Math.max(.5,sc*10));
-    // centreline and threshold markings
     stroke([worldOfLocal(g,-L+200,0),worldOfLocal(g,L-200,0)].map(screen),'#f4f2ea',Math.max(1,sc*22),[sc*180,sc*140]);
     for(const end of [-1,1])for(let k=-3;k<=3;k++){
       const a=end*(L-150),b=k*Wh*.22;
@@ -8435,32 +8348,26 @@ V3.drawGround=function(){
     if(V3.isClosed(g)){
       for(let i=0;i<7;i++){const p=screen(worldOfLocal(g,rnd(-L*.8,L*.8),rnd(-Wh*.6,Wh*.6)));circle(p,Math.max(3,sc*rnd(60,120)),'#17191a','#0a0b0c');}
     }
-    // labels
     const lp=screen(worldOfLocal(g,0,g.side*(Wh+g.taxiOff+260)));
     mapLabel(V3.title(g)+(V3.isClosed(g)?' · RUNWAY CLOSED':''),lp,V3.isClosed(g)?'#8d3e22':'#203431');
     const n1=screen(worldOfLocal(g,-L-420,0)),n2=screen(worldOfLocal(g,L+420,0));
     mapLabel(String(g.nA).padStart(2,'0'),n1,'#fff');mapLabel(String(g.nB).padStart(2,'0'),n2,'#fff');
   }
 };
-/* ---------- Drawing: aircraft (top-down, normalised units; 1 = fuselage length) ---------- */
 function drawAircraftModel(s,f){
   const G=s.geo,R=G.fw,lead=G.wr+G.wc*.5,trail=G.wr-G.wc*.5;
   const body=s.body,acc=s.acc,dark='#2b3238';
-  // wings
   if(!G.noTail||G.wing){
     for(const side of [-1,1]){
       polyScreen([{x:lead,y:side*R*.7},{x:lead-G.sw,y:side*G.ws},{x:lead-G.sw-G.wt,y:side*G.ws},{x:trail,y:side*R*.7}].map(p=>({x:p.x,y:p.y})),shade(body,-.1),'rgba(20,28,34,.45)',.012);
     }
   }
-  // flying-wing bodies have no separate fuselage
   if(!G.wing){
     const nose=G.nose,tl=G.tail;
     const pts=[[.5,0],[.5-nose*.5,R*.6],[.5-nose,R],[-.5+tl,R*.9],[-.5,R*.1],[-.5,-R*.1],[-.5+tl,-R*.9],[.5-nose,-R],[.5-nose*.5,-R*.6]];
     polyScreen(pts.map(([x,y])=>({x,y})),body,'rgba(20,28,34,.55)',.012);
-    // accent stripe
     stroke([{x:.45,y:0},{x:-.45+tl*.6,y:0}],acc,R*.9);
   }
-  // horizontal tails
   const stabs=G.twinTail?[-.11,.11]:[0];
   if(!G.noTail)for(const off of stabs){
     for(const side of [-1,1]){
@@ -8469,7 +8376,6 @@ function drawAircraftModel(s,f){
     }
   }
   if(G.twinTail)for(const off of stabs){polyScreen([{x:G.tx+off+.05,y:-.012},{x:G.tx+off-.02,y:-.012},{x:G.tx+off-.02,y:.012},{x:G.tx+off+.05,y:.012}],dark);}
-  // engines
   for(const e of G.eng){
     const ex=e.x??(lead+.02),ey=e.y??0;
     for(const side of (e.abs||!e.prop?[-1,1]:[-1,1])){
@@ -8484,7 +8390,6 @@ function drawAircraftModel(s,f){
       }
     }
   }
-  // propellers and canopy
   for(const p of G.props||[]){
     ctx.save();ctx.translate(p.x,p.y);ctx.rotate(performance.now()/24);
     ctx.fillStyle='rgba(40,46,52,.45)';ctx.fillRect(-.01,-p.r,.02,p.r*2);ctx.fillRect(-p.r,-.012,p.r*2,.024);
@@ -8497,19 +8402,15 @@ function drawAircraftModel(s,f){
   if(G.windows){
     for(const side of [-1,1])for(let i=0;i<6;i++)circle({x:.22+i*.05,y:side*R*.6},.008,'#2e4d66');
   }
-  // military and civil markings
   if(s.mil){
     stroke([{x:-.2,y:-R*.5},{x:-.2,y:R*.5}],'#e9ebe4',.01);
   }
-  // wingtip lights
   if(!s.mil){circle({x:lead-G.sw-G.wt,y:G.ws},.012,'#ff3b3b');circle({x:lead-G.sw-G.wt,y:-G.ws},.012,'#4dff7a');}
-  // nav light flash
   if(Math.floor(performance.now()/500)%2){circle({x:-.5,y:0},.01,'#ffffff');}
 }
 function drawAircraftAt(f){
   const s=f.s,p=screen(f),sc=scale(),len=s.lenU*sc;
   if(p.x<-len||p.y<-len||p.x>view.w+len||p.y>view.h+len)return;
-  // shadow, offset by altitude
   const agl=Math.max(0,f.alt-groundElev(f)),off=Math.min(16,agl/350);
   const sx=p.x+off*.55,sy=p.y+off*.75,k=clamp(1-agl/12000,.2,1);
   ctx.save();ctx.translate(sx,sy);ctx.rotate(f.hdg);ctx.scale(len,len);
@@ -8522,7 +8423,6 @@ function drawAircraftAt(f){
   if(f.crashed){
     for(let i=0;i<6;i++)circle({x:p.x+rnd(-len*.6,len*.6),y:p.y+rnd(-len*.6,len*.6)},Math.max(2,len*.12),'#222','#000');
   }else if(f.onGround===false&&f.s.mil&&f.gun>0){
-    // no HUD marker here; the HUD carries weapon state
   }
 }
 V3.drawAir=function(){
@@ -8552,7 +8452,6 @@ V3.drawAir=function(){
   }
   ctx.globalAlpha=1;
 };
-/* ---------- Timed systems (bombs, smoke, paving) ---------- */
 V3.paving=false;V3.paveLine=null;
 const DT=.033;
 setInterval(()=>{
@@ -8569,7 +8468,6 @@ setInterval(()=>{
   tickPaving();
   repaint();
 },33);
-/* ---------- Paving while driving ---------- */
 function tickPaving(){
   const d=state.drive;
   if(!V3.paving||!d||!d.free||V3.f){return;}
@@ -8579,7 +8477,6 @@ function tickPaving(){
   if(!pl){V3.paveLine={points:[{...p}]};return;}
   const last=pl.points.at(-1);
   if(distance(last,p)>=70)pl.points.push({...p});
-  // Pave only where there is no road yet.
   if(nearestLine(screen(p),5,-1,true)){V3.finishPaving('Merged with an existing road.');}
 }
 V3.finishPaving=function(note){
@@ -8606,7 +8503,6 @@ function togglePaving(){
   $('pave-toggle').textContent=V3.paving?'Stop paving':'Pave as you drive';
   $('pave-toggle').setAttribute('aria-pressed',V3.paving);
 }
-/* ---------- HUD and help ---------- */
 function showUi(on){
   $('hud').hidden=!on;
   if(!on){$('flight-help').hidden=true;}
@@ -8644,7 +8540,6 @@ function toggleHelp(){
   $('flight-help').hidden=!$('flight-help').hidden;
 }
 V3.toggleHelp=toggleHelp;
-/* ---------- Glue: pave button, stop-on-mode-change ---------- */
 const paveBtn=document.createElement('button');
 paveBtn.id='pave-toggle';paveBtn.textContent='Pave as you drive';paveBtn.setAttribute('aria-pressed','false');
 paveBtn.onclick=togglePaving;
@@ -8658,7 +8553,6 @@ flightLoop=function(now){
 };
 document.getElementById('vehicle').addEventListener('change',()=>{if(V3.f&&!V3.isAircraft($('vehicle').value))V3.stopFlight();});
 window.V3=V3;
-/* ---------- NPC air traffic ---------- */
 V3.npcs=[];V3.npcAt=0;
 const NPC_TYPES=['Light prop plane','Bush plane','Twin turboprop','Business jet','Regional jet','Narrow-body airliner','Narrow-body airliner','Wide-body jumbo jet','Cargo freighter','Military transport'];
 function npcRoute(){
@@ -8672,7 +8566,6 @@ function spawnNpc(){
   const r=npcRoute();if(!r)return;
   const type=NPC_TYPES[Math.floor(Math.random()*NPC_TYPES.length)];
   const s=AIRCRAFT[type],g=airGeo(r.from),dest=airGeo(r.to);
-  // Depart from the threshold of the runway that faces the destination.
   const toward=Math.atan2(dest.y-g.y,dest.x-g.x);
   const useA=Math.cos(g.theta-toward)>=0;
   const p=worldOfLocal(g,useA?-g.L/2+200:g.L/2-200,0);
@@ -8700,7 +8593,6 @@ function tickNpc(dt){
     n.t+=dt;
     const s=n.s,g=n.to,L=n.to.L,elev=groundElev(n);
     if(n.phase==='takeoff'){
-      // ground roll on the departure runway, then rotate and climb
       n.v=Math.min(s.vr*1.15,n.v+(s.vr*.45)*dt);
       const gs=n.v*s.k;
       n.x+=Math.cos(n.hdg)*gs*dt;n.y+=Math.sin(n.hdg)*gs*dt;
@@ -8719,12 +8611,10 @@ function tickNpc(dt){
       const d=distance(n,g);
       if(d<11000)n.phase='descent';
     }else if(n.phase==='descent'){
-      // pick the threshold closest to the aircraft, line up, then fly the 3-degree glide
       const tA=worldOfLocal(g,-g.L/2+200,0),tB=worldOfLocal(g,g.L/2-200,0);
       const useA=distance(n,tA)<=distance(n,tB);
       const thr=useA?tA:tB,finalHdg=useA?g.theta:g.theta+Math.PI;
       const dThr=distance(n,thr);
-      // aim at a point on the extended centreline 4 km out until within 6 km, then the threshold
       const out=dThr>6000?{x:thr.x-Math.cos(finalHdg)*4000,y:thr.y-Math.sin(finalHdg)*4000}:thr;
       npcHeadingTo(n,out.x,out.y,rad(s.turn*.7),dt);
       if(dThr<6000)n.hdg=lerp(n.hdg,finalHdg,Math.min(1,dt*1.5));
@@ -8742,7 +8632,7 @@ function tickNpc(dt){
       n.x+=Math.cos(n.hdg)*gs*dt;n.y+=Math.sin(n.hdg)*gs*dt;
       if(n.v<=1){n.phase='parked';n.parkedAt=n.t;}
     }else if(n.phase==='parked'){
-      if(n.t-n.parkedAt>3){continue;}   // taxi-in and removal are summarised as a short pause
+      if(n.t-n.parkedAt>3){continue;}
     }
     n.agl=Math.max(0,n.alt-elev);
     n.bank=lerp(n.bank,0,Math.min(1,dt*3));
@@ -8760,7 +8650,6 @@ V3.drawNpc=function(){
   }
 };
 setInterval(()=>{if(V3.paused)return;if(V3.npcs.length||V3.npcAt>-1){tickNpc(DT);}repaint();},33);
-/* ---------- Pause, horn, and 3.0 save state ---------- */
 V3.paused=false;
 V3.ac=null;
 function honk(){
@@ -8774,7 +8663,7 @@ function honk(){
     for(const hz of [392,494]){
       const o=c.createOscillator();o.type='sawtooth';o.frequency.value=hz;o.connect(g);o.start(t);o.stop(t+.5);
     }
-  }catch(e){/* audio unavailable: silently skip */}
+  }catch(e){ }
 }
 V3.honk=honk;
 function setPaused(on){
@@ -8802,7 +8691,6 @@ V3.loadState=function(data){
   if(Number.isFinite(data.windKt))V3.wind.kt=clamp(data.windKt,0,80);
   V3.npcs=[];V3.bombs=[];V3.fx=[];V3.trails=[];V3.responders=[];V3.cells=[];
 };
-/* ---------- Destination routing for ground traffic ---------- */
 V3.routeCache=null;
 const nodeKey=p=>Math.round(p.x/3)+','+Math.round(p.y/3);
 function polyLength(pts){let s=0;for(let i=1;i<pts.length;i++)s+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);return s;}
@@ -8820,7 +8708,6 @@ function roadGraph(){
   V3.routeCache={source:state.lines,count:state.lines.length,graph:{nodes,adj},dist:new Map()};
   return V3.routeCache.graph;
 }
-// Shortest road distance from every node to the node nearest the goal (Dijkstra).
 function distancesTo(goal){
   const g=roadGraph(),cache=V3.routeCache;
   if(!g.nodes.size)return null;
@@ -8845,7 +8732,6 @@ V3.pickGoal=function(){
   if(!pool.length)return null;
   return pool[Math.floor(Math.random()*pool.length)];
 };
-// Choose which branch a car takes at a junction. Returns a candidate or null (keep going).
 V3.chooseBranch=function(car,cands,ahead,now){
   if(!cands.length)return null;
   if("pursuitLine" in car)return cands.find(c=>c.line===car.pursuitLine)||null;
@@ -8856,13 +8742,10 @@ V3.chooseBranch=function(car,cands,ahead,now){
   const here=dist.get(nodeKey(ahead))??Infinity;
   let best=null,bestD=Infinity;
   for(const c of cands){const d=dist.get(nodeKey(c.far))??Infinity;if(d<bestD){bestD=d;best=c;}}
-  // Take a side branch only when it genuinely brings the car closer to its goal.
   if(best&&bestD<here-1)return best;
   return null;
 };
 V3.routeDistance=distancesTo;
-/* ---------- Auto-send construction crews ---------- */
-// With the box ticked, crews find problems themselves: closed roads first, then facilities, then worn or damaged roads.
 V3.autoCrews=true;
 const AUTO_CREW_LIMIT=8,AUTO_WEAR=40;
 function autoDispatchCrews(){
@@ -8912,7 +8795,6 @@ function wireAutoCrews(){
 }
 window.addEventListener('DOMContentLoaded',wireAutoCrews);
 if(document.readyState!=='loading')wireAutoCrews();
-/* ---------- Roadblocks: a closure that stays until someone removes it ---------- */
 V3.placeRoadblock=function(p){
   const existing=roadDamage.find(s=>s.roadblock&&distance(screen(s.point),p)<30);
   if(existing){
@@ -8929,7 +8811,6 @@ V3.placeRoadblock=function(p){
   status('Roadblock placed. Traffic stops here until you click it again to remove it.');
   repaint();
 };
-/* ---------- Weather cells: separate floods and storms with their own lengths ---------- */
 V3.cells=[];V3.cellAt=0;V3.maxCells=3;V3.weatherOn=true;
 const CELL_KINDS={
   flood:{name:'Flooding',fill:'rgba(60,120,200,.30)',edge:'#2e6fb8',text:'#15467a'},
@@ -8941,7 +8822,6 @@ V3.trafficSlow=function(car){
   const p=car.point??roadPose(car,car.position).point;
   return V3.stormAt(p)?.55:1;
 };
-// Water spreads far over low ground and stops where the land climbs.
 function outline53(p,r,flood){
   const n=48,a=Math.random()*7,b=Math.random()*7,map=state.map;
   const high=q=>{
@@ -8965,7 +8845,6 @@ function spawnCell(now){
   if(!nodes.length)return;
   V3.recent53=V3.recent53.filter(q=>q.until>now);
   const free=nodes.filter(q=>![...V3.cells,...V3.recent53].some(c=>distance(c,q)<1500));
-  // Only soaked ground floods. Of a few candidates the lowest one fills first.
   const soaked=free.filter(q=>climate45(q)==='Rain'&&(window.snow53?.wetZone(q)??0)>.6);
   const kind=soaked.length&&Math.random()<.6?'flood':'storm',pool=kind==='flood'?soaked:free;
   if(!pool.length)return;
@@ -9003,7 +8882,6 @@ V3.drawCells=function(){
     ctx.restore();
     mapLabel(`${spec.name} · ${clock53(c.until-now)}${flood?' · '+metres53((c.deep||1)*level)+' deep':''}`,{x:p.x,y:p.y-c.r*c.shape[36]*level*scale()-8},spec.text);
   }
-  // Bridges cross above the water and tunnels run below it.
   if(water)for(const line of state.lines)if(dry53(line)&&line.points.some((q,i)=>depth49(q,now)>0||i&&depth49(interpolate(line.points[i-1],q,.5),now)>0))drawLine(line);
   window.snow53?.drawPlows();
   window.sky53?.draw2D();
@@ -9021,7 +8899,6 @@ setInterval(()=>{
   }
   if(V3.cells.length)repaint();
 },1000);
-/* ---------- Ground traffic around ordinary wrecks: merge into open lanes or queue ---------- */
 V3.wreckResponse=function(car,step,now){
   if(car.crash||!car.line)return null;
   const pose=roadPose(car,car.position),lanes=car.line.kind.lanes,a=pose.angle;
@@ -9035,15 +8912,12 @@ V3.wreckResponse=function(car,step,now){
     if(along<hitAlong){hit=w;hitAlong=along;}
   }
   if(!hit)return null;
-  // single lane: queue behind the wreck until it is removed
   if(lanes===1){car.flagStop=true;return 0;}
-  // multi-lane: move into the nearest open lane
   if(lanes>=4){
     const slot=laneTarget(lanes,1,car.line.kind);
     car.flagOffset=slot;car.laneSlot=1;car.laneAt=now+900;
     return step*.6;
   }
-  // two-way road: use the oncoming side only when no oncoming car is close
   const here=pose.point;
   const oncoming=traffic.some(o=>o!==car&&o.point&&!o.crash&&o.line===car.line&&o.direction!==car.direction&&distance(o.point,here)<240);
   if(oncoming){car.flagStop=true;return 0;}
@@ -9051,7 +8925,6 @@ V3.wreckResponse=function(car,step,now){
   car.laneAt=now+900;
   return step*.6;
 };
-/* ---------- Ammunition by calibre and turret swivel for military vehicles ---------- */
 const AMMO_TIERS={
   mg:[
     {id:'ball',name:'Ball',caliber:'7.62 × 51 mm',power:.6,radius:.8,velocity:1,range:1,reloadMul:.5},
@@ -9089,7 +8962,6 @@ const AMMO_FOR={
   'Light tank':'tank','Main battle tank':'tank','Heavy tank':'tank','Self-propelled artillery':'artillery',
   'Rocket launcher truck':'rocket','Missile carrier':'missile','Anti-aircraft gun truck':'cannon','Mortar carrier':'artillery'
 };
-// Turret swivel speed in radians per second: light vehicles turn fast, artillery slowly.
 const TURRET_RATE={
   'Recon buggy':3.2,'Military 4×4':2.6,'Armored assault truck':1.6,'Armored carrier':1.3,'Anti-aircraft gun truck':2.4,
   'Light tank':1.2,'Main battle tank':.9,'Heavy tank':.7,'Self-propelled artillery':.35,'Mortar carrier':.4,
@@ -9105,13 +8977,11 @@ window.addEventListener('DOMContentLoaded',()=>{
   const c=document.getElementById('map');
   if(c)c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();V3.aimScreen={x:e.clientX-r.left,y:e.clientY-r.top};});
 });
-// Turret turns toward the aim point at a limited rate, so reversing direction takes real time.
 V3.updateTurret=function(drive,now){
   const name=$('vehicle').value;
   const hull=drive.free.angle;
   if(drive.turret==null)drive.turret=hull;
   if(drive.cedarBearing!=null)drive.cedarAim=hull+drive.cedarBearing;
-  // The turret rides on the hull, so turning the vehicle keeps its bearing.
   if(drive.hull53!=null)drive.turret+=Math.atan2(Math.sin(hull-drive.hull53),Math.cos(hull-drive.hull53));
   drive.hull53=hull;
   let want=drive.cedarAim??hull+(V3.hold53||0);
@@ -9122,7 +8992,6 @@ V3.updateTurret=function(drive,now){
   const dt=Math.min(.1,Math.max(0,(now-(drive.turretAt??now))/1000));
   drive.turretAt=now;
   let diff=Math.atan2(Math.sin(want-drive.turret),Math.cos(want-drive.turret));
-  // Ease in and out instead of starting and stopping at full speed.
   const gun=V3.mouse53&&window.cedarView?.seat53?.()==='Turret';
   if(gun&&Math.abs(diff)<.07)diff=0;
   const rate=(TURRET_RATE[name]??1.5)*(gun?.4:1),goal=clamp(diff*4,-rate,rate);
@@ -9139,7 +9008,6 @@ V3.drawTurret=function(drive){
   ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+Math.cos(angle)*len,p.y+Math.sin(angle)*len);ctx.stroke();
   ctx.restore();
 };
-/* ---------- Fix all issues: one press sends crews and responders everywhere they are needed ---------- */
 V3.fixAll=function(){
   let roads=0,facs=0,wrecks=0;
   for(const s of roadDamage){
@@ -9165,7 +9033,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(b)b.onclick=()=>V3.fixAll();
 });
 if(document.readyState!=='loading'){const b=document.getElementById('fix-all');if(b)b.onclick=()=>V3.fixAll();}
-/* ---------- Drivers honk when a road is blocked ---------- */
 let lastHonkAt=0;
 setInterval(()=>{
   if(V3.paused)return;
@@ -9181,9 +9048,7 @@ setInterval(()=>{
     V3.honkCount=(V3.honkCount||0)+1;
   }
 },250);
-/* ================= 3.4: Service lots, railways, trains and level crossings ================= */
 const lotU=()=>Math.max(.26,laneWidth()/18);
-/* ---------- Service routing: stay on the roads, use access roads around blockages, or fly in ---------- */
 const ACCESS='Service access';
 const serviceRoads=()=>state.lines.filter(l=>l.kind.category!=='Boundaries'&&l.kind.lanes>0&&l.points.length>=2&&roadDistances(l).at(-1)>1);
 function alongAt(line,s){return roadPose({points:line.points,distances:roadDistances(line),direction:1},clamp(s,0,roadDistances(line).at(-1))).point;}
@@ -9204,7 +9069,6 @@ function roadAnchor(p,roads){
   for(const line of roads){if(!inBox(p,lineBox(line.points,1600)))continue;const a=anchorOn(line,p);if(a&&(!best||a.dist<best.dist))best=a;}
   return best;
 }
-// Graph whose nodes include every point where one road ends on another road, not only road ends.
 let svcCache=null;
 function serviceGraph(){
   const roads=serviceRoads(),sig=state.lines.length+':'+state.history.length+':'+roads.length+':'+(roads[0]?.points[0].x??0);
@@ -9270,7 +9134,6 @@ function planRoute(from,to,skip){
   if(B.dist>20)pts.push({x:to.x,y:to.y});
   return pts;
 }
-// A road junction or road end that connects to the goal, a short drive away.
 function entry53(goal){
   const g=serviceGraph(),B=g.roads.length&&roadAnchor(goal,g.roads);if(!B)return null;
   const seen=new Set(),queue=g.splits.get(B.line).map(c=>c.k);let best=null,score=Infinity;
@@ -9281,7 +9144,6 @@ function entry53(goal){
   }
   return best&&{x:best.x,y:best.y};
 }
-// r has x,y and gets path/air/ang. Returns true once r is within `near` of the goal.
 V3.driveToward=function(r,goal,dt,speed,near=70){
   if(Math.hypot(r.x-goal.x,r.y-goal.y)<near)return true;
   const now=performance.now(),moved=r.goalAt&&Math.hypot(r.goalAt.x-goal.x,r.goalAt.y-goal.y)>60;
@@ -9290,7 +9152,6 @@ V3.driveToward=function(r,goal,dt,speed,near=70){
     r.goalAt={x:goal.x,y:goal.y};r.replanAt=now+6000;
     if(pts&&pts.length>1){r.path=pts;r.air=false;}
     else{
-      // No road leads there from here. Join the goal's own road network instead of flying.
       const entry=entry53(goal),way=entry&&planRoute(entry,goal,r.wreck);
       r.air=false;
       if(way&&way.length>1){r.x=entry.x;r.y=entry.y;r.path=way}else r.path=[{x:goal.x,y:goal.y}];
@@ -9306,7 +9167,6 @@ V3.driveToward=function(r,goal,dt,speed,near=70){
   }
   return Math.hypot(r.x-goal.x,r.y-goal.y)<near;
 };
-// Where a road vehicle is drawn: in the right-hand lane, not on the centre line.
 V3.lanePoint=function(r){
   if(r.air||!Number.isFinite(r.ang))return {x:r.x,y:r.y};
   const off=laneWidth()*.5/scale();
@@ -9330,7 +9190,6 @@ V3.drawAccess=function(pts,width){
     stroke(edge,'#f08a24',Math.max(1,laneWidth()*.07),[6,5]);
   }
 };
-/* ---------- Service lots: EMS stations, tow lots, wreck yards and crew depots ---------- */
 const LOT_TYPES={
   ems:{name:'EMS station',fill:'#f4f2ec',edge:'#b8202a',fleet:2,per:3,max:4},
   tow:{name:'Tow lot',fill:'#cdc5a9',edge:'#8a6b1f',fleet:2,per:3,max:4},
@@ -9345,7 +9204,6 @@ function lotTarget(type){
   return Math.max(0,(n?clamp(Math.ceil(n/t.per),1,t.max):1)-(state.lotOptOut?.[type]||0));
 }
 function lotBox(){const u=lotU();return {w:58*u,h:36*u};}
-// Where the lot is drawn: beside the road edge, on the side chosen when it was placed.
 function lotPos(lot){
   const off=(lot.half*laneWidth()+lotBox().h/2+5*lotU())/scale();
   return {x:lot.x+lot.nx*off,y:lot.y+lot.ny*off};
@@ -9377,7 +9235,6 @@ const lotSig=()=>state.lines.length+':'+state.cities.length+':'+state.lots.lengt
 function placeLotOfType(type,roads){
   const centers=state.cities.length?state.cities.slice().sort((a,b)=>b.radius-a.radius).map(c=>({x:c.x,y:c.y,r:c.radius*10})):
     roads.map(l=>{const d=roadDistances(l);return {...roadPose({points:l.points,distances:d,direction:1},d.at(-1)/2).point,r:0};});
-  // Serve the biggest place that has no lot of this kind nearby.
   const uncovered=centers.filter(c=>!state.lots.some(l=>l.type===type&&distance(l,c)<LOT_SAME_GAP*.8));
   for(const center of uncovered){
     const cands=[];
@@ -9408,7 +9265,6 @@ function placeLotOfType(type,roads){
   }
   return false;
 }
-// A gravel service road from the lot to a second road, so crews have a way round when the main road is blocked.
 function addAccessRoad(lot,own,probe){
   let best=null;
   for(const line of serviceRoads()){
@@ -9443,7 +9299,6 @@ V3.drawLots=function(){
     const road=screen(lot),c=screen(lotPos(lot));
     if(c.x<-80||c.y<-80||c.x>view.w+80||c.y>view.h+80)continue;
     const ang=Math.atan2(lot.ny,lot.nx)-Math.PI/2;
-    // driveway to the road
     stroke([road,c],'#6d6f6b',Math.max(2,9*u));
     ctx.save();ctx.translate(c.x,c.y);ctx.rotate(ang);
     ctx.fillStyle=spec.fill;ctx.fillRect(-w/2,-h/2,w,h);
@@ -9489,12 +9344,9 @@ function maintainLots(now){
   while(placed<8&&placeOneLot())placed++;
   if(placed)repaint();
 }
-/* ---------- Wreck response: EMS and tow trucks leave their lots, tow hauls wrecks to the yard ---------- */
 V3.responders=[];V3.responded=new WeakSet();V3.responseSpeed=300;
-// Seconds until a service vehicle reaches its goal by road.
 const eta53=r=>{let from=r,sum=0;for(const q of r.path||[]){sum+=distance(from,q);from=q}return sum/V3.responseSpeed};
 V3.eta53=wreck=>{let best=null;for(const kind of ['ems','tow']){const r=V3.responders.find(o=>o.wreck===wreck&&o.kind===kind&&o.phase==='drive'&&o.path?.length);if(r){best=(kind==='ems'?'EMS in ':'Tow truck in ')+clock53(eta53(r)*1000);break}}return best};
-// Responders and crews are not bulletproof: a blast wrecks them where they stand.
 V3.blastServices=function(point,radius){
   const now=performance.now();let hits=0;
   for(const r of V3.responders){
@@ -9557,7 +9409,6 @@ function stepResponders(dt){
       if(V3.driveToward(r,r.wreck,dt,speed)){r.phase=r.kind==='tow'?'wait':'work';r.work=r.spec.work;}
     }else if(r.phase==='wait'){
       if(gone){sendHome(r,now);continue;}
-      // the tow truck hooks up once EMS has finished with the scene
       if(!V3.responders.some(o=>o.kind==='ems'&&o.wreck===r.wreck&&['drive','work'].includes(o.phase)))r.phase='work';
     }else if(r.phase==='work'){
       if(gone){sendHome(r,now);continue;}
@@ -9613,7 +9464,6 @@ setInterval(()=>{
   for(const w of state.wrecks)respondTo(w);
   stepResponders(.033);
 },33);
-/* ---------- Railways ---------- */
 const GAUGES={
   'Standard (1435 mm)':{ratio:1,speed:1,rate:1},
   'Irish (1600 mm)':{ratio:1600/1435,speed:1.00,rate:1.07},
@@ -9766,7 +9616,6 @@ function drawRail(rail,preview=false){
   const pts=rail.points.map(screen),lw=laneWidth(),sp=trackSpacingPx(rail),gp=gaugePx(rail),n=rail.tracks,bw=n*sp+sp*.4;
   const info=preview?null:railData(rail);
   if(info&&info.water.some(Boolean)){
-    // rail bridge deck over water
     let run=[];
     for(let i=0;i<pts.length;i++){
       if(info.water[i])run.push(pts[i]);
@@ -9792,7 +9641,6 @@ function drawRail(rail,preview=false){
     for(const s of [-1,1])stroke(offsetScreen(c,s*gp/2),'#4d5257',Math.max(1,lw*.07));
   }
   if(trainStyle==='European'&&!preview){
-    // overhead line: masts with a wire over each track
     for(let i=0;i<n;i++)stroke(offsetScreen(pts,trackK(rail,i)*sp),'#2a2a2a66',Math.max(.6,lw*.03));
     let acc=0;
     for(let i=1;i<pts.length;i++){
@@ -9821,7 +9669,6 @@ V3.drawRailTracks=function(){
     for(const c of railBuild.controls)circle(screen(c),4,'#ffffff','#262626');
   }
 };
-/* ---------- Level crossings ---------- */
 let railCross=[],crossByLine=new Map(),crossSig='',crossAt=0;
 function crossingSignature(){
   let s=state.rails.length+'|';
@@ -9873,7 +9720,6 @@ V3.railGap=function(car,now){
     if(!c.active&&c.gate<.05)continue;
     const ahead=(c.roadAlong-car.position)*car.direction,stop=(railHalfPx(c.rail)+laneWidth()*.9)/scale();
     if(ahead<stop-4||ahead>stop+900)continue;
-    // a few reckless drivers try to beat the train when the lights first start
     if(car.reckless&&now-c.since<1400&&ahead<stop+140)continue;
     best=Math.min(best,Math.max(0,ahead-stop));
   }
@@ -9889,7 +9735,6 @@ V3.drawRailCrossings=function(){
     const alongRail=roadHalf/sinA+2;
     if(lw<7){circle(p,Math.max(2.5,lw*.6),c.active&&flash?'#ff2b2b':'#f3efe4','#262626');continue;}
     ctx.save();ctx.translate(p.x,p.y);ctx.rotate(c.railAngle);
-    // the crossing is paved like the road, with only the rails showing through
     ctx.fillStyle='#484f53';ctx.fillRect(-alongRail,-railHalf,alongRail*2,railHalf*2);
     ctx.fillStyle=c.line.kind.color+'33';ctx.fillRect(-alongRail,-railHalf,alongRail*2,railHalf*2);
     ctx.fillStyle='#ffffff14';ctx.fillRect(-alongRail,-railHalf,alongRail*2,Math.max(1,lw*.06));ctx.fillRect(-alongRail,railHalf-Math.max(1,lw*.06),alongRail*2,Math.max(1,lw*.06));
@@ -9900,13 +9745,11 @@ V3.drawRailCrossings=function(){
       ctx.fillStyle='#8d9296';ctx.fillRect(-alongRail,y-Math.max(.4,lw*.03),alongRail*2,Math.max(.8,lw*.06));
     }
     ctx.restore();
-    // signals on the right-hand side of each approach
     ctx.save();ctx.translate(p.x,p.y);ctx.rotate(c.roadAngle);
     const railAlongRoad=railHalf/sinA;
     for(const side of [-1,1]){
       const x=-side*(railAlongRoad+7*u),y=side*(roadHalf+6*u);
       if(trainStyle==='American'){
-        // gate arm across the approach lanes
         if(c.gate>.02){
           const len=roadHalf*c.gate;
           ctx.strokeStyle='#ffffff';ctx.lineWidth=Math.max(1.5,2.4*u);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y-side*len);ctx.stroke();
@@ -9916,7 +9759,6 @@ V3.drawRailCrossings=function(){
         ctx.beginPath();ctx.moveTo(x-5*u,y-5*u);ctx.lineTo(x+5*u,y+5*u);ctx.moveTo(x-5*u,y+5*u);ctx.lineTo(x+5*u,y-5*u);ctx.stroke();
         ctx.strokeStyle='#1c1c1c';ctx.lineWidth=Math.max(.6,.8*u);ctx.stroke();
       }else{
-        // European half barrier and St Andrew's cross
         if(c.gate>.02){
           const len=roadHalf*.95*c.gate;
           ctx.strokeStyle='#ffffff';ctx.lineWidth=Math.max(1.5,2.4*u);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y-side*len);ctx.stroke();
@@ -9935,7 +9777,6 @@ V3.drawRailCrossings=function(){
     ctx.restore();
   }
 };
-/* ---------- Trains ---------- */
 let railTrains=[],railSpawnAt=0,railTick=0;
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 function consist(style,maxLen){
@@ -10025,7 +9866,6 @@ function pushTrail(t){
   t.dist+=last?Math.hypot(p.x-last.x,p.y-last.y):0;
   t.trail.push({x:p.x,y:p.y,nx:p.nx,ny:p.ny,k:t.k,rail:t.rail,along:t.along,dir:t.dir,d:t.dist});
 }
-// A point on the train's path `s` world units behind the head, shifted onto its track.
 function trainPoint(t,s){
   const tr=t.trail,target=t.dist-s;
   let lo=0,hi=tr.length-1;
@@ -10124,7 +9964,7 @@ function trainHorn(t,now,pattern){
       const set=t.style==='American'?tones:[tones[i%2]];
       for(const hz of set){const o=c.createOscillator();o.type='sawtooth';o.frequency.value=hz;o.connect(g);o.start(at);o.stop(at+len);}
     });
-  }catch(e){/* audio unavailable */}
+  }catch(e){ }
 }
 function stepTrain(t,dt,now){
   if(t.lost40||closed40(t.rail)||now<t.wait40){t.v=0;return}
@@ -10136,7 +9976,6 @@ function stepTrain(t,dt,now){
   let target=t.max*(GAUGES[t.rail.gauge]?.speed??1);
   const remain=t.dir>0?info.len-t.along:t.along;
   if(!connections(t.rail,t.dir>0?1:0).length)target=Math.min(target,Math.sqrt(2*BRAKE*Math.max(0,remain-30))+4);
-  // obstacle scans are the costly part, so each train looks ahead every third tick
   if(railTick%3===0||!('obs' in t))t.obs=obstacleAhead(t);
   const obs=t.obs;
   let brake=BRAKE;
@@ -10145,7 +9984,6 @@ function stepTrain(t,dt,now){
       target=Math.min(target,Math.sqrt(2*BRAKE*Math.max(0,obs.dist-300)));
       if(t.v<2){
         t.blockedSince??=now;
-        // two trains nose to nose on one track: the one that waited longest backs off
         if(now-t.blockedSince>8000&&obs.other){const o=trainHeading(obs.other),me=trainHeading(t);if(o.hx*me.hx+o.hy*me.hy<0){t.state='dwell';t.dwellUntil=now+1500;t.blockedSince=null;}}
       }
     }else{
@@ -10263,7 +10101,6 @@ function drawRailcar(car,L,w,u,lead,last,moving,now){
       ctx.beginPath();ctx.moveTo(x0+L*.35,-h*.5);ctx.lineTo(x0+L*.45,h*.5);ctx.lineTo(x0+L*.55,-h*.5);ctx.lineTo(x0+L*.65,h*.5);ctx.stroke();
     }
     if(car.nose&&(lead||last)){
-      // tapered cab end
       const front=lead?L/2:-L/2,dir=lead?1:-1;
       ctx.fillStyle=car.color;ctx.beginPath();ctx.moveTo(front,-h);ctx.lineTo(front+dir*h*.9,-h*.45);ctx.lineTo(front+dir*h*.9,h*.45);ctx.lineTo(front,h);ctx.closePath();ctx.fill();
       ctx.fillStyle='#1f2a33';ctx.fillRect(front-(lead?h*.5:-h*.1),-h*.6,h*.4,h*1.2);
@@ -10300,7 +10137,6 @@ setInterval(()=>{
       const roadHalf=c.line.kind.lanes*laneWidth(c.line.kind)/2/scale()+160;
       const segs=t.segs||trainSegments(t);
       if(segs.some(([a,b])=>project(c.point,a,b).distance<roadHalf)){near=true;break;}
-      // a train about to come off a connected line onto this one
       const remain=t.dir>0?railData(t.rail).len-t.along:t.along;
       if(connections(t.rail,t.dir>0?1:0).some(n=>n.rail===c.rail&&(n.end===0?c.railAlong:railData(c.rail).len-c.railAlong)+remain<Math.max(700,t.v*7))){near=true;break;}
     }
@@ -10310,7 +10146,6 @@ setInterval(()=>{
     c.gate=clamp(c.gate+(want?dt/2.5:-dt/2),0,1);
   }
 },33);
-/* ---------- Railway controls ---------- */
 const RAIL_HELP={
   European:'European trains: electric high-speed, intercity and regional passenger trains, plus shorter freight trains with one electric locomotive. Railways get overhead wires on masts. Level crossings get a red-and-white St Andrew\u2019s cross, alternating red lights and half barriers that drop about 1.5 seconds after the lights start.',
   American:'American trains: diesel freight with two to four locomotives pulling long strings of boxcars, tank cars, hoppers, autoracks and double-stack containers, long coal trains, plus long-distance and commuter passenger trains. No overhead wires. Level crossings get white crossbucks, flashing red lights and gates that drop after about 2.5 seconds, and engineers sound the horn (long, long, short, long) before every crossing.'
@@ -11108,7 +10943,6 @@ window.addEventListener('keydown',e=>{
   else if(e.key==='Escape'&&railBuild.controls.length){e.preventDefault();e.stopImmediatePropagation();railBuild.controls=[];$('rail-finish').disabled=true;status('Railway cancelled.');repaint();}
 },true);
 V3.resetRail=function(){exit40();state.markers40=[];jobs40.length=0;junctions40=[];lastPanel40='';railTrains=[];railCross=[];crossByLine=new Map();crossSig='';railBuild.controls=[];V3.responders=[];};
-/* ---------- Save and load for railways and lots ---------- */
 const baseSave=V3.saveState,baseLoad=V3.loadState;
 V3.saveState=function(){
   const data=baseSave();
@@ -11133,7 +10967,6 @@ V3.loadState=function(data){
   if(['Off','Light','Normal','Busy'].includes(data?.trainTraffic)&&$('rail-traffic'))$('rail-traffic').value=data.trainTraffic;
 };
 V3.railDebug=()=>({trains:railTrains.map(t=>({name:t.name,cars:t.cars.length,v:Math.round(t.v),along:Math.round(t.along),dir:t.dir,state:t.state,rail:state.rails.indexOf(t.rail)})),cross:railCross.map(c=>({active:c.active,gate:+c.gate.toFixed(2),along:Math.round(c.railAlong)}))});
-/* ---------- Generate map: terrain, cities, roads, bridges and railways in one go ---------- */
 const GEN_NAMES=['Ashford','Briar Glen','Calder','Dunmore','Elmstead','Fairhaven','Glenrock','Harlow','Ironbridge','Juniper','Kingsport','Larkspur','Millbrook','Northgate','Oakridge','Pinecrest','Queensbury','Redwater','Stonehill','Thornbury','Upton','Valewood','Westfield','Yarrow','Alder Bay','Brookside','Copperton','Driftwood'];
 const genKind=(category,name,want=2)=>{
   const list=TYPES[category].filter(t=>t[0]===name),[n,lanes,rate,color]=list.find(t=>t[1]===want)||list[0]||TYPES[category].find(t=>t[0]!=='Tunnel');
@@ -11143,8 +10976,6 @@ function genPath(a,b,bend){
   const mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2},len=distance(a,b),nx=-(b.y-a.y)/(len||1),ny=(b.x-a.x)/(len||1),off=(Math.random()-.5)*len*bend;
   return curve([a,worldPoint(mid.x+nx*off,mid.y+ny*off),b]);
 }
-// Split a road path into land roads and bridges over water.
-// Split a road path into land roads, bridges over water and (on detailed maps) tunnels through mountains.
 function genRoad(points,kind,lines,tunnels=false,round=false){
   const what=p=>wet(p)?'water':tunnels&&[7,8].includes(terrainAt(state.map,p))?'rock':'land';
   const runs=[];let cur=[points[0]],type=what(points[0]);
@@ -11159,7 +10990,6 @@ function genRoad(points,kind,lines,tunnels=false,round=false){
     if(pts.length<2||polyLength(pts)<2)continue;
     if(run.type==='water'){
       const a=pts[0],b=pts.at(-1);
-      // Ring road bridges follow the curve instead of cutting straight across.
       if(round){lines.push({kind:genKind('Bridges','Beam',kind.lanes>=4?4:2),controls:pts.slice(),points:pts.slice()});continue;}
       if(distance(a,b)>2600)return false;
       lines.push({kind:genKind('Bridges','Beam',kind.lanes>=4?4:2),controls:[a,b],points:[a,b]});
@@ -11176,7 +11006,6 @@ function townName(used){
   for(let i=0;i<200;i++){const n=pick(NAME_A)+pick(NAME_B);if(!used.has(n)){used.add(n);return n;}}
   return 'Town '+(used.size+1);
 }
-// Map detail 1 (basic, easy) to 10 (super super complex).
 const DETAIL={
   towns:[2,4,7,10,15,22,32,46,70,110],
   gap:[5400,4600,3900,3300,2800,2400,2100,1850,1650,1450],
@@ -11203,14 +11032,12 @@ function generateWorld(){
   }
   if(cities.length<2){status('This terrain has too little dry land. Press Generate map again.');return;}
   const lines=[],tunnels=detail>=4,edgeKey=(a,b)=>[cities.indexOf(a),cities.indexOf(b)].sort((x,y)=>x-y).join('-'),edges=new Map();
-  // spanning tree so every town is reachable
   const linked=[cities[0]];
   while(linked.length<cities.length){
     let best=null;
     for(const a of linked)for(const b of cities)if(!linked.includes(b)){const d=distance(a,b);if(!best||d<best.d)best={a,b,d};}
     linked.push(best.b);edges.set(edgeKey(best.a,best.b),best);
   }
-  // extra links: on complex maps every town joins several neighbours
   for(const a of cities){
     const near=cities.filter(b=>b!==a).sort((p,q)=>distance(a,p)-distance(a,q));
     let extra=L('extra');
@@ -11225,16 +11052,13 @@ function generateWorld(){
     const kind=detail<=2?genKind('Secondary','Road'):major&&big?genKind('Primary','Highway',L('lanes')):big?genKind('Primary','Highway',4):genKind('Secondary','Road');
     genRoad(genPath(e.a,e.b,detail>=7?.3:.22),kind,lines,tunnels);
   }
-  // Keep the whole circle on the map, or skip it when too little room is left.
   const ring53=c=>{if(!L('ring')||c.radius<(L('ring')>1?9:18))return 0;const full=c.radius*62,r=Math.min(full,c.x-120,c.y-120,W-c.x-120,H-c.y-120);return r>full*.6?r:0};
   for(const c of cities){
-    // streets radiating from each town
     const arms=Math.min(8,L('arms')+(c.radius>=18?1:0)),spin=Math.random()*Math.PI;
     for(let i=0;i<arms;i++){
       const ang=spin+i*Math.PI*2/arms,reach=ring53(c)||c.radius*55,end=worldPoint(c.x+Math.cos(ang)*reach,c.y+Math.sin(ang)*reach);
       if(!wet(end))genRoad(genPath(c,end,.15),genKind('Tertiary','Paved road',2),lines,tunnels);
     }
-    // street grid
     const g=c.radius>=9?L('grid'):Math.max(0,L('grid')-2);
     if(c.radius<9&&arms>3&&detail>=9&&Math.random()<.5)continue;
     if(g){
@@ -11247,7 +11071,6 @@ function generateWorld(){
         }
       }
     }
-    // ring road round the bigger towns
     if(ring53(c)){
       const r=ring53(c),n=clamp(Math.ceil(2*Math.PI*r/40),72,240),pts=[];
       for(let i=0;i<n;i++){const a=i/n*Math.PI*2;pts.push({x:c.x+Math.cos(a)*r,y:c.y+Math.sin(a)*r});}
@@ -11255,7 +11078,6 @@ function generateWorld(){
       genRoad(pts,genKind('Secondary','Highway',2),lines,tunnels,true);
     }
   }
-  // on the fullest maps, country roads cross the whole map in both directions
   const step=L('country');
   if(step){
     for(const horizontal of [true,false]){
@@ -11270,7 +11092,6 @@ function generateWorld(){
       }
     }
   }
-  // gravel back roads between neighbouring towns
   if(L('back'))for(const a of cities){
     const near=cities.filter(o=>o!==a).sort((p,q)=>distance(a,p)-distance(a,q));
     let n=L('back');
@@ -11279,7 +11100,6 @@ function generateWorld(){
       genRoad(genPath(a,near[i],.5),genKind('Tertiary','Gravel road',1),lines,tunnels);
     }
   }
-  // railway lines between the larger towns, each with stations
   const rails=[],facilities=[],gauge=$('rail-gauge')?.value||'Standard (1435 mm)',servedByRail=new Set();
   for(let n=0;n<L('railLines');n++){
     let chain=[];
@@ -11320,7 +11140,6 @@ function wireGenerator(){
 }
 window.addEventListener('DOMContentLoaded',wireGenerator);
 if(document.readyState!=='loading')wireGenerator();
-/* ---------- Sound: engine, sirens, crossing bells, train rumble, horns and crashes ---------- */
 V3.soundOn=(()=>{try{return localStorage.getItem('cedarmille-sound')!=='0';}catch{return true;}})();
 const snd={ctx:null,master:null};
 function audio(){
@@ -11409,13 +11228,11 @@ function wireSound(){
   b.dataset.wired='1';
   b.textContent=V3.soundOn?'🔊 Sound on':'🔇 Sound off';b.setAttribute('aria-pressed',V3.soundOn);
   b.onclick=()=>setSound(!V3.soundOn);
-  // browsers only start audio after a click or key press
   const wake=()=>{if(V3.soundOn){audio();if(snd.ctx?.state==='suspended')snd.ctx.resume();}};
   window.addEventListener('pointerdown',wake);window.addEventListener('keydown',wake);
 }
 window.addEventListener('DOMContentLoaded',wireSound);
 if(document.readyState!=='loading')wireSound();
-/* ---------- Pause button, idle pause and background pause ---------- */
 let lastInput=performance.now();
 const veil=document.createElement('div');
 veil.id='pause-veil';veil.hidden=true;veil.setAttribute('role','status');
@@ -11468,7 +11285,6 @@ setInterval(()=>{
   const mins=Number($('idle-pause')?.value||0);
   if(!V3.paused&&mins>0&&performance.now()-lastInput>mins*60000)V3.setPause(true,'idle');
 },5000);
-// Heavy settings are allowed, with a heads-up about the computer.
 function heavyWarning(){
   const traffic=$('traffic-density')?.value,trains=$('rail-traffic')?.value,big=state.lines.length>600;
   if(['Very heavy','Extreme'].includes(traffic)||(big&&traffic==='Heavy')||(big&&trains==='Busy'))
@@ -11536,7 +11352,7 @@ function cedarWorker(){
  const x=ids.map((id,i)=>Float32Array.from({length:1000},(_,j)=>E[id*1000+j]/74+.4*P[i*1000+j]/(74*Math.sqrt(24))));
  const add=rows=>rows.forEach((r,i)=>{for(let j=0;j<1000;j++)x[i][j]+=.2*r[j]});
  for(let layer=0;layer<16;layer++){
- cursor+=2000; // two RMSNorm gain vectors initialized to ones
+ cursor+=2000;
  const z=x.map(norm),q=mul(z,1000),k=mul(z,1000),v=mul(z,1000);
  const att=q.map(row=>{
  const out=new Float32Array(1000);
@@ -12241,8 +12057,6 @@ return {tick,draw,drivers:()=>cars,gate:()=>trip&&!trip.finished?{x:route[trip.i
 window.cedarFleet=cedarAI;})();
 </script>
 <script>
-// Cedar Crossing — perspective renderer. Ground coordinates use the editor's
-// world space. Each model is made of vertices transformed by its own heading.
 $('expand39').onclick=()=>{
  const on=document.body.classList.toggle('wide39');$('expand39').textContent=on?'Show tools':'Wide map';resize();canvas.focus({preventScroll:true})
 };
@@ -13096,7 +12910,6 @@ function impact49(p,r,a){
  if(t(0,.36*side)[1]<t(0,0)[1])for(let j=-1;j<=1;j++)face([t(j*.26-.08,.36*side,.12+floor),t(j*.26+.08,.36*side,.12+floor),t(j*.26+.08,.36*side,.25+floor),t(j*.26-.08,.36*side,.25+floor)],broken(j,floor,side+4)?'#0d1114':night49>.2&&(j+index)%2?'#ffdc91':'#527386')
  }}
  if(hurt>12&&!low){
- // Scorch marks and cracks grow with the damage.
  for(const side of [-1,1])for(let k=0;k<Math.ceil(hurt/16);k++){
  const a=.36*sin(k*5.1+index),z=level*(.25+.5*Math.abs(sin(k*2.7+index))),r=.05+hurt*.0011;
  if(t(0,.361*side)[1]<t(0,0)[1])face(Array.from({length:8},(_,m)=>{const v=m*TAU/8,q=r*(.85+.2*sin(m*2+k));return t(clamp(a+q*cos(v),-.47,.47),.363*side,clamp(z+q*sin(v)*1.2,.01,level))}),k%2?'#1b1715c9':'#2e2723a6');
@@ -13105,7 +12918,6 @@ function impact49(p,r,a){
  for(let k=0;k<hurt/14;k++)box(t,.56*sin(k*4.1+index),.42+.08*cos(k*3),0,.08,.07,.05,'#a39585','#766b5e','#5f564b')
  }
  if(hurt>=70){
- // The top floor is gone: jagged walls around a burnt interior.
  quad(t,-.46,-.34,.46,.34,level+.005,'#1d1917');
  for(let k=0;k<9;k++){const a=-.48+k*.107,z=.05+.11*Math.abs(sin(k*2.3+index));box(t,a,-.36,level,.1,.04,z,...['#cbbba5',...walls]);box(t,a,.32,level,.1,.04,z*.7,...['#cbbba5',...walls])}
  if(fresh<45000)for(let k=0;k<3;k++){const q=t(-.25+k*.25,0,level+.06);if(q[1]>cut){const c=project3(q);lightSpot49(c[0],c[1],size*(.13+.03*sin(now*.013+k*2))*f/q[1],'#ffb347e0','#ff4b1200')}}
@@ -13649,7 +13461,6 @@ if(!air&&!ride&&!d.swim49&&(rain||night49>.05)){
  ctx.strokeStyle='#ffffff80';ctx.lineWidth=1;ctx.beginPath();
  for(let i=0;i<100;i++){const x=(i*167+now*.02)%w,y=(i*73+now*.45)%h;ctx.moveTo(x,y);ctx.lineTo(x-3,y+10)}ctx.stroke()
  }else if(localSky==='Snow'){
- // Near flakes are larger and faster. Driving makes them stream outward.
  const rush=clamp(Math.abs(d.speed||0)/320,0,1),n=ultra?50:low||window.ease53?90:240;ctx.fillStyle='#ffffffd9';ctx.beginPath();
  for(let i=0;i<n;i++){
  const z=.35+(i%7)/7,fall=now*(.028+.055*z);
@@ -13670,7 +13481,6 @@ if(!air&&!ride&&!d.swim49&&(rain||night49>.05)){
  const glass=ctx.createLinearGradient(0,-Y,0,0);glass.addColorStop(0,'#0c273794');glass.addColorStop(.37,'#bfe6ff08');glass.addColorStop(.8,'#ffefce13');glass.addColorStop(1,'#082d4499');
  ctx.fillStyle=glass;ctx.fillRect(-X,-Y,2*X,Y);
  if(!moto&&!air&&!ride&&(rain||localSky==='Snow')){
- // Each sweep clears the drops it passes. They collect again behind the blade.
  const period=rain?1500:2600,beat=now%period/period,swing=beat<.5?beat*2:2-beat*2,blade=pi*(1.06+.78*(.5-.5*cos(swing*pi)));
  ctx.save();ctx.beginPath();ctx.rect(-X*.9,-Y+30,X*1.8,Y-175);ctx.clip();
  for(let i=0;i<(low?26:70);i++){
@@ -13770,7 +13580,6 @@ if(first&&!air&&!ride&&!d.swim49&&['Turret','Cupola','Loader'].includes(seatMode
  const top=seatMode50!=='Turret',gun=guest?(guest.turret??hull):V3.updateTurret(d,now),deg=a=>Math.round(Math.atan2(sin(a),cos(a))*180/pi);
  ctx.save();
  if(top){
- // Deck and barrel below the open hatch show which way the vehicle and gun point.
  const H=local(P.x,P.y,hull,unit),G=local(P.x,P.y,gun,unit),paint='#'+models45[selected43][5];
  face([H(-11,-5,5.6),H(11,-5,5.6),H(13,-3,5),H(13,3,5),H(11,5,5.6),H(-11,5,5.6)],paint,true);
  face([H(11,-5,5.6),H(13,-3,5),H(13,3,5),H(11,5,5.6)],'#ffffff2e');
@@ -13779,7 +13588,6 @@ if(first&&!air&&!ride&&!d.swim49&&['Turret','Cupola','Loader'].includes(seatMode
  ctx.fillStyle=rim;ctx.beginPath();ctx.moveTo(0,h);ctx.lineTo(0,h*.95);ctx.quadraticCurveTo(w*.5,h*.86,w,h*.95);ctx.lineTo(w,h);ctx.fill();
  ctx.strokeStyle='#93a5ab';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,h*.95);ctx.quadraticCurveTo(w*.5,h*.86,w,h*.95);ctx.stroke()
  }else{
- // A clear sight: thin dark corners and a scale, with the view left open.
  const shade=ctx.createRadialGradient(w/2,h*.48,Math.min(w,h)*.52,w/2,h*.48,Math.hypot(w,h)*.56);shade.addColorStop(0,'#07141600');shade.addColorStop(1,'#07141670');ctx.fillStyle=shade;ctx.fillRect(0,0,w,h);
  ctx.strokeStyle='#d9ffe9b0';ctx.lineWidth=1.5;ctx.beginPath();for(let j=-8;j<=8;j++){if(!j)continue;const x=w*.5+j*w*.03;ctx.moveTo(x,sky+14);ctx.lineTo(x,sky+14+(j%4?6:13))}ctx.stroke()
  }
@@ -13844,14 +13652,12 @@ if(!ride&&!air&&militaryVehicles[selected43]&&!(first&&['Turret','Cupola','Loade
  ctx.restore()
 }
 let pedalAt53=0,pedalSize53=0,seatNow53='',lookAngle53=0,lookAt53=0;
-// In the cupola the mouse turns your head: the middle of the screen looks ahead, the edges look behind.
 function look53(now,w){
  const x=V3.aimScreen?clamp(V3.aimScreen.x/w*2-1,-1,1):0,goal=Math.sign(x)*Math.max(0,Math.abs(x)-.05)/.95*pi*.95,dt=clamp((now-lookAt53)*.001,0,.1);lookAt53=now;
  lookAngle53+=(goal-lookAngle53)*Math.min(1,dt*3.5);return lookAngle53
 }
 const miniSize=(w,h)=>w>640&&h>420?Math.round(Math.min(166,w*.18,h*.28)):0;
 const miniSpan=(w,h,size)=>Math.min(w,h,Math.max(size,420));
-// The part of the 2D map visible while driving in 3D, or null when the whole map shows.
 function mapArea(){
  const ride=V3.ride40,air=V3.f,point=air||(ride||state.drive)?.free?.point;
  if(!active||!point||!view.w||!view.h)return null;
@@ -13935,14 +13741,12 @@ else{button(document.querySelector('.startButtons'));button(document.querySelect
 ;
 </script>
 <script>
-/* ---------- Snow cover, wet ground and snowplows ---------- */
 (()=>{
 const STEP=100,GX=16,GY=12,COUNT=GX*GY;
 const ground=new Float32Array(COUNT),wet=new Float32Array(COUNT);
 let stores=new WeakMap(),mapSeen=null,mapAt=0,on=true,plows=[],tickAt=0,sheet=null,sheetAt=0;
 const kindOf=i=>climate45(middle53(i));
 const cellOf=p=>clamp(Math.floor(p.y/H*GY),0,GY-1)*GX+clamp(Math.floor(p.x/W*GX),0,GX-1);
-// Smooth between district centres so weather has no hard edges on the ground.
 function blend(list,p){
   const x=clamp(p.x/W*GX-.5,0,GX-1),y=clamp(p.y/H*GY-.5,0,GY-1),a=Math.floor(x),b=Math.floor(y),c=Math.min(a+1,GX-1),d=Math.min(b+1,GY-1),u=x-a,v=y-b;
   return (list[b*GX+a]*(1-u)+list[b*GX+c]*u)*(1-v)+(list[d*GX+a]*(1-u)+list[d*GX+c]*u)*v;
@@ -13961,7 +13765,6 @@ function store(line){
     while(j<distances.length&&distances[j]<=from)j++;
     for(let k=j;k<distances.length&&distances[k]<to;k++)pts.push(line.points[k]);
     pts.push(at(to));s.paths.push(pts);s.zone[i]=cellOf(pts[0]);
-    // Snow that was already on the ground when the map opened also lies on its roads.
     if(performance.now()-mapAt<4000)s.depth[i]=clamp(blend(ground,pts[0])*(.8+.2*Math.sin(i*1.7)),0,1);
   }
   stores.set(line.points,s);return s;
@@ -13989,7 +13792,6 @@ function settle(dt){
     }
   }
 }
-/* ---------- Plows ---------- */
 const RANK={Primary:.5,Secondary:.3,Tertiary:.12,Bridges:.35};
 const nearestCity=p=>state.cities.reduce((best,c)=>!best||distance(c,p)<distance(best,p)?c:best,null);
 function nextLine(from){
@@ -14021,12 +13823,10 @@ function stepPlow(p,dt){
   if(p.phase==='go'){
     if(mean(store(p.line))<.05){const line=nextLine(p);if(line)assign(p,line);else p.done=true;return}
     const there=V3.driveToward(p,p.goal,dt,300,45);
-    // Roads that do not connect are reached off-map instead of by air.
     if(there||p.air){p.air=false;p.path=[];p.x=p.goal.x;p.y=p.goal.y;p.phase='plow'}
     return;
   }
   const s=store(p.line),before=p.pos;
-  // Go home once the snow has melted by itself.
   if(mean(s)<.03&&!s.salt.some(Boolean)){const line=nextLine(p);if(line)assign(p,line);else p.done=true;return}p.pos+=p.dir*210*dt;
   const pose=roadPose({points:p.points,distances:s.distances,direction:p.dir},clamp(p.pos,0,s.len));
   p.x=pose.point.x;p.y=pose.point.y;p.ang=pose.angle;
@@ -14057,7 +13857,6 @@ function depthNear(line,p){
   for(let i=1;i<line.points.length;i++){const a=line.points[i-1],b=line.points[i],hit=project(p,a,b);if(hit.distance<best){best=hit.distance;along=s.distances[i-1]+distance(a,hit.point)}}
   return depthAt(line,along);
 }
-/* ---------- 2D drawing ---------- */
 function drawGround(){
   const now=performance.now();
   if(now>=sheetAt){
@@ -14104,7 +13903,6 @@ function drawPlows(){
     if(u>.4)mapLabel('Snowplow',{x:q.x,y:q.y-z*2},'#203431');
   }
 }
-/* ---------- 3D drawing: helpers come from the scene ---------- */
 function scene({ribbon,face,easy,object,local,box,disk,project3,lines,unit,P,low,now}){
   if(!on)return;
   for(const [line,width] of lines){
@@ -14113,7 +13911,6 @@ function scene({ribbon,face,easy,object,local,box,disk,project3,lines,unit,P,low
     const s=store(line),lanes=line.kind.lanes;
     for(let i=0;i<s.n;){
       const level=Math.round(s.depth[i]*8);let j=i+1;while(j<s.n&&j<i+8&&Math.round(s.depth[j]*8)===level)j++;
-      // Join equal stretches and drop points on a straight line, so no seams show.
       const pts=[];for(let k=i;k<j;k++)for(const q of s.paths[k]){const u=pts.at(-1),v=pts.at(-2);if(u&&distance(u,q)<.5)continue;if(v&&Math.abs(angleDelta(Math.atan2(q.y-u.y,q.x-u.x),Math.atan2(u.y-v.y,u.x-v.x)))<.012)pts.pop();pts.push(q)}
       i=j;const deep=level/8;
       if(deep>.25&&pts.length>1&&distance(pts[0],P)<(low?500:1300)){
@@ -14129,7 +13926,6 @@ function scene({ribbon,face,easy,object,local,box,disk,project3,lines,unit,P,low
         const slush=climate45(a)!=='Snow';
         if(level)ribbon(a,b,width+unit*2,(slush?'rgba(214,223,229,':'rgba(238,244,249,')+Math.min(.93,.2+deep*.85)+')',0,.02);
         if(!low&&deep>.3&&far<700)for(let lane=0;lane<lanes;lane++)for(const side of [-1,1])ribbon(a,b,unit*.9,slush?'rgba(96,108,118,.6)':'rgba(140,158,174,.6)',((lane+.5)/lanes-.5)*width+side*width/lanes*.2,.03);
-        // Snow pushed off a cleared road piles up on both sides.
         if(bank>.15&&deep<.3&&far<1300)for(const side of [-1,1]){
           ribbon(a,b,unit*3.2,'#dfe9f0',side*(width/2+unit*2),.05);ribbon(a,b,unit*1.5,'#fbfdff',side*(width/2+unit*2.1),unit*.9);
         }
@@ -14157,14 +13953,12 @@ const hazard=$('hazards53'),plowBox=$('snowroads53');
 hazard.checked=V3.weatherOn=saved('cedar.hazards');plowBox.checked=on=saved('cedar.snowroads');
 hazard.onchange=()=>{V3.weatherOn=hazard.checked;if(!hazard.checked)V3.cells=[];keep('cedar.hazards',hazard.checked);repaint()};
 plowBox.onchange=()=>{window.snow53.set(plowBox.checked);keep('cedar.snowroads',plowBox.checked)};
-/* Keep the weapon panel below the view bar, whatever height that bar needs. */
 const bar=$('bar39'),kit=$('kit39');
 const place=()=>{if(!bar.hidden&&bar.offsetHeight){const top=bar.offsetTop+bar.offsetHeight+6+'px';if(kit.style.top!==top)kit.style.top=top}};
 new ResizeObserver(place).observe(bar);new MutationObserver(place).observe(bar,{attributes:true,attributeFilter:['hidden']});
 })();
 </script>
 <script>
-/* ---------- Trees and buildings that push back, and show their damage ---------- */
 (()=>{
 let hurt=new Map(),hitAt=new Map(),felled=new Map(),cache=new Map(),sites=[],fields=[],signature='',refreshAt=0;
 const key=(x,y)=>Math.round(x)+','+Math.round(y);
@@ -14194,7 +13988,6 @@ function refresh(){
   for(const z of state.zones)for(let x=Math.ceil(Math.min(z.a.x,z.b.x)/160)*160;x<Math.max(z.a.x,z.b.x);x+=160)for(let y=Math.ceil(Math.min(z.a.y,z.b.y)/160)*160;y<Math.max(z.a.y,z.b.y)&&sites.length<6000;y+=160)add(x,y,98,.65+((x+y)/160%3)*.38,x/160);
   for(const b of state.facilities)add(b.x,b.y,105,.64,1,b);
 }
-// The same tree the 3D view draws in this map square, or null.
 function tree(i,j){
   const id=j*COLS+i;if(cache.has(id))return cache.get(id);
   let seed=Math.imul(id+3,2654435761)>>>0,out=null;
@@ -14215,7 +14008,6 @@ function wound(b,amount){
   const k=key(b.x,b.y),damage=clamp((hurt.get(k)?.damage||0)+amount,0,100);hurt.set(k,{damage});return damage;
 }
 const inside=(b,p,pad)=>Math.abs(p.x-b.x)<b.half[0]+pad&&Math.abs(p.y-b.y)<b.half[1]+pad;
-// Returns null when the way is clear, or how a vehicle's move should change.
 function hit(from,to,speed,name){
   refresh();
   const mph=Math.abs(speed)*METERS_PER_MAP_PIXEL*3600/1609.344,heavy=!!militaryVehicles[name]||vehicleWeight(name)>2;
@@ -14244,13 +14036,11 @@ function blast(point,radius,power){
     const t=tree(i,j);if(t&&distance(t,point)<radius*.8&&!felled.has(t.id))felled.set(t.id,{angle:Math.atan2(t.y-point.y,t.x-point.x),at:performance.now()});
   }
 }
-// Crews slowly rebuild, and trees grow back after five minutes.
 setInterval(()=>{
   if(V3.paused)return;const now=performance.now();
   for(const [k,v] of hurt)if(now-(hitAt.get(k)??0)>60000){v.damage-=1;if(v.damage<=0){hurt.delete(k);hitAt.delete(k)}}
   for(const [id,v] of felled)if(now-v.at>300000)felled.delete(id);
 },1000);
-/* Breeze: a slow swell with quick gusts, stronger in rain and snow. */
 function breeze(x,y,now=performance.now()){
   const base=({Clear:.3,Cloudy:.5,Rain:.95,Snow:.7})[climate45({x,y})]??.4,t=now*.001;
   const power=base*(.62+.28*Math.sin(t*.55+x*.0021+y*.0013)+.18*Math.sin(t*1.7+x*.006))+.05*Math.sin(t*4.3+x*.05),to=V3.wind.from+Math.PI/2;
@@ -14302,7 +14092,6 @@ V3.loadState=function(data){
   load(data);
   for(const row of Array.isArray(data?.hurt53)?data.hurt53.slice(0,5000):[])if(Array.isArray(row)&&typeof row[0]==='string'&&/^-?\d+,-?\d+$/.test(row[0])&&Number.isFinite(row[1])){hurt.set(row[0],{damage:clamp(row[1],0,100)});hitAt.set(row[0],performance.now())}
 };
-// True when a building or standing tree fills this spot.
 function blocks(p){
   refresh();
   if(sites.some(b=>Math.abs(b.x-p.x)<70&&Math.abs(b.y-p.y)<70&&inside(b,p,7)&&damageAt(b.x,b.y,b.owner)<100))return true;
@@ -14312,7 +14101,6 @@ function blocks(p){
 }
 window.solid53={blocks,nearRoad,version:()=>(refresh(),signature),hit,blast,damageAt,recent:(x,y)=>performance.now()-(hitAt.get(key(x,y))??-1e9),fallen:id=>felled.get(id),tree,breeze,draw2D,drawBuildings,sites:()=>(refresh(),sites)};
 })();
-/* ---------- Turret bearing box ---------- */
 (()=>{
 const box=$('bearing53'),mouse=$('mouse53');
 box.addEventListener('keydown',event=>{event.stopPropagation();if(event.key==='Enter'){box.blur();canvas.focus({preventScroll:true})}});
@@ -14336,7 +14124,6 @@ setInterval(()=>{const d=state.drive;if(d?.cedarBearing!=null&&document.activeEl
 })();
 </script>
 <script>
-/* ---------- Computer check: runs on request, on this device only, and sends nothing ---------- */
 (()=>{
 const dialog=document.getElementById('settingsTitle51')?.closest('dialog');if(!dialog)return;
 const panel=document.createElement('section');panel.id='check53';
@@ -14353,7 +14140,6 @@ function graphics(){
     return name.replace(/^ANGLE \((.*)\)$/,'$1').split(',').slice(0,2).join(',').slice(0,90);
   }catch{return 'Not shared by this browser'}
 }
-// Draws shapes like the 3D view does and counts how many finish in a set time.
 async function drawing(){
   const c=document.createElement('canvas');c.width=1280;c.height=720;const g=c.getContext('2d');let shapes=0,spent=0;
   while(spent<450){
@@ -14398,20 +14184,16 @@ run.onclick=async()=>{
   if(!driving)out.append(Object.assign(document.createElement('p'),{textContent:'For a closer match, run this again while driving.'}));
   run.disabled=false;run.textContent='Check again';
 };
-// Suggest the check once if driving stays slow.
 let slow=0,told=false,count=0,last=performance.now(),easy=0;
 window.ease53=false;
 (function watch(){count++;requestAnimationFrame(watch)})();
 setInterval(()=>{const now=performance.now(),fps=count*1000/(now-last);count=0;last=now;const busy=state.drive?.free&&!V3.paused&&!document.hidden;slow=busy&&fps<18?slow+1:0;
-  // Trim small details after four slow seconds. Bring them back after twenty smooth ones.
   easy=busy&&fps>40?easy+1:0;if(slow>=2)window.ease53=true;else if(easy>=10||!busy)window.ease53=false;if(slow>=5&&!told){told=true;status('Running slowly? Open Settings and choose Check my computer.')}},2000);
 })();
 </script>
 <script>
-/* ---------- Pools that form in the rain ---------- */
 (()=>{
 let cache=new Map(),seen=null;
-// One possible pool per map square. Low and wet land gets more and larger ones.
 function spot(i,j){
   const mark=solid53.version();if(mark!==seen){seen=mark;cache=new Map()}
   const id=j*COLS+i;if(cache.has(id))return cache.get(id);
@@ -14425,7 +14207,6 @@ function spot(i,j){
   }
   cache.set(id,out);return out;
 }
-// Land around a flood fills too, not only the flooded ground.
 function growth(p){
   let wet=snow53.wet(p),extra=1;
   for(const c of V3.cells)if(c.kind==='flood'){const d=distance(p,c)/shore53(c,p),level=rise49(c,performance.now());if(d<2.4){wet=Math.max(wet,level*(1.25-d*.35));extra=1+.7*level*clamp(2.2-d,0,1)}}
@@ -14444,7 +14225,6 @@ window.draw53=()=>{
   }
 };
 })();
-/* ---------- Weather anomalies: rare events that drift across the map ---------- */
 (()=>{
 const KINDS={
   fog:{name:'Fog bank',fill:'rgba(226,232,235,.55)',edge:'#8c9aa3',text:'#3d4a52',say:'A fog bank is rolling in. Slow down.'},
@@ -14457,7 +14237,6 @@ const KINDS={
 let list=[],nextAt=performance.now()+75000,bolts=[],boltAt=0,harmAt=0,flash=0;
 const at=p=>{for(const a of list)if(Math.hypot(p.x-a.x,p.y-a.y)<a.r*1.35&&distance(p,a)<shore53(a,p))return a;return null};
 V3.anomalyAt=p=>autoWeather&&list.length?at(p):null;
-// How an event changes the weather that would otherwise be there.
 V3.shift53=(kind,p)=>{const a=V3.anomalyAt(p);if(!a)return kind;return ({fog:'Cloudy',thunder:'Rain',tornado:'Rain',dust:'Clear',heat:'Clear',cold:kind==='Rain'||kind==='Snow'||a.snow?'Snow':kind})[a.kind]};
 V3.warm53=p=>({heat:14,cold:-16})[V3.anomalyAt(p)?.kind]||0;
 function make(kind,p){
@@ -14524,7 +14303,6 @@ function scene({world3,project3,visible,items,disk,lightSpot49,unit,f,cut,now,ct
     items.push({z:q[1]-1,fn:()=>{ctx.save();ctx.lineJoin='round';for(const [width,color] of [[7,'#9fc4ff66'],[2.4,'#ffffff']]){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();for(let k=0;k<=16;k++){const [x,y]=project3(world3(b.x+(k<16?38*Math.sin(b.seed+k*2.7)+30*Math.sin(b.seed*3+k*.6):0),b.y+(k<16?38*Math.cos(b.seed*2+k*1.9):0),900*(1-k/16)));k?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}ctx.restore()}});
   }
 }
-// Fog, dust, heat and cold change what you can see from inside them.
 function overlay(ctx,w,h,sky,P,now){
   const a=V3.anomalyAt(P);
   if(now-flash<240){ctx.fillStyle='rgba(235,242,255,'+(.5*(1-(now-flash)/240))+')';ctx.fillRect(0,0,w,h)}
@@ -14542,7 +14320,6 @@ window.sky53={list:()=>list,make,strike,draw2D,scene,overlay,names:KINDS,bolts:(
 </script>
 <script>$('cruise53').onclick=()=>{toggleCruise53();canvas.focus({preventScroll:true})};</script>
 <script>
-/* ---------- Controls list in Settings ---------- */
 (()=>{
 const list=document.querySelector('#settingsTitle51')?.closest('dialog')?.querySelector('.list51');if(!list)return;
 const box=document.createElement('details');box.id='keys53';
@@ -14554,7 +14331,6 @@ document.head.append(style);list.before(box);
 })();
 </script>
 <script>
-/* ---------- Autosave ---------- */
 (()=>{
 const KEYS=['cedar.autosave.1','cedar.autosave.2'];
 const read=key=>{try{const item=JSON.parse(localStorage.getItem(key));return item?.map&&item.id?item:null}catch{return null}};
@@ -14562,7 +14338,6 @@ const currentId=()=>(blankCanvas?'blank:':'terrain:')+citySeed;
 const isTrip=()=>!$('tripBar').hidden||($('map-name').textContent===STARTER&&!state.history.length);
 const STARTER='Cedar Crossing';
 let last='',warned=false,other=false;
-// The tab that was used last owns the autosave.
 const TAB=Math.random().toString(36).slice(2);
 const claim=()=>{if(document.hidden)return;try{localStorage.setItem('cedar.autosave.tab',TAB)}catch{}if(other){other=false;note.textContent='Your map autosaves in this browser.'}};
 addEventListener('storage',event=>{if(event.key==='cedar.autosave.tab'&&event.newValue&&event.newValue!==TAB){other=true;note.textContent='Autosave is paused here. Another tab is saving.'}});
@@ -14576,7 +14351,6 @@ function save(){
     if(id+map===last)return;
     const text='{"id":'+JSON.stringify(id)+',"at":'+Date.now()+',"title":'+JSON.stringify($('map-name').textContent)+',"map":'+map+'}';
     const old=read(KEYS[0]);
-    // A different map moves the previous one to the second slot instead of replacing it.
     if(old&&old.id!==id)try{localStorage.setItem(KEYS[1],localStorage.getItem(KEYS[0]))}catch{}
     try{localStorage.setItem(KEYS[0],text)}
     catch{localStorage.removeItem(KEYS[1]);localStorage.setItem(KEYS[0],text)}
