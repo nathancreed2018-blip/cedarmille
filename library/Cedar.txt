@@ -1,5 +1,5 @@
 CEDAR
-Command manual for Cedarmille 3.14.0 and CedarAI
+Command manual for Cedarmille 3.14.1 and CedarAI
 ================================================
 
 WEATHER ON THE GROUND (3.14.0)

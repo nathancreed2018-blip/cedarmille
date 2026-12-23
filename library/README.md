@@ -4,15 +4,16 @@
 
 ## Run the current edition
 
-1. Open [Cedarmille 3.14.0](Cedarmille-3_14_0.py) and choose **Download raw file**.
+1. Open [Cedarmille 3.14.1](Cedarmille-3_14_1.py) and choose **Download raw file**.
 2. On Windows with Python 3 and Tkinter installed, open a terminal in your download folder.
-3. Run `py Cedarmille-3_14_0.py`. The game and command manual are included in the file.
+3. Run `py Cedarmille-3_14_1.py`. The game and command manual are included in the file.
 
 ## Choose a version
 
 | Python file | Notes |
 | --- | --- |
-| [3.14.0](Cedarmille-3_14_0.py) | Current master. Real snow and plows, natural floods, solid trees and buildings, building damage, crew positions and a computer check. |
+| [3.14.1](Cedarmille-3_14_1.py) | Current master. Dry bridges over rivers and slower flooding. |
+| [3.14.0](Cedarmille-3_14_0.py) | Real snow and plows, natural floods, solid trees and buildings, building damage, crew positions and a computer check. |
 | [3.13.2](Cedarmille-3_13_2.py) | Autosave, faster 3D driving, a smaller map toolbar and safer map loading. |
 | [3.13.1](Cedarmille-3_13_1.py) | Searchable Settings, 192 seasonal weather districts and improved large-room camera rendering. |
 | [3.13.0](Cedarmille-3_13_0.py) | New lighting, 48 weather districts, flood rescue, optional shared crew roles, vehicle damage, and Cedar seat commands. |
@@ -20,7 +21,7 @@
 | [3.12.0](Cedarmille-3_12_0.py) | Wider maps, 24 military vehicles, expanded ammunition, regional weather, `.cedar` files and issue reporting. |
 | [3.11.0](Cedarmille-3_11_0.py) | Personal cameras, handling improvements, travel badges, News and Friends. |
 | [3.10.2](Cedarmille-3.10.2.py) | Free rooms for up to 50 people, independent guest vehicles and Cedar orders for mixed fleets. |
-| [3.10.1-preview](Cedarmille-3.10.1-preview.py) | Preview. This was an intermediate multiplayer build. Use 3.14.0 for mixed fleets. |
+| [3.10.1-preview](Cedarmille-3.10.1-preview.py) | Preview. This was an intermediate multiplayer build. Use 3.14.1 for mixed fleets. |
 | [3.10.0](Cedarmille-3.10.0.py) | Railway gauges, conductor mode, boats, warships and rescue. |
 | [3.9.0](Cedarmille-3.9.0.py) | Cockpits, first-person driving, vehicle equipment and ammunition. |
 | [3.8.0](Cedarmille-3.8.0.py) | 3D flight and driving. |
@@ -33,6 +34,6 @@
 
 ## Archive notes
 
-The 3.5 files come from saved copies. The masters from 3.6.0 through the 3.10.1 preview were rebuilt from the saved version scripts. They passed the local launch check. Their exact contents may differ from earlier downloads. The 3.10.2 master was archived from the previous release. The 3.14.0 master matches the current desktop release.
+The 3.5 files come from saved copies. The masters from 3.6.0 through the 3.10.1 preview were rebuilt from the saved version scripts. They passed the local launch check. Their exact contents may differ from earlier downloads. The 3.10.2 master was archived from the previous release. The 3.14.1 master matches the current desktop release.
 
-The manual covers 3.14.0. Older versions support fewer commands. Online links in older masters may open the current multiplayer service. Keep separate map backups when trying older versions.
+The manual covers 3.14.1. Older versions support fewer commands. Online links in older masters may open the current multiplayer service. Keep separate map backups when trying older versions.
