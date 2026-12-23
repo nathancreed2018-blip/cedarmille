@@ -1,5 +1,13 @@
 # Changes
 
+## 3.14.2 · December 23, 2026
+- The view bar shows vehicle height and the deepest water it can cross.
+- A message before water shows its depth and says Safe, Risky or Too deep. Floods no longer stop you, so you choose.
+- Water depth, vehicle height and limits decide how fast the cabin fills. The Manta amphibious carrier floats.
+- Ambulances, tow trucks and road crews show in 3D, with lights and labels.
+- Emergency vehicles always travel by road. They no longer turn into helicopters.
+- The turret readout sits under the minimap.
+
 ## 3.14.1 · December 23, 2026
 - Crossing a river on a bridge no longer fills the cabin, including where the bridge meets the road.
 - Roads that pass over river water keep you dry too.
