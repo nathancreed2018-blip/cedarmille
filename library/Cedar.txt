@@ -1,6 +1,17 @@
 CEDAR
-Command manual for Cedarmille 3.13.0 and CedarAI
+Command manual for Cedarmille 3.13.1 and CedarAI
 ================================================
+
+SETTINGS AND SEASONS (3.13.1)
+Open Settings and search for a checkbox by name. Graphics contains both
+power options. Play contains Roles and Peaceful mode, both off by default.
+Build groups construction options. Traffic filters vehicle types. Room
+controls guest permissions. Guests see Graphics and Crew only.
+Forecast uses the host’s local date and time, northern seasons, the western
+coast and elevation. Temperatures are simulated in Celsius. Each of the
+16 by 12 districts has its own timer. Weather updates at the next change.
+Flood and storm events last 8 to 15 minutes. Manual weather still applies
+everywhere. Use .auto() to restore regional conditions.
 
 QUICK INDEX
   1–3     Getting started, syntax and building
@@ -802,7 +813,7 @@ addresses. Friends do not receive administrator access.
 
 28. Lower consumption and Ultra low consumption
 
-Select a checkbox on the welcome screen, map toolbar or camera bar.
+Open Settings on the welcome screen, map or camera bar. Choose Graphics.
 Guests can change their own stream in Player menu. Check one option
 at a time. Clear both for normal rendering. The browser saves your
 choice locally when storage is available.
@@ -873,8 +884,8 @@ Guest impact permission and peaceful mode still apply.
 
 30. Regional weather
 
-Open Forecast to see the 48 regions and countdowns. Auto holds each
-region's weather for 8 to 18 minutes. The north sees more snow. A1 is northwest and H6 southeast.
+Open Forecast to see the 192 regions and countdowns. Auto holds each
+region's weather for 25 to 55 minutes. The north sees more snow. A1 is northwest and P12 southeast.
 The west coast gets more rain. Road traction and 3D weather follow your
 own location. The raining and snowing tests use your current region.
 Manual options .rain(), .snow(), .cloudy() and .clear() override all
@@ -935,8 +946,8 @@ Bail out on land, walk with WASD and return within 3.2 m to get back in.
 The windshield and periscope show rising cabin water. Bail out before
 the cabin fills. Ships have Leave ship and SOS.
 With Roles off you have the full controls. With Roles on, P1 starts as
-driver. Change jobs with Your crew job. A guest opens Player menu,
-checks Join host crew and selects a job. Uncheck to return to your ride.
+driver. Change jobs with Your crew job. A guest checks Join host crew in Settings,
+then requests a job in Player menu. Uncheck to return to your ride.
 One player per working job. Driver steers and controls speed or pilots
 the aircraft. Gunner aims and fires on armed vehicles. Loader changes
 the round and resupplies road weapons. The rail conductor uses H for horn
@@ -947,7 +958,7 @@ A new ride resets health. Shots and fast collisions can damage bots and
 other players. A destroyed road bot is disabled for 12 seconds.
 
 Cedar crew commands (host Code mode)
-Enable Roles by hand, start a ride and wait for friends to opt in.
+Enable Roles in Settings, start a ride and wait for friends to opt in.
 crew.me.driver()       Take controls. P1 is the host.
 crew.me.passenger()    Free your previous job and observe.
 crew.p2.driver()       Give the free driver job to player 2.
