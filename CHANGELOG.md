@@ -1,5 +1,13 @@
 # Changes
 
+## 3.14.3 · December 23, 2026
+- Weather fronts move across the map and depend on the land, season and time of day.
+- The forecast shows each district now and in 10 minutes.
+- New anomalies: fog banks, thunderstorms with lightning, dust storms, heat waves, cold snaps and tornadoes.
+- Tornadoes and lightning damage trees and buildings.
+- Rain forms pools that grow while it falls and dry afterward.
+- Land around a flood fills with water too.
+
 ## 3.14.2 · December 23, 2026
 - The view bar shows vehicle height and the deepest water it can cross.
 - A message before water shows its depth and says Safe, Risky or Too deep. Floods no longer stop you, so you choose.

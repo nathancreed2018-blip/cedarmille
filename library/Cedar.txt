@@ -1,5 +1,5 @@
 CEDAR
-Command manual for Cedarmille 3.14.2 and CedarAI
+Command manual for Cedarmille 3.14.3 and CedarAI
 ================================================
 
 VEHICLE HEIGHT AND WATER (3.14.2)
@@ -55,6 +55,13 @@ coast and elevation. Temperatures are simulated in Celsius. Each of the
 16 by 12 districts has its own timer. Weather updates at the next change.
 Storm events last 8 to 15 minutes. Manual weather still applies
 everywhere. Use .auto() to restore regional conditions.
+
+WEATHER FRONTS AND ANOMALIES (3.14.3)
+In Auto, weather depends on the land, season and time of day, and fronts
+drift from west to east. This replaces the 25 to 55 minute forecasts below.
+Every few minutes an anomaly can appear: fog, thunderstorm, dust storm,
+heat wave, cold snap or tornado. Tornadoes damage buildings and trees.
+Rain forms pools that grow while it falls. Land near floods fills too.
 
 QUICK INDEX
   1–3     Getting started, syntax and building
