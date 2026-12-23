@@ -1,6 +1,35 @@
 CEDAR
-Command manual for Cedarmille 3.13.2 and CedarAI
+Command manual for Cedarmille 3.14.0 and CedarAI
 ================================================
+
+WEATHER ON THE GROUND (3.14.0)
+Rain soaks the ground, then floods can spread over low land nearby. Hills
+hold the water back. Floods last 2 to 4 minutes, or drain when rain stops.
+Tunnels and bridges stay dry and open. Floods do not return to a recent spot.
+Snow builds up on land and roads. Deep snow cuts grip and slows traffic.
+Orange snowplows clear and salt roads, starting near you. Snow later melts.
+Settings > Play has switches for floods and storms, and for snow on roads.
+
+SOLID WORLD AND TURRETS (3.14.0)
+Trees and buildings stop you. Fast or heavy vehicles knock trees down.
+Hits and explosions damage buildings in stages, down to rubble. Damage is
+repaired over time and trees grow back. The breeze bends trees and grass.
+The turret holds its angle to the vehicle. Type an angle in the Turret box,
+such as 90 for right or -90 for left. Mouse aim is off until you turn it on.
+
+CREW POSITIONS (3.14.0)
+Armed vehicles have a driver, commander, gunner, loader and passengers.
+Pick a position in the seat menu. The commander and loader look out of open
+hatches. Move the mouse left or right to turn your head there.
+In a room, guests choose Join host crew and a position. Each position holds
+one player, except passenger. A taken position gives you the next free one.
+Every position can drive and fire. The host can change this in Settings
+under Shared controls, or turn Crew positions off to ride alone.
+
+COMPUTER CHECK (3.14.0)
+Open Settings and choose Check my computer for suggested graphics, map
+detail, traffic and bots. Results stay on your device. Run it while driving
+for a closer match, then choose Use these settings.
 
 AUTOSAVE (3.13.2)
 Maps save in this browser every 30 seconds and when you leave the page.
@@ -16,7 +45,7 @@ controls guest permissions. Guests see Graphics and Crew only.
 Forecast uses the host’s local date and time, northern seasons, the western
 coast and elevation. Temperatures are simulated in Celsius. Each of the
 16 by 12 districts has its own timer. Weather updates at the next change.
-Flood and storm events last 8 to 15 minutes. Manual weather still applies
+Storm events last 8 to 15 minutes. Manual weather still applies
 everywhere. Use .auto() to restore regional conditions.
 
 QUICK INDEX

@@ -13,16 +13,19 @@
 
 New here? Choose **Start guided drive** on the start screen.
 
-## New in 3.13.2
+## New in 3.14
 
-- Maps autosave in your browser. Choose **Continue** when you come back.
-- 3D driving runs faster on big maps.
-- The map toolbar takes up less room.
-- A damaged map file no longer changes the map you have open.
+- Snow covers the ground and roads until plows clear it or it melts.
+- Floods come from rain and follow the shape of the land.
+- Trees and buildings are solid, and buildings show real damage.
+- Ride as driver, commander, gunner or loader, alone or with friends.
+- Check my computer, in Settings, suggests the best options.
+
+[See every change](CHANGELOG.md)
 
 ## Windows edition
 
-Download [Cedarmille 3.13.2](library/Cedarmille-3_13_2.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
+Download [Cedarmille 3.14.0](library/Cedarmille-3_14_0.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
 
 ## Help
 

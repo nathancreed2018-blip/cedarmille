@@ -1,0 +1,58 @@
+# Changes
+
+## 3.14.0 · December 23, 2026
+
+### Snow
+- Snow builds up on land and roads while it falls. Deep snow cuts grip and slows traffic.
+- Orange snowplows clear and salt roads, starting near you. Up to eight work at once.
+- Cleared roads have snow banks and drive better.
+- Snow melts into slush and puddles, faster when it is warm or raining.
+- Snowflakes vary in size, drift with the wind and stream past as you drive.
+
+### Rain and floods
+- Floods start only where rain has soaked the ground.
+- Water follows the land. It spreads over low ground and stops at hills, so floods are no longer circles.
+- Floods last 2 to 4 minutes instead of 8 to 15. They drain early when the rain stops.
+- A flood does not return to a recent spot for 10 minutes.
+- Tunnels and bridges stay open and dry.
+- A message shows when a flooded road reopens.
+- Rain leaves puddles in the 3D view.
+
+### Solid world
+- Trees stop slow vehicles. Fast or heavy vehicles knock them down. Trees grow back after five minutes.
+- Buildings stop vehicles until they are destroyed.
+- Buildings show damage in stages: broken windows, scorch marks, a broken roof, fire and smoke, then rubble.
+- Crashes and explosions both cause damage. Buildings are slowly repaired, and damage is saved with your map.
+- Trees and buildings now appear in the same places in the 2D and 3D views.
+
+### Breeze
+- Trees and grass bend in the wind. Gusts are stronger in rain and snow.
+
+### Turret
+- The turret holds its angle to the vehicle instead of chasing the mouse.
+- Type an angle in the Turret box: 90 is right, -90 is left.
+- Mouse aim is a button, off by default.
+- The turret speeds up and slows down smoothly.
+
+### Crew positions
+- Armed vehicles have Driver, Commander, Gunner, Loader and Passenger positions.
+- The commander looks out of a cupola and the loader out of a hatch. Move the mouse to look around.
+- The gunner has a clear sight. The steering wheel and black frame are gone from that view.
+- In a Wi-Fi room, players can share the host's vehicle, one per position. If a position is taken, you get the next free one.
+- Every position can drive and fire. The host can turn this off with Shared controls.
+
+### Ring roads
+- Ring roads on generated maps are smooth circles, bridges included. Town streets now reach them.
+- Ring roads you draw with three or more points become a circle.
+
+### Settings and layout
+- Check my computer reads the processor, memory, graphics and drawing speed, then suggests settings. Nothing leaves the device.
+- New switches: Floods and storms, Snow on roads, Shared controls. Roles is now called Crew positions.
+- The ammo panel no longer sits under the Settings bar.
+- The driving buttons fit on one row on wide screens and no longer cover the dashboard.
+- The turret readout moved out of the middle of the view.
+
+## 3.13.2 · December 23, 2026
+- Maps autosave. Continue and Autosaves buttons bring them back.
+- Faster 3D driving and a smaller map toolbar.
+- A damaged map file no longer changes the open map.
