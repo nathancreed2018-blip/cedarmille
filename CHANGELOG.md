@@ -1,5 +1,8 @@
 # Changes
 
+## 3.14.9 · December 23, 2026
+- Raindrops, snow and working wipers on the windshield in first person.
+
 ## 3.14.8 · December 23, 2026
 - Sound for rain, wind and thunder. Distant thunder arrives later.
 
