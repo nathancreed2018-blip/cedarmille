@@ -1,6 +1,12 @@
 CEDAR
-Command manual for Cedarmille 3.13.1 and CedarAI
+Command manual for Cedarmille 3.13.2 and CedarAI
 ================================================
+
+AUTOSAVE (3.13.2)
+Maps save in this browser every 30 seconds and when you leave the page.
+Choose Continue on the start screen, or open Map and choose Autosaves.
+The two most recent maps are kept. Clearing browser data removes them.
+Use Save for a permanent copy. The guided drive is not autosaved.
 
 SETTINGS AND SEASONS (3.13.1)
 Open Settings and search for a checkbox by name. Graphics contains both
