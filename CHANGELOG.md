@@ -1,5 +1,8 @@
 # Changes
 
+## 3.14.5 · December 23, 2026
+- CedarAI bots steer around trees and buildings.
+
 ## 3.14.4 · December 23, 2026
 - Guests in the commander and loader seats can look around with the Turret buttons.
 
