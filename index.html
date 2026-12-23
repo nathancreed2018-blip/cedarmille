@@ -574,7 +574,6 @@ function angle45(name,n){
  if(!Number.isFinite(n)||n< -spec[8]||n>spec[9])throw Error('Gun angle for '+name+' is −'+spec[8]+'° to +'+spec[9]+'°.');
  return n
 }
-
 const W = 32000, H = 30000, CELL = 100, COLS = W / CELL, ROWS = H / CELL;
 const METERS_PER_MAP_PIXEL=.1;
 const TYPES = {
@@ -1006,7 +1005,6 @@ function roadLogo(line){
 }
 const cityRadius=city=>city.radius*Math.max(.65,scale());
 function draw(){
-  // In 3D the scene covers this canvas, so draw only the square the minimap copies.
   const focus=mapFocus=window.cedarView?.mapArea()??null;
   if(focus&&(!focus.size||window.level44===2)){window.cedarView.paint();return}
   ctx.setTransform(view.dpr,0,0,view.dpr,0,0);
@@ -1284,7 +1282,6 @@ function cancelPath(){
     state.mode==='build'&&category.startsWith('Infra: ')?'Choose a facility and click to place it.':labels[state.mode]);
   repaint();
 }
-// Three or more ring road points become the circle that fits them best.
 function ringLine53(kind,q){
   if(q.length<3)return null;
   const n=q.length,mx=q.reduce((s,p)=>s+p.x,0)/n,my=q.reduce((s,p)=>s+p.y,0)/n;let uu=0,vv=0,uv=0,ur=0,vr=0,rr=0;
@@ -1791,7 +1788,6 @@ function drawCar(drive){if(drive.swim49)return mapSwimmer49(drive);
   if(militaryVehicles[name]){
     ctx.fillStyle='#333f31';
     if(/tank|artillery/i.test(name)){ctx.fillRect(-length,-width,2*length,3);ctx.fillRect(-length,width-3,2*length,3);}
-    // The whole turret (or launcher rack) swivels on its ring; only the tracks stay with the hull.
     const rack=/launcher|missile/i.test(name),pivot=rack?-length/2+1:-1;
     const swivel=drive===state.drive&&window.V3?V3.updateTurret(drive,now)-pose.angle:(drive.swivel||0);
     ctx.save();ctx.translate(pivot,0);ctx.rotate(swivel);ctx.translate(-pivot,0);
@@ -1913,7 +1909,6 @@ function trailerGap(wreck,p){
   const local=trailerLocal(wreck,p);
   return Math.hypot(Math.max(0,Math.abs(local.x)-wreck.deck/2),Math.max(0,Math.abs(local.y)-6));
 }
-// Clip each swept vehicle path against the trailer in its own coordinate frame.
 function blockedByTrailer(from,to,padding=5,ignore=null){
   return state.wrecks.some((wreck,index)=>{
     if(!wreck.deck||index===ignore)return false;
@@ -2081,7 +2076,6 @@ function terrainDetail(){
  }
  ctx.restore()
 }
-
 const guests=new Map();
 let hosting=false,roomZoom=1,occupied=0;
 const broadcast=document.createElement('canvas');
@@ -2234,13 +2228,10 @@ function brake43(speed,grip,heavy,dt){
  return Math.sign(speed)*Math.max(0,Math.abs(speed)-force*dt)
 }
 function heavy43(name){return /truck|tank|bus|18-wheeler|artillery|carrier|tractor|camper|mixer/i.test(name)}
-
-
 function rise49(c,now){
  const left=(c.until-now)/1000;
  return clamp(Math.min(((c.seconds||180)-left)/28,left/35),0,1)
 }
-// Distance from the middle of a weather zone to its edge, in the direction of p.
 function shore53(c,p){
  if(!c.shape)return c.r;
  const n=c.shape.length,a=((Math.atan2(p.y-c.y,p.x-c.x)/(Math.PI*2)+1)%1)*n,i=Math.floor(a)%n;
@@ -2293,7 +2284,6 @@ function exitRoad49(d){
  d.swim49={walking:!d.water49,left:60,origin:{...d.free.point},angle:d.free.angle,warning:''};d.speed=0;
  d.tow=null;d.trailerCount=0
 }
-// Is this point on a road deck? With crossing set, only bridges and tunnels count.
 function deck53(p,crossing=false){
  return state.lines.some(line=>{
  if(line.kind.category==='Boundaries'||crossing&&!dry53(line))return false;
@@ -2305,18 +2295,15 @@ function deck53(p,crossing=false){
  }
  return false})
 }
-// Height and deepest safe water in metres. These are game estimates.
 const SIZES53={Hatchback:[1.5,.3],'Hot hatch':[1.5,.3],'Compact sedan':[1.4,.3],'Hybrid sedan':[1.5,.3],Taxi:[1.5,.3],Limousine:[1.5,.3],'Station wagon':[1.5,.3],'Police interceptor':[1.6,.4],'Muscle car':[1.4,.3],Convertible:[1.3,.25],'Electric coupe':[1.4,.35],'Rally car':[1.4,.45],'Sports car':[1.25,.2],Supercar:[1.15,.2],Hypercar:[1.1,.15],'Track racer':[1,.1],Minivan:[1.8,.35],Crossover:[1.65,.4],SUV:[1.8,.5],Pickup:[1.9,.6],'Off-road 4×4':[1.9,.8],'Delivery van':[2.6,.4],'Camper van':[2.7,.4],Ambulance:[2.8,.5],'Construction crew':[2.4,.6],'Box truck':[3.2,.7],'Tow truck':[2.6,.7],'Flatbed truck':[2.7,.7],'Tractor unit':[3.8,.8],'18-wheeler':[4,.8],'City bus':[3.1,.5],'School bus':[3.1,.6],'Fire engine':[3.3,.8],'Garbage truck':[3.5,.8],'Cement mixer':[3.7,.8],Motorcycle:[1.2,.3],Scooter:[1.1,.2],'Sport bike':[1.1,.25],'Quad bike':[1.2,.45],
 'Recon buggy':[1.9,.8],'Military 4×4':[2,.9],'Armored assault truck':[2.9,1.1],'Armored carrier':[2.6,1.3],'Light tank':[2.5,1.1],'Main battle tank':[2.5,1.2],'Heavy tank':[2.9,1.4],'Self-propelled artillery':[3.1,1.1],'Rocket launcher truck':[3.1,1.1],'Missile carrier':[2.9,1.1],'Anti-aircraft gun truck':[2.9,1.1],'Mortar carrier':[2.4,1],'Kestrel scout trike':[1.5,.6],'Dune raider 6×6':[2.2,1],'Tundra half-track':[2.4,1],'Osprey tank destroyer':[2.3,1.1],'Bison assault gun':[2.6,1.2],'Viper gun car 8×8':[2.5,1.2],'Lynx infantry fighting vehicle':[2.9,1.3],'Manta amphibious carrier':[2.7,99],'Atlas siege tank':[3.6,1.7],'Wasp tracked air defense':[2.7,1.1],'Comet mobile launcher':[3.3,1.2],'Glacier missile rover':[2.9,1.2]};
 const size53=name=>SIZES53[name]||[1.6,.35];
 const RIVER53=3;
-// Water depth at a point in metres, ignoring any road deck.
 function meters53(p,now=performance.now()){
  if(wet49(p))return RIVER53;let deep=0;
  for(const c of window.V3?.cells||[])if(c.kind==='flood'){const f=rise49(c,now);deep=Math.max(deep,Math.min(f,(f-distance(p,c)/shore53(c,p))*2.8)*(c.deep||1))}
  return deep
 }
-// Looks along the road, or straight ahead off the road, for the first and deepest water.
 function ahead53(d){
  const now=performance.now();if(d.aheadAt53>now)return d.ahead53;
  d.aheadAt53=now+200;const at=d.free.point,back=d.speed<-1,line=$('road-lock').checked&&d.line;let first=null,deep=0;
@@ -2336,7 +2323,6 @@ const verdict53=(m,limit)=>limit>50?'Your vehicle floats':m>limit?'Too deep':m>l
 const limit53=v=>v>50?'Floats':'Safe water '+metres53(v);
 function soak49(d,road,dt,now){
  const p=d.free.point,river=wet49(p),flood=river?0:depth49(p,now);
- // A road or bridge deck carries you over rivers. Only bridges and tunnels stay clear of floods.
  const shield=dry53(road)||river&&deck53(p)||flood>0&&deck53(p,true);
  const depth=shield?0:river?1:flood,m=depth?meters53(p,now):0,[tall,limit]=size53(d===state.drive?$('vehicle').value:d.model);
  d.water49=depth;d.meters53=m;
@@ -2399,10 +2385,8 @@ $('rescue49').lastElementChild.onclick=()=>{
 function mapSwimmer49(d){
  const q=screen(d.free.point),o=screen(d.swim49.origin);circle(o,8,'#364659','#81a4ba');circle(q,6,'#ff9630','#fff');mapLabel(text49(d),{x:q.x,y:q.y-16},'#11324a')
 }
-
 const jobs50=['driver','commander','gunner','loader','conductor','passenger'];
 const seatFor53={commander:'Cupola',gunner:'Turret',loader:'Loader',passenger:'Rear seat'};
-// Shared controls: every crew position can drive and fire.
 const share53=()=>$('share53')?.checked!==false;
 let rolesOff53=false;
 const role50=document.createElement('label'),myJob50=document.createElement('select'),roles50=document.createElement('input');
@@ -2499,7 +2483,6 @@ function crewInput50(g){
  const request=jobs50.find(k=>g.keys.has('seat'+k))||'passenger';
  if(request!==g.req50||g.ride50!==ride50()){
  g.req50=request;
- // One player per position. If it is taken, offer the next free one.
  const open=[request,...jobsFor50().filter(v=>v!==request&&v!=='passenger'),'passenger'];let problem='';
  for(const job of open){try{join50(g.id,job);if(job!==request)g.info50=request[0].toUpperCase()+request.slice(1)+' is not free';problem='';break}catch(e){problem||=e.message}}
  if(problem)g.info50=problem
@@ -2513,7 +2496,6 @@ function proxy50(g){
 function cedar50(op,id){
  if(!roles50.checked)throw Error('Click Roles first.');if(id===1&&op==='leave')throw Error('Use crew.me.bail() instead.');join50(id,op)
 }
-
 function hp50(id=1){
  const r=ride50();return r?.life50?.get(id)??100
 }
@@ -2599,7 +2581,6 @@ setInterval(()=>{
  }
  }finally{checking50=false}
 },80);
-
 function movePartner(dt,now,car=partner,partnerKeys=car.keys??localKeys){
   if(car.respawn){
     if(now>=car.respawn){
@@ -2796,7 +2777,6 @@ function tickDrive(now){
   if(lawMessage==='Arrested'){stopDrive();status('Arrested in the game. Click the map to start a new drive.');repaint();return;}
   const protectedCrossing=road&&(road.kind.category==='Bridges'||road.kind.name==='Tunnel');
   soak49(drive,road,dt,now);roadPanel49();
-  // A stop at a working Repair shop fixes the vehicle.
   const shop=Math.abs(drive.speed)<2&&!drive.swim49&&(damage>0||drive.water>0||(drive.hull50??100)<100)&&state.facilities.some(f=>f.name==='Repair shop'&&facilityDamage(f)<100&&distance(f,point)<=170);
   if(!shop)drive.shop53=0;
   else{
@@ -2805,7 +2785,6 @@ function tickDrive(now){
   }
   window.cedarFleet?.tick(dt);
   if(partner)movePartner(dt,now);
-  
   const focus=partner?followPair(point):point;
   view.x=view.w/2-focus.x*scale();view.y=view.h/2-focus.y*scale();boundView();
   const message=`${road?.name||road?.kind.name||'Off-road'} · ${speedLabel(drive.speed)} · Water ${Math.floor(100*drive.water/WATER_LIMIT)}% · ${weather} · ${lawMessage} · ${drive.towNotice??drive.trailerNotice??''} · Damage ${damage}${road?' · Road wear '+Math.round(roadWear(road))+'%':''} · Speed tax ${Math.round(speedTax)} mph · U turn around · Q/E lanes${militaryVehicles[$('vehicle').value]?' · F fire · loaded / reserve':''}`;
@@ -3270,7 +3249,6 @@ function restoreMap(data){
   const map=data.blank?(Object.keys(paint).length?{cells:new Uint8Array(COLS*ROWS).fill(2),riverCells:new Map(),paint}:null):terrainMap(data.seed,data.varied===true,!data.width45||data.legacy45===true);
   if(map){map.varied=data.varied===true;map.paint=paint}
   const texture=data.blank?null:mapTexture(map);
-  // Everything above only validates, so a bad file leaves the current map alone.
   vehicleLocked=false;
   V3.loadState(data.v3);
   stopDrive();state.mode='build';blankCanvas=data.blank;citySeed=data.seed;
@@ -3338,7 +3316,6 @@ $('unit-battle').onclick=()=>{
 };
 let autoWeather=true,tickets=0,ticketAt=0,stoppedSign=null;
 const span51=()=>20000+Math.floor(Math.random()*10001);
-// What the land in each district is like: this decides how wet, hot or cold it gets.
 let land53={map:0,list:[]};
 function landOf53(i){
  if(land53.map!==state.map){
@@ -3355,7 +3332,6 @@ function smooth53(x,y,seed){
  const a=Math.floor(x),b=Math.floor(y),u=(x-a)*(x-a)*(3-2*(x-a)),v=(y-b)*(y-b)*(3-2*(y-b));
  return (cell(a,b)*(1-u)+cell(a+1,b)*u)*(1-v)+(cell(a,b+1)*(1-u)+cell(a+1,b+1)*u)*v
 }
-// Fronts drift from west to east, so nearby districts share weather and it moves on.
 function climateSample51(i,date){
  const row=Math.floor(i/16),col=i%16,land=landOf53(i),month=date.getMonth()+date.getDate()/31,hour=date.getHours()+date.getMinutes()/60,t=date.getTime()/60000%100000;
  const summer=-Math.cos((month-.7)*Math.PI/6),sun=Math.cos((hour-15)*Math.PI/12),coast=Math.exp(-col*.46),lat=row/11;
@@ -3368,7 +3344,6 @@ function climateSample51(i,date){
 const fronts45=Array.from({length:192},(_,i)=>({label:'ABCDEFGHIJKLMNOP'[i%16]+(1+Math.floor(i/16)),...climateSample51(i,new Date()),until:performance.now()+span51()}));
 function district45(p){return fronts45[clamp(Math.floor(p.y/H*12),0,11)*16+clamp(Math.floor(p.x/W*16),0,15)]}
 let lastMap51=state.map;
-
 const light49=document.createElement('select');
 light49.setAttribute('aria-label','3D lighting');
 for(const m of ['Auto','Day','Sunset','Night'])light49.add(new Option('Light · '+m,m));
@@ -3378,7 +3353,6 @@ function climate45(p=position45()){return autoWeather?window.V3?.shift53?V3.shif
 const temp53=p=>district45(p).temp+(window.V3?.warm53?.(p)||0);
 const middle53=i=>({x:(i%16+.5)*W/16,y:(Math.floor(i/16)+.5)*H/12});
 function grip45(p){const local=climate45(p);return local==='Rain'?.62:local==='Snow'?.36:1}
-// Snow on a road costs grip only where it lies, so a plowed road drives better.
 function roadGrip(p,line){
  const base=grip45(p);
  if(!line||!window.snow53||!$('snowroads53').checked)return base;
@@ -3412,7 +3386,6 @@ function progressWeather45(now){
  }
  const kind=climate45(),changed=kind!==weather;weather=kind;return changed
 }
-
 $('weather').onchange=()=>{
   autoWeather=$('weather').value==='Auto';
   if(!autoWeather)weather=$('weather').value;
@@ -3704,13 +3677,11 @@ function trafficHeadways(){
     lane.sort((a,b)=>a.position-b.position);
     for(let i=0;i<lane.length-1;i++){
       const {position,car}=lane[i];
-      // Faster cars keep a longer following distance, which spreads traffic out.
       if(car)gaps.set(car,Math.max(0,lane[i+1].position-position-buffer(car)-(car.speed||0)*.3));
     }
   }
   return gaps;
 }
-// Player, partner and guest vehicles are solid: traffic brakes for them instead of passing through.
 function playerBlockers(){
   const list=[];
   if(state.drive&&!(window.V3&&V3.f)){const pose=carPose(state.drive);if(pose?.point)list.push(pose.point);}
@@ -3772,8 +3743,6 @@ function advanceTraffic(car,step,now,steer=0){
   }
   car.position=endpoint;
 }
-// Pursuits, military vehicles and persistent road damage.
-// Vehicle, infrastructure and pavement condition.
 const militaryVehicles={
 'Kestrel scout trike':{reload:270,range:410,radius:24,velocity:920,grip:1.65,power:22},
 'Dune raider 6×6':{reload:270,range:410,radius:24,velocity:920,grip:1.65,power:22},
@@ -3787,7 +3756,6 @@ const militaryVehicles={
 'Wasp tracked air defense':{reload:600,range:620,radius:43,velocity:760,grip:1.35,power:55},
 'Comet mobile launcher':{reload:2100,range:1150,radius:115,velocity:460,grip:1.1,power:175},
 'Glacier missile rover':{reload:2800,range:1700,radius:145,velocity:430,grip:1.2,power:220},
-
   'Recon buggy':{reload:270,range:410,radius:24,velocity:920,grip:1.65,power:22},
   'Military 4×4':{reload:450,range:540,radius:36,velocity:780,grip:1.5,power:38},
   'Armored assault truck':{reload:600,range:620,radius:43,velocity:760,grip:1.35,power:55},
@@ -4038,7 +4006,6 @@ function damageRoad(point,radius=75,power=90){
 function explode(point,radius,fromPlayer=false,power=125,source=null,z=0){
   if(peaceful())return;
   blast50(point,radius,power,source,z);
-  // Existing wrecks vanish; vehicles wrecked by this blast remain for later cleanup.
   vaporizeWrecks(point,radius*.75);
   const damaged=damageRoad(point,radius,power);
   const blastPower=target=>{const gap=distance(target,point);return gap<=radius?power*(1-.72*gap/radius):0;};
@@ -4152,7 +4119,6 @@ function trafficWorks(car,step,now){
 }
 function playerRoadDamage(drive,previous,point,road,speed,now){
   drive.blockedByWorks=false;
-  // Floods no longer stop the driver. The depth message lets you choose.
   if(window.V3&&road&&V3.stormAt(point))speed*=.55;
   if(!road||!roadDamage.length)return speed;
   const site=roadDamage.find(item=>{
@@ -4350,7 +4316,6 @@ setInterval(()=>{
         const distances=roadDistances(line),length=distances.at(-1);
         for(let slot=0;slot<count&&traffic.length<target;slot++){
           if(occupied.get(line)?.has(slot))continue;
-          // Random placement inside each slot and across every lane in the car's direction.
           const position=clamp((slot+.5+(Math.random()-.5)*.6)*length/count,0,length),direction=slot%2===0?1:-1;
           if(traffic.some(other=>!other.crash&&other.line===line&&other.direction===direction&&Math.abs(other.position-position)<60))continue;
           const model=models[Math.floor(Math.random()*models.length)];
@@ -4391,13 +4356,11 @@ setInterval(()=>{
       const playerGap=blockerGap(car,roadPose(car,car.position),blockers);
       car.playerBlocked=playerGap<40;
       if(playerGap<25)car.blockedSince??=now;else car.blockedSince=null;
-      // On a two-way road, pass a stopped player through the oncoming lane once it is clear.
       if(car.line.kind.lanes===2&&car.blockedSince&&now-car.blockedSince>2500&&!(car.passUntil>now)&&
         !traffic.some(o=>o!==car&&!o.crash&&o.line===car.line&&o.direction!==car.direction&&o.point&&distance(o.point,car.point)<220))car.passUntil=now+3500;
       let step=trafficWorks(car,Math.min(speed*.05,(headways.get(car)??Infinity)*.2,playerGap*.2,(window.V3?.railGap?V3.railGap(car,now):Infinity)*.2),now)*(window.V3?V3.trafficSlow(car):1);
       if(playerGap<6)car.flagStop=true;
       if(car.passUntil>now&&car.flagOffset==null)car.flagOffset=-laneWidth(car.line.kind)*.5;
-      // Brake at once, but pull away gradually instead of jumping to full speed.
       if(Number.isFinite(was))step=Math.min(step,was+speed*.05*.06);
       car.lastStep=step;
       if(step>0){
@@ -4506,7 +4469,6 @@ $('map-summary').onclick=()=>{
 };
 (function(){
 'use strict';
-/* ===== Cedarmille 3.0.0 : aircraft, airports, munitions, roadworks, graphics ===== */
 const V3=window.V3={version:'3.0.0',gfx:'real',keys:new Set(),f:null,bombs:[],fx:[],trails:[],
   stats:{landings:0,best:0,bombs:0,takeoffs:0,workPasses:0},wind:{from:rad0(),kt:7},clock:{hour:13,mode:'Auto'}};
 function rad0(){return Math.random()*Math.PI*2;}
@@ -4524,7 +4486,6 @@ function shade(hex,amt){
   const f=c=>Math.round(clamp(amt<0?c*(1+amt):c+(255-c)*amt,0,255));
   return `rgb(${f(r)},${f(g)},${f(b)})`;
 }
-/* ---------- Aircraft ---------- */
 const GEO={fw:.05,nose:.2,tail:.28,wr:0,wc:.18,wt:.08,ws:.6,sw:.2,tx:-.4,tc:.12,tt:.07,ts:.2,tsw:.1,eng:[],props:[],canopy:null,windows:false,twinTail:false,bi:false,wing:false,ramp:false,noTail:false};
 const geo=o=>({...GEO,...o});
 const noseProp={x:.5,y:0,r:.2};
@@ -4581,7 +4542,6 @@ for(const [name,s] of Object.entries(AIRCRAFT)){
 }
 V3.AIRCRAFT=AIRCRAFT;
 V3.isAircraft=name=>!!AIRCRAFT[name];
-/* ---------- Terrain elevation (feet) ---------- */
 const ELEV={0:0,1:8,2:350,3:300,4:450,5:500,6:2300,7:4800,8:8200,9:0};
 function cellElev(i,j){
   i=clamp(i,0,COLS-1);j=clamp(j,0,ROWS-1);
@@ -4597,7 +4557,6 @@ function terrainElev(p){
   const a=cellElev(i,j),b=cellElev(i+1,j),c=cellElev(i,j+1),d=cellElev(i+1,j+1);
   return (a*(1-tx)+b*tx)*(1-ty)+(c*(1-tx)+d*tx)*ty;
 }
-/* ---------- Airfield geometry ---------- */
 const geoCache=new WeakMap();
 function airGeo(f){
   let g=geoCache.get(f);
@@ -4653,7 +4612,6 @@ function groundElev(p){
 }
 V3.surfaceAt=surfaceAt;V3.groundElev=groundElev;V3.terrainElev=terrainElev;
 V3.isClosed=g=>facilityDamage(g.f)>=50;
-/* ---------- Names, wind, helpers ---------- */
 const AIRPORT_NAMES=['Cedarmille Regional','Cedar Valley','Maple Ridge','Riverbend','Lakeview','Stonebrook','Fairhaven','Pinecrest','Harbor Point','Summit Field'];
 V3.title=g=>{
   if(!g.title){const base=AIRPORT_NAMES[g.h%AIRPORT_NAMES.length];g.title=`${base} ${g.mil?'Airbase':g.strip?'Airstrip':'Airport'}`;}
@@ -4667,7 +4625,6 @@ function windVec(){
 }
 function say(f,text,ms=4500,tone='info'){f.msg=text;f.msgTone=tone;f.msgUntil=performance.now()+ms;}
 V3.say=say;
-/* ---------- Starting a flight ---------- */
 function openGround(w,tries=240){
   for(let i=0;i<tries;i++){
     const p={x:w.x+(i?rnd(-1,1)*Math.min(5000,200+i*50):0),y:w.y+(i?rnd(-1,1)*Math.min(5000,200+i*50):0)};
@@ -4683,7 +4640,6 @@ function openGround(w,tries=240){
 function ensureAirfields(w){
   if(airfields().length>=2)return false;
   const placed=airfields().map(f=>({x:f.x,y:f.y}));
-  // Keep searching until two airfields exist, at least 7 km apart and on open land.
   for(let attempt=0;attempt<120&&placed.length<2;attempt++){
     const seed=attempt===0?{x:w.x,y:w.y}:{x:W*rnd(.15,.85),y:H*rnd(.15,.85)};
     const p=openGround(seed,240);
@@ -4713,7 +4669,6 @@ function launch(w,spawnFresh){
   let f;
   if(near&&nd<airGeo(near).L/2+900){
     const g=airGeo(near);
-    // choose the runway end with the best headwind
     const endA=Math.cos(rad(g.hdgA)-V3.wind.from),endB=Math.cos(rad(g.hdgA+180)-V3.wind.from);
     const useA=endA>=endB;
     const p=worldOfLocal(g,useA?-g.L/2+260:g.L/2-260,0);
@@ -4750,7 +4705,6 @@ V3.stopFlight=function(){
   cancelAnimationFrame(V3.raf);V3.f=null;window.cedarView?.reset();V3.keys.clear();showUi(false);if(!state.drive&&document.body.classList.contains('drivingFocus')){window.focus39?.(false);$('focusGame').hidden=true}
 };
 V3.respawn=function(){if(V3.f&&V3.lastWorld)launch(V3.lastWorld);};
-/* ---------- Crash ---------- */
 function crashFlight(f,reason,now){
   if(f.crashed)return;
   crewHit50(f,.74,-.1,.44,155);f.crashed=true;f.v=0;f.vs=0;f.thr=0;f.crashAt=now;
@@ -4762,7 +4716,6 @@ function crashFlight(f,reason,now){
   f.lastCrash=reason;
   say(f,`CRASH: ${reason}. Press R or click the map to try again.`,60000,'bad');
 }
-/* ---------- Touchdown ---------- */
 function touchdown(f,now){
   const s=f.s,pos={x:f.x,y:f.y},surf=surfaceAt(pos),sink=Math.max(0,-f.vs),speed=f.v;
   const tcode=terrainAt(state.map,pos),terr=(TERRAIN_NAMES[tcode]||'ground').toLowerCase();
@@ -4785,7 +4738,6 @@ function touchdown(f,now){
   f.onGround=true;f.vs=0;f.bank=0;f.stalled=false;f.vsCmd=0;
   if(!real)return;
   if(sink>s.sink*.55)f.dmg=Math.min(100,f.dmg+(sink-s.sink*.55)/(s.sink*.45)*38);
-  // Score the landing
   let score=100,notes=[];
   const sinkRate=Math.round(sink);
   score-=clamp((sink-150)/10,0,35);
@@ -4809,14 +4761,12 @@ function touchdown(f,now){
   f.landing={score,label,where,sinkRate,speed:Math.round(speed)};
   say(f,`${label} · ${score}/100 · ${where} · ${sinkRate} ft/min at ${Math.round(speed)} kt${notes.length?' · '+notes.join(', '):''}`,9000,score>=65?'good':'warn');
 }
-/* ---------- Takeoff ---------- */
 function liftoff(f,now){
   f.onGround=false;f.vs=250;f.alt+=1;f.vsCmd=Math.max(f.vsCmd,650);f.airT=0;f.belly=false;
   const surf=surfaceAt({x:f.x,y:f.y});
   if(surf)V3.stats.takeoffs++;
   say(f,`Airborne! ${f.s.fixed?'':'Gear up (G) once you are climbing. '}Keep the nose steady above ${Math.round(f.stallV*1.2)} kt.`,6000,'good');
 }
-/* ---------- Weapons ---------- */
 function weaponsOk(f){
   if(!f.s.mil){say(f,'This aircraft carries no weapons.',2500,'warn');return false;}
   if(peaceful()){say(f,'Peaceful mode is on: weapons are disabled.',2500,'warn');return false;}
@@ -4875,16 +4825,14 @@ function tickBombs(dt,now){
   }
   V3.bombs=V3.bombs.filter(b=>!b.done);
 }
-/* ---------- Approach information ---------- */
 function approachInfo(f){
   let best=null;
   for(const fld of airfields()){
     const g=airGeo(fld),loc=localOf(g,f);
     for(const dir of [1,-1]){
-      // dir=1: landing toward +u, threshold at -L/2
       const hdgR=dir>0?g.theta:g.theta+Math.PI;
       const diff=Math.abs(deg(wrapA(f.hdg-hdgR)));
-      const along=dir>0?(-g.L/2-loc.a):(loc.a-g.L/2);   // distance before the threshold (positive when approaching)
+      const along=dir>0?(-g.L/2-loc.a):(loc.a-g.L/2);
       const lat=dir>0?loc.b:-loc.b;
       if(diff>45||along<-g.L||along>14000)continue;
       if(Math.abs(lat)>Math.max(500,along*.55))continue;
@@ -4900,16 +4848,13 @@ function approachInfo(f){
   return best;
 }
 V3.approachInfo=approachInfo;
-/* ---------- Main physics step ---------- */
 function stepFlight(f,dt,now){
   const s=f.s,K=f.keys41||jobKeys50('driver',V3.keys),has=(...n)=>n.some(k=>K.has(k));
   const pos={x:f.x,y:f.y};
   f.t+=dt;
-  // wind
   const wb=WIND_BASE[climate45(f)]??6;
   if(!f.guest41){V3.wind.kt=lerp(V3.wind.kt,wb*(.85+.3*Math.sin(f.t*.31)*Math.cos(f.t*.13)),Math.min(1,dt*.2));
   V3.wind.from+=Math.sin(f.t*.05)*.01*dt;}
-  // inputs
   const pitchUp=has('ArrowUp','q','lane-left'),pitchDn=has('ArrowDown','e','lane-right');
   const left=has('a','ArrowLeft','left'),right=has('d','ArrowRight','right');
   const thrUp=has('w','forward'),thrDn=has('s','reverse');
@@ -4921,21 +4866,18 @@ function stepFlight(f,dt,now){
   if(f.fuel<=0&&!f.fuelOut){f.fuelOut=true;say(f,'FUEL EXHAUSTED: engine out! Glide to a landing.',8000,'bad');}
   if(f.fuel>0)f.fuelOut=false;
   const pw=(f.fuel>0?f.thr:0)*(f.ab?1.9:1)*(1-f.dmg/250);
-  // gear and flaps animation
   if(!s.fixed)f.gearPos=clamp(f.gearPos+(f.gear?1:-1)*dt/3,0,1);
   f.flapsPos+=clamp(f.flaps-f.flapsPos,-dt/1.5,dt/1.5);
-  // stall speed
   const flapF=f.flapsPos/3,cb=Math.max(.45,Math.cos(rad(Math.abs(f.bank))));
   const stallV=lerp(s.vs1,s.vs0,flapF)/Math.sqrt(cb)*(1+f.dmg/500);
   f.stallV=stallV;
-  // forces
   const gearDrag=s.fixed?.2:f.gearPos*.55;
   const dragMul=1+gearDrag+f.flapsPos*.25+(braking&&!f.onGround?(s.prop?1.2:3):0)+f.dmg/150;
   const drag=s.dc*(f.v/s.vc)**2*dragMul;
   let thrust=s.Tm*pw*(1-Math.min(1,(f.v/s.vTmax)**2));
   if(pw<.12)thrust-=s.Tm*.5*(.12-pw)/.12*Math.min(1,f.v/s.vc)*.6;
   thrust*=clamp(1.15-f.alt/s.ceil*.6,.35,1.05);
-  if(f.onGround&&f.fuel>0)thrust*=4.2;  // ground roll: engines at takeoff power
+  if(f.onGround&&f.fuel>0)thrust*=4.2;
   const edge=60;
   if(!f.onGround){
     f.airT+=dt;
@@ -4954,13 +4896,11 @@ function stepFlight(f,dt,now){
     f.vs+=clamp(vsT-f.vs,-2400*dt,2400*dt);
     const sinG=clamp(f.vs/60/(Math.max(f.v,30)*1.688),-.6,.6);
     f.v=Math.max(0,f.v+(thrust-drag-19.07*sinG)*dt);
-    // turning
     const bankT=((right?1:0)-(left?1:0))*s.bank*(f.stalled?.3:1);
     f.bank+=clamp(bankT-f.bank,-s.roll*dt,s.roll*dt);
     const tf=Math.tan(rad(f.bank))/Math.tan(rad(s.bank));
     let wz=rad(s.turn)*tf*clamp(Math.pow(s.vc/Math.max(f.v,s.vs1),.7),.7,1.5);
     if(f.stalled)wz*=.4;
-    // airspace edge: gently steer back
     const toCenter=Math.atan2(H/2-f.y,W/2-f.x);
     const outside=Math.max(edge-f.x,f.x-(W-edge),edge-f.y,f.y-(H-edge));
     if(outside>-700){
@@ -4974,29 +4914,22 @@ function stepFlight(f,dt,now){
     f.x=clamp(f.x,0,W);f.y=clamp(f.y,0,H);
     f.alt+=f.vs/60*dt;
     f.spin+=dt;
-    // overspeed
     if(f.v>s.vne){
       f.dmg=Math.min(100,f.dmg+(f.v/s.vne-1)*45*dt);
       if(now>f.warnAt){say(f,'OVERSPEED: reduce power or raise the nose.',2000,'bad');f.warnAt=now+2100;}
       if(f.v>s.vne*1.18){crashFlight(f,'Structural failure from overspeed',now);return;}
     }
-    // gear checks
     if(!s.fixed&&f.gear&&f.v>s.vne*.7&&now>f.warnAt){say(f,'Gear down at high speed: slow down.',2000,'warn');f.warnAt=now+2200;}
-    // terrain warning
     if(now>(f.tAt||0)){
       f.tAt=now+160;
       const ahead=t=>{const g=f.v*s.k*t;return {x:clamp(f.x+Math.cos(f.hdg)*g,0,W),y:clamp(f.y+Math.sin(f.hdg)*g,0,H)};};
       const e5=groundElev(ahead(5)),e9=groundElev(ahead(9));
       f.terrainWarn=!f.onGround&&agl>40&&(f.alt+f.vs/60*5<e5+250||f.alt+f.vs/60*9<e9+250)&&Math.max(e5,e9)>ge+250;
     }
-    // ground contact
     const ge2=groundElev({x:f.x,y:f.y});
     if(f.alt<=ge2){f.alt=ge2;f.approachSink=f.approachSink||0;touchdown(f,now);}
-    // track approach sink rate for stable-approach scoring
     if(f.agl<110&&f.agl>85)f.approachSink=Math.max(0,-f.vs);
-    // contrails
     if(s.jet&&f.alt>24000&&Math.random()<dt*12)V3.trails.push({x:f.x-Math.cos(f.hdg)*s.lenU*.45,y:f.y-Math.sin(f.hdg)*s.lenU*.45,age:0});
-    // approach callouts
     if(now>f.lastTower+30000){
       const ap=approachInfo(f);
       if(ap&&ap.along<9000&&ap.along>1500&&Math.abs(ap.lat)<500){
@@ -5027,7 +4960,6 @@ function stepFlight(f,dt,now){
       if([1,4,6,7,8].includes(tcode)&&f.v>6){crashFlight(f,`Rolled into ${(TERRAIN_NAMES[tcode]||'rough ground').toLowerCase()}`,now);return;}
     }
     if(surf&&surf.kind==='runway'&&V3.isClosed(surf.g)&&f.v>25){crashFlight(f,'Hit bomb craters on the closed runway',now);return;}
-    // parking and servicing
     if(f.v<1.2&&surf?.kind==='apron'&&f.thr<.12){
       f.service+=dt;
       if(f.service>2.5&&!f.serviced){
@@ -5038,10 +4970,8 @@ function stepFlight(f,dt,now){
     if(f.v<1.2&&surf?.kind==='runway'&&f.airT>0&&f.thr<.12&&now>f.warnAt){say(f,'Stopped on the runway. Taxi clear of it to the apron.',3000,'warn');f.warnAt=now+6000;}
     f.airT=Math.max(0,f.airT);
   }
-  // continuous weapons
   if(f!==V3.f?has('f','gun'):mine50('gunner')&&(V3.keys.has('f')||V3.keys.has('gun'))||$('guest-impact').checked&&roles50.checked&&jobKeys50('gunner',new Set()).has('f'))fireGun(f,now);
 }
-/* ---------- Camera ---------- */
 function updateCamera(f,dt){
   const s=f.s,gs=f.v*s.k,agl=Math.max(0,f.alt-groundElev(f));
   let st=.22/Math.pow(1+agl/2500,.6);
@@ -5065,7 +4995,6 @@ function flightLoop(now){
   if(now-f.hudAt>90){f.hudAt=now;updateHud(f,now);}
   repaint();
 }
-/* ---------- Input ---------- */
 const FLIGHT_KEYS=new Set(['w','s','a','d','q','e','f','r','b','g','z','x','c','t','h','m','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Shift',' ']);
 function flightActive(){return V3.f&&state.mode==='drive'&&!$('logo-dialog').open&&!$('admin').open&&!$('use-notice').open;}
 window.addEventListener('keydown',event=>{
@@ -5111,7 +5040,6 @@ function setFlaps(f,d){
 V3.actions={gear:()=>V3.f&&!V3.f.crashed&&toggleGear(V3.f),flapsDn:()=>V3.f&&!V3.f.crashed&&setFlaps(V3.f,1),flapsUp:()=>V3.f&&!V3.f.crashed&&setFlaps(V3.f,-1),
   rocket:()=>V3.f&&!V3.f.crashed&&fireRocket(V3.f,performance.now()),bomb:()=>V3.f&&!V3.f.crashed&&dropBomb(V3.f,performance.now()),
   level:()=>{if(V3.f){V3.f.vsCmd=0;}},respawn:()=>V3.respawn(),help:()=>toggleHelp()};
-/* ---------- Drawing: ground (airfields) ---------- */
 function polyScreen(pts,fill,stroke,lw){
   ctx.beginPath();
   pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));
@@ -5129,29 +5057,23 @@ V3.drawGround=function(){
     const c=screen(f);
     if(c.x<-r||c.y<-r||c.x>view.w+r||c.y>view.h+r)continue;
     const L=g.L/2,Wh=g.Wd/2,sc=scale();
-    // grass infield
     polyScreen(rectWorld(g,-L-260,L+260,-Wh-180,Wh+180),'#a9b98a','#7d8d62',Math.max(.5,sc*8));
-    // apron
     const ap=g.apron;
     polyScreen(rectWorld(g,ap.t-ap.hl,ap.t+ap.hl,g.side*ap.off-ap.hw,g.side*ap.off+ap.hw),'#8a8f92','#5b6063',Math.max(.5,sc*6));
     if(!g.strip){
-      // parking stands with small aircraft silhouettes
       for(let k=0;k<4;k++){
         const a=ap.t-ap.hl*.6+k*ap.hl*.4,c2=worldOfLocal(g,a,g.side*ap.off);
         const s=screen(c2);ctx.save();ctx.translate(s.x,s.y);ctx.rotate(g.theta);
         ctx.fillStyle=k%2?'#dfe4e6':'#c7ccd0';ctx.fillRect(-sc*180,-sc*90,sc*360,sc*180);ctx.restore();
       }
     }
-    // taxiways
     if(g.taxiW){
       const cx=worldOfLocal(g,0,g.side*g.taxiOff);
       polyScreen(rectWorld(g,-g.L*.42-40,g.L*.42+40,g.side*g.taxiOff-g.taxiW/2,g.side*g.taxiOff+g.taxiW/2),'#4a4f52');
       const cl=[worldOfLocal(g,-g.L*.42,g.side*g.taxiOff),worldOfLocal(g,g.L*.42,g.side*g.taxiOff)].map(screen);
       stroke(cl,'#f2c230',Math.max(1,sc*14),[sc*40,sc*40]);
     }
-    // runway
     polyScreen(rectWorld(g,-L,L,-Wh,Wh),'#3b4042','#22262a',Math.max(.5,sc*10));
-    // centreline and threshold markings
     stroke([worldOfLocal(g,-L+200,0),worldOfLocal(g,L-200,0)].map(screen),'#f4f2ea',Math.max(1,sc*22),[sc*180,sc*140]);
     for(const end of [-1,1])for(let k=-3;k<=3;k++){
       const a=end*(L-150),b=k*Wh*.22;
@@ -5160,32 +5082,26 @@ V3.drawGround=function(){
     if(V3.isClosed(g)){
       for(let i=0;i<7;i++){const p=screen(worldOfLocal(g,rnd(-L*.8,L*.8),rnd(-Wh*.6,Wh*.6)));circle(p,Math.max(3,sc*rnd(60,120)),'#17191a','#0a0b0c');}
     }
-    // labels
     const lp=screen(worldOfLocal(g,0,g.side*(Wh+g.taxiOff+260)));
     mapLabel(V3.title(g)+(V3.isClosed(g)?' · RUNWAY CLOSED':''),lp,V3.isClosed(g)?'#8d3e22':'#203431');
     const n1=screen(worldOfLocal(g,-L-420,0)),n2=screen(worldOfLocal(g,L+420,0));
     mapLabel(String(g.nA).padStart(2,'0'),n1,'#fff');mapLabel(String(g.nB).padStart(2,'0'),n2,'#fff');
   }
 };
-/* ---------- Drawing: aircraft (top-down, normalised units; 1 = fuselage length) ---------- */
 function drawAircraftModel(s,f){
   const G=s.geo,R=G.fw,lead=G.wr+G.wc*.5,trail=G.wr-G.wc*.5;
   const body=s.body,acc=s.acc,dark='#2b3238';
-  // wings
   if(!G.noTail||G.wing){
     for(const side of [-1,1]){
       polyScreen([{x:lead,y:side*R*.7},{x:lead-G.sw,y:side*G.ws},{x:lead-G.sw-G.wt,y:side*G.ws},{x:trail,y:side*R*.7}].map(p=>({x:p.x,y:p.y})),shade(body,-.1),'rgba(20,28,34,.45)',.012);
     }
   }
-  // flying-wing bodies have no separate fuselage
   if(!G.wing){
     const nose=G.nose,tl=G.tail;
     const pts=[[.5,0],[.5-nose*.5,R*.6],[.5-nose,R],[-.5+tl,R*.9],[-.5,R*.1],[-.5,-R*.1],[-.5+tl,-R*.9],[.5-nose,-R],[.5-nose*.5,-R*.6]];
     polyScreen(pts.map(([x,y])=>({x,y})),body,'rgba(20,28,34,.55)',.012);
-    // accent stripe
     stroke([{x:.45,y:0},{x:-.45+tl*.6,y:0}],acc,R*.9);
   }
-  // horizontal tails
   const stabs=G.twinTail?[-.11,.11]:[0];
   if(!G.noTail)for(const off of stabs){
     for(const side of [-1,1]){
@@ -5194,7 +5110,6 @@ function drawAircraftModel(s,f){
     }
   }
   if(G.twinTail)for(const off of stabs){polyScreen([{x:G.tx+off+.05,y:-.012},{x:G.tx+off-.02,y:-.012},{x:G.tx+off-.02,y:.012},{x:G.tx+off+.05,y:.012}],dark);}
-  // engines
   for(const e of G.eng){
     const ex=e.x??(lead+.02),ey=e.y??0;
     for(const side of (e.abs||!e.prop?[-1,1]:[-1,1])){
@@ -5209,7 +5124,6 @@ function drawAircraftModel(s,f){
       }
     }
   }
-  // propellers and canopy
   for(const p of G.props||[]){
     ctx.save();ctx.translate(p.x,p.y);ctx.rotate(performance.now()/24);
     ctx.fillStyle='rgba(40,46,52,.45)';ctx.fillRect(-.01,-p.r,.02,p.r*2);ctx.fillRect(-p.r,-.012,p.r*2,.024);
@@ -5222,19 +5136,15 @@ function drawAircraftModel(s,f){
   if(G.windows){
     for(const side of [-1,1])for(let i=0;i<6;i++)circle({x:.22+i*.05,y:side*R*.6},.008,'#2e4d66');
   }
-  // military and civil markings
   if(s.mil){
     stroke([{x:-.2,y:-R*.5},{x:-.2,y:R*.5}],'#e9ebe4',.01);
   }
-  // wingtip lights
   if(!s.mil){circle({x:lead-G.sw-G.wt,y:G.ws},.012,'#ff3b3b');circle({x:lead-G.sw-G.wt,y:-G.ws},.012,'#4dff7a');}
-  // nav light flash
   if(Math.floor(performance.now()/500)%2){circle({x:-.5,y:0},.01,'#ffffff');}
 }
 function drawAircraftAt(f){
   const s=f.s,p=screen(f),sc=scale(),len=s.lenU*sc;
   if(p.x<-len||p.y<-len||p.x>view.w+len||p.y>view.h+len)return;
-  // shadow, offset by altitude
   const agl=Math.max(0,f.alt-groundElev(f)),off=Math.min(16,agl/350);
   const sx=p.x+off*.55,sy=p.y+off*.75,k=clamp(1-agl/12000,.2,1);
   ctx.save();ctx.translate(sx,sy);ctx.rotate(f.hdg);ctx.scale(len,len);
@@ -5247,7 +5157,6 @@ function drawAircraftAt(f){
   if(f.crashed){
     for(let i=0;i<6;i++)circle({x:p.x+rnd(-len*.6,len*.6),y:p.y+rnd(-len*.6,len*.6)},Math.max(2,len*.12),'#222','#000');
   }else if(f.onGround===false&&f.s.mil&&f.gun>0){
-    // no HUD marker here; the HUD carries weapon state
   }
 }
 V3.drawAir=function(){
@@ -5277,7 +5186,6 @@ V3.drawAir=function(){
   }
   ctx.globalAlpha=1;
 };
-/* ---------- Timed systems (bombs, smoke, paving) ---------- */
 V3.paving=false;V3.paveLine=null;
 const DT=.033;
 setInterval(()=>{
@@ -5294,7 +5202,6 @@ setInterval(()=>{
   tickPaving();
   repaint();
 },33);
-/* ---------- Paving while driving ---------- */
 function tickPaving(){
   const d=state.drive;
   if(!V3.paving||!d||!d.free||V3.f){return;}
@@ -5304,7 +5211,6 @@ function tickPaving(){
   if(!pl){V3.paveLine={points:[{...p}]};return;}
   const last=pl.points.at(-1);
   if(distance(last,p)>=70)pl.points.push({...p});
-  // Pave only where there is no road yet.
   if(nearestLine(screen(p),5,-1,true)){V3.finishPaving('Merged with an existing road.');}
 }
 V3.finishPaving=function(note){
@@ -5331,7 +5237,6 @@ function togglePaving(){
   $('pave-toggle').textContent=V3.paving?'Stop paving':'Pave as you drive';
   $('pave-toggle').setAttribute('aria-pressed',V3.paving);
 }
-/* ---------- HUD and help ---------- */
 function showUi(on){
   $('hud').hidden=!on;
   if(!on){$('flight-help').hidden=true;}
@@ -5369,7 +5274,6 @@ function toggleHelp(){
   $('flight-help').hidden=!$('flight-help').hidden;
 }
 V3.toggleHelp=toggleHelp;
-/* ---------- Glue: pave button, stop-on-mode-change ---------- */
 const paveBtn=document.createElement('button');
 paveBtn.id='pave-toggle';paveBtn.textContent='Pave as you drive';paveBtn.setAttribute('aria-pressed','false');
 paveBtn.onclick=togglePaving;
@@ -5383,7 +5287,6 @@ flightLoop=function(now){
 };
 document.getElementById('vehicle').addEventListener('change',()=>{if(V3.f&&!V3.isAircraft($('vehicle').value))V3.stopFlight();});
 window.V3=V3;
-/* ---------- NPC air traffic ---------- */
 V3.npcs=[];V3.npcAt=0;
 const NPC_TYPES=['Light prop plane','Bush plane','Twin turboprop','Business jet','Regional jet','Narrow-body airliner','Narrow-body airliner','Wide-body jumbo jet','Cargo freighter','Military transport'];
 function npcRoute(){
@@ -5397,7 +5300,6 @@ function spawnNpc(){
   const r=npcRoute();if(!r)return;
   const type=NPC_TYPES[Math.floor(Math.random()*NPC_TYPES.length)];
   const s=AIRCRAFT[type],g=airGeo(r.from),dest=airGeo(r.to);
-  // Depart from the threshold of the runway that faces the destination.
   const toward=Math.atan2(dest.y-g.y,dest.x-g.x);
   const useA=Math.cos(g.theta-toward)>=0;
   const p=worldOfLocal(g,useA?-g.L/2+200:g.L/2-200,0);
@@ -5425,7 +5327,6 @@ function tickNpc(dt){
     n.t+=dt;
     const s=n.s,g=n.to,L=n.to.L,elev=groundElev(n);
     if(n.phase==='takeoff'){
-      // ground roll on the departure runway, then rotate and climb
       n.v=Math.min(s.vr*1.15,n.v+(s.vr*.45)*dt);
       const gs=n.v*s.k;
       n.x+=Math.cos(n.hdg)*gs*dt;n.y+=Math.sin(n.hdg)*gs*dt;
@@ -5444,12 +5345,10 @@ function tickNpc(dt){
       const d=distance(n,g);
       if(d<11000)n.phase='descent';
     }else if(n.phase==='descent'){
-      // pick the threshold closest to the aircraft, line up, then fly the 3-degree glide
       const tA=worldOfLocal(g,-g.L/2+200,0),tB=worldOfLocal(g,g.L/2-200,0);
       const useA=distance(n,tA)<=distance(n,tB);
       const thr=useA?tA:tB,finalHdg=useA?g.theta:g.theta+Math.PI;
       const dThr=distance(n,thr);
-      // aim at a point on the extended centreline 4 km out until within 6 km, then the threshold
       const out=dThr>6000?{x:thr.x-Math.cos(finalHdg)*4000,y:thr.y-Math.sin(finalHdg)*4000}:thr;
       npcHeadingTo(n,out.x,out.y,rad(s.turn*.7),dt);
       if(dThr<6000)n.hdg=lerp(n.hdg,finalHdg,Math.min(1,dt*1.5));
@@ -5467,7 +5366,7 @@ function tickNpc(dt){
       n.x+=Math.cos(n.hdg)*gs*dt;n.y+=Math.sin(n.hdg)*gs*dt;
       if(n.v<=1){n.phase='parked';n.parkedAt=n.t;}
     }else if(n.phase==='parked'){
-      if(n.t-n.parkedAt>3){continue;}   // taxi-in and removal are summarised as a short pause
+      if(n.t-n.parkedAt>3){continue;}
     }
     n.agl=Math.max(0,n.alt-elev);
     n.bank=lerp(n.bank,0,Math.min(1,dt*3));
@@ -5485,7 +5384,6 @@ V3.drawNpc=function(){
   }
 };
 setInterval(()=>{if(V3.paused)return;if(V3.npcs.length||V3.npcAt>-1){tickNpc(DT);}repaint();},33);
-/* ---------- Pause, horn, and 3.0 save state ---------- */
 V3.paused=false;
 V3.ac=null;
 function honk(){
@@ -5499,7 +5397,7 @@ function honk(){
     for(const hz of [392,494]){
       const o=c.createOscillator();o.type='sawtooth';o.frequency.value=hz;o.connect(g);o.start(t);o.stop(t+.5);
     }
-  }catch(e){/* audio unavailable: silently skip */}
+  }catch(e){ }
 }
 V3.honk=honk;
 function setPaused(on){
@@ -5527,7 +5425,6 @@ V3.loadState=function(data){
   if(Number.isFinite(data.windKt))V3.wind.kt=clamp(data.windKt,0,80);
   V3.npcs=[];V3.bombs=[];V3.fx=[];V3.trails=[];V3.responders=[];V3.cells=[];
 };
-/* ---------- Destination routing for ground traffic ---------- */
 V3.routeCache=null;
 const nodeKey=p=>Math.round(p.x/3)+','+Math.round(p.y/3);
 function polyLength(pts){let s=0;for(let i=1;i<pts.length;i++)s+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);return s;}
@@ -5545,7 +5442,6 @@ function roadGraph(){
   V3.routeCache={source:state.lines,count:state.lines.length,graph:{nodes,adj},dist:new Map()};
   return V3.routeCache.graph;
 }
-// Shortest road distance from every node to the node nearest the goal (Dijkstra).
 function distancesTo(goal){
   const g=roadGraph(),cache=V3.routeCache;
   if(!g.nodes.size)return null;
@@ -5570,7 +5466,6 @@ V3.pickGoal=function(){
   if(!pool.length)return null;
   return pool[Math.floor(Math.random()*pool.length)];
 };
-// Choose which branch a car takes at a junction. Returns a candidate or null (keep going).
 V3.chooseBranch=function(car,cands,ahead,now){
   if(!cands.length)return null;
   if("pursuitLine" in car)return cands.find(c=>c.line===car.pursuitLine)||null;
@@ -5581,13 +5476,10 @@ V3.chooseBranch=function(car,cands,ahead,now){
   const here=dist.get(nodeKey(ahead))??Infinity;
   let best=null,bestD=Infinity;
   for(const c of cands){const d=dist.get(nodeKey(c.far))??Infinity;if(d<bestD){bestD=d;best=c;}}
-  // Take a side branch only when it genuinely brings the car closer to its goal.
   if(best&&bestD<here-1)return best;
   return null;
 };
 V3.routeDistance=distancesTo;
-/* ---------- Auto-send construction crews ---------- */
-// With the box ticked, crews find problems themselves: closed roads first, then facilities, then worn or damaged roads.
 V3.autoCrews=true;
 const AUTO_CREW_LIMIT=8,AUTO_WEAR=40;
 function autoDispatchCrews(){
@@ -5637,7 +5529,6 @@ function wireAutoCrews(){
 }
 window.addEventListener('DOMContentLoaded',wireAutoCrews);
 if(document.readyState!=='loading')wireAutoCrews();
-/* ---------- Roadblocks: a closure that stays until someone removes it ---------- */
 V3.placeRoadblock=function(p){
   const existing=roadDamage.find(s=>s.roadblock&&distance(screen(s.point),p)<30);
   if(existing){
@@ -5654,7 +5545,6 @@ V3.placeRoadblock=function(p){
   status('Roadblock placed. Traffic stops here until you click it again to remove it.');
   repaint();
 };
-/* ---------- Weather cells: separate floods and storms with their own lengths ---------- */
 V3.cells=[];V3.cellAt=0;V3.maxCells=3;V3.weatherOn=true;
 const CELL_KINDS={
   flood:{name:'Flooding',fill:'rgba(60,120,200,.30)',edge:'#2e6fb8',text:'#15467a'},
@@ -5666,7 +5556,6 @@ V3.trafficSlow=function(car){
   const p=car.point??roadPose(car,car.position).point;
   return V3.stormAt(p)?.55:1;
 };
-// Water spreads far over low ground and stops where the land climbs.
 function outline53(p,r,flood){
   const n=48,a=Math.random()*7,b=Math.random()*7,map=state.map;
   const high=q=>{
@@ -5690,7 +5579,6 @@ function spawnCell(now){
   if(!nodes.length)return;
   V3.recent53=V3.recent53.filter(q=>q.until>now);
   const free=nodes.filter(q=>![...V3.cells,...V3.recent53].some(c=>distance(c,q)<1500));
-  // Only soaked ground floods. Of a few candidates the lowest one fills first.
   const soaked=free.filter(q=>climate45(q)==='Rain'&&(window.snow53?.wetZone(q)??0)>.6);
   const kind=soaked.length&&Math.random()<.6?'flood':'storm',pool=kind==='flood'?soaked:free;
   if(!pool.length)return;
@@ -5728,7 +5616,6 @@ V3.drawCells=function(){
     ctx.restore();
     mapLabel(`${spec.name} · ${clock53(c.until-now)}${flood?' · '+metres53((c.deep||1)*level)+' deep':''}`,{x:p.x,y:p.y-c.r*c.shape[36]*level*scale()-8},spec.text);
   }
-  // Bridges cross above the water and tunnels run below it.
   if(water)for(const line of state.lines)if(dry53(line)&&line.points.some((q,i)=>depth49(q,now)>0||i&&depth49(interpolate(line.points[i-1],q,.5),now)>0))drawLine(line);
   window.snow53?.drawPlows();
   window.sky53?.draw2D();
@@ -5746,7 +5633,6 @@ setInterval(()=>{
   }
   if(V3.cells.length)repaint();
 },1000);
-/* ---------- Ground traffic around ordinary wrecks: merge into open lanes or queue ---------- */
 V3.wreckResponse=function(car,step,now){
   if(car.crash||!car.line)return null;
   const pose=roadPose(car,car.position),lanes=car.line.kind.lanes,a=pose.angle;
@@ -5760,15 +5646,12 @@ V3.wreckResponse=function(car,step,now){
     if(along<hitAlong){hit=w;hitAlong=along;}
   }
   if(!hit)return null;
-  // single lane: queue behind the wreck until it is removed
   if(lanes===1){car.flagStop=true;return 0;}
-  // multi-lane: move into the nearest open lane
   if(lanes>=4){
     const slot=laneTarget(lanes,1,car.line.kind);
     car.flagOffset=slot;car.laneSlot=1;car.laneAt=now+900;
     return step*.6;
   }
-  // two-way road: use the oncoming side only when no oncoming car is close
   const here=pose.point;
   const oncoming=traffic.some(o=>o!==car&&o.point&&!o.crash&&o.line===car.line&&o.direction!==car.direction&&distance(o.point,here)<240);
   if(oncoming){car.flagStop=true;return 0;}
@@ -5776,7 +5659,6 @@ V3.wreckResponse=function(car,step,now){
   car.laneAt=now+900;
   return step*.6;
 };
-/* ---------- Ammunition by calibre and turret swivel for military vehicles ---------- */
 const AMMO_TIERS={
   mg:[
     {id:'ball',name:'Ball',caliber:'7.62 × 51 mm',power:.6,radius:.8,velocity:1,range:1,reloadMul:.5},
@@ -5814,7 +5696,6 @@ const AMMO_FOR={
   'Light tank':'tank','Main battle tank':'tank','Heavy tank':'tank','Self-propelled artillery':'artillery',
   'Rocket launcher truck':'rocket','Missile carrier':'missile','Anti-aircraft gun truck':'cannon','Mortar carrier':'artillery'
 };
-// Turret swivel speed in radians per second: light vehicles turn fast, artillery slowly.
 const TURRET_RATE={
   'Recon buggy':3.2,'Military 4×4':2.6,'Armored assault truck':1.6,'Armored carrier':1.3,'Anti-aircraft gun truck':2.4,
   'Light tank':1.2,'Main battle tank':.9,'Heavy tank':.7,'Self-propelled artillery':.35,'Mortar carrier':.4,
@@ -5830,13 +5711,11 @@ window.addEventListener('DOMContentLoaded',()=>{
   const c=document.getElementById('map');
   if(c)c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();V3.aimScreen={x:e.clientX-r.left,y:e.clientY-r.top};});
 });
-// Turret turns toward the aim point at a limited rate, so reversing direction takes real time.
 V3.updateTurret=function(drive,now){
   const name=$('vehicle').value;
   const hull=drive.free.angle;
   if(drive.turret==null)drive.turret=hull;
   if(drive.cedarBearing!=null)drive.cedarAim=hull+drive.cedarBearing;
-  // The turret rides on the hull, so turning the vehicle keeps its bearing.
   if(drive.hull53!=null)drive.turret+=Math.atan2(Math.sin(hull-drive.hull53),Math.cos(hull-drive.hull53));
   drive.hull53=hull;
   let want=drive.cedarAim??hull+(V3.hold53||0);
@@ -5847,7 +5726,6 @@ V3.updateTurret=function(drive,now){
   const dt=Math.min(.1,Math.max(0,(now-(drive.turretAt??now))/1000));
   drive.turretAt=now;
   let diff=Math.atan2(Math.sin(want-drive.turret),Math.cos(want-drive.turret));
-  // Ease in and out instead of starting and stopping at full speed.
   const gun=V3.mouse53&&window.cedarView?.seat53?.()==='Turret';
   if(gun&&Math.abs(diff)<.07)diff=0;
   const rate=(TURRET_RATE[name]??1.5)*(gun?.4:1),goal=clamp(diff*4,-rate,rate);
@@ -5864,7 +5742,6 @@ V3.drawTurret=function(drive){
   ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+Math.cos(angle)*len,p.y+Math.sin(angle)*len);ctx.stroke();
   ctx.restore();
 };
-/* ---------- Fix all issues: one press sends crews and responders everywhere they are needed ---------- */
 V3.fixAll=function(){
   let roads=0,facs=0,wrecks=0;
   for(const s of roadDamage){
@@ -5890,7 +5767,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(b)b.onclick=()=>V3.fixAll();
 });
 if(document.readyState!=='loading'){const b=document.getElementById('fix-all');if(b)b.onclick=()=>V3.fixAll();}
-/* ---------- Drivers honk when a road is blocked ---------- */
 let lastHonkAt=0;
 setInterval(()=>{
   if(V3.paused)return;
@@ -5906,9 +5782,7 @@ setInterval(()=>{
     V3.honkCount=(V3.honkCount||0)+1;
   }
 },250);
-/* ================= 3.4: Service lots, railways, trains and level crossings ================= */
 const lotU=()=>Math.max(.26,laneWidth()/18);
-/* ---------- Service routing: stay on the roads, use access roads around blockages, or fly in ---------- */
 const ACCESS='Service access';
 const serviceRoads=()=>state.lines.filter(l=>l.kind.category!=='Boundaries'&&l.kind.lanes>0&&l.points.length>=2&&roadDistances(l).at(-1)>1);
 function alongAt(line,s){return roadPose({points:line.points,distances:roadDistances(line),direction:1},clamp(s,0,roadDistances(line).at(-1))).point;}
@@ -5929,7 +5803,6 @@ function roadAnchor(p,roads){
   for(const line of roads){if(!inBox(p,lineBox(line.points,1600)))continue;const a=anchorOn(line,p);if(a&&(!best||a.dist<best.dist))best=a;}
   return best;
 }
-// Graph whose nodes include every point where one road ends on another road, not only road ends.
 let svcCache=null;
 function serviceGraph(){
   const roads=serviceRoads(),sig=state.lines.length+':'+state.history.length+':'+roads.length+':'+(roads[0]?.points[0].x??0);
@@ -5995,7 +5868,6 @@ function planRoute(from,to,skip){
   if(B.dist>20)pts.push({x:to.x,y:to.y});
   return pts;
 }
-// A road junction or road end that connects to the goal, a short drive away.
 function entry53(goal){
   const g=serviceGraph(),B=g.roads.length&&roadAnchor(goal,g.roads);if(!B)return null;
   const seen=new Set(),queue=g.splits.get(B.line).map(c=>c.k);let best=null,score=Infinity;
@@ -6006,7 +5878,6 @@ function entry53(goal){
   }
   return best&&{x:best.x,y:best.y};
 }
-// r has x,y and gets path/air/ang. Returns true once r is within `near` of the goal.
 V3.driveToward=function(r,goal,dt,speed,near=70){
   if(Math.hypot(r.x-goal.x,r.y-goal.y)<near)return true;
   const now=performance.now(),moved=r.goalAt&&Math.hypot(r.goalAt.x-goal.x,r.goalAt.y-goal.y)>60;
@@ -6015,7 +5886,6 @@ V3.driveToward=function(r,goal,dt,speed,near=70){
     r.goalAt={x:goal.x,y:goal.y};r.replanAt=now+6000;
     if(pts&&pts.length>1){r.path=pts;r.air=false;}
     else{
-      // No road leads there from here. Join the goal's own road network instead of flying.
       const entry=entry53(goal),way=entry&&planRoute(entry,goal,r.wreck);
       r.air=false;
       if(way&&way.length>1){r.x=entry.x;r.y=entry.y;r.path=way}else r.path=[{x:goal.x,y:goal.y}];
@@ -6031,7 +5901,6 @@ V3.driveToward=function(r,goal,dt,speed,near=70){
   }
   return Math.hypot(r.x-goal.x,r.y-goal.y)<near;
 };
-// Where a road vehicle is drawn: in the right-hand lane, not on the centre line.
 V3.lanePoint=function(r){
   if(r.air||!Number.isFinite(r.ang))return {x:r.x,y:r.y};
   const off=laneWidth()*.5/scale();
@@ -6055,7 +5924,6 @@ V3.drawAccess=function(pts,width){
     stroke(edge,'#f08a24',Math.max(1,laneWidth()*.07),[6,5]);
   }
 };
-/* ---------- Service lots: EMS stations, tow lots, wreck yards and crew depots ---------- */
 const LOT_TYPES={
   ems:{name:'EMS station',fill:'#f4f2ec',edge:'#b8202a',fleet:2,per:3,max:4},
   tow:{name:'Tow lot',fill:'#cdc5a9',edge:'#8a6b1f',fleet:2,per:3,max:4},
@@ -6070,7 +5938,6 @@ function lotTarget(type){
   return Math.max(0,(n?clamp(Math.ceil(n/t.per),1,t.max):1)-(state.lotOptOut?.[type]||0));
 }
 function lotBox(){const u=lotU();return {w:58*u,h:36*u};}
-// Where the lot is drawn: beside the road edge, on the side chosen when it was placed.
 function lotPos(lot){
   const off=(lot.half*laneWidth()+lotBox().h/2+5*lotU())/scale();
   return {x:lot.x+lot.nx*off,y:lot.y+lot.ny*off};
@@ -6102,7 +5969,6 @@ const lotSig=()=>state.lines.length+':'+state.cities.length+':'+state.lots.lengt
 function placeLotOfType(type,roads){
   const centers=state.cities.length?state.cities.slice().sort((a,b)=>b.radius-a.radius).map(c=>({x:c.x,y:c.y,r:c.radius*10})):
     roads.map(l=>{const d=roadDistances(l);return {...roadPose({points:l.points,distances:d,direction:1},d.at(-1)/2).point,r:0};});
-  // Serve the biggest place that has no lot of this kind nearby.
   const uncovered=centers.filter(c=>!state.lots.some(l=>l.type===type&&distance(l,c)<LOT_SAME_GAP*.8));
   for(const center of uncovered){
     const cands=[];
@@ -6133,7 +5999,6 @@ function placeLotOfType(type,roads){
   }
   return false;
 }
-// A gravel service road from the lot to a second road, so crews have a way round when the main road is blocked.
 function addAccessRoad(lot,own,probe){
   let best=null;
   for(const line of serviceRoads()){
@@ -6168,7 +6033,6 @@ V3.drawLots=function(){
     const road=screen(lot),c=screen(lotPos(lot));
     if(c.x<-80||c.y<-80||c.x>view.w+80||c.y>view.h+80)continue;
     const ang=Math.atan2(lot.ny,lot.nx)-Math.PI/2;
-    // driveway to the road
     stroke([road,c],'#6d6f6b',Math.max(2,9*u));
     ctx.save();ctx.translate(c.x,c.y);ctx.rotate(ang);
     ctx.fillStyle=spec.fill;ctx.fillRect(-w/2,-h/2,w,h);
@@ -6214,12 +6078,9 @@ function maintainLots(now){
   while(placed<8&&placeOneLot())placed++;
   if(placed)repaint();
 }
-/* ---------- Wreck response: EMS and tow trucks leave their lots, tow hauls wrecks to the yard ---------- */
 V3.responders=[];V3.responded=new WeakSet();V3.responseSpeed=300;
-// Seconds until a service vehicle reaches its goal by road.
 const eta53=r=>{let from=r,sum=0;for(const q of r.path||[]){sum+=distance(from,q);from=q}return sum/V3.responseSpeed};
 V3.eta53=wreck=>{let best=null;for(const kind of ['ems','tow']){const r=V3.responders.find(o=>o.wreck===wreck&&o.kind===kind&&o.phase==='drive'&&o.path?.length);if(r){best=(kind==='ems'?'EMS in ':'Tow truck in ')+clock53(eta53(r)*1000);break}}return best};
-// Responders and crews are not bulletproof: a blast wrecks them where they stand.
 V3.blastServices=function(point,radius){
   const now=performance.now();let hits=0;
   for(const r of V3.responders){
@@ -6282,7 +6143,6 @@ function stepResponders(dt){
       if(V3.driveToward(r,r.wreck,dt,speed)){r.phase=r.kind==='tow'?'wait':'work';r.work=r.spec.work;}
     }else if(r.phase==='wait'){
       if(gone){sendHome(r,now);continue;}
-      // the tow truck hooks up once EMS has finished with the scene
       if(!V3.responders.some(o=>o.kind==='ems'&&o.wreck===r.wreck&&['drive','work'].includes(o.phase)))r.phase='work';
     }else if(r.phase==='work'){
       if(gone){sendHome(r,now);continue;}
@@ -6338,7 +6198,6 @@ setInterval(()=>{
   for(const w of state.wrecks)respondTo(w);
   stepResponders(.033);
 },33);
-/* ---------- Railways ---------- */
 const GAUGES={
   'Standard (1435 mm)':{ratio:1,speed:1,rate:1},
   'Irish (1600 mm)':{ratio:1600/1435,speed:1.00,rate:1.07},
@@ -6491,7 +6350,6 @@ function drawRail(rail,preview=false){
   const pts=rail.points.map(screen),lw=laneWidth(),sp=trackSpacingPx(rail),gp=gaugePx(rail),n=rail.tracks,bw=n*sp+sp*.4;
   const info=preview?null:railData(rail);
   if(info&&info.water.some(Boolean)){
-    // rail bridge deck over water
     let run=[];
     for(let i=0;i<pts.length;i++){
       if(info.water[i])run.push(pts[i]);
@@ -6517,7 +6375,6 @@ function drawRail(rail,preview=false){
     for(const s of [-1,1])stroke(offsetScreen(c,s*gp/2),'#4d5257',Math.max(1,lw*.07));
   }
   if(trainStyle==='European'&&!preview){
-    // overhead line: masts with a wire over each track
     for(let i=0;i<n;i++)stroke(offsetScreen(pts,trackK(rail,i)*sp),'#2a2a2a66',Math.max(.6,lw*.03));
     let acc=0;
     for(let i=1;i<pts.length;i++){
@@ -6546,7 +6403,6 @@ V3.drawRailTracks=function(){
     for(const c of railBuild.controls)circle(screen(c),4,'#ffffff','#262626');
   }
 };
-/* ---------- Level crossings ---------- */
 let railCross=[],crossByLine=new Map(),crossSig='',crossAt=0;
 function crossingSignature(){
   let s=state.rails.length+'|';
@@ -6598,7 +6454,6 @@ V3.railGap=function(car,now){
     if(!c.active&&c.gate<.05)continue;
     const ahead=(c.roadAlong-car.position)*car.direction,stop=(railHalfPx(c.rail)+laneWidth()*.9)/scale();
     if(ahead<stop-4||ahead>stop+900)continue;
-    // a few reckless drivers try to beat the train when the lights first start
     if(car.reckless&&now-c.since<1400&&ahead<stop+140)continue;
     best=Math.min(best,Math.max(0,ahead-stop));
   }
@@ -6614,7 +6469,6 @@ V3.drawRailCrossings=function(){
     const alongRail=roadHalf/sinA+2;
     if(lw<7){circle(p,Math.max(2.5,lw*.6),c.active&&flash?'#ff2b2b':'#f3efe4','#262626');continue;}
     ctx.save();ctx.translate(p.x,p.y);ctx.rotate(c.railAngle);
-    // the crossing is paved like the road, with only the rails showing through
     ctx.fillStyle='#484f53';ctx.fillRect(-alongRail,-railHalf,alongRail*2,railHalf*2);
     ctx.fillStyle=c.line.kind.color+'33';ctx.fillRect(-alongRail,-railHalf,alongRail*2,railHalf*2);
     ctx.fillStyle='#ffffff14';ctx.fillRect(-alongRail,-railHalf,alongRail*2,Math.max(1,lw*.06));ctx.fillRect(-alongRail,railHalf-Math.max(1,lw*.06),alongRail*2,Math.max(1,lw*.06));
@@ -6625,13 +6479,11 @@ V3.drawRailCrossings=function(){
       ctx.fillStyle='#8d9296';ctx.fillRect(-alongRail,y-Math.max(.4,lw*.03),alongRail*2,Math.max(.8,lw*.06));
     }
     ctx.restore();
-    // signals on the right-hand side of each approach
     ctx.save();ctx.translate(p.x,p.y);ctx.rotate(c.roadAngle);
     const railAlongRoad=railHalf/sinA;
     for(const side of [-1,1]){
       const x=-side*(railAlongRoad+7*u),y=side*(roadHalf+6*u);
       if(trainStyle==='American'){
-        // gate arm across the approach lanes
         if(c.gate>.02){
           const len=roadHalf*c.gate;
           ctx.strokeStyle='#ffffff';ctx.lineWidth=Math.max(1.5,2.4*u);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y-side*len);ctx.stroke();
@@ -6641,7 +6493,6 @@ V3.drawRailCrossings=function(){
         ctx.beginPath();ctx.moveTo(x-5*u,y-5*u);ctx.lineTo(x+5*u,y+5*u);ctx.moveTo(x-5*u,y+5*u);ctx.lineTo(x+5*u,y-5*u);ctx.stroke();
         ctx.strokeStyle='#1c1c1c';ctx.lineWidth=Math.max(.6,.8*u);ctx.stroke();
       }else{
-        // European half barrier and St Andrew's cross
         if(c.gate>.02){
           const len=roadHalf*.95*c.gate;
           ctx.strokeStyle='#ffffff';ctx.lineWidth=Math.max(1.5,2.4*u);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y-side*len);ctx.stroke();
@@ -6660,7 +6511,6 @@ V3.drawRailCrossings=function(){
     ctx.restore();
   }
 };
-/* ---------- Trains ---------- */
 let railTrains=[],railSpawnAt=0,railTick=0;
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 function consist(style,maxLen){
@@ -6750,7 +6600,6 @@ function pushTrail(t){
   t.dist+=last?Math.hypot(p.x-last.x,p.y-last.y):0;
   t.trail.push({x:p.x,y:p.y,nx:p.nx,ny:p.ny,k:t.k,rail:t.rail,along:t.along,dir:t.dir,d:t.dist});
 }
-// A point on the train's path `s` world units behind the head, shifted onto its track.
 function trainPoint(t,s){
   const tr=t.trail,target=t.dist-s;
   let lo=0,hi=tr.length-1;
@@ -6849,7 +6698,7 @@ function trainHorn(t,now,pattern){
       const set=t.style==='American'?tones:[tones[i%2]];
       for(const hz of set){const o=c.createOscillator();o.type='sawtooth';o.frequency.value=hz;o.connect(g);o.start(at);o.stop(at+len);}
     });
-  }catch(e){/* audio unavailable */}
+  }catch(e){ }
 }
 function stepTrain(t,dt,now){
   if(t.lost40||closed40(t.rail)||now<t.wait40){t.v=0;return}
@@ -6861,7 +6710,6 @@ function stepTrain(t,dt,now){
   let target=t.max*(GAUGES[t.rail.gauge]?.speed??1);
   const remain=t.dir>0?info.len-t.along:t.along;
   if(!connections(t.rail,t.dir>0?1:0).length)target=Math.min(target,Math.sqrt(2*BRAKE*Math.max(0,remain-30))+4);
-  // obstacle scans are the costly part, so each train looks ahead every third tick
   if(railTick%3===0||!('obs' in t))t.obs=obstacleAhead(t);
   const obs=t.obs;
   let brake=BRAKE;
@@ -6870,7 +6718,6 @@ function stepTrain(t,dt,now){
       target=Math.min(target,Math.sqrt(2*BRAKE*Math.max(0,obs.dist-300)));
       if(t.v<2){
         t.blockedSince??=now;
-        // two trains nose to nose on one track: the one that waited longest backs off
         if(now-t.blockedSince>8000&&obs.other){const o=trainHeading(obs.other),me=trainHeading(t);if(o.hx*me.hx+o.hy*me.hy<0){t.state='dwell';t.dwellUntil=now+1500;t.blockedSince=null;}}
       }
     }else{
@@ -6988,7 +6835,6 @@ function drawRailcar(car,L,w,u,lead,last,moving,now){
       ctx.beginPath();ctx.moveTo(x0+L*.35,-h*.5);ctx.lineTo(x0+L*.45,h*.5);ctx.lineTo(x0+L*.55,-h*.5);ctx.lineTo(x0+L*.65,h*.5);ctx.stroke();
     }
     if(car.nose&&(lead||last)){
-      // tapered cab end
       const front=lead?L/2:-L/2,dir=lead?1:-1;
       ctx.fillStyle=car.color;ctx.beginPath();ctx.moveTo(front,-h);ctx.lineTo(front+dir*h*.9,-h*.45);ctx.lineTo(front+dir*h*.9,h*.45);ctx.lineTo(front,h);ctx.closePath();ctx.fill();
       ctx.fillStyle='#1f2a33';ctx.fillRect(front-(lead?h*.5:-h*.1),-h*.6,h*.4,h*1.2);
@@ -7025,7 +6871,6 @@ setInterval(()=>{
       const roadHalf=c.line.kind.lanes*laneWidth(c.line.kind)/2/scale()+160;
       const segs=t.segs||trainSegments(t);
       if(segs.some(([a,b])=>project(c.point,a,b).distance<roadHalf)){near=true;break;}
-      // a train about to come off a connected line onto this one
       const remain=t.dir>0?railData(t.rail).len-t.along:t.along;
       if(connections(t.rail,t.dir>0?1:0).some(n=>n.rail===c.rail&&(n.end===0?c.railAlong:railData(c.rail).len-c.railAlong)+remain<Math.max(700,t.v*7))){near=true;break;}
     }
@@ -7035,7 +6880,6 @@ setInterval(()=>{
     c.gate=clamp(c.gate+(want?dt/2.5:-dt/2),0,1);
   }
 },33);
-/* ---------- Railway controls ---------- */
 const RAIL_HELP={
   European:'European trains: electric high-speed, intercity and regional passenger trains, plus shorter freight trains with one electric locomotive. Railways get overhead wires on masts. Level crossings get a red-and-white St Andrew\u2019s cross, alternating red lights and half barriers that drop about 1.5 seconds after the lights start.',
   American:'American trains: diesel freight with two to four locomotives pulling long strings of boxcars, tank cars, hoppers, autoracks and double-stack containers, long coal trains, plus long-distance and commuter passenger trains. No overhead wires. Level crossings get white crossbucks, flashing red lights and gates that drop after about 2.5 seconds, and engineers sound the horn (long, long, short, long) before every crossing.'
@@ -7194,7 +7038,6 @@ function wireLine40(){
  $('commit40').onclick=commit40;
  $('edit40').ontoggle=preview40
 }
-
 const hulls40=['Kayak','Canoe','Rowboat','Dinghy','Jet ski','Inflatable','Runabout','Speedboat','Fishing skiff','Bass boat','Cabin cruiser','Sailboat','Catamaran','Ferry','Tugboat','Pilot boat','Rescue boat','Patrol boat','Yacht','Trawler','River barge','Container ship','Tanker','Cruise ship','Ocean liner'];
 const wet40=p=>p.x>=0&&p.y>=0&&p.x<W&&p.y<H&&[0,9].includes(terrainAt(state.map,p));
 const pigment40=h=>'hsl('+Math.round(h*1.8)+' 66% 53%)';
@@ -7332,7 +7175,6 @@ function craft40(k,n){
  else command40(({horn:'h',brake:'b',emergency:' ',reverse:'r'})[op])
 }
 V3.craft40=craft40;
-
 function ocean40(r,dt,now){
  if(survival40(r,dt,now))return;
  const f=r.free,p=f.point;
@@ -7460,7 +7302,6 @@ function wireDeck40(){
  };
  $('fire40').onclick=()=>{const r=V3.ride40;if(r)deckShot40(r,r,r.selected40,performance.now())}
 }
-
 const road41=["Hatchback", "Sports car", "Pickup", "Delivery van", "Compact sedan", "Station wagon", "Minivan", "Crossover", "SUV", "Hybrid sedan", "Taxi", "Limousine", "Camper van", "Muscle car", "Hot hatch", "Rally car", "Supercar", "Electric coupe", "Convertible", "Hypercar", "Track racer", "Off-road 4\u00d74", "Box truck", "18-wheeler", "Tow truck", "Flatbed truck", "City bus", "Tractor unit", "Ambulance", "Fire engine", "Garbage truck", "Cement mixer", "School bus", "Police interceptor", "Recon buggy", "Military 4\u00d74", "Armored assault truck", "Armored carrier", "Light tank", "Main battle tank", "Heavy tank", "Self-propelled artillery", "Rocket launcher truck", "Missile carrier", "Anti-aircraft gun truck", "Mortar carrier", "Motorcycle", "Scooter", "Sport bike", "Quad bike", "Kestrel scout trike", "Dune raider 6\u00d76", "Tundra half-track", "Osprey tank destroyer", "Bison assault gun", "Viper gun car 8\u00d78", "Lynx infantry fighting vehicle", "Manta amphibious carrier", "Atlas siege tank", "Wasp tracked air defense", "Comet mobile launcher", "Glacier missile rover"],air41=["Light prop plane", "Bush plane", "Vintage biplane", "Twin turboprop", "Business jet", "Regional jet", "Narrow-body airliner", "Wide-body jumbo jet", "Cargo freighter", "Military transport", "Trainer jet", "Warbird fighter-bomber", "Fighter jet", "Strike fighter", "Close-support attack plane", "Flying-wing bomber", "Heavy bomber", "Stealth fighter", "Aerobatic plane", "Crop duster", "Single turboprop", "Firefighting air tanker", "Double-deck superjumbo", "Supersonic airliner"];
 function assigned41(t){return [...guests.values(),...(V3.fleet42?.()||[])].find(g=>g.train===t)}
 function train41(rail){
@@ -7566,7 +7407,6 @@ function sharedStep50(g,dt,now){
  }}
  g.prev41=new Set(k)
 }
-
 function simulate41(g,dt,now){
  if(crew50(g)){if(hp50(g.id)&&now-g.last<1000)sharedStep50(g,dt,now);return}
  if(g.keys?.has('crew50')&&!g.out50&&!g.bot42){g.speed=0;return}
@@ -7657,7 +7497,6 @@ V3.drawGuest41=g=>{
  for(const n of g.boat.npcs)circle(screen(n.free.point),4,n.guard?'#fc6323':'#147483','#fff');
  for(const shot of g.boat.shells40||[])circle(screen(shot.p),3,'#ffcf47','#fff')}
 };
-
 V3.road42=road41;V3.switch42=switch41;
 V3.order42=(g,op,n)=>{
  const b=g.boat,t=g.train,f=g.flight,r=b||g,now=performance.now();
@@ -7683,8 +7522,6 @@ V3.order42=(g,op,n)=>{
  default:throw Error('Unsupported action')
  }
 };
-
-
 function wireRide40(){wireDeck40();
  $('ship40').replaceChildren(...hulls40.map((h,i)=>new Option(h,i)));
  $('ship40').value='7';$('sail40').onclick=launch40;$('board40').onclick=board40;
@@ -7704,7 +7541,6 @@ function wireRide40(){wireDeck40();
  setInterval(tickRide40,33)
 }
 V3.segments40=()=>railTrains.filter(t=>!t.lost40).map(t=>[t,t.segs||trainSegments(t)]);
-
 state.markers40=[];
 const marks40={
  Water:['Red nun buoy','Green can buoy','Red stick','Green stick','Channel post','Dayboard','Mooring buoy','Safe water','Isolated danger','North cardinal','East cardinal','South cardinal','West cardinal','Special mark','No wake','Swim area','Keep out','Rock','Shoal','Anchorage','Marina','Dock','Depth','Channel','Speed buoy','Light beacon'],
@@ -7766,7 +7602,6 @@ function wireMarks40(){
  },true);
  window.addEventListener('keydown',e=>{if(e.key==='Escape')placing40=''},true)
 }
-
 V3.wet40=wet40;V3.marker40=marker40;V3.exit40=exit40;
 function wire40(){wireLine40();wireRide40();wireMarks40();
  const sel=$('junction40');
@@ -7794,7 +7629,6 @@ function draw40(){
  if(n.swim){circle(screen(n.free.point),5,'#f88132','#fff');if(n.shark)circle(screen(n.shark),6,'#293847','#f14d31');continue}
  const p=screen(n.free.point);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(n.free.angle);ctx.fillStyle=n.paint;ctx.fillRect(-12,-5,21,10);ctx.fillStyle=n.trim;ctx.fillRect(4,-4,8,8);ctx.restore()
  }
-
  ctx.save();
  for(const j of junctions40){
  if(!state.rails.includes(j.a)||!state.rails.includes(j.b))continue;
@@ -7821,7 +7655,6 @@ setInterval(()=>{
  }
  refresh40()
 },1000);
-
 function wireRailControls(){
   if(!$('rail-build')||$('rail-build').dataset.wired)return;
   $('rail-build').dataset.wired='1';wire40();
@@ -7844,7 +7677,6 @@ window.addEventListener('keydown',e=>{
   else if(e.key==='Escape'&&railBuild.controls.length){e.preventDefault();e.stopImmediatePropagation();railBuild.controls=[];$('rail-finish').disabled=true;status('Railway cancelled.');repaint();}
 },true);
 V3.resetRail=function(){exit40();state.markers40=[];jobs40.length=0;junctions40=[];lastPanel40='';railTrains=[];railCross=[];crossByLine=new Map();crossSig='';railBuild.controls=[];V3.responders=[];};
-/* ---------- Save and load for railways and lots ---------- */
 const baseSave=V3.saveState,baseLoad=V3.loadState;
 V3.saveState=function(){
   const data=baseSave();
@@ -7869,7 +7701,6 @@ V3.loadState=function(data){
   if(['Off','Light','Normal','Busy'].includes(data?.trainTraffic)&&$('rail-traffic'))$('rail-traffic').value=data.trainTraffic;
 };
 V3.railDebug=()=>({trains:railTrains.map(t=>({name:t.name,cars:t.cars.length,v:Math.round(t.v),along:Math.round(t.along),dir:t.dir,state:t.state,rail:state.rails.indexOf(t.rail)})),cross:railCross.map(c=>({active:c.active,gate:+c.gate.toFixed(2),along:Math.round(c.railAlong)}))});
-/* ---------- Generate map: terrain, cities, roads, bridges and railways in one go ---------- */
 const GEN_NAMES=['Ashford','Briar Glen','Calder','Dunmore','Elmstead','Fairhaven','Glenrock','Harlow','Ironbridge','Juniper','Kingsport','Larkspur','Millbrook','Northgate','Oakridge','Pinecrest','Queensbury','Redwater','Stonehill','Thornbury','Upton','Valewood','Westfield','Yarrow','Alder Bay','Brookside','Copperton','Driftwood'];
 const genKind=(category,name,want=2)=>{
   const list=TYPES[category].filter(t=>t[0]===name),[n,lanes,rate,color]=list.find(t=>t[1]===want)||list[0]||TYPES[category].find(t=>t[0]!=='Tunnel');
@@ -7879,8 +7710,6 @@ function genPath(a,b,bend){
   const mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2},len=distance(a,b),nx=-(b.y-a.y)/(len||1),ny=(b.x-a.x)/(len||1),off=(Math.random()-.5)*len*bend;
   return curve([a,worldPoint(mid.x+nx*off,mid.y+ny*off),b]);
 }
-// Split a road path into land roads and bridges over water.
-// Split a road path into land roads, bridges over water and (on detailed maps) tunnels through mountains.
 function genRoad(points,kind,lines,tunnels=false,round=false){
   const what=p=>wet(p)?'water':tunnels&&[7,8].includes(terrainAt(state.map,p))?'rock':'land';
   const runs=[];let cur=[points[0]],type=what(points[0]);
@@ -7895,7 +7724,6 @@ function genRoad(points,kind,lines,tunnels=false,round=false){
     if(pts.length<2||polyLength(pts)<2)continue;
     if(run.type==='water'){
       const a=pts[0],b=pts.at(-1);
-      // Ring road bridges follow the curve instead of cutting straight across.
       if(round){lines.push({kind:genKind('Bridges','Beam',kind.lanes>=4?4:2),controls:pts.slice(),points:pts.slice()});continue;}
       if(distance(a,b)>2600)return false;
       lines.push({kind:genKind('Bridges','Beam',kind.lanes>=4?4:2),controls:[a,b],points:[a,b]});
@@ -7912,7 +7740,6 @@ function townName(used){
   for(let i=0;i<200;i++){const n=pick(NAME_A)+pick(NAME_B);if(!used.has(n)){used.add(n);return n;}}
   return 'Town '+(used.size+1);
 }
-// Map detail 1 (basic, easy) to 10 (super super complex).
 const DETAIL={
   towns:[2,4,7,10,15,22,32,46,70,110],
   gap:[5400,4600,3900,3300,2800,2400,2100,1850,1650,1450],
@@ -7939,14 +7766,12 @@ function generateWorld(){
   }
   if(cities.length<2){status('This terrain has too little dry land. Press Generate map again.');return;}
   const lines=[],tunnels=detail>=4,edgeKey=(a,b)=>[cities.indexOf(a),cities.indexOf(b)].sort((x,y)=>x-y).join('-'),edges=new Map();
-  // spanning tree so every town is reachable
   const linked=[cities[0]];
   while(linked.length<cities.length){
     let best=null;
     for(const a of linked)for(const b of cities)if(!linked.includes(b)){const d=distance(a,b);if(!best||d<best.d)best={a,b,d};}
     linked.push(best.b);edges.set(edgeKey(best.a,best.b),best);
   }
-  // extra links: on complex maps every town joins several neighbours
   for(const a of cities){
     const near=cities.filter(b=>b!==a).sort((p,q)=>distance(a,p)-distance(a,q));
     let extra=L('extra');
@@ -7961,16 +7786,13 @@ function generateWorld(){
     const kind=detail<=2?genKind('Secondary','Road'):major&&big?genKind('Primary','Highway',L('lanes')):big?genKind('Primary','Highway',4):genKind('Secondary','Road');
     genRoad(genPath(e.a,e.b,detail>=7?.3:.22),kind,lines,tunnels);
   }
-  // Keep the whole circle on the map, or skip it when too little room is left.
   const ring53=c=>{if(!L('ring')||c.radius<(L('ring')>1?9:18))return 0;const full=c.radius*62,r=Math.min(full,c.x-120,c.y-120,W-c.x-120,H-c.y-120);return r>full*.6?r:0};
   for(const c of cities){
-    // streets radiating from each town
     const arms=Math.min(8,L('arms')+(c.radius>=18?1:0)),spin=Math.random()*Math.PI;
     for(let i=0;i<arms;i++){
       const ang=spin+i*Math.PI*2/arms,reach=ring53(c)||c.radius*55,end=worldPoint(c.x+Math.cos(ang)*reach,c.y+Math.sin(ang)*reach);
       if(!wet(end))genRoad(genPath(c,end,.15),genKind('Tertiary','Paved road',2),lines,tunnels);
     }
-    // street grid
     const g=c.radius>=9?L('grid'):Math.max(0,L('grid')-2);
     if(c.radius<9&&arms>3&&detail>=9&&Math.random()<.5)continue;
     if(g){
@@ -7983,7 +7805,6 @@ function generateWorld(){
         }
       }
     }
-    // ring road round the bigger towns
     if(ring53(c)){
       const r=ring53(c),n=clamp(Math.ceil(2*Math.PI*r/40),72,240),pts=[];
       for(let i=0;i<n;i++){const a=i/n*Math.PI*2;pts.push({x:c.x+Math.cos(a)*r,y:c.y+Math.sin(a)*r});}
@@ -7991,7 +7812,6 @@ function generateWorld(){
       genRoad(pts,genKind('Secondary','Highway',2),lines,tunnels,true);
     }
   }
-  // on the fullest maps, country roads cross the whole map in both directions
   const step=L('country');
   if(step){
     for(const horizontal of [true,false]){
@@ -8006,7 +7826,6 @@ function generateWorld(){
       }
     }
   }
-  // gravel back roads between neighbouring towns
   if(L('back'))for(const a of cities){
     const near=cities.filter(o=>o!==a).sort((p,q)=>distance(a,p)-distance(a,q));
     let n=L('back');
@@ -8015,7 +7834,6 @@ function generateWorld(){
       genRoad(genPath(a,near[i],.5),genKind('Tertiary','Gravel road',1),lines,tunnels);
     }
   }
-  // railway lines between the larger towns, each with stations
   const rails=[],facilities=[],gauge=$('rail-gauge')?.value||'Standard (1435 mm)',servedByRail=new Set();
   for(let n=0;n<L('railLines');n++){
     let chain=[];
@@ -8056,7 +7874,6 @@ function wireGenerator(){
 }
 window.addEventListener('DOMContentLoaded',wireGenerator);
 if(document.readyState!=='loading')wireGenerator();
-/* ---------- Sound: engine, sirens, crossing bells, train rumble, horns and crashes ---------- */
 V3.soundOn=(()=>{try{return localStorage.getItem('cedarmille-sound')!=='0';}catch{return true;}})();
 const snd={ctx:null,master:null};
 function audio(){
@@ -8145,13 +7962,11 @@ function wireSound(){
   b.dataset.wired='1';
   b.textContent=V3.soundOn?'🔊 Sound on':'🔇 Sound off';b.setAttribute('aria-pressed',V3.soundOn);
   b.onclick=()=>setSound(!V3.soundOn);
-  // browsers only start audio after a click or key press
   const wake=()=>{if(V3.soundOn){audio();if(snd.ctx?.state==='suspended')snd.ctx.resume();}};
   window.addEventListener('pointerdown',wake);window.addEventListener('keydown',wake);
 }
 window.addEventListener('DOMContentLoaded',wireSound);
 if(document.readyState!=='loading')wireSound();
-/* ---------- Pause button, idle pause and background pause ---------- */
 let lastInput=performance.now();
 const veil=document.createElement('div');
 veil.id='pause-veil';veil.hidden=true;veil.setAttribute('role','status');
@@ -8204,7 +8019,6 @@ setInterval(()=>{
   const mins=Number($('idle-pause')?.value||0);
   if(!V3.paused&&mins>0&&performance.now()-lastInput>mins*60000)V3.setPause(true,'idle');
 },5000);
-// Heavy settings are allowed, with a heads-up about the computer.
 function heavyWarning(){
   const traffic=$('traffic-density')?.value,trains=$('rail-traffic')?.value,big=state.lines.length>600;
   if(['Very heavy','Extreme'].includes(traffic)||(big&&traffic==='Heavy')||(big&&trains==='Busy'))
@@ -8272,7 +8086,7 @@ function cedarWorker(){
  const x=ids.map((id,i)=>Float32Array.from({length:1000},(_,j)=>E[id*1000+j]/74+.4*P[i*1000+j]/(74*Math.sqrt(24))));
  const add=rows=>rows.forEach((r,i)=>{for(let j=0;j<1000;j++)x[i][j]+=.2*r[j]});
  for(let layer=0;layer<16;layer++){
- cursor+=2000; // two RMSNorm gain vectors initialized to ones
+ cursor+=2000;
  const z=x.map(norm),q=mul(z,1000),k=mul(z,1000),v=mul(z,1000);
  const att=q.map(row=>{
  const out=new Float32Array(1000);
@@ -8321,8 +8135,6 @@ $('caOpen').onclick=async()=>{
  $('caOpen').textContent=sheet.hidden?'Open file':'Close file';
  if(!sheet.hidden){sheet.focus();sheet.scrollTop=0}
 };
-
-
 const sample='bots.create.n50()\nbots.follow.all()\nbots.patrol.b1to8()\nbots.explore.b9()\nbots.speed.v140()\ntime.wait.s5()\nbots.stop.all()\ntime.wait.s2()\nbots.resume.all()';
 const controls42={"vehicle": [1, 62, "pick", "Select a road model and follow the driver. Start a road drive to move."], "plane": [1, 24, "pick", "Start airborne near the host with 62% throttle."], "boat": [1, 31, "pick", "Launch near water at rest. A map with water is required."], "train": [1, 9999, "pick", "Board a free train on this line. Turn trains on first. A full or closed line cannot be boarded."], "power": [-3, 8, "rail boat", "Set power and release brakes. Boats reverse at -3 to -1. Trains accept 0 to 8. Zero coasts."], "brake": [null, null, "rail boat", "Cut power and apply service brakes. Set power again to release."], "emergency": [null, null, "rail", "Apply the strongest train brake and cut power."], "route": [1, 99, "rail", "Choose a branch at the next junction. Counting starts at 1 and wraps. The choice resets after crossing."], "horn": [null, null, "rail", "Sound the train horn. Enable sound to hear it."], "reverse": [null, null, "rail", "Change direction when stationary on open track. Set power again after reversing."], "turn": [-360, 360, "boat", "Change heading by this many degrees. Positive is clockwise. This also steers a swimmer."], "paint": [0, 199, "boat", "Select a color for the hull."], "trim": [0, 199, "boat", "Select a color for the accents."], "sos": [null, null, "boat", "Call for rescue while swimming. Rescue takes 15 seconds. Sharks and the survival timer remain active."], "mount": [1, 3, "boat", "Select a warship gun. 1 is bow, 2 port, 3 starboard. Each has separate ammunition."], "fire": [null, null, "boat air", "Fire the selected deck gun or a short aircraft gun burst. Requires weapons, ammo, reload time and peaceful mode off. Road bots use their usual turret."], "throttle": [0, 100, "air", "Set engine throttle as a percentage. Speed changes gradually."], "gear": [null, null, "air", "Toggle retractable landing gear within aircraft limits. Fixed gear stays down."], "flaps": [-1, 1, "air", "Move one flap setting. Use 1 to extend, -1 to retract or 0 to hold."], "pitch": [-10, 10, "air", "Positive raises the nose, negative lowers it. The number is seconds of input, not degrees. Zero releases input. Pitch, bank and gun bursts replace one another. Use .wait() between them."], "bank": [-10, 10, "air", "Positive rolls right, negative rolls left. The number is seconds of input, not degrees. Zero releases input. Pitch, bank and gun bursts replace one another. Use .wait() between them."], "rocket": [null, null, "air", "Request one rocket on an equipped aircraft. Peaceful mode, cooldowns and empty stores can prevent release."], "bomb": [null, null, "air", "Request one bomb on an equipped aircraft. Peaceful mode, cooldowns and empty stores can prevent release."]};
 function order42(c,op,n){
@@ -8360,8 +8172,6 @@ setInterval(()=>{
  }
  if(refresh&&!state.drive)repaint()
 },50);
-
-
 const botOps=['gunangle','ammo','forward','reverse','left','right','turnaround','turretrotate','turretset','aimreset','fire'];
 const actions={blank:'Clear orders and park',follow:'Form a convoy behind you',stop:'Brake and hold position',patrol:'Circle your vehicle',explore:'Roam independently',fast:'Set speed limit to 450',slow:'Set speed limit to 90',resume:'Continue route at default limit 240'};
 for(const [name,desc] of Object.entries(actions)){
@@ -8462,7 +8272,6 @@ function botControl(c,s){
  c.stopped=false;c.next=0;c.mode='move';c.goal=null;
  c.direction=({forward:0,reverse:Math.PI,left:-Math.PI/2,right:Math.PI/2,turnaround:Math.PI})[s.action];
 }
-
 function cedarLines45(source){
  const raw=[];
  source.toLowerCase().split('\n').forEach((s,i)=>{
@@ -8498,7 +8307,6 @@ function indent45(back){
  const stop=b>a&&v[b-1]==='\n'?b-1:b;
  const right=v.indexOf('\n',stop),end=right<0?v.length:right;
  const changed=v.slice(l,end).split('\n').map(s=>back?s.replace(/^(\t| {1,2})/,''):'  '+s).join('\n');
- 
  box.setRangeText(changed,l,end,'select');
  if(a===b)box.setSelectionRange(Math.max(l,a+changed.length-end+l),Math.max(l,a+changed.length-end+l))
 }
@@ -8514,7 +8322,6 @@ box.addEventListener('keydown',e=>{
 for(const [title,back] of [['Indent',false],['Outdent',true]]){
  const b=document.createElement('button');b.type='button';b.textContent=title;b.onclick=()=>{indent45(back);box.focus()};$('caCheck').before(b)
 }
-
 const download45=document.createElement('button'),open45=document.createElement('button'),picker45=document.createElement('input');
 download45.textContent='Save file';open45.textContent='Open file';
 download45.type=open45.type='button';picker45.type='file';picker45.accept='.cedar,.txt';picker45.hidden=true;
@@ -8543,7 +8350,6 @@ async function readCode45(file){
  if($('caMode').value!=='code'){$('caMode').value='code';$('caMode').onchange()}box.value=text;box.focus();tell('Opened '+filename45+'. Check code before running.')
 }
 picker45.onchange=()=>readCode45(picker45.files[0]).catch(e=>tell(e.message));
-
 function program(source){
  const lines=cedarLines45(source);
  if(!lines.length)throw Error('Enter a Cedar instruction.');
@@ -8650,7 +8456,6 @@ function stepBlock(s){
  }
  return false
 }
-
 function parseCode(src){
  const lines=src.toLowerCase().replace(/#.*$/gm,'').split(/[;\n]/).map(x=>x.trim()).filter(Boolean);
  return lines.map((line,i)=>{
@@ -8686,7 +8491,6 @@ function parseCode(src){
  const all45=line.match(/^bots\.all\.([a-z]+)(?:\(\))?$/);
  if(all45&&Object.hasOwn(actions,all45[1]))return 'all '+all45[1];
  const direct=line.match(/^bots\.bot(\d+)(?:-(\d+))?\.([a-z]+)(?:\(\))?$/);
- 
  if(/^(for|while|end)\b/.test(line))fail('Try for 3 or while driving, then end.');
  const quick=short(line,fail);
  if(quick){if(quick.startsWith('map ')&&lines.length!==1)fail('Run map generation alone.');return quick}
@@ -8742,7 +8546,6 @@ function compile(src,n=cars.length){
  else if(!botOps.includes(cmd)&&cmd!=='blank'&&!fleetModel.labels.includes(cmd))Object.assign(op,infer(cmd));
  steps.push(op);
  }
- 
  if(!steps.length)throw Error('Enter a Cedar instruction.');
  return steps;
 }
@@ -8777,7 +8580,6 @@ function dashUpdate(){
  $('dashSpeed').textContent=mph;$('dashMeter').value=mph;
  $('dashMeta').textContent=weather+' · '+cars.length+' bots'
 }
-
 const tripBar=$('tripBar'),route=[9200,10000,11300];
 let trip=null,trail=[],savedBest=0;
 try{savedBest=Number(localStorage.getItem('cedar.bridge.best'))||0}catch{}
@@ -8856,11 +8658,8 @@ function water(p){
  if(clock>bridgeTime){bridges=state.lines.filter(l=>l.kind.category==='Bridges'||l.kind.name==='Tunnel');bridgeTime=clock+.8}
  return !bridges.some(l=>l.points.some((end,j)=>j&&project(p,l.points[j-1],end).distance<Math.max(52,l.kind.lanes*laneWidth(l.kind)/(2*scale())+24)));
 }
-
-
 const wet=water;
 function quickOrder(src){return run(src,true)}
-
 setInterval(()=>{if(!V3.ride40||V3.paused)return;clock+=.05;delay-=.05;try{advance()}catch(e){queue=[];tell(e.message)}},50);
 function prepend48(batch){for(let i=batch.length-1;i>=0;i--)queue.push(batch[i])}
 function advance(){let remaining48=128;
@@ -8985,12 +8784,9 @@ $('caStop').onclick=()=>{++runId;for(const el of orders.children)el.setAttribute
 $('caDemo').onclick=()=>{$('caMode').value='code';box.value=sample;box.focus()};
 return {tick,draw,drivers:()=>cars,gate:()=>trip&&!trip.finished?{x:route[trip.index],y:14500,n:trip.index+1}:null,reset(){if(document.body.classList.contains('drivingFocus'))focusDrive(false);focusButton.hidden=true;trip=null;tripBar.hidden=true;trail=[];bridgeTime=-1;release();if(queue.some(s=>s.action==='next'||s.action==='loop')){queue=[];delay=0}cars.forEach(c=>c.free=null)}};
 })();
-
 window.cedarFleet=cedarAI;})();
 </script>
 <script>
-// Cedar Crossing — perspective renderer. Ground coordinates use the editor's
-// world space. Each model is made of vertices transformed by its own heading.
 $('expand39').onclick=()=>{
  const on=document.body.classList.toggle('wide39');$('expand39').textContent=on?'Show tools':'Wide map';resize();canvas.focus({preventScroll:true})
 };
@@ -9103,10 +8899,8 @@ window.addEventListener('keydown',e=>{
  if(!['[',']'].includes(e.key)||!state.drive||box.hidden||document.querySelector('dialog[open]')||e.target.matches('input,select,textarea,[contenteditable]'))return;
  e.preventDefault();adjust45(clamp((state.drive.pitch45||0)+(e.key===']'?1:-1),Number(tilt.min),Number(tilt.max)))
 });
-
 return {sync,fire,options,ammo,adjust45,side45:()=>side45}
 })();
-
 function logbook43(parent,role){
  const key='cedarmille.career.v1.'+role;
  const stages=[250,1000,3000,7500],names={road:'Road',rail:'Rail',boat:'Sea',air:'Air'};
@@ -9144,7 +8938,6 @@ function logbook43(parent,role){
  if(badge){const note=document.createElement('div');note.style.cssText='position:fixed;top:18%;left:50%;transform:translateX(-50%);z-index:9999;padding:12px 20px;border-radius:12px;background:#123538;color:#ffd480;font:bold 16px system-ui;pointer-events:none';note.textContent='◆ '+names[mode]+' · '+badge+' m   +100 XP';document.body.append(note);setTimeout(()=>note.remove(),3200)}
  }
 }
-
 const trip43=logbook43(document.querySelector('.map-modes'),'driver');
 setInterval(()=>{
  const r=V3.ride40,f=V3.f,d=r||state.drive;
@@ -9258,7 +9051,6 @@ for(const root of [document.querySelector('.startButtons'),document.querySelecto
 }
 if(server&&(location.hash==='#friends'||new URLSearchParams(location.search).has('friends')))setTimeout(()=>friends().catch(e=>say(e.message)),350)
 })();
-
 function energy44(roots,changed){
  const css=document.createElement('style');
  css.textContent='.energy44{display:flex;align-items:center;gap:5px 12px;flex-wrap:wrap;padding:5px 9px;border:1px solid #678f87;border-radius:9px;background:#113639;color:white;grid-column:1/-1}.energy44 label,#guestMenu .energy44 label{cursor:pointer;display:flex;gap:5px;align-items:center;margin:0;font:600 12px/1.3 system-ui;color:#f5fbf9;white-space:nowrap}.energy44 input[type=checkbox]{appearance:auto;cursor:pointer;accent-color:#65ddae;min-width:15px;width:15px;height:15px;margin:0;padding:0}#bar39 .energy44{border:0;background:none;padding:4px}#guestMenu .energy44{display:grid;margin:10px 0}.map-modes .energy44{margin:2px}';
@@ -9285,7 +9077,6 @@ function energy44(roots,changed){
  choose([1,2].includes(saved)?saved:0,false);
  return ()=>level
 }
-
 window.cedarView=(()=>{
 const shade45=Object.create(null);
 const mini=document.createElement('canvas'),mc=mini.getContext('2d');
@@ -9296,7 +9087,6 @@ seats50.onchange=()=>{first=true;set(true);canvas.focus({preventScroll:true})};
 seat.title='Switch between the selected seat and the outside chase camera';
 const peace50=document.createElement('input'),peaceLabel50=document.createElement('label');
 peace50.type='checkbox';peace50.checked=roles50.checked=$('peaceful').checked=false;
-
 peace50.onchange=()=>{$('peaceful').checked=peace50.checked;$('peaceful').dispatchEvent(new Event('change'))};
 $('peaceful').addEventListener('change',()=>{peace50.checked=peaceful();if(peaceful()){shots=[];V3.bombs=[];for(const u of units50())if(u.r.shells40)u.r.shells40=[]}});
 setInterval(()=>{if(ride50())updateSeats50()},500);
@@ -9318,7 +9108,6 @@ const profiles={
 "Wasp tracked air defense":[13, 6.4, 8.6, "radar"],
 "Comet mobile launcher":[20, 6.8, 8.6, "rack"],
 "Glacier missile rover":[16, 6.2, 8.8, "pod"],
-
 'Hatchback':[8,4.2,7,'hatch'],'Sports car':[9.5,4.7,6,'wing'],'Compact sedan':[8.6,4.1,6.6,'sedan'],'Station wagon':[10,4.4,7.2,'rack'],Minivan:[10.7,4.8,8.1,'van'],Crossover:[9.7,4.6,7.6,'hatch'],SUV:[10.5,4.9,8.2,'rack'],'Hybrid sedan':[9.7,4.4,6.9,'electric'],Taxi:[10,4.5,7,'taxi'],Limousine:[15,4.6,7.1,'sedan'],'Camper van':[13,5,10,'camper'],'Muscle car':[10.1,4.9,6.3,'muscle'],'Hot hatch':[8.2,4.4,6.9,'wing'],'Rally car':[8.7,4.6,7.1,'rally'],Supercar:[9.6,5,5.9,'super'],'Electric coupe':[9,4.5,6.5,'electric'],Convertible:[9.3,4.4,6,'open'],Hypercar:[10.4,5.2,5.7,'super'],'Track racer':[10.7,4.8,5.85,'wing'],'Off-road 4×4':[9.3,4.8,8.3,'jeep'],
 Pickup:[11,4.8,7.7,'bed'],'Delivery van':[11.8,5,9.3,'van'],'Box truck':[14,5.3,11,'box'],'18-wheeler':[11.5,5.4,10,'semi'],'Tow truck':[12,5,8.7,'tow'],'Flatbed truck':[14.5,5.2,8.6,'flat'],'City bus':[18,5.6,10,'bus'],'Tractor unit':[10.4,5.3,10.6,'semi'],Ambulance:[12.7,5,10,'ems'],'Fire engine':[15.5,5.5,10,'fire'],'Garbage truck':[14.2,5.7,10,'waste'],'Cement mixer':[13.7,5.4,9.6,'mix'],'School bus':[17,5.1,9.8,'bus'],'Police interceptor':[10.2,4.8,6.7,'police'],
 Motorcycle:[6,1.3,6,'bike'],Scooter:[4.7,1.4,5.7,'bike'],'Sport bike':[5.8,1.6,5.3,'bike'],'Quad bike':[5.5,3.7,5.8,'bike'],
@@ -9371,8 +9160,6 @@ function trailers39(){
  x-=(len+3)*unit*cos(angle);y-=(len+3)*unit*sin(angle)
  }
 }
-
-
  const ride=guest?(guest.boat||(guest.train?guest:null)):V3.ride40,air=guest?guest.flight:window.V3?.f;
  const selected43=guest?guest.model:$('vehicle').value;
  if(!guest&&!state.drive?.free&&!air&&!ride){bar39.hidden=true;toggle.hidden=true;return}
@@ -9393,8 +9180,6 @@ if(!air&&!ride&&!low){
  m.a=(m.a+Math.sign(d.speed)*Math.min(ds,40)/clamp(1/scale(),1.5,5.5))%100000;
  m.x=P.x;m.y=P.y;m.t=now;suspension50.set(d,m);bounce49=m.h;spin50=m.a
 }
-
-
  const unit=clamp(1/scale(),1.5,5.5),f=Math.min(w*.69,h*.83),sky=h*(first?(air?clamp(.42+air.vs*.000022,.28,.6):.425):air?.25:.295);
  const requested50=guest?.shared50?seatFor53[guest.job50]||'Driver':guest?(guest.keys.has('turret50')?'Turret':guest.keys.has('rear50')?'Rear seat':'Driver'):seats50.value;
  const seatMode50=air||ride?'Driver':requested50==='Turret'&&models45[selected43]?'Turret':['Cupola','Loader'].includes(requested50)&&models45[selected43]?requested50:requested50==='Rear seat'&&rear50(selected43)?'Rear seat':'Driver';
@@ -9561,7 +9346,6 @@ function impact49(p,r,a){
  lightSpot49(x,y,r*(1.7-a),'rgba(255,196,82,'+(1-a)+')','#ff541000');
  for(let j=0;j<10;j++)disk(x+cos(j*33)*r*a*1.8,y+sin(j*33)*r*a*1.8+r*a*a,Math.max(.2,r*.045*(1-a)),'#ffe7a0')
 }
-
  function face(verts,color,edge=false){
  let prev=verts[verts.length-1],first=true;
  ctx.beginPath();
@@ -9794,7 +9578,6 @@ function impact49(p,r,a){
  }
  for(let x=-l+195;x<l-200;x+=140)quad(t,x,-3,x+70,3,0,'#fcfaf1');
  }
-
  for(const rail of state.rails||[]){
  for(let i=1;i<rail.points.length;i++){
  const a=rail.points[i-1],b=rail.points[i];if(project(P,a,b).distance>far)continue;
@@ -9851,14 +9634,12 @@ function impact49(p,r,a){
  quad(t,-.15,b,.15,b*1.32,.29,color)
  }
  }}
- 
  for(let floor=0;!low&&floor<level-.2;floor+=.4){
  for(const side of [-1,1]){
  if(t(.48*side,0)[1]<t(0,0)[1])for(let j=-1;j<=1;j++)face([t(.48*side,j*.2-.06,.12+floor),t(.48*side,j*.2+.06,.12+floor),t(.48*side,j*.2+.06,.25+floor),t(.48*side,j*.2-.06,.25+floor)],broken(j,floor,side)?'#0d1114':night49>.2&&(j+index)%2?'#ffda87':'#38576a');
  if(t(0,.36*side)[1]<t(0,0)[1])for(let j=-1;j<=1;j++)face([t(j*.26-.08,.36*side,.12+floor),t(j*.26+.08,.36*side,.12+floor),t(j*.26+.08,.36*side,.25+floor),t(j*.26-.08,.36*side,.25+floor)],broken(j,floor,side+4)?'#0d1114':night49>.2&&(j+index)%2?'#ffdc91':'#527386')
  }}
  if(hurt>12&&!low){
- // Scorch marks and cracks grow with the damage.
  for(const side of [-1,1])for(let k=0;k<Math.ceil(hurt/16);k++){
  const a=.36*sin(k*5.1+index),z=level*(.25+.5*Math.abs(sin(k*2.7+index))),r=.05+hurt*.0011;
  if(t(0,.361*side)[1]<t(0,0)[1])face(Array.from({length:8},(_,m)=>{const v=m*TAU/8,q=r*(.85+.2*sin(m*2+k));return t(clamp(a+q*cos(v),-.47,.47),.363*side,clamp(z+q*sin(v)*1.2,.01,level))}),k%2?'#1b1715c9':'#2e2723a6');
@@ -9867,7 +9648,6 @@ function impact49(p,r,a){
  for(let k=0;k<hurt/14;k++)box(t,.56*sin(k*4.1+index),.42+.08*cos(k*3),0,.08,.07,.05,'#a39585','#766b5e','#5f564b')
  }
  if(hurt>=70){
- // The top floor is gone: jagged walls around a burnt interior.
  quad(t,-.46,-.34,.46,.34,level+.005,'#1d1917');
  for(let k=0;k<9;k++){const a=-.48+k*.107,z=.05+.11*Math.abs(sin(k*2.3+index));box(t,a,-.36,level,.1,.04,z,...['#cbbba5',...walls]);box(t,a,.32,level,.1,.04,z*.7,...['#cbbba5',...walls])}
  if(fresh<45000)for(let k=0;k<3;k++){const q=t(-.25+k*.25,0,level+.06);if(q[1]>cut){const c=project3(q);lightSpot49(c[0],c[1],size*(.13+.03*sin(now*.013+k*2))*f/q[1],'#ffb347e0','#ff4b1200')}}
@@ -10062,7 +9842,6 @@ function armor45(p,angle,car,name,t,self,q){
  }
  flush()
 }
-
  function vehicle(p,angle,car,color,name){
  if(!p||!easy(p.x,p.y))return;
  if(car.swim49){
@@ -10157,7 +9936,6 @@ const part=(x,y,z,l,b,r,c=color)=>box(t,x,y,z,l,b,r,c,'#374957','#596b79');
  quad(t,-L,-B*.86,-L*.91,B*.86,4.8,'#25313b')
  }
  quad(t,-L*.51,-.65,L*.21,.65,high,'#fff1ca');quad(t,L*.57,-.65,L,.65,4.7,'#fff1ca')}
- 
  if(['wing','super','rally','muscle'].includes(style)){
  for(const y of [-B*.66,B*.66])part(-L+.5,y,4.7,1,.52,high-4.4);
  part(-L,-B,high+.3,1.6,2*B,.36,'#1c2b39')
@@ -10168,7 +9946,6 @@ const part=(x,y,z,l,b,r,c=color)=>box(t,x,y,z,l,b,r,c,'#374957','#596b79');
  if(style==='electric')quad(t,-L*.53,-B*.71,L*.24,B*.71,high+.05,'#233f54')
  }
  if(['ems','police','fire'].includes(style))for(const y of [-3,0])part(style==='police'?-2:L*.55,y,high,1.6,3,1,(now%640<320)===(y===0)?'#f7433f':'#317fff');
-
  };
  if(isSelf)hero=()=>{model();if(!low){if(!tank)for(const side of [-1,1])for(const k of [-1,1])tire49(base49,k*L*.64,side*B,side,1.73);
  damage49(t,L,B,high,guest?car.damage||0:damage)}};else object(p.x,p.y,unit*16,model)
@@ -10274,7 +10051,6 @@ if(ride?.train&&!first)hero=()=>{
  box(t,-25,-5,0,25,10,9,'#e8d2a4','#24485b','#c55730');
  box(t,-10,-4.5,9,8,9,2,'#dbdbd5','#184153','#184153')
 };
-
  if(!ride&&!air)vehicle(P,hull,d,'#ffb331',selected43);
  const gate=fleet?.gate();
  if(gate){
@@ -10314,7 +10090,6 @@ if(!air&&!ride&&!d.swim49&&(rain||night49>.05)){
  face([t(7,y-1),t(x,y-r),t(x+8,y),t(x,y+r),t(7,y+1)],ultra?'#ffebae66':night49>.1?'#fff4b644':'#fff7c71b')
  }}
 }
-
  items.sort((a,b)=>b.z-a.z);
  for(const item of items){ctx.globalAlpha=clamp(1.25-item.z/far,.2,1);item.fn()}
  ctx.globalAlpha=1;
@@ -10410,14 +10185,12 @@ if(!air&&!ride&&!d.swim49&&(rain||night49>.05)){
  const a=project3(t(.02,.09*sin(i*11),.06+(i+now*.004)%12*.045));
  disk(...a,14+i*2,i<4?'#ff923696':'#29344089')
  }
-
  }
  if(!air)window.sky53?.overlay(ctx,w,h,sky,P,now);
  if(rain){
  ctx.strokeStyle='#ffffff80';ctx.lineWidth=1;ctx.beginPath();
  for(let i=0;i<100;i++){const x=(i*167+now*.02)%w,y=(i*73+now*.45)%h;ctx.moveTo(x,y);ctx.lineTo(x-3,y+10)}ctx.stroke()
  }else if(localSky==='Snow'){
- // Near flakes are larger and faster. Driving makes them stream outward.
  const rush=clamp(Math.abs(d.speed||0)/320,0,1),n=ultra?50:low||window.ease53?90:240;ctx.fillStyle='#ffffffd9';ctx.beginPath();
  for(let i=0;i<n;i++){
  const z=.35+(i%7)/7,fall=now*(.028+.055*z);
@@ -10438,7 +10211,6 @@ if(!air&&!ride&&!d.swim49&&(rain||night49>.05)){
  const glass=ctx.createLinearGradient(0,-Y,0,0);glass.addColorStop(0,'#0c273794');glass.addColorStop(.37,'#bfe6ff08');glass.addColorStop(.8,'#ffefce13');glass.addColorStop(1,'#082d4499');
  ctx.fillStyle=glass;ctx.fillRect(-X,-Y,2*X,Y);
  if(!moto&&!air&&!ride&&(rain||localSky==='Snow')){
- // Each sweep clears the drops it passes. They collect again behind the blade.
  const period=rain?1500:2600,beat=now%period/period,swing=beat<.5?beat*2:2-beat*2,blade=pi*(1.06+.78*(.5-.5*cos(swing*pi)));
  ctx.save();ctx.beginPath();ctx.rect(-X*.9,-Y+30,X*1.8,Y-175);ctx.clip();
  for(let i=0;i<(low?26:70);i++){
@@ -10523,7 +10295,6 @@ if(!low&&rain&&first){
  for(let j=0;j<72;j++){const x=(.5+.5*sin(j*47))*w,y=(h*(.5+.5*cos(j*85))+now*(.018+j%5*.004))%h;
  ctx.beginPath();ctx.ellipse(x,y,1+j%3,2+j%5,.1,0,pi);ctx.stroke()}ctx.restore()
 }
-
  if(first&&!d?.swim49&&!ride?.swim&&!['Turret','Cupola','Loader'].includes(seatMode50))interior();
 if(first&&!air&&!ride&&!d.swim49&&seatMode50==='Rear seat'){
  ctx.save();for(let i of [-1,1]){
@@ -10539,7 +10310,6 @@ if(first&&!air&&!ride&&!d.swim49&&['Turret','Cupola','Loader'].includes(seatMode
  const top=seatMode50!=='Turret',gun=guest?(guest.turret??hull):V3.updateTurret(d,now),deg=a=>Math.round(Math.atan2(sin(a),cos(a))*180/pi);
  ctx.save();
  if(top){
- // Deck and barrel below the open hatch show which way the vehicle and gun point.
  const H=local(P.x,P.y,hull,unit),G=local(P.x,P.y,gun,unit),paint='#'+models45[selected43][5];
  face([H(-11,-5,5.6),H(11,-5,5.6),H(13,-3,5),H(13,3,5),H(11,5,5.6),H(-11,5,5.6)],paint,true);
  face([H(11,-5,5.6),H(13,-3,5),H(13,3,5),H(11,5,5.6)],'#ffffff2e');
@@ -10548,7 +10318,6 @@ if(first&&!air&&!ride&&!d.swim49&&['Turret','Cupola','Loader'].includes(seatMode
  ctx.fillStyle=rim;ctx.beginPath();ctx.moveTo(0,h);ctx.lineTo(0,h*.95);ctx.quadraticCurveTo(w*.5,h*.86,w,h*.95);ctx.lineTo(w,h);ctx.fill();
  ctx.strokeStyle='#93a5ab';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,h*.95);ctx.quadraticCurveTo(w*.5,h*.86,w,h*.95);ctx.stroke()
  }else{
- // A clear sight: thin dark corners and a scale, with the view left open.
  const shade=ctx.createRadialGradient(w/2,h*.48,Math.min(w,h)*.52,w/2,h*.48,Math.hypot(w,h)*.56);shade.addColorStop(0,'#07141600');shade.addColorStop(1,'#07141670');ctx.fillStyle=shade;ctx.fillRect(0,0,w,h);
  ctx.strokeStyle='#d9ffe9b0';ctx.lineWidth=1.5;ctx.beginPath();for(let j=-8;j<=8;j++){if(!j)continue;const x=w*.5+j*w*.03;ctx.moveTo(x,sky+14);ctx.lineTo(x,sky+14+(j%4?6:13))}ctx.stroke()
  }
@@ -10568,7 +10337,6 @@ if(first&&!air&&!d.swim49&&!ride?.swim){
  ctx.restore()
  }
 }
-
  if(air&&air.s.mil){
  const timer=air.cool.gun-now;
  if(timer>0){for(const j of [-1,1]){
@@ -10581,8 +10349,6 @@ if(first&&!air&&!d.swim49&&!ride?.swim){
  }
  if(!air&&d.flash39>now){const flash=ctx.createRadialGradient(w/2,h*.55,0,w/2,h*.55,h*.24);flash.addColorStop(0,d.tint39+'77');flash.addColorStop(1,d.tint39+'00');disk(w/2,h*.55,h*.24,flash)}
  for(const b of blasts){if(!b.point)continue;const q=world3(b.point.x,b.point.y,unit*4);if(visible(q)){const p=project3(q),r=clamp(b.radius*f/q[1],3,h*.3);if(low){disk(...p,r,'#ff793055');disk(...p,r*.65,'#ffe68fac')}else impact49(p,r,clamp(1-(b.expires-now)/900,0,1))}}
- 
-
  if(seatHealth50<100){
  ctx.save();const v=ctx.createRadialGradient(w*.5,h*.48,0,w*.5,h*.48,Math.hypot(w,h)*.57);
  v.addColorStop(0,'#93292000');v.addColorStop(1,'rgba(157,39,26,'+(.75-seatHealth50*.006)+')');ctx.fillStyle=v;ctx.fillRect(0,0,w,h);
@@ -10616,14 +10382,12 @@ if(!ride&&!air&&militaryVehicles[selected43]&&!(first&&['Turret','Cupola','Loade
  ctx.restore()
 }
 let pedalAt53=0,pedalSize53=0,seatNow53='',lookAngle53=0,lookAt53=0;
-// In the cupola the mouse turns your head: the middle of the screen looks ahead, the edges look behind.
 function look53(now,w){
  const x=V3.aimScreen?clamp(V3.aimScreen.x/w*2-1,-1,1):0,goal=Math.sign(x)*Math.max(0,Math.abs(x)-.05)/.95*pi*.95,dt=clamp((now-lookAt53)*.001,0,.1);lookAt53=now;
  lookAngle53+=(goal-lookAngle53)*Math.min(1,dt*3.5);return lookAngle53
 }
 const miniSize=(w,h)=>w>640&&h>420?Math.round(Math.min(166,w*.18,h*.28)):0;
 const miniSpan=(w,h,size)=>Math.min(w,h,Math.max(size,420));
-// The part of the 2D map visible while driving in 3D, or null when the whole map shows.
 function mapArea(){
  const ride=V3.ride40,air=V3.f,point=air||(ride||state.drive)?.free?.point;
  if(!active||!point||!view.w||!view.h)return null;
@@ -10705,18 +10469,15 @@ if(guest)button(by('seat43').parentElement);
 else{button(document.querySelector('.startButtons'));button(document.querySelector('.map-modes'));button(by('bar39'));button(by('admin'),'Room')}
 })();
 ;
-
 </script>
 <script>hostButton.onclick=()=>window.open("https://cedarmille-ai.coolsmile256.chatgpt.site/","_blank","noopener");</script>
 <script>
-/* ---------- Snow cover, wet ground and snowplows ---------- */
 (()=>{
 const STEP=100,GX=16,GY=12,COUNT=GX*GY;
 const ground=new Float32Array(COUNT),wet=new Float32Array(COUNT);
 let stores=new WeakMap(),mapSeen=null,mapAt=0,on=true,plows=[],tickAt=0,sheet=null,sheetAt=0;
 const kindOf=i=>climate45(middle53(i));
 const cellOf=p=>clamp(Math.floor(p.y/H*GY),0,GY-1)*GX+clamp(Math.floor(p.x/W*GX),0,GX-1);
-// Smooth between district centres so weather has no hard edges on the ground.
 function blend(list,p){
   const x=clamp(p.x/W*GX-.5,0,GX-1),y=clamp(p.y/H*GY-.5,0,GY-1),a=Math.floor(x),b=Math.floor(y),c=Math.min(a+1,GX-1),d=Math.min(b+1,GY-1),u=x-a,v=y-b;
   return (list[b*GX+a]*(1-u)+list[b*GX+c]*u)*(1-v)+(list[d*GX+a]*(1-u)+list[d*GX+c]*u)*v;
@@ -10735,7 +10496,6 @@ function store(line){
     while(j<distances.length&&distances[j]<=from)j++;
     for(let k=j;k<distances.length&&distances[k]<to;k++)pts.push(line.points[k]);
     pts.push(at(to));s.paths.push(pts);s.zone[i]=cellOf(pts[0]);
-    // Snow that was already on the ground when the map opened also lies on its roads.
     if(performance.now()-mapAt<4000)s.depth[i]=clamp(blend(ground,pts[0])*(.8+.2*Math.sin(i*1.7)),0,1);
   }
   stores.set(line.points,s);return s;
@@ -10763,7 +10523,6 @@ function settle(dt){
     }
   }
 }
-/* ---------- Plows ---------- */
 const RANK={Primary:.5,Secondary:.3,Tertiary:.12,Bridges:.35};
 const nearestCity=p=>state.cities.reduce((best,c)=>!best||distance(c,p)<distance(best,p)?c:best,null);
 function nextLine(from){
@@ -10795,12 +10554,10 @@ function stepPlow(p,dt){
   if(p.phase==='go'){
     if(mean(store(p.line))<.05){const line=nextLine(p);if(line)assign(p,line);else p.done=true;return}
     const there=V3.driveToward(p,p.goal,dt,300,45);
-    // Roads that do not connect are reached off-map instead of by air.
     if(there||p.air){p.air=false;p.path=[];p.x=p.goal.x;p.y=p.goal.y;p.phase='plow'}
     return;
   }
   const s=store(p.line),before=p.pos;
-  // Go home once the snow has melted by itself.
   if(mean(s)<.03&&!s.salt.some(Boolean)){const line=nextLine(p);if(line)assign(p,line);else p.done=true;return}p.pos+=p.dir*210*dt;
   const pose=roadPose({points:p.points,distances:s.distances,direction:p.dir},clamp(p.pos,0,s.len));
   p.x=pose.point.x;p.y=pose.point.y;p.ang=pose.angle;
@@ -10831,7 +10588,6 @@ function depthNear(line,p){
   for(let i=1;i<line.points.length;i++){const a=line.points[i-1],b=line.points[i],hit=project(p,a,b);if(hit.distance<best){best=hit.distance;along=s.distances[i-1]+distance(a,hit.point)}}
   return depthAt(line,along);
 }
-/* ---------- 2D drawing ---------- */
 function drawGround(){
   const now=performance.now();
   if(now>=sheetAt){
@@ -10878,7 +10634,6 @@ function drawPlows(){
     if(u>.4)mapLabel('Snowplow',{x:q.x,y:q.y-z*2},'#203431');
   }
 }
-/* ---------- 3D drawing: helpers come from the scene ---------- */
 function scene({ribbon,face,easy,object,local,box,disk,project3,lines,unit,P,low,now}){
   if(!on)return;
   for(const [line,width] of lines){
@@ -10887,7 +10642,6 @@ function scene({ribbon,face,easy,object,local,box,disk,project3,lines,unit,P,low
     const s=store(line),lanes=line.kind.lanes;
     for(let i=0;i<s.n;){
       const level=Math.round(s.depth[i]*8);let j=i+1;while(j<s.n&&j<i+8&&Math.round(s.depth[j]*8)===level)j++;
-      // Join equal stretches and drop points on a straight line, so no seams show.
       const pts=[];for(let k=i;k<j;k++)for(const q of s.paths[k]){const u=pts.at(-1),v=pts.at(-2);if(u&&distance(u,q)<.5)continue;if(v&&Math.abs(angleDelta(Math.atan2(q.y-u.y,q.x-u.x),Math.atan2(u.y-v.y,u.x-v.x)))<.012)pts.pop();pts.push(q)}
       i=j;const deep=level/8;
       if(deep>.25&&pts.length>1&&distance(pts[0],P)<(low?500:1300)){
@@ -10903,7 +10657,6 @@ function scene({ribbon,face,easy,object,local,box,disk,project3,lines,unit,P,low
         const slush=climate45(a)!=='Snow';
         if(level)ribbon(a,b,width+unit*2,(slush?'rgba(214,223,229,':'rgba(238,244,249,')+Math.min(.93,.2+deep*.85)+')',0,.02);
         if(!low&&deep>.3&&far<700)for(let lane=0;lane<lanes;lane++)for(const side of [-1,1])ribbon(a,b,unit*.9,slush?'rgba(96,108,118,.6)':'rgba(140,158,174,.6)',((lane+.5)/lanes-.5)*width+side*width/lanes*.2,.03);
-        // Snow pushed off a cleared road piles up on both sides.
         if(bank>.15&&deep<.3&&far<1300)for(const side of [-1,1]){
           ribbon(a,b,unit*3.2,'#dfe9f0',side*(width/2+unit*2),.05);ribbon(a,b,unit*1.5,'#fbfdff',side*(width/2+unit*2.1),unit*.9);
         }
@@ -10931,14 +10684,12 @@ const hazard=$('hazards53'),plowBox=$('snowroads53');
 hazard.checked=V3.weatherOn=saved('cedar.hazards');plowBox.checked=on=saved('cedar.snowroads');
 hazard.onchange=()=>{V3.weatherOn=hazard.checked;if(!hazard.checked)V3.cells=[];keep('cedar.hazards',hazard.checked);repaint()};
 plowBox.onchange=()=>{window.snow53.set(plowBox.checked);keep('cedar.snowroads',plowBox.checked)};
-/* Keep the weapon panel below the view bar, whatever height that bar needs. */
 const bar=$('bar39'),kit=$('kit39');
 const place=()=>{if(!bar.hidden&&bar.offsetHeight){const top=bar.offsetTop+bar.offsetHeight+6+'px';if(kit.style.top!==top)kit.style.top=top}};
 new ResizeObserver(place).observe(bar);new MutationObserver(place).observe(bar,{attributes:true,attributeFilter:['hidden']});
 })();
 </script>
 <script>
-/* ---------- Trees and buildings that push back, and show their damage ---------- */
 (()=>{
 let hurt=new Map(),hitAt=new Map(),felled=new Map(),cache=new Map(),sites=[],fields=[],signature='',refreshAt=0;
 const key=(x,y)=>Math.round(x)+','+Math.round(y);
@@ -10968,7 +10719,6 @@ function refresh(){
   for(const z of state.zones)for(let x=Math.ceil(Math.min(z.a.x,z.b.x)/160)*160;x<Math.max(z.a.x,z.b.x);x+=160)for(let y=Math.ceil(Math.min(z.a.y,z.b.y)/160)*160;y<Math.max(z.a.y,z.b.y)&&sites.length<6000;y+=160)add(x,y,98,.65+((x+y)/160%3)*.38,x/160);
   for(const b of state.facilities)add(b.x,b.y,105,.64,1,b);
 }
-// The same tree the 3D view draws in this map square, or null.
 function tree(i,j){
   const id=j*COLS+i;if(cache.has(id))return cache.get(id);
   let seed=Math.imul(id+3,2654435761)>>>0,out=null;
@@ -10989,7 +10739,6 @@ function wound(b,amount){
   const k=key(b.x,b.y),damage=clamp((hurt.get(k)?.damage||0)+amount,0,100);hurt.set(k,{damage});return damage;
 }
 const inside=(b,p,pad)=>Math.abs(p.x-b.x)<b.half[0]+pad&&Math.abs(p.y-b.y)<b.half[1]+pad;
-// Returns null when the way is clear, or how a vehicle's move should change.
 function hit(from,to,speed,name){
   refresh();
   const mph=Math.abs(speed)*METERS_PER_MAP_PIXEL*3600/1609.344,heavy=!!militaryVehicles[name]||vehicleWeight(name)>2;
@@ -11018,13 +10767,11 @@ function blast(point,radius,power){
     const t=tree(i,j);if(t&&distance(t,point)<radius*.8&&!felled.has(t.id))felled.set(t.id,{angle:Math.atan2(t.y-point.y,t.x-point.x),at:performance.now()});
   }
 }
-// Crews slowly rebuild, and trees grow back after five minutes.
 setInterval(()=>{
   if(V3.paused)return;const now=performance.now();
   for(const [k,v] of hurt)if(now-(hitAt.get(k)??0)>60000){v.damage-=1;if(v.damage<=0){hurt.delete(k);hitAt.delete(k)}}
   for(const [id,v] of felled)if(now-v.at>300000)felled.delete(id);
 },1000);
-/* Breeze: a slow swell with quick gusts, stronger in rain and snow. */
 function breeze(x,y,now=performance.now()){
   const base=({Clear:.3,Cloudy:.5,Rain:.95,Snow:.7})[climate45({x,y})]??.4,t=now*.001;
   const power=base*(.62+.28*Math.sin(t*.55+x*.0021+y*.0013)+.18*Math.sin(t*1.7+x*.006))+.05*Math.sin(t*4.3+x*.05),to=V3.wind.from+Math.PI/2;
@@ -11076,7 +10823,6 @@ V3.loadState=function(data){
   load(data);
   for(const row of Array.isArray(data?.hurt53)?data.hurt53.slice(0,5000):[])if(Array.isArray(row)&&typeof row[0]==='string'&&/^-?\d+,-?\d+$/.test(row[0])&&Number.isFinite(row[1])){hurt.set(row[0],{damage:clamp(row[1],0,100)});hitAt.set(row[0],performance.now())}
 };
-// True when a building or standing tree fills this spot.
 function blocks(p){
   refresh();
   if(sites.some(b=>Math.abs(b.x-p.x)<70&&Math.abs(b.y-p.y)<70&&inside(b,p,7)&&damageAt(b.x,b.y,b.owner)<100))return true;
@@ -11086,7 +10832,6 @@ function blocks(p){
 }
 window.solid53={blocks,nearRoad,version:()=>(refresh(),signature),hit,blast,damageAt,recent:(x,y)=>performance.now()-(hitAt.get(key(x,y))??-1e9),fallen:id=>felled.get(id),tree,breeze,draw2D,drawBuildings,sites:()=>(refresh(),sites)};
 })();
-/* ---------- Turret bearing box ---------- */
 (()=>{
 const box=$('bearing53'),mouse=$('mouse53');
 box.addEventListener('keydown',event=>{event.stopPropagation();if(event.key==='Enter'){box.blur();canvas.focus({preventScroll:true})}});
@@ -11110,7 +10855,6 @@ setInterval(()=>{const d=state.drive;if(d?.cedarBearing!=null&&document.activeEl
 })();
 </script>
 <script>
-/* ---------- Computer check: runs on request, on this device only, and sends nothing ---------- */
 (()=>{
 const dialog=document.getElementById('settingsTitle51')?.closest('dialog');if(!dialog)return;
 const panel=document.createElement('section');panel.id='check53';
@@ -11127,7 +10871,6 @@ function graphics(){
     return name.replace(/^ANGLE \((.*)\)$/,'$1').split(',').slice(0,2).join(',').slice(0,90);
   }catch{return 'Not shared by this browser'}
 }
-// Draws shapes like the 3D view does and counts how many finish in a set time.
 async function drawing(){
   const c=document.createElement('canvas');c.width=1280;c.height=720;const g=c.getContext('2d');let shapes=0,spent=0;
   while(spent<450){
@@ -11172,20 +10915,16 @@ run.onclick=async()=>{
   if(!driving)out.append(Object.assign(document.createElement('p'),{textContent:'For a closer match, run this again while driving.'}));
   run.disabled=false;run.textContent='Check again';
 };
-// Suggest the check once if driving stays slow.
 let slow=0,told=false,count=0,last=performance.now(),easy=0;
 window.ease53=false;
 (function watch(){count++;requestAnimationFrame(watch)})();
 setInterval(()=>{const now=performance.now(),fps=count*1000/(now-last);count=0;last=now;const busy=state.drive?.free&&!V3.paused&&!document.hidden;slow=busy&&fps<18?slow+1:0;
-  // Trim small details after four slow seconds. Bring them back after twenty smooth ones.
   easy=busy&&fps>40?easy+1:0;if(slow>=2)window.ease53=true;else if(easy>=10||!busy)window.ease53=false;if(slow>=5&&!told){told=true;status('Running slowly? Open Settings and choose Check my computer.')}},2000);
 })();
 </script>
 <script>
-/* ---------- Pools that form in the rain ---------- */
 (()=>{
 let cache=new Map(),seen=null;
-// One possible pool per map square. Low and wet land gets more and larger ones.
 function spot(i,j){
   const mark=solid53.version();if(mark!==seen){seen=mark;cache=new Map()}
   const id=j*COLS+i;if(cache.has(id))return cache.get(id);
@@ -11199,7 +10938,6 @@ function spot(i,j){
   }
   cache.set(id,out);return out;
 }
-// Land around a flood fills too, not only the flooded ground.
 function growth(p){
   let wet=snow53.wet(p),extra=1;
   for(const c of V3.cells)if(c.kind==='flood'){const d=distance(p,c)/shore53(c,p),level=rise49(c,performance.now());if(d<2.4){wet=Math.max(wet,level*(1.25-d*.35));extra=1+.7*level*clamp(2.2-d,0,1)}}
@@ -11218,7 +10956,6 @@ window.draw53=()=>{
   }
 };
 })();
-/* ---------- Weather anomalies: rare events that drift across the map ---------- */
 (()=>{
 const KINDS={
   fog:{name:'Fog bank',fill:'rgba(226,232,235,.55)',edge:'#8c9aa3',text:'#3d4a52',say:'A fog bank is rolling in. Slow down.'},
@@ -11231,7 +10968,6 @@ const KINDS={
 let list=[],nextAt=performance.now()+75000,bolts=[],boltAt=0,harmAt=0,flash=0;
 const at=p=>{for(const a of list)if(Math.hypot(p.x-a.x,p.y-a.y)<a.r*1.35&&distance(p,a)<shore53(a,p))return a;return null};
 V3.anomalyAt=p=>autoWeather&&list.length?at(p):null;
-// How an event changes the weather that would otherwise be there.
 V3.shift53=(kind,p)=>{const a=V3.anomalyAt(p);if(!a)return kind;return ({fog:'Cloudy',thunder:'Rain',tornado:'Rain',dust:'Clear',heat:'Clear',cold:kind==='Rain'||kind==='Snow'||a.snow?'Snow':kind})[a.kind]};
 V3.warm53=p=>({heat:14,cold:-16})[V3.anomalyAt(p)?.kind]||0;
 function make(kind,p){
@@ -11298,7 +11034,6 @@ function scene({world3,project3,visible,items,disk,lightSpot49,unit,f,cut,now,ct
     items.push({z:q[1]-1,fn:()=>{ctx.save();ctx.lineJoin='round';for(const [width,color] of [[7,'#9fc4ff66'],[2.4,'#ffffff']]){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();for(let k=0;k<=16;k++){const [x,y]=project3(world3(b.x+(k<16?38*Math.sin(b.seed+k*2.7)+30*Math.sin(b.seed*3+k*.6):0),b.y+(k<16?38*Math.cos(b.seed*2+k*1.9):0),900*(1-k/16)));k?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}ctx.restore()}});
   }
 }
-// Fog, dust, heat and cold change what you can see from inside them.
 function overlay(ctx,w,h,sky,P,now){
   const a=V3.anomalyAt(P);
   if(now-flash<240){ctx.fillStyle='rgba(235,242,255,'+(.5*(1-(now-flash)/240))+')';ctx.fillRect(0,0,w,h)}
@@ -11316,7 +11051,6 @@ window.sky53={list:()=>list,make,strike,draw2D,scene,overlay,names:KINDS,bolts:(
 </script>
 <script>$('cruise53').onclick=()=>{toggleCruise53();canvas.focus({preventScroll:true})};</script>
 <script>
-/* ---------- Controls list in Settings ---------- */
 (()=>{
 const list=document.querySelector('#settingsTitle51')?.closest('dialog')?.querySelector('.list51');if(!list)return;
 const box=document.createElement('details');box.id='keys53';
@@ -11328,7 +11062,6 @@ document.head.append(style);list.before(box);
 })();
 </script>
 <script>
-/* ---------- Autosave ---------- */
 (()=>{
 const KEYS=['cedar.autosave.1','cedar.autosave.2'];
 const read=key=>{try{const item=JSON.parse(localStorage.getItem(key));return item?.map&&item.id?item:null}catch{return null}};
@@ -11336,7 +11069,6 @@ const currentId=()=>(blankCanvas?'blank:':'terrain:')+citySeed;
 const isTrip=()=>!$('tripBar').hidden||($('map-name').textContent===STARTER&&!state.history.length);
 const STARTER='Cedar Crossing';
 let last='',warned=false,other=false;
-// The tab that was used last owns the autosave.
 const TAB=Math.random().toString(36).slice(2);
 const claim=()=>{if(document.hidden)return;try{localStorage.setItem('cedar.autosave.tab',TAB)}catch{}if(other){other=false;note.textContent='Your map autosaves in this browser.'}};
 addEventListener('storage',event=>{if(event.key==='cedar.autosave.tab'&&event.newValue&&event.newValue!==TAB){other=true;note.textContent='Autosave is paused here. Another tab is saving.'}});
@@ -11350,7 +11082,6 @@ function save(){
     if(id+map===last)return;
     const text='{"id":'+JSON.stringify(id)+',"at":'+Date.now()+',"title":'+JSON.stringify($('map-name').textContent)+',"map":'+map+'}';
     const old=read(KEYS[0]);
-    // A different map moves the previous one to the second slot instead of replacing it.
     if(old&&old.id!==id)try{localStorage.setItem(KEYS[1],localStorage.getItem(KEYS[0]))}catch{}
     try{localStorage.setItem(KEYS[0],text)}
     catch{localStorage.removeItem(KEYS[1]);localStorage.setItem(KEYS[0],text)}
