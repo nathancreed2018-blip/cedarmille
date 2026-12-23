@@ -1,5 +1,5 @@
 CEDAR
-Command manual for Cedarmille 3.12.0 and CedarAI
+Command manual for Cedarmille 3.12.1 and CedarAI
 ================================================
 
 QUICK INDEX
@@ -44,7 +44,7 @@ function.subfunction.option() Use the longer form with a fixed option.
 The dot separates words. Use parentheses at the end. The target-first
 form also accepts bots.bot3.stop without parentheses. You can use
 upper or lower case. Use whole numbers without spaces inside a command.
-Write # before a comment. Use up to 80 instructions and 1,800 characters.
+Write # before a comment. No fixed source character or instruction count applies.
 Run replaces pending waits. Already executed changes remain in the game.
 
 3. Maps and building
@@ -308,8 +308,8 @@ Compare speed (mph), time (driving seconds since Run), bots (fleet size)
 or a loop letter such as i with a whole number. Use <, >, <=, >=, == or !=.
 For example, if i == 3 followed by continue and end skips bot 3.
 Use $i in commands but just i in tests. Each range allows up to 50
-passes. Programs have an 80-instruction limit before range expansion
-and a 1,500-step limit after it. Stop all ends a running program.
+passes. Long programs run in batches of up to 128 operations per update.
+Nested range expansion is bounded to protect browser memory. Stop all ends a running program.
 
 14. Driving in 3D
 
@@ -898,7 +898,10 @@ bots.all.stop()
 
 Use Check code to test the syntax without driving. Save file downloads
 fleet.cedar as plain UTF-8 text. Rename it to something like convoy.cedar.
-Open file accepts .cedar or .txt and loads the text without running it.
+Open file accepts UTF-8 .cedar or .txt files up to 2 GB (2,000,000,000 bytes).
+Available memory and browser text limits may be much lower. Use Save file
+for large programs because local browser storage has a separate quota.
+Opening a program does not run it.
 Check the contents before Run. The browser's Save code and Load code
 buttons use a separate local slot. Map files are separate JSON files.
 
