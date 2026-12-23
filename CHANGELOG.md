@@ -1,5 +1,8 @@
 # Changes
 
+## 3.14.14 · December 23, 2026
+- Wrecks show how long help will take. Ambulances and tow trucks arrive sooner.
+
 ## 3.14.13 · December 23, 2026
 - Orange posts mark the edges of snow-covered roads.
 
