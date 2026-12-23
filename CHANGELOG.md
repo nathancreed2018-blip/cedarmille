@@ -1,5 +1,8 @@
 # Changes
 
+## 3.14.8 · December 23, 2026
+- Sound for rain, wind and thunder. Distant thunder arrives later.
+
 ## 3.14.7 · December 23, 2026
 - Cruise control: press C or the Cruise button.
 
