@@ -1,5 +1,8 @@
 # Changes
 
+## 3.14.15 · December 23, 2026
+- The game trims small details when frames drop, then brings them back.
+
 ## 3.14.14 · December 23, 2026
 - Wrecks show how long help will take. Ambulances and tow trucks arrive sooner.
 
