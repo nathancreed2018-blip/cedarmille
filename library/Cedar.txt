@@ -1,6 +1,14 @@
 CEDAR
-Command manual for Cedarmille 3.14.1 and CedarAI
+Command manual for Cedarmille 3.14.2 and CedarAI
 ================================================
+
+VEHICLE HEIGHT AND WATER (3.14.2)
+The view bar shows your vehicle height and the deepest water it can cross.
+Before you reach water, a message compares the depth ahead with your limit
+and says Safe, Risky or Too deep. You decide whether to go in. Past your
+limit the cabin fills, faster in deeper water. Map labels show flood depth.
+Rivers are about 3 m deep, so use a bridge. The Manta amphibious carrier
+floats. Heights and limits are estimates made for the game.
 
 WEATHER ON THE GROUND (3.14.0)
 Rain soaks the ground, then floods can spread over low land nearby. Hills
