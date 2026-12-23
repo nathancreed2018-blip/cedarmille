@@ -1,5 +1,8 @@
 # Changes
 
+## 3.14.4 · December 23, 2026
+- Guests in the commander and loader seats can look around with the Turret buttons.
+
 ## 3.14.3 · December 23, 2026
 - Weather fronts move across the map and depend on the land, season and time of day.
 - The forecast shows each district now and in 10 minutes.
