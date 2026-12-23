@@ -1,5 +1,10 @@
 # Changes
 
+## 3.14.1 · December 23, 2026
+- Crossing a river on a bridge no longer fills the cabin, including where the bridge meets the road.
+- Roads that pass over river water keep you dry too.
+- Vehicles fill about 25% more slowly. A full cabin now takes about 7 seconds in deep water instead of 5.
+
 ## 3.14.0 · December 23, 2026
 
 ### Snow
