@@ -1,5 +1,8 @@
 # Changes
 
+## 3.14.7 · December 23, 2026
+- Cruise control: press C or the Cruise button.
+
 ## 3.14.6 · December 23, 2026
 - Traffic slows near ambulances, tow trucks and snowplows.
 
