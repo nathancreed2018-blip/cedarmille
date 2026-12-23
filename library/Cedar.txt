@@ -1,5 +1,5 @@
 CEDAR
-Command manual for Cedarmille 3.14.15 and CedarAI
+Command manual for Cedarmille 3.14.16 and CedarAI
 ================================================
 
 VEHICLE HEIGHT AND WATER (3.14.2)

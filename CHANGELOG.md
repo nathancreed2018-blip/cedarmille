@@ -1,5 +1,9 @@
 # Changes
 
+## 3.14.16 · December 23, 2026
+- A Vehicle button shows all 87 vehicles with a search box. It works while you drive and keeps your place on the road.
+- The 12 special military vehicles, such as the Bison and Glacier, now sit beside the other military vehicles in the menu.
+
 ## 3.14.15 · December 23, 2026
 - The game trims small details when frames drop, then brings them back.
 
