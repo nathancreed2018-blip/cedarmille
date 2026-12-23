@@ -1,5 +1,8 @@
 # Changes
 
+## 3.14.11 · December 23, 2026
+- Only the tab you used last autosaves, so two tabs no longer overwrite each other.
+
 ## 3.14.10 · December 23, 2026
 - Stop beside a Repair shop for three seconds to fix your vehicle.
 
