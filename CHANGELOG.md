@@ -1,5 +1,8 @@
 # Changes
 
+## 3.14.12 · December 23, 2026
+- A list of controls in Settings.
+
 ## 3.14.11 · December 23, 2026
 - Only the tab you used last autosaves, so two tabs no longer overwrite each other.
 
