@@ -1,5 +1,8 @@
 # Changes
 
+## 3.14.6 · December 23, 2026
+- Traffic slows near ambulances, tow trucks and snowplows.
+
 ## 3.14.5 · December 23, 2026
 - CedarAI bots steer around trees and buildings.
 
