@@ -1,5 +1,8 @@
 # Changes
 
+## 3.14.13 · December 23, 2026
+- Orange posts mark the edges of snow-covered roads.
+
 ## 3.14.12 · December 23, 2026
 - A list of controls in Settings.
 
