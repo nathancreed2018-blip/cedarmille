@@ -1,5 +1,5 @@
 CEDAR
-Command manual for Cedarmille 3.12.1 and CedarAI
+Command manual for Cedarmille 3.13.0 and CedarAI
 ================================================
 
 QUICK INDEX
@@ -14,6 +14,7 @@ QUICK INDEX
   26      Cameras, handling and travel log
   27–29   Friends, graphics and the new military garage
   30–31   Weather regions, indentation and .cedar files
+  32–33   Flood rescue, seats, crew jobs and damage
 
 1. Your first drive
 
@@ -872,12 +873,14 @@ Guest impact permission and peaceful mode still apply.
 
 30. Regional weather
 
-Open Forecast to see the twelve regions and countdowns. Auto holds each
-region's weather for two to five minutes. The north sees more snow.
+Open Forecast to see the 48 regions and countdowns. Auto holds each
+region's weather for 8 to 18 minutes. The north sees more snow. A1 is northwest and H6 southeast.
 The west coast gets more rain. Road traction and 3D weather follow your
 own location. The raining and snowing tests use your current region.
 Manual options .rain(), .snow(), .cloudy() and .clear() override all
 regions until .auto(). Flood and storm events are separate local hazards.
+Light controls the 3D scene. Auto cycles through a full day in 24 real minutes.
+Choose Day, Sunset or Night to hold the light. Lower and Ultra low reduce effects.
 
 31. Indentation and program files
 
@@ -906,3 +909,58 @@ Check the contents before Run. The browser's Save code and Load code
 buttons use a separate local slot. Map files are separate JSON files.
 
 Report issue opens a public GitHub draft in a new tab. Sign in to GitHub and review it before submitting. Never share room links or private details.
+
+32. Floods and rescue (3.13.0)
+On the map, a flood grows over 28 seconds and drains in its final 35.
+In a road vehicle watch the water and cabin meters. Bridges and tunnels
+protect you from flooding. Use Leave vehicle to get out early. A full
+cabin forces you out. Swim with W/S and steer with A/D or the arrows.
+On a boat or ship use Leave ship, then adjust power and steer as usual.
+A sinking ship also puts you in the water when its hull fills.
+Guests use Leave / SOS once to leave, then again for rescue.
+Swim to dry ground or approach a stopped vehicle or slow boat.
+SOS takes 15 seconds. Survive for pickup before the 60-second timer ends.
+Avoid fast traffic and ships. At sea watch for sharks. Road rescue ends
+the drive. Sea rescue returns you to launch.
+Cedar tests swimming and sinking work on road and sea. On roads, flood
+measures surrounding water from 0 to 100. At sea it measures hull flooding.
+
+33. Seats, roles and damage
+Both Roles and Peaceful mode start off. Only the host can enable these
+checkboxes. Peaceful mode blocks weapons and damage between player and
+bot vehicles. Floods, groundings and ordinary traffic remain hazards.
+Seat view and Chase view change only your camera. In a road vehicle
+choose Driver, Rear seat where fitted, or Turret on military vehicles.
+Bail out on land, walk with WASD and return within 3.2 m to get back in.
+The windshield and periscope show rising cabin water. Bail out before
+the cabin fills. Ships have Leave ship and SOS.
+With Roles off you have the full controls. With Roles on, P1 starts as
+driver. Change jobs with Your crew job. A guest opens Player menu,
+checks Join host crew and selects a job. Uncheck to return to your ride.
+One player per working job. Driver steers and controls speed or pilots
+the aircraft. Gunner aims and fires on armed vehicles. Loader changes
+the round and resupplies road weapons. The rail conductor uses H for horn
+and J for routes. Passengers observe. Stop safely before swapping seats.
+In a crewed vehicle direct hits hurt nearby seats most. Zero HP takes
+you out of the job for that ride. A survivor may take the vacant seat.
+A new ride resets health. Shots and fast collisions can damage bots and
+other players. A destroyed road bot is disabled for 12 seconds.
+
+Cedar crew commands (host Code mode)
+Enable Roles by hand, start a ride and wait for friends to opt in.
+crew.me.driver()       Take controls. P1 is the host.
+crew.me.passenger()    Free your previous job and observe.
+crew.p2.driver()       Give the free driver job to player 2.
+crew.p3.gunner()       Assign weapons to player 3 on an armed ride.
+crew.p4.loader()       Assign a road weapon loader.
+crew.p5.conductor()    Assign the train horn and routing job.
+crew.p2.leave()        Release a guest from this crew.
+crew.me.bail()         Exit your road vehicle or leave a ship.
+crew.me.sos()          Request rescue while swimming.
+crew.me.board()        Get back into a nearby parked road vehicle.
+Use p1 through p50 for jobs. The host can use me instead of p1.
+An occupied job, unsuitable vehicle or missing consent stops the order.
+Example for a military road vehicle with two opted-in friends
+crew.me.driver()
+crew.p2.gunner()
+crew.p3.loader()
