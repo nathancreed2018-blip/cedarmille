@@ -1,5 +1,5 @@
 CEDAR
-Command manual for Cedarmille 3.11.0 and CedarAI
+Command manual for Cedarmille 3.12.0 and CedarAI
 ================================================
 
 QUICK INDEX
@@ -12,6 +12,8 @@ QUICK INDEX
   19–23   Equipment, railways, rescue, warships and multiplayer
   24–25   Mixed fleets, guest commands and vehicle numbers
   26      Cameras, handling and travel log
+  27–29   Friends, graphics and the new military garage
+  30–31   Weather regions, indentation and .cedar files
 
 1. Your first drive
 
@@ -171,11 +173,11 @@ away. These are computer drivers, not new people joining a network room.
 
 8. Destinations, speed and time
 
-bots.goto.x10000y15000()   Send all bots toward the middle of the map.
+bots.goto.x16000y15000()   Send all bots toward the middle of the map.
 bots.speed.v160()          Set the fleet speed limit to 160 map units/s.
 time.wait.s5()             Wait five driving seconds. Same as .wait(5).
 
-X runs from 0 to 20000 to the right. Y runs from 0 to 30000 downward.
+X runs from 0 to 32000 to the right. Y runs from 0 to 30000 downward.
 Speed accepts 10 to 500. Wait accepts 0 to 60 seconds. The wait clock
 advances only while driving and unpaused. Speed is a limit, not a promise.
 A new Run cancels leftover steps. Use short programs to try things out.
@@ -240,7 +242,7 @@ the program skips to the line after end. Stop all cancels the program.
 
 Choose a repeat count from 1 to 50. Use up to four nested blocks, with end
 on its own line. Multiple loops can follow each other. Indentation is
-optional. There is a short pause between passes. Create your bots
+optional with end. See section 31 for indentation without end. There is a short pause between passes. Create your bots
 before a loop. Put map generation, saving, pausing and mode changes
 outside loops. Leaving Drive cancels unfinished loops.
 
@@ -365,7 +367,7 @@ bots.bot2-4.turretset(90)
 bots.bot5-8.turretset(-90)
 bots.all.turretrotate(22.5)
 
-A bot changes to the Recon buggy when given a turret command.
+A civilian bot changes to a Recon buggy for a turret command. Military bots keep their model.
 Its turret turns immediately. You can give these orders before a drive.
 bots.bot1-8.aimreset() returns the selected turrets to the front.
 Only the player turret uses wait until aimed. Wait for reload before
@@ -437,7 +439,7 @@ The Download manual link saves this guide as a plain UTF-8 text file.
 Choose First person or Cockpit, then Chase view to return. Lower consumption reduces distance and detail.
 F and .fire() use the current ground mount and round. The numbers show loaded rounds / reserve.
 Triple shots cost three. Select a single shot to use leftovers. Empty magazines reload automatically.
-Stop for eight seconds after pressing Resupply. Moving cancels it. Bots carry 60 rounds each.
+Stop for eight seconds after pressing Resupply. Moving cancels it. Bots carry at least 120 rounds each.
 Aircraft keep their own stores and rearm at airports. Press H for flight controls.
 
 20. Railways and gauge changes
@@ -558,7 +560,7 @@ Command reference
 Replace N with one whole number in the stated range. Empty parentheses
 mean no number. Air means aircraft. Rail means trains.
 
-bots.bot1.vehicle(N)   select   1 to 50
+bots.bot1.vehicle(N)   select   1 to 62
 Select a road model and follow the driver. Start a road drive to move.
 
 bots.bot1.plane(N)   select   1 to 24
@@ -692,6 +694,18 @@ VEHICLE
 .vehicle(48)  Scooter
 .vehicle(49)  Sport bike
 .vehicle(50)  Quad bike
+.vehicle(51)  Kestrel scout trike
+.vehicle(52)  Dune raider 6×6
+.vehicle(53)  Tundra half-track
+.vehicle(54)  Osprey tank destroyer
+.vehicle(55)  Bison assault gun
+.vehicle(56)  Viper gun car 8×8
+.vehicle(57)  Lynx infantry fighting vehicle
+.vehicle(58)  Manta amphibious carrier
+.vehicle(59)  Atlas siege tank
+.vehicle(60)  Wasp tracked air defense
+.vehicle(61)  Comet mobile launcher
+.vehicle(62)  Glacier missile rover
 
 PLANE
 .plane(1)  Light prop plane
@@ -800,3 +814,92 @@ trees and the host's 3D inset map, and limits guest feeds to 384 x 216.
 Use the 2D view for a full map. The host's setting limits all streams.
 A guest can reduce their own stream further. Neither checkbox changes
 simulation rules, vehicle controls, friend access or XP rewards.
+
+29. Military garage and expanded world (3.12.0)
+
+The map is 32000 by 30000 map units. Generate terrain to see long ridges
+and short isolated peaks. Your 3.11 maps keep their original coordinates.
+The new land is east of the original edge.
+
+Choose Drive and a military vehicle, then click a road. Use ¾ view to see
+the side of your vehicle. Rear view returns behind it. Drag Gun, or press
+[ to lower the barrel and ] to raise it. Level sets the angle to zero.
+Negative angles are gun depression. A lower gun gives a nearer impact.
+Positive angles arc the shot. Each model has its own range of angles.
+Ammo help shows the limits for your vehicle.
+
+Choose a mount, then ammunition. The first measurements are bore diameter
+in millimeters and inches. The last is nominal projectile weight in pounds.
+These are fictional game values. One inch equals 25.4 millimeters.
+Swift is fast. Strike concentrates damage. Bloom increases the affected
+area. Beacon extends range. Larger rounds of a family are stronger and
+slower. The weight label does not indicate real performance.
+
+Full stocks per player vehicle
+Scout gun 480, autocannon 180, carrier cannon 160, main cannon 72,
+heavy launcher 48, rocket rack 64, missile pod 32, pulse emitter 96.
+The counter reads loaded / reserve. Resupply while stopped for 8 seconds.
+Multiple ammo choices on one mount share its supply. Triple shots cost
+three rounds. Peaceful mode blocks firing.
+
+Player example for a tank with the main cannon selected
+.ammo(2)
+.gunangle(-5)
+.turretset(30)
+wait until aimed
+.fire()
+.gunangle(0)
+
+Numbers start at 1 in the current ammunition list. Use whole degrees for
+gunangle. Commands outside the model limits stop the program. Try this
+after starting a drive. Bot vehicle numbers are in section 25.
+
+.bots(2)
+bots.bot1-2.vehicle(40)
+bots.bot1-2.ammo(3)
+bots.bot1-2.gunangle(-4)
+bots.bot1-2.turretset(45)
+.wait(1)
+bots.bot1-2.fire()
+
+Military bots keep their selected hull. Their numbered choices cover the
+four new round families on their primary mount, grouped by caliber.
+Guests select an armed vehicle in Player menu. Use Next round to cycle
+the primary ammunition and Gun − or Gun + to change barrel angle. The
+status line shows diameter, weight, ammunition remaining and gun angle.
+Guest impact permission and peaceful mode still apply.
+
+
+30. Regional weather
+
+Open Forecast to see the twelve regions and countdowns. Auto holds each
+region's weather for two to five minutes. The north sees more snow.
+The west coast gets more rain. Road traction and 3D weather follow your
+own location. The raining and snowing tests use your current region.
+Manual options .rain(), .snow(), .cloudy() and .clear() override all
+regions until .auto(). Flood and storm events are separate local hazards.
+
+31. Indentation and program files
+
+Use Tab or Indent to add two spaces. Shift+Tab or Outdent removes one
+level. Select several lines to shift a block. Enter continues the current
+level and indents after a block header. Ctrl+Enter runs the code.
+Existing programs with end work as before. To omit end, indent every
+block in the program and align else with its if. A colon is optional.
+
+.bots(4)
+for 2
+  if raining
+    bots.all.slow()
+  else
+    bots.all.follow()
+  .wait(2)
+bots.all.stop()
+
+Use Check code to test the syntax without driving. Save file downloads
+fleet.cedar as plain UTF-8 text. Rename it to something like convoy.cedar.
+Open file accepts .cedar or .txt and loads the text without running it.
+Check the contents before Run. The browser's Save code and Load code
+buttons use a separate local slot. Map files are separate JSON files.
+
+Report issue opens a public GitHub draft in a new tab. Sign in to GitHub and review it before submitting. Never share room links or private details.
