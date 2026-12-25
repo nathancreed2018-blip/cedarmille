@@ -1,5 +1,5 @@
 CEDAR
-Command manual for Cedarmille 3.14.16 and CedarAI
+Command manual for Cedarmille 3.15 and CedarAI
 ================================================
 
 VEHICLE HEIGHT AND WATER (3.14.2)
@@ -63,6 +63,58 @@ Every few minutes an anomaly can appear: fog, thunderstorm, dust storm,
 heat wave, cold snap or tornado. Tornadoes damage buildings and trees.
 Rain forms pools that grow while it falls. Land near floods fills too.
 
+CONVOYS AND BOT WARS (3.15)
+Destroy a vehicle, building or facility and a bot convoy comes for you. It
+starts with light vehicles, then armor, tanks and planes. A new wave comes
+every 45 seconds, or sooner if you destroy more. Convoys cut across country.
+Get 170 m away for 9 seconds to lose them. Knocking down trees is safe.
+Bot war starts a fight between a red and a blue team. You are neutral until
+you hit a team. In a room, convoys chase whoever caused the damage. When a
+shared vehicle is hit, a crew member can be killed. A replacement comes in
+30 seconds. Turn chases off in Settings under Convoy chases.
+Traffic and new bots are random civilian vehicles. In the Vehicle list,
+Surprise me picks one for you.
+Every road vehicle has its own top speed and acceleration. The Vehicle list
+shows both. Heavy trucks and tanks pull away slowly. Police start off and
+Road lock starts on. Weapons start with about 40 rounds loaded.
+Anti-aircraft vehicles have a Shots/min box. Type 10 to 1200.
+The Add building menu puts a Mechanic shop, Crew depot, EMS station or Tow
+lot beside you. A mechanic shop repairs vehicles within 60 m, even on the
+move. A crew depot reaches 120 m, repairs slower, reloads ammo and replaces
+lost crew. Bombs can destroy both. Ambulances and tow trucks wait behind
+you, so move over to let them pass. With Mouse aim on, the gun also raises
+and lowers to reach the cursor.
+The world is now 5.6 km wide. Older maps keep their land and gain more to
+the east. Terrain paint has round, square and spray brushes from 10 to 600 m,
+an eraser, and a tool that fills in a shape you draw. Press [ or ] to change
+the brush size. Paint works on generated maps too, and Undo removes a stroke.
+
+NEW CEDAR COMMANDS (3.15)
+.war.start()  .war.stop()       Start or end a bot war.
+.convoy.on()  .convoy.off()     Turn convoy chases on or off.
+.build.mechanic()               Build a mechanic shop beside you. Also depot,
+                                ems and tow.
+.vehicle.bison()                Switch vehicle. Type enough of the name, with no
+                                spaces. .vehicle.random() picks one for you.
+bots.all.random()               Give bots random civilian vehicles. Also
+                                bots.bot1-4.random().
+.firerate(600)                  Anti-aircraft shots a minute, 10 to 1200.
+.mouseaim.on()  .police.off()   Switches. Also roadlock and peaceful.
+.permanent.on()                 Everything destroyed stays destroyed.
+.partial.on()                   for buildings only.
+.traffic.heavy()                none, light, medium, heavy, veryheavy, extreme.
+.say(Hello)                     Show a message on the screen.
+
+Conditions can use and, or and not, for example:
+if chased and health < 50
+while not war or time < 60
+New words: chased, war, armed, flying. New numbers: convoy (the level),
+health (0 to 100), ammo (loaded rounds) and damage (0 to 3).
+
+English mode also understands: start a bot war, build a mechanic shop, drive
+a bison, random vehicle, police off, heavy traffic. Put then between two
+instructions on one line. Three new examples are in the example list.
+
 QUICK INDEX
   1–3     Getting started, syntax and building
   4–6     Driving, firing and weather
@@ -76,6 +128,10 @@ QUICK INDEX
   27–29   Friends, graphics and the new military garage
   30–31   Weather regions, indentation and .cedar files
   32–33   Flood rescue, seats, crew jobs and damage
+  34–39   Complete guide: screen, keys, building and painting
+  40–41   Every road vehicle and every armed vehicle
+  42–45   Convoys, bot wars, repair, police and weather
+  46–47   Every setting, aircraft, rooms and saving
 
 1. Your first drive
 
@@ -239,7 +295,7 @@ bots.goto.x16000y15000()   Send all bots toward the middle of the map.
 bots.speed.v160()          Set the fleet speed limit to 160 map units/s.
 time.wait.s5()             Wait five driving seconds. Same as .wait(5).
 
-X runs from 0 to 32000 to the right. Y runs from 0 to 30000 downward.
+X runs from 0 to 56000 to the right. Y runs from 0 to 30000 downward.
 Speed accepts 10 to 500. Wait accepts 0 to 60 seconds. The wait clock
 advances only while driving and unpaused. Speed is a limit, not a promise.
 A new Run cancels leftover steps. Use short programs to try things out.
@@ -879,7 +935,7 @@ simulation rules, vehicle controls, friend access or XP rewards.
 
 29. Military garage and expanded world (3.12.0)
 
-The map is 32000 by 30000 map units. Generate terrain to see long ridges
+The map is 56000 by 30000 map units. Generate terrain to see long ridges
 and short isolated peaks. Your 3.11 maps keep their original coordinates.
 The new land is east of the original edge.
 
@@ -897,9 +953,7 @@ Swift is fast. Strike concentrates damage. Bloom increases the affected
 area. Beacon extends range. Larger rounds of a family are stronger and
 slower. The weight label does not indicate real performance.
 
-Full stocks per player vehicle
-Scout gun 480, autocannon 180, carrier cannon 160, main cannon 72,
-heavy launcher 48, rocket rack 64, missile pod 32, pulse emitter 96.
+Section 41 lists the rounds each vehicle starts with.
 The counter reads loaded / reserve. Resupply while stopped for 8 seconds.
 Multiple ammo choices on one mount share its supply. Triple shots cost
 three rounds. Peaceful mode blocks firing.
@@ -934,8 +988,8 @@ Guest impact permission and peaceful mode still apply.
 
 30. Regional weather
 
-Open Forecast to see the 192 regions and countdowns. Auto holds each
-region's weather for 25 to 55 minutes. The north sees more snow. A1 is northwest and P12 southeast.
+Open Forecast to see the 192 regions and countdowns. Each region
+changes on its own timer. The north sees more snow. A1 is northwest and P12 southeast.
 The west coast gets more rain. Road traction and 3D weather follow your
 own location. The raining and snowing tests use your current region.
 Manual options .rain(), .snow(), .cloudy() and .clear() override all
@@ -1025,3 +1079,518 @@ Example for a military road vehicle with two opted-in friends
 crew.me.driver()
 crew.p2.gunner()
 crew.p3.loader()
+
+34. The complete guide
+
+Sections 34 to 47 explain the whole game, one part at a time. You do not
+need Cedar code for any of it. The numbers come from version 3.15.
+
+Cedarmille is a map you build, a world you drive through, and a set of bots
+you can program. It is a sandbox. There is no score to beat and no ending.
+Everything is unlocked from the start.
+
+10 map units are about 1 meter. The world is 5.6 km from west to east and 3
+km from north to south.
+
+
+35. Starting and the first screen
+
+Start guided drive        A short trip on a small map. Best for a first
+                          visit. It is not autosaved.
+Build freely              Closes the screen and leaves you on an empty map.
+Continue                  Shows when this browser has an autosaved map.
+                          Opens the latest one.
+Play with friends         In the Windows edition this opens a room that
+                          friends join with a link and a code. On the
+                          website it opens the online rooms page.
+News                      What changed in each version.
+
+Quickest way to drive: open Map, choose Starter map, choose Drive, then
+click a road. Hold W.
+
+
+36. Every button above the map
+
+Settings                  All switches in one window. See section 46.
+Hide tools / Show tools   Hides or shows the building tools.
+Pan                       Drag the map. You can also hold Space and drag, or
+                          use the arrow keys.
+Drive                     Then click a road, or any land with Road lock off,
+                          to place your vehicle.
+Pause, or P               Stops everything. Idle pause does it for you when
+                          you walk away.
+Sound                     Turns game sound on or off.
+Vehicle                   Shows all 87 vehicles with a search box. Surprise
+                          me picks a random one. If you are driving, the new
+                          vehicle takes over in the same place.
+Bot war                   Starts or ends a red against blue bot war. See
+                          section 42.
+Add building              Builds a Mechanic shop, Crew depot, EMS station or
+                          Tow lot beside you. If you are not driving, click
+                          the map to choose the place.
+Police                    Off when the game starts.
+Road lock                 On when the game starts. The vehicle follows the
+                          road. Turn it off to drive off road.
+Traffic                   None, Light, Medium, Heavy, Very heavy or Extreme.
+- and +, Fit map          Zoom out, zoom in, or show the whole map.
+Forecast                  Weather in all 192 regions, with countdowns.
+Light                     Time of day in the 3D view. Auto runs a full day
+                          in 24 minutes.
+Log                       Distance traveled, XP and rank.
+
+
+37. All keys
+
+W S A D or arrow keys     Drive and steer.
+Space                     Brake.
+Shift                     Boost while driving forward.
+C                         Cruise control. Needs at least 6 mph.
+Q and E                   Change lanes. This works across every lane,
+                          oncoming ones too.
+U                         Turn around.
+R                         Tow a wreck, or deliver it.
+Shift + W                 Drop what you are towing.
+F                         Fire. Hold it to keep firing.
+[ and ]                   Lower and raise the gun. In paint mode they change
+                          the brush size.
+P                         Pause.
+Enter                     Finish a road.
+Esc                       Cancel or leave a tool.
+Ctrl + Z                  Undo.
+Flying: arrow keys        Pitch and roll.
+Flying: W and S           Throttle.
+Flying: G, Z, X, C        Gear, flaps up and down, level off.
+
+
+38. Building a map
+
+Pick a Class, then a Type. Click the map to place points and press Enter or
+Finish path. A price shows as you build. Terrain, water and nearby cities
+add a surcharge. Money only matters if you set a cap in Budgets.
+
+Road types, with the number of lanes and the price per map unit:
+
+Primary
+  Tunnel 2 lanes $115, 4 lanes $190; Highway 4 lanes $55, 6 lanes $80, 8
+  lanes $105; Expressway 6 lanes $92; Ring road 6 lanes $100; Collector-
+  distributor 4 lanes $61.
+Secondary
+  Tunnel 2 lanes $95; Highway 2 lanes $30, 4 lanes $48; Road 2 lanes $18;
+  Boulevard 4 lanes $42; Parkway 4 lanes $38; Bus corridor 2 lanes $23.
+Tertiary
+  Tunnel 2 lanes $75; Gravel road 1 lane $4, 2 lanes $7; Paved road 1 lane
+  $8, 2 lanes $13; Local street 2 lanes $11; Service road 1 lane $6;
+  Cycleway 2 lanes $5.
+Quaternary
+  Neighborhood lane 1 lane $4; Alley 1 lane $3; Access road 2 lanes $8; Cul-
+  de-sac 2 lanes $10; Farm track 1 lane $2; Forest road 2 lanes $6;
+  Pedestrian street 1 lane $5; Shared street 2 lanes $9.
+Bridges
+  Beam 2 lanes $65, 4 lanes $110, 6 lanes $155; Arch 2 lanes $95, 4 lanes
+  $150, 6 lanes $205; Truss 2 lanes $85, 4 lanes $140, 6 lanes $195;
+  Suspension 2 lanes $135, 4 lanes $215, 6 lanes $295; Cable-stayed 2 lanes
+  $125, 4 lanes $200, 6 lanes $275; Cantilever 2 lanes $105, 4 lanes $165, 6
+  lanes $225; Viaduct 2 lanes $105, 4 lanes $165, 6 lanes $225; Covered
+  bridge 2 lanes $85, 4 lanes $135, 6 lanes $185; Bascule bridge 2 lanes
+  $130, 4 lanes $195, 6 lanes $260.
+Service access
+  Gravel access track 1 lane $9; Paved access road 2 lanes $15.
+
+Bridges carry you over water and tunnels carry you through hills. Both stay
+dry in a flood. Boundaries are only lines on the map.
+
+Places you can build, found in the Class list under Infra:
+
+Fuel & transport
+  Gas station, EV charging, Bus terminal, Train station, Airport, Ferry
+  terminal, Truck stop, Parking garage, Airstrip, Military airbase, Freight
+  depot, Helipad, Mechanic shop, Crew depot.
+Emergency & health
+  Hospital, Clinic, Fire station, Police station, Ambulance station,
+  Emergency shelter, Rescue center, Urgent care.
+Schools & civic
+  School, University, Library, City hall, Post office, Community center,
+  Courthouse.
+Utilities & water
+  Dam, Power station, Solar farm, Wind farm, Substation, Water treatment,
+  Water tower, Wastewater plant, Recycling center, Pumping station,
+  Floodgate, Reservoir.
+Commerce & recreation
+  Grocery store, Shopping center, Hotel, Warehouse, Factory, Stadium, Park,
+  Marina, Campground, Repair shop, Market.
+Housing
+  Detached house, Townhouse, Duplex, Apartment building, Mobile home, Cabin.
+
+Most places are scenery that can be damaged and rebuilt. These do something:
+Airport, Airstrip and Military airbase (planes land, refuel and rearm),
+Train station, Repair shop, Mechanic shop and Crew depot.
+
+Edit                      Drag a road to reshape it.
+Extend or trim road       Click a road end, then where it should reach.
+                          Click inside a road to cut it.
+Delete mode               Click a road, city or place to remove it.
+Undo                      Takes back the last change, one at a time.
+Name, Roundabout, Join    Check one in Settings under Build, then click the
+                          map.
+Road badge & name         Draw your own road sign with colors and text.
+Protect / unlock road     A protected road cannot be changed by accident.
+Budgets                   Set a spending cap or make sample budgets.
+Railways                  Build tracks in many gauges. See sections 20 and
+                          21.
+Harbor                    Launch boats and warships. See sections 21 and 22.
+Signs                     Place road, rail and water markers.
+Generate map              Makes terrain, towns, roads, bridges and railways
+                          in one click. Detail runs from 1 to 10. High
+                          detail can be slow.
+Generate cities           Adds up to 28 settlements to your map.
+Map summary               Counts and costs for the whole map.
+
+
+39. Painting the land
+
+Open Terrain paint, traffic & units. Choose a terrain and a tool, then press
+Paint and drag on the map. It works on blank and generated maps.
+
+Round brush               A smooth round stroke.
+Square brush              Straight edges.
+Spray                     Scattered spots. Good for loose woodland.
+Draw a shape and fill it inDraw an outline. Letting go fills the inside.
+Eraser                    Brings back the original land.
+Fill area                 One click fills a whole patch of the same terrain.
+Brush size                10 to 600 meters across. [ and ] also change it.
+Undo                      Removes the last stroke.
+
+What each terrain does when you drive on it off road. Grip is the share of
+normal road grip. Armed vehicles and the Off-road 4×4 do better than the
+table.
+
+Grassland         68 percent grip.
+Farmland          55 percent.
+Hills             55 percent.
+Desert            50 percent.
+Forest            48 percent, and trees block you.
+Mountains         38 percent.
+Wetland           36 percent.
+High mountains    32 percent.
+Sea and River     Water. About 3 meters deep. Most vehicles flood.
+
+
+40. Every road vehicle
+
+Top is the speed cap in mph. The next column is the time to pull away: 0 to
+60 mph, or 0 to 30 or 0 to 20 for slow vehicles. Height and safe water are
+in meters. Trailers, damage, rain, snow and soft ground make a vehicle
+slower.
+
+Name                             Top  Pull away       Height   Water
+--------------------------------------------------------------------
+ORIGINAL VEHICLES
+Hatchback                        118  0–60 in 7.4 s      1.5     0.3
+Sports car                       168  0–60 in 3.9 s      1.2     0.2
+Pickup                           108  0–60 in 8.5 s      1.9     0.6
+Delivery van                      92  0–60 in 12.4 s     2.6     0.4
+EVERYDAY
+Compact sedan                    122  0–60 in 6.9 s      1.4     0.3
+Station wagon                    122  0–60 in 7.5 s      1.5     0.3
+Minivan                          112  0–60 in 8.8 s      1.8     0.3
+Crossover                        118  0–60 in 7.9 s      1.6     0.4
+SUV                              115  0–60 in 8.3 s      1.8     0.5
+Hybrid sedan                     114  0–60 in 8.1 s      1.5     0.3
+Taxi                             112  0–60 in 8.4 s      1.5     0.3
+Limousine                        110  0–60 in 10.2 s     1.5     0.3
+Camper van                        84  0–60 in 16.4 s     2.7     0.4
+PERFORMANCE
+Muscle car                       158  0–60 in 4.2 s      1.4     0.3
+Hot hatch                        148  0–60 in 4.9 s      1.5     0.3
+Rally car                        140  0–60 in 3.8 s      1.4     0.5
+Supercar                         212  0–60 in 2.7 s      1.1     0.2
+Electric coupe                   155  0–60 in 2.9 s      1.4     0.3
+Convertible                      145  0–60 in 5.1 s      1.3     0.2
+Hypercar                         250  0–60 in 2.3 s      1.1     0.1
+Track racer                      205  0–60 in 2.1 s      1.0     0.1
+UTILITY
+Off-road 4×4                     100  0–60 in 9.1 s      1.9     0.8
+Box truck                         74  0–60 in 21.4 s     3.2     0.7
+18-wheeler                        75  0–60 in 22.9 s     4.0     0.8
+Tow truck                         78  0–60 in 18.1 s     2.6     0.7
+Flatbed truck                     74  0–60 in 20.9 s     2.7     0.7
+City bus                          65  0–30 in 9.5 s      3.1     0.5
+Tractor unit                      80  0–60 in 16.2 s     3.8     0.8
+Ambulance                         95  0–60 in 11.4 s     2.8     0.5
+Fire engine                       72  0–60 in 22.1 s     3.3     0.8
+Garbage truck                     62  0–30 in 10.2 s     3.5     0.8
+Cement mixer                      64  0–30 in 10.8 s     3.7     0.8
+School bus                        65  0–30 in 9.8 s      3.1     0.6
+Police interceptor               150  0–60 in 4.5 s      1.6     0.4
+MILITARY
+Recon buggy                       88  0–60 in 6.1 s      1.9     0.8
+Military 4×4                      74  0–60 in 11.9 s     2.0     0.9
+Armored assault truck             64  0–30 in 5.9 s      2.9     1.1
+Armored carrier                   55  0–30 in 6.5 s      2.6     1.3
+Light tank                        46  0–30 in 6.9 s      2.5     1.1
+Main battle tank                  44  0–30 in 8.3 s      2.5     1.2
+Heavy tank                        28  0–20 in 9.0 s      2.9     1.4
+Self-propelled artillery          38  0–30 in 12.0 s     3.1     1.1
+Rocket launcher truck             58  0–30 in 7.5 s      3.1     1.1
+Missile carrier                   42  0–30 in 10.5 s     2.9     1.1
+Anti-aircraft gun truck           60  0–30 in 7.2 s      2.9     1.1
+Mortar carrier                    60  0–30 in 6.6 s      2.4     1.0
+MILITARY · SPECIAL VEHICLES
+Kestrel scout trike               92  0–60 in 6.0 s      1.5     0.6
+Dune raider 6×6                   78  0–60 in 9.3 s      2.2     1.0
+Tundra half-track                 48  0–30 in 7.3 s      2.4     1.0
+Osprey tank destroyer             45  0–30 in 7.5 s      2.3     1.1
+Bison assault gun                 36  0–30 in 12.0 s     2.6     1.2
+Viper gun car 8×8                 66  0–30 in 5.8 s      2.5     1.2
+Lynx infantry fighting vehicle    50  0–30 in 6.2 s      2.9     1.3
+Manta amphibious carrier          52  0–30 in 7.4 s      2.7  floats
+Atlas siege tank                  30  0–20 in 8.0 s      3.6     1.7
+Wasp tracked air defense          46  0–30 in 7.2 s      2.7     1.1
+Comet mobile launcher             40  0–30 in 12.2 s     3.3     1.2
+Glacier missile rover             45  0–30 in 8.6 s      2.9     1.2
+TWO WHEELS
+Motorcycle                       132  0–60 in 3.6 s      1.2     0.3
+Scooter                           45  0–30 in 6.0 s      1.1     0.2
+Sport bike                       186  0–60 in 2.5 s      1.1     0.2
+Quad bike                         62  0–30 in 3.3 s      1.2     0.5
+
+Construction crew is not driven. Choose it and click a damaged road to send
+workers. The 18-wheeler pulls one, two or three trailers of 28 to 53 feet.
+More and longer trailers make it slower and harder to turn. A triple is
+meant to be a challenge.
+
+
+41. Every armed vehicle
+
+Loaded is the number of rounds ready when you start. The reserve is at least
+four times that. Down and up are the gun limits in degrees. Range is in
+meters.
+
+Name                            Weapon          Loaded  Down   Up  Range
+------------------------------------------------------------------------
+Recon buggy                     Scout gun           80    16   36     41
+Military 4×4                    Scout gun          100    12   38     54
+Armored assault truck           Autocannon          50    11   40     62
+Armored carrier                 Carrier cannon      46    10   45     68
+Light tank                      Main cannon         44    12   23     80
+Main battle tank                Main cannon         40    10   21     95
+Heavy tank                      Main cannon         34     8   19    105
+Self-propelled artillery        Heavy launcher      36     5   68    140
+Rocket launcher truck           Rocket rack         40     3   54    115
+Missile carrier                 Missile pod         24     4   49    170
+Anti-aircraft gun truck         Autocannon         120     8   80     70
+Mortar carrier                  Heavy launcher      40     4   75    120
+Kestrel scout trike             Scout gun           60    18   42     41
+Dune raider 6×6                 Scout gun           90    15   35     41
+Tundra half-track               Autocannon          48    10   44     62
+Osprey tank destroyer           Main cannon         38    12   18     95
+Bison assault gun               Heavy launcher      34     9   32    140
+Viper gun car 8×8               Main cannon         42    12   31     95
+Lynx infantry fighting vehicle  Carrier cannon      52    11   56     68
+Manta amphibious carrier        Carrier cannon      44    10   48     68
+Atlas siege tank                Main cannon         32     8   25     95
+Wasp tracked air defense        Autocannon         100     7   80     62
+Comet mobile launcher           Rocket rack         48     3   58    115
+Glacier missile rover           Missile pod         28     4   62    170
+
+Weapon menu               Most armed vehicles also carry a second gun and a
+                          pulse emitter.
+Ammunition menu           Swift flies fast. Strike hits harder. Bloom covers
+                          more ground. Beacon flies farther. Triple shot
+                          uses three rounds.
+Counter                   Loaded / reserve. An empty magazine reloads in
+                          about 2 seconds.
+Resupply                  Stop and wait 8 seconds to refill everything. A
+                          Crew depot refills you without stopping.
+Turret box                Type an angle from the front of the vehicle. 90 is
+                          right, -90 is left. The turret turns smoothly and
+                          stays at that angle.
+Mouse aim                 Off at the start. When on, the turret turns to the
+                          cursor and the gun raises or lowers to reach it,
+                          within the limits of the vehicle.
+Gun slider, Level         Set the gun angle by hand. Level is 0.
+Shots/min                 Only on the Anti-aircraft gun truck and the Wasp.
+                          Type 10 to 1200. The game remembers it.
+First person              See from the driver, gunner, commander or loader
+                          position.
+
+
+42. Convoys and bot wars in detail
+
+A convoy starts when you destroy a vehicle, a police car, a building or a
+place on the map. Trees, wrecks and roads do not count. The first group
+arrives after 5 seconds. A stronger one follows every 45 seconds, after 10
+seconds if you destroy the whole group, or sooner if you destroy more
+things.
+
+Level 1           Off-road 4×4 and Pickup. They try to ram you.
+Level 2 and 3     Buggies and light armed trucks.
+Level 4 and 5     Assault trucks and carriers.
+Level 6 to 8      Tanks and heavy guns.
+Level 9 and 10    Tanks with fighter planes.
+Level 11          Strike planes that also drop bombs.
+Level 12 and up   A heavy bomber, fighter jets and the heaviest tanks.
+
+Convoys use roads when that is quicker and cut across country when it is
+not. They avoid deep water, so a river between you helps. If you fly, they
+send anti-aircraft vehicles and planes. If you sail, they send planes.
+
+To get away, stay 170 meters from all of them for 9 seconds. The chase also
+ends when they destroy your vehicle, or when you turn on Peaceful mode.
+There are no convoys during the guided drive or a bot war. To switch them
+off, open Settings and clear Convoy chases.
+
+In a bot war each side has 16 vehicles, including tanks, anti-aircraft
+vehicles and planes. The panel on the right counts them. You are neutral,
+but stray shots can hit you. If you hit a team, that team fights you too.
+The last team left wins.
+
+
+43. Damage, repair and rescue
+
+Your vehicle has a hull from 0 to 100 and three damage steps. Damage makes
+it slower. At zero hull or three damage it is wrecked. Choose Drive again to
+start with a new one.
+
+Mechanic shop             Repairs any vehicle within 60 meters, even while
+                          it moves.
+Crew depot                Reaches 120 meters. Repairs more slowly, refills
+                          ammunition and brings back lost crew in 3 seconds.
+Repair shop               Stop beside it for 3 seconds. Also accepts wrecks
+                          you tow in.
+EMS station               Ambulances leave from here for wrecks nearby.
+Tow lot                   Tow trucks leave from here and take wrecks to a
+                          wreck yard.
+Dispatch construction     Click a damaged road, bridge or place to send
+                          workers.
+Fix all issues            Sends crews to everything that needs them.
+Auto send crews           Crews find problems by themselves.
+
+Ambulances and tow trucks drive on the roads and wait behind you if you
+block their lane. Move over to let them pass. You cannot drive through them
+either. Bombs and shells can destroy shops, depots and service vehicles.
+
+Normally a damaged building recovers after a minute and a fallen tree after
+five. Two checkboxes in Settings change that. Permanent destruction keeps
+everything destroyed. Partial permanent destruction keeps only buildings
+destroyed. You can still send workers yourself with Dispatch construction,
+and the damage is saved with your map.
+
+
+44. Police and traffic
+
+Police are off at the start. When they are on, speeding and ignoring signs
+or red lights bring tickets. Crashes and firing can start a chase. Firing
+raises the wanted level to five stars at once, with helicopters. The convoy
+is separate from the police.
+
+Traffic is a random mix of 33 vehicles. Trucks are common: pickups, box
+trucks, flatbeds, 18-wheelers, garbage trucks and cement mixers. Clear a
+checkbox in Settings under Traffic to remove a type. Drivers slow down for
+rain, snow, wrecks and roadworks.
+
+
+45. Weather, water and snow
+
+Every region has its own weather, which depends on the land, the season and
+the time of day. Rain makes pools and can start a flood in low land. Floods
+last 2 to 4 minutes. Snow builds up until it melts or a snowplow clears the
+road.
+
+The view bar shows the height of your vehicle and the deepest water it can
+cross. A message says Safe, Risky or Too deep before you reach water. Past
+the limit the cabin fills. Leave the vehicle and swim, or press SOS for a
+rescue in 15 seconds.
+
+Now and then you may meet fog, a thunderstorm, a dust storm, a heat wave, a
+cold snap or a tornado. Clear Floods, storms and anomalies in Settings to
+stop them.
+
+
+46. Every setting
+
+Lower consumption               Graphics. Less scenery and about 30 frames a
+                                second.
+Ultra low consumption           Graphics. For slow computers. About 15
+                                frames a second.
+Check my computer               Tests your computer and suggests settings.
+Crew positions                  Play. Players in your room can share your
+                                vehicle.
+Shared controls                 Play. Every crew position can drive and
+                                fire.
+Peaceful mode                   Play. No weapons, convoys or bot wars.
+Road lock                       Play. Keeps you on the road. On at the
+                                start.
+Floods, storms and anomalies    Play. Weather hazards.
+Snow on roads                   Play. Snow stays on roads until plows clear
+                                it.
+Convoy chases                   Play. Remembered in this browser.
+Permanent destruction           Play. Off at the start. Everything you
+                                destroy stays destroyed: buildings, trees,
+                                roads and wrecks. Ambulances, tow trucks and
+                                automatic crews stay home.
+Partial permanent destruction   Play. Off at the start. Only buildings stay
+                                destroyed. Trees grow back, roads are
+                                repaired and wrecks are towed.
+Police                          Play. Off at the start.
+2 players                       Play. Two people on one keyboard. Player 2
+                                uses the arrow keys, K to brake, I to turn
+                                around, J to regroup and L to tow.
+Auto send crews                 Build. Automatic repairs on the map.
+Service lots                    Build. Adds EMS stations, tow lots, wreck
+                                yards and crew depots near cities.
+Traffic list                    Traffic. One checkbox for each type.
+Lock room                       Room. Stops new players from joining.
+Guest permissions               Room. Choose if guests can cause damage, tow
+                                and regroup.
+
+
+47. Aircraft, rooms and saving
+
+Choose an aircraft in the Vehicle list, choose Drive and click the map. Hold
+W for power and pull up with the arrow keys at the lift-off speed. Land at
+an airport to refuel, repair and rearm.
+
+Name                            Lift-off  Limit  Weapons
+------------------------------------------------------------------------
+Light prop plane                      55    163  None
+Bush plane                            42    140  None
+Vintage biplane                       48    135  None
+Twin turboprop                        88    300  None
+Business jet                         112    490  None
+Regional jet                         130    500  None
+Narrow-body airliner                 145    515  None
+Wide-body jumbo jet                  155    540  None
+Cargo freighter                      150    520  None
+Military transport                   128    440  None
+Trainer jet                          115    460  200 gun, 4 rockets
+Warbird fighter-bomber                98    440  400 gun, 6 rockets, 2 bombs
+Fighter jet                          140    700  500 gun, 8 rockets, 4 bombs
+Strike fighter                       145    650  400 gun, 14 rockets, 6 bombs
+Close-support attack plane           115    450  1000 gun, 14 rockets, 8 bombs
+Flying-wing bomber                   150    540  16 bombs
+Heavy bomber                         152    520  28 bombs
+Stealth fighter                      145    650  400 gun, 14 rockets, 6 bombs
+Aerobatic plane                       55    220  None
+Crop duster                           42    140  None
+Single turboprop                      75    270  None
+Firefighting air tanker              128    440  None
+Double-deck superjumbo               155    540  None
+Supersonic airliner                  145    760  None
+
+Speeds in this table are in knots.
+
+In a room the host can have up to 49 guests. Each guest drives a vehicle of
+their own or joins the host crew. A convoy chases the player who caused the
+damage. If a shared vehicle takes a solid hit with two or more people
+inside, one of them can be killed, usually the one nearest the hit. The rest
+keep driving and firing. A replacement arrives after 30 seconds, or 3
+seconds near a Crew depot.
+
+Maps save by themselves every 30 seconds in this browser. Use Save under Map
+for a file you can keep. Maps from older versions open normally. Their land
+stays the same, with new land to the east.
+
+The Windows edition works without internet. Online rooms, the Friends page
+and the links to GitHub need a connection. The official site is
+cedarmill.space. A green badge at the top says Official Cedarmille there.
