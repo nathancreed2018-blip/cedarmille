@@ -1,4 +1,6 @@
-# Cedarmille
+# Official Cedarmille
+
+This is the original. The official site is [cedarmill.space](https://cedarmill.space/).
 
 **Build a world, drive through it with friends, and code the bots. Free in your browser.**
 
@@ -13,6 +15,13 @@
 
 New here? Choose **Start guided drive** on the start screen.
 
+## New in 3.15
+
+- Destroy something and a bot convoy hunts you, from pickups up to tanks and planes.
+- Start a bot war between two teams.
+- Traffic is a random mix of 33 vehicles with many more trucks.
+- A wider world, better terrain brushes, and repair shops you can place.
+
 ## New in 3.14
 
 - Snow covers the ground and roads until plows clear it or it melts.
@@ -26,7 +35,7 @@ New here? Choose **Start guided drive** on the start screen.
 
 ## Windows edition
 
-Download [Cedarmille 3.14.16](library/Cedarmille-3_14_16.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
+Download [Cedarmille 3.15](library/Cedarmille-3_15.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
 
 ## Help
 

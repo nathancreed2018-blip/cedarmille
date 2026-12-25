@@ -1,5 +1,52 @@
 # Changes
 
+## 3.15 · December 25, 2026
+
+**Traffic and vehicles**
+- Traffic is a random mix of 33 vehicle types with many more trucks: 18-wheelers with trailers, box trucks, flatbeds, garbage trucks, cement mixers, pickups and vans. Paint colors vary.
+- Fixed: every traffic vehicle and wreck looked like a sedan in 3D.
+- New bots get random civilian vehicles. **Surprise me** in the Vehicle list picks one for you.
+- Every road vehicle has its own top speed, reverse speed and acceleration. The Vehicle list and view bar show both.
+- Off-road drag was retuned to match.
+
+**Convoys and bot wars**
+- Destroy a vehicle, police car or building and a bot convoy hunts you. It starts with light vehicles, then armor, tanks and planes.
+- Convoys use roads and cut across country. Get 170 m away for 9 seconds to lose them.
+- In rooms, a convoy chases the player who caused the damage. Guests see it too.
+- **Bot war** starts a red against blue battle with tanks, anti-aircraft vehicles and planes.
+- **Convoy chases** in Settings turns them off.
+
+**Weapons and crew**
+- Weapons start with about 40 rounds loaded, depending on the vehicle, with bigger reserves.
+- Anti-aircraft vehicles have a **Shots/min** box, from 10 to 1200.
+- Mouse aim also raises and lowers the gun, within each vehicle's limits.
+- A solid hit on a shared vehicle can kill a crew member. The others keep going, and a replacement arrives in 30 seconds.
+
+**Repair and rescue**
+- **Add building** places a Mechanic shop, Crew depot, EMS station or Tow lot beside you.
+- Mechanic shops and crew depots repair vehicles nearby by themselves. Crew depots also reload ammunition and replace lost crew.
+- Ambulances and tow trucks wait for vehicles in their way. You cannot drive through each other.
+- **Permanent destruction** in Settings keeps everything destroyed. **Partial permanent destruction** keeps only buildings destroyed.
+- Fallen trees are saved with the map.
+
+**Map**
+- The world is 5.6 km wide, up from 3.2 km. Older maps keep their land and gain more to the east.
+- Terrain paint has round, square and spray brushes from 10 to 600 m, an eraser, and a tool that fills in a shape you draw. It works on generated maps, shows the brush outline and supports Undo.
+- Generated maps have more towns.
+
+**Cedar**
+- New commands: `.war.start()`, `.convoy.off()`, `.build.mechanic()`, `.vehicle.bison()`, `bots.all.random()`, `.firerate(600)`, `.traffic.heavy()`, `.say(Hello)`, `.permanent.on()` and more.
+- Conditions accept `and`, `or` and `not`, plus new words such as `chased`, `war`, `health` and `ammo`.
+- English mode understands lines such as "start a bot war then police off".
+- The manual now has a complete guide to every button, key, vehicle, weapon and setting.
+
+**Other changes**
+- Police start off and Road lock starts on.
+- An Official Cedarmille badge. Copies on other sites show a link to cedarmill.space instead.
+- The version number has its own typeface.
+- Fixed: a storm could bring cars almost to a stop on a road or bridge.
+- A warning appears when a train is coming, and trains stay away during the guided drive.
+
 ## 3.14.16 · December 23, 2026
 - A Vehicle button shows all 87 vehicles with a search box. It works while you drive and keeps your place on the road.
 - The 12 special military vehicles, such as the Bison and Glacier, now sit beside the other military vehicles in the menu.
