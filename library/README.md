@@ -4,15 +4,16 @@
 
 ## Run the current edition
 
-1. Open [Cedarmille 3.15](Cedarmille-3_15.py) and choose **Download raw file**.
+1. Open [Cedarmille 3.15.1](Cedarmille-3_15_1.py) and choose **Download raw file**.
 2. On Windows with Python 3 and Tkinter installed, open a terminal in your download folder.
-3. Run `py Cedarmille-3_15.py`. The game and command manual are included in the file.
+3. Run `py Cedarmille-3_15_1.py`. The game and command manual are included in the file.
 
 ## Choose a version
 
 | Python file | Notes |
 | --- | --- |
-| [3.15](Cedarmille-3_15.py) | Current master. Convoys, bot wars, random traffic and a wider world. |
+| [3.15.1](Cedarmille-3_15_1.py) | Current master. Official or Unofficial badge, tamper check and Cedar button tags. |
+| [3.15](Cedarmille-3_15.py) | Convoys, bot wars, random traffic and a wider world. |
 | [3.14.16](Cedarmille-3_14_16.py) | A Vehicle button that shows every vehicle. |
 | [3.14.15](Cedarmille-3_14_15.py) | Water depth, visible emergency crews, moving weather, anomalies, cruise control and more. |
 | [3.14.1](Cedarmille-3_14_1.py) | Dry bridges over rivers and slower flooding. |
@@ -37,6 +38,6 @@
 
 ## Archive notes
 
-The 3.5 files come from saved copies. The masters from 3.6.0 through the 3.10.1 preview were rebuilt from the saved version scripts. They passed the local launch check. Their exact contents may differ from earlier downloads. The 3.10.2 master was archived from the previous release. The 3.15 master matches the current desktop release.
+The 3.5 files come from saved copies. The masters from 3.6.0 through the 3.10.1 preview were rebuilt from the saved version scripts. They passed the local launch check. Their exact contents may differ from earlier downloads. The 3.10.2 master was archived from the previous release. The 3.15.1 master matches the current desktop release.
 
 The manual covers 3.15. Older versions support fewer commands. Online links in older masters may open the current multiplayer service. Keep separate map backups when trying older versions.
