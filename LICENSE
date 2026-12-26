@@ -10,26 +10,39 @@ manual and all past versions.
    the Windows edition from this repository and run it on their own computer.
    No permission is needed for that.
 
-2. Everything else needs written permission first. You may NOT do any of the
+2. Videos, streams and screenshots. Without asking, anyone may:
+   - take and share screenshots of the game;
+   - share videos or streams of highlights of the game, up to 300 seconds
+     (5 minutes) of Cedarmille gameplay in each video or stream, as long as
+     the video says it shows Cedarmille and links to cedarmill.space.
+   Longer videos or streams need written permission first.
+
+3. What players make belongs to them. Maps, saved games and Cedar bot
+   programs that a player creates in Cedarmille are owned by that player.
+   They may keep, share, change or sell them however they like. This does
+   not give them any rights to the game itself.
+
+4. Everything else needs written permission first. You may NOT do any of the
    following without explicit written permission from Nathan Creed:
    - copy, re-upload, mirror or host the game or its code anywhere else;
    - change it, or publish a changed version (a "mod" or "fork");
-   - use any part of its code, art or text in another project;
+   - use any part of its code, art or text in another project (except as
+     section 2 allows);
    - sell it, or charge for access to it;
    - share copies with others, other than linking to cedarmill.space or to
      this repository.
    Forking this repository on GitHub is allowed only as GitHub's terms of
    service require; it does not give permission to do anything listed above.
 
-3. How to ask. Open an issue on this repository with the "Permission request"
+5. How to ask. Open an issue on this repository with the "Permission request"
    form: https://github.com/nathancreed2018-blip/cedarmille/issues/new/choose
    Say what you want to do and where. Permission only counts if Nathan Creed
    replies in writing to say yes, and it covers only what that reply names.
 
-4. If you have permission, keep this notice and the line
+6. If you have permission, keep this notice and the line
    "Copyright (c) 2026 Nathan Creed" with every copy, and say clearly that
    your version is not the official one.
 
-5. No warranty. Cedarmille is provided "as is", without warranty of any kind.
+7. No warranty. Cedarmille is provided "as is", without warranty of any kind.
    Nathan Creed is not liable for any claim, damage or other liability arising
    from its use.

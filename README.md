@@ -44,4 +44,4 @@ Download [Cedarmille 3.15](library/Cedarmille-3_15.py) and run it with Python 3.
 
 ## Licence
 
-© 2026 Nathan Creed. All rights reserved. Cedarmille is free to play, but copying, changing, re-uploading or reusing it needs written permission. To ask, [open a Permission request](https://github.com/nathancreed2018-blip/cedarmille/issues/new/choose). See [LICENSE](LICENSE).
+© 2026 Nathan Creed. All rights reserved. Cedarmille is free to play, but copying, changing, re-uploading or reusing it needs written permission. Screenshots and highlight videos up to 5 minutes are fine without asking. Your maps, saves and Cedar bot programs belong to you. To ask, [open a Permission request](https://github.com/nathancreed2018-blip/cedarmille/issues/new/choose). See [LICENSE](LICENSE).
