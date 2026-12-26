@@ -1,21 +1,35 @@
-MIT License
+Cedarmille Licence (permission required)
 
-Copyright (c) 2026 Nathan Creed
+Copyright (c) 2026 Nathan Creed. All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This licence covers Cedarmille and every file in this repository, including
+the game, the website at cedarmill.space, the Windows editions, the Cedar
+manual and all past versions.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. Playing is free. Anyone may play Cedarmille at cedarmill.space, or download
+   the Windows edition from this repository and run it on their own computer.
+   No permission is needed for that.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. Everything else needs written permission first. You may NOT do any of the
+   following without explicit written permission from Nathan Creed:
+   - copy, re-upload, mirror or host the game or its code anywhere else;
+   - change it, or publish a changed version (a "mod" or "fork");
+   - use any part of its code, art or text in another project;
+   - sell it, or charge for access to it;
+   - share copies with others, other than linking to cedarmill.space or to
+     this repository.
+   Forking this repository on GitHub is allowed only as GitHub's terms of
+   service require; it does not give permission to do anything listed above.
+
+3. How to ask. Open an issue on this repository with the "Permission request"
+   form: https://github.com/nathancreed2018-blip/cedarmille/issues/new/choose
+   Say what you want to do and where. Permission only counts if Nathan Creed
+   replies in writing to say yes, and it covers only what that reply names.
+
+4. If you have permission, keep this notice and the line
+   "Copyright (c) 2026 Nathan Creed" with every copy, and say clearly that
+   your version is not the official one.
+
+5. No warranty. Cedarmille is provided "as is", without warranty of any kind.
+   Nathan Creed is not liable for any claim, damage or other liability arising
+   from its use.

@@ -1,0 +1,29 @@
+name: Permission request
+description: Ask to copy, change, re-upload or reuse Cedarmille
+title: "Permission request: "
+labels: ["permission request"]
+body:
+  - type: markdown
+    attributes:
+      value: Cedarmille is free to play, but copying, changing or sharing it needs written permission from Nathan Creed. See the LICENSE file.
+  - type: textarea
+    id: what
+    attributes:
+      label: What do you want to do?
+      description: For example, host a copy, make a mod, or use part of the code in your own project.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where will it be?
+      description: The website, repository or place it will appear.
+    validations:
+      required: true
+  - type: checkboxes
+    id: credit
+    attributes:
+      label: Credit
+      options:
+        - label: I will keep "Copyright (c) 2026 Nathan Creed" and say my version is not the official one.
+          required: true
