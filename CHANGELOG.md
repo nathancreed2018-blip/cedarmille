@@ -1,5 +1,19 @@
 # Changes
 
+## 3.15.1 · December 26, 2026
+
+**Official or Unofficial**
+- A badge shows **Official** on cedarmill.space and in the unchanged Windows edition, and **Unofficial** on copies that are changed or hosted on another site.
+- Unofficial copies show a red warning on the start screen and at the top of the page. They still play.
+- Every button has a small Cedar tag that says Official or Unofficial.
+- The game checks its own code when it starts, so an edited copy shows Unofficial.
+- The copyright name is written in a fancy script font.
+
+**Licence**
+- Cedarmille is free to play. Copying, changing or re-uploading it needs written permission. Ask with the Permission request form.
+- Screenshots, videos and streams of any length are welcome with credit and a link to cedarmill.space.
+- Players own the maps, saves and Cedar bot programs they make.
+
 ## 3.15 · December 25, 2026
 
 **Traffic and vehicles**

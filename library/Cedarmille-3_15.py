@@ -3498,7 +3498,7 @@ body.riding40 #ride40{max-height:30dvh;overflow:auto}
 bots.bot1-3.patrol()</textarea>
 <button id="caRun">Run</button> <button id="caStop">Stop all</button> <button id="caClear">Clear box</button><p>Play offline or use Host Wi-Fi for nearby friends. Internet rooms open in your browser.</p><button id="caOnline">Play online</button> <button id="caHelp" aria-expanded="false">Help</button>
 <div class="quickRow"><button id="caCheck">Check code</button><button id="caSave">Save code</button><button id="caLoad">Load code</button><button id="caTrip">Bridge run</button></div><a id="caDownload" download="Cedar.txt" style="color:#a4f7ce">Download manual (.txt)</a><output id="caLog" aria-live="polite">Choose Drive and click the map. Turn off Road lock to start off-road.</output>
-<div id="caGuide" hidden style="margin-top:12px"><p>© 2026 <span class="sig53" aria-label="Nathan Creed">𝒩𝒶𝓉𝒽𝒶𝓃 𝒞𝓇ℯℯ𝒹</span>. All rights reserved. Cedarmille is free to play. Copying, changing, re-uploading or reusing it needs written permission. To ask, open a Permission request at github.com/nathancreed2018-blip/cedarmille.</p><p>Tab indents. Shift+Tab outdents. Use end or indent the entire program. Save file downloads a .cedar program. Mixed fleet · .bots(2) then bots.bot1.plane(1) or bots.bot2.boat(8). See manual sections 24–25 for all orders and model numbers.</p>
+<div id="caGuide" hidden style="margin-top:12px"><p>© 2026 Nathan Creed. All rights reserved. Cedarmille is free to play. Copying, changing, re-uploading or reusing it needs written permission. To ask, open a Permission request at github.com/nathancreed2018-blip/cedarmille.</p><p>Tab indents. Shift+Tab outdents. Use end or indent the entire program. Save file downloads a .cedar program. Mixed fleet · .bots(2) then bots.bot1.plane(1) or bots.bot2.boat(8). See manual sections 24–25 for all orders and model numbers.</p>
 <b>Cedar · Quick guide</b>
 <pre>.action()           .fire()
 .action(number)     .bots(12)
@@ -3769,7 +3769,7 @@ body.drivingFocus #dash36{display:block}
 </svg>
 <div class="startCopy"><h2>Take the bridge run</h2><p>Lead six cars from West Market to Cedar Mill. Pass three checkpoints and beat your best time.</p>
 <div class="startButtons"><button id="quickTrip" type="button">Start guided drive</button><button value="sandbox">Build freely</button><button type="button" id="quickRoom">Play with friends</button></div>
-<small>Play responsibly. Use the sandbox fairly and respectfully.<br>© 2026 <span class="sig53" aria-label="Nathan Creed">𝒩𝒶𝓉𝒽𝒶𝓃 𝒞𝓇ℯℯ𝒹</span>. All rights reserved. Free to play. Copying, changing or re-uploading it needs written permission: ask on the cedarmille GitHub page.</small></div></form></dialog>
+<small>Play responsibly. Use the sandbox fairly and respectfully.<br>© 2026 Nathan Creed. All rights reserved. Free to play. Copying, changing or re-uploading it needs written permission: ask on the cedarmille GitHub page.</small></div></form></dialog>
 <dialog id="logo-dialog" aria-labelledby="logo-title">
   <form method="dialog">
     <h2 id="logo-title">Map item design</h2>
@@ -3798,7 +3798,7 @@ body.drivingFocus #dash36{display:block}
     <div class="logo-actions"><button type="button" id="logo-cancel">Cancel</button><button type="button" class="primary" id="logo-save">Save design</button></div>
   </form>
 </dialog>
-<script data-static53>
+<script>
 'use strict';
 const models45={"Recon buggy": ["cage", 2, 8, 4.7, 3.3, "b49a64", 7, 1, 16, 36, "mg"], "Military 4\u00d74": ["patrol", 2, 10, 5, 4, "6d876a", 8, 1, 12, 38, "mg"], "Armored assault truck": ["truck", 3, 14, 5.3, 5, "958365", 10, 1, 11, 40, "cannon"], "Armored carrier": ["wedge", 4, 13, 6.2, 5.4, "617b66", 12, 1, 10, 45, "apc"], "Light tank": ["round", -5, 11, 5.6, 4, "869962", 14, 1, 12, 23, "tank"], "Main battle tank": ["arrow", -7, 15, 7.4, 4.6, "b3a26f", 23, 1, 10, 21, "tank"], "Heavy tank": ["fort", -8, 17, 8, 5.8, "68705d", 21, 1, 8, 19, "tank"], "Self-propelled artillery": ["howitzer", -7, 16, 7, 5, "90975d", 27, 1, 5, 68, "artillery"], "Rocket launcher truck": ["rack", 4, 17, 5.8, 4.3, "8d8852", 11, 8, 3, 54, "rocket"], "Missile carrier": ["pod", -6, 14, 6.7, 4.7, "63736c", 14, 2, 4, 49, "missile"], "Anti-aircraft gun truck": ["flak", 3, 15, 5.7, 4.6, "718888", 13, 2, 8, 80, "cannon"], "Mortar carrier": ["mortar", -5, 10, 5.9, 4.4, "8b8053", 6, 1, 4, 75, "artillery"], "Kestrel scout trike": ["cage", 1, 7.7, 4, 2.8, "d29742", 6, 1, 18, 42, "mg"], "Dune raider 6\u00d76": ["cage", 3, 12, 5, 3.7, "c39057", 9, 2, 15, 35, "mg"], "Tundra half-track": ["half", -4, 14, 5.8, 4.2, "93b8c0", 12, 1, 10, 44, "cannon"], "Osprey tank destroyer": ["casemate", -6, 14, 6.5, 3.6, "798454", 24, 1, 12, 18, "tank"], "Bison assault gun": ["casemate", -8, 17, 7.7, 5.7, "915d44", 12, 1, 9, 32, "artillery"], "Viper gun car 8\u00d78": ["wedge", 4, 15, 6, 4, "c9af82", 19, 1, 12, 31, "tank"], "Lynx infantry fighting vehicle": ["wedge", -6, 13, 6.3, 5, "607253", 11, 2, 11, 56, "apc"], "Manta amphibious carrier": ["boat", 4, 16, 6.8, 5.2, "477d85", 10, 1, 10, 48, "apc"], "Atlas siege tank": ["fort", -9, 19, 9, 6, "525e70", 22, 2, 8, 25, "tank"], "Wasp tracked air defense": ["radar", -6, 13, 6.4, 4.6, "6a855b", 12, 4, 7, 80, "cannon"], "Comet mobile launcher": ["rack", 5, 20, 6.8, 4.6, "786855", 13, 12, 3, 58, "rocket"], "Glacier missile rover": ["pod", 4, 16, 6.2, 4.8, "839db5", 14, 4, 4, 62, "missile"]};
 const stores45={mg:720,cannon:300,apc:260,tank:180,artillery:140,rocket:180,missile:110,pulse:180};
@@ -4079,7 +4079,7 @@ function paintLogo(context,strokes,x,y,size,width){
   context.restore();
 }
 </script>
-<script data-static53>
+<script>
 'use strict';
 const $=id=>document.getElementById(id), canvas=$('map'), ctx=canvas.getContext('2d');
 const currency=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
@@ -11425,7 +11425,7 @@ window.addEventListener('DOMContentLoaded',wireHeavy);
 if(document.readyState!=='loading')wireHeavy();
 })();
 </script>
-<script data-static53>
+<script>
 (()=>{
 function encode(m,ids,learn=-1,rate=0){
  const {E,Q,K,V,A,B}=m,x=[0,...ids].map(i=>E[i]),dot=(a,b)=>a.reduce((s,v,j)=>s+v*b[j],0),
@@ -12200,7 +12200,7 @@ return {tick,draw,drivers:()=>cars,gate:()=>trip&&!trip.finished?{x:route[trip.i
 })();
 window.cedarFleet=cedarAI;})();
 </script>
-<script data-static53>
+<script>
 $('expand39').onclick=()=>{
  const on=document.body.classList.toggle('wide39');$('expand39').textContent=on?'Show tools':'Wide map';resize();canvas.focus({preventScroll:true})
 };
@@ -13917,7 +13917,7 @@ else{button(document.querySelector('.startButtons'));button(document.querySelect
 })();
 ;
 </script>
-<script data-static53>
+<script>
 (()=>{
 const STEP=100,GX=16,GY=12,COUNT=GX*GY;
 const ground=new Float32Array(COUNT),wet=new Float32Array(COUNT);
@@ -14135,7 +14135,7 @@ const place=()=>{if(!bar.hidden&&bar.offsetHeight){const top=bar.offsetTop+bar.o
 new ResizeObserver(place).observe(bar);new MutationObserver(place).observe(bar,{attributes:true,attributeFilter:['hidden']});
 })();
 </script>
-<script data-static53>
+<script>
 (()=>{
 let hurt=new Map(),hitAt=new Map(),felled=new Map(),cache=new Map(),sites=[],fields=[],signature='',refreshAt=0;
 const key=(x,y)=>Math.round(x)+','+Math.round(y);
@@ -14301,7 +14301,7 @@ V3.mouseAim(false);
 setInterval(()=>{const d=state.drive;if(d?.cedarBearing!=null&&document.activeElement!==box)box.value=Math.round(d.cedarBearing*180/Math.PI)},400);
 })();
 </script>
-<script data-static53>
+<script>
 (()=>{
 const dialog=document.getElementById('settingsTitle51')?.closest('dialog');if(!dialog)return;
 const panel=document.createElement('section');panel.id='check53';
@@ -14369,7 +14369,7 @@ setInterval(()=>{const now=performance.now(),fps=count*1000/(now-last);count=0;l
   easy=busy&&fps>40?easy+1:0;if(slow>=2)window.ease53=true;else if(easy>=10||!busy)window.ease53=false;if(slow>=5&&!told){told=true;status('Running slowly? Open Settings and choose Check my computer.')}},2000);
 })();
 </script>
-<script data-static53>
+<script>
 (()=>{
 let cache=new Map(),seen=null;
 function spot(i,j){
@@ -14496,8 +14496,8 @@ function overlay(ctx,w,h,sky,P,now){
 window.sky53={list:()=>list,make,strike,draw2D,scene,overlay,names:KINDS,bolts:()=>bolts};
 })();
 </script>
-<script data-static53>$('cruise53').onclick=()=>{toggleCruise53();canvas.focus({preventScroll:true})};</script>
-<script data-static53>
+<script>$('cruise53').onclick=()=>{toggleCruise53();canvas.focus({preventScroll:true})};</script>
+<script>
 (()=>{
 const list=document.querySelector('#settingsTitle51')?.closest('dialog')?.querySelector('.list51');if(!list)return;
 const box=document.createElement('details');box.id='keys53';
@@ -14508,7 +14508,7 @@ const style=document.createElement('style');style.textContent='#keys53#keys53{bo
 document.head.append(style);list.before(box);
 })();
 </script>
-<script data-static53>
+<script>
 (()=>{
 const select=$('vehicle'),bar=$('bar39');
 const dialog=document.createElement('dialog');dialog.id='garage53';dialog.setAttribute('aria-labelledby','garageTitle53');
@@ -14552,7 +14552,17 @@ style.textContent='#garage53{width:min(94vw,820px);max-height:88dvh;padding:0;bo
 document.head.append(style);
 })();
 </script>
-<script data-static53>
+<script>
+(()=>{
+const host=location.hostname,web=/^https?:$/.test(location.protocol)&&!/^(localhost|[\d.]+|\[.*\])$/.test(host),official=!web||/(^|\.)cedarmill\.space$/.test(host)||host==='nathancreed2018-blip.github.io';
+const a=document.createElement('a');a.id='official53';a.href='https://cedarmill.space/';a.textContent=official?'✓ Official Cedarmille':'Unofficial copy · Go to cedarmill.space';a.title='The official Cedarmille website is cedarmill.space';
+if(web&&official)a.removeAttribute('target');else{a.target='_blank';a.rel='noopener'}
+if(!official){a.className='copy';document.title='Unofficial copy of Cedarmille'}
+$('brand53').after(a);
+const style=document.createElement('style');style.textContent='#version53{display:inline-block;margin-left:6px;font:italic 700 1.05em/1 Segoe Script,Brush Script MT,Snell Roundhand,Comic Sans MS,cursive;letter-spacing:.02em;color:#ffcf6b;transform:rotate(-5deg)}#official53{display:inline-block;margin:6px 0 4px;padding:4px 10px;border-radius:99px;background:#dff3e6;color:#0c5134;font:600 12.5px system-ui;text-decoration:none}#official53.copy{background:#b3312c;color:#fff}';document.head.append(style);
+})();
+</script>
+<script>
 (()=>{
 const LIGHT=['Recon buggy','Kestrel scout trike','Dune raider 6×6','Military 4×4'],MID=['Armored assault truck','Armored carrier','Tundra half-track','Lynx infantry fighting vehicle','Light tank','Viper gun car 8×8'],HEAVY=['Main battle tank','Osprey tank destroyer','Bison assault gun','Heavy tank','Atlas siege tank','Comet mobile launcher'],ANTIAIR=['Anti-aircraft gun truck','Wasp tracked air defense'];
 const WAVES=[
@@ -14874,7 +14884,7 @@ window.war53={say,destroyed,hurt,bump,draw2D,scene,crewRisk,startWar,endWar,unit
   text(g){const key=crew50(g)?'host':g.id;return chase?.wanted.has(key)?(chase.level?'Convoy level '+chase.level+' · '+alive('hunter').length+' chasing':'Convoy coming'):war?'Bot war · Red '+(alive('red').length+war.red.left)+' · Blue '+(alive('blue').length+war.blue.left):''}};
 })();
 </script>
-<script data-static53>
+<script>
 (()=>{
 const SHOPS={'Mechanic shop':{reach:600,rate:12,color:'#2f6f8f'},'Repair shop':{reach:300,rate:10,color:'#57645f'},'Crew depot':{reach:1200,rate:5,color:'#b4690e'}};
 const working=()=>[...state.facilities.filter(f=>SHOPS[f.name]&&facilityDamage(f)<100).map(f=>({p:f,name:f.name})),...state.lots.filter(l=>l.type==='crew').map(l=>({p:l,name:'Crew depot'}))];
@@ -14947,7 +14957,7 @@ setInterval(()=>{
 window.shops53={place,working};
 })();
 </script>
-<script data-static53>
+<script>
 (()=>{
 const slug=name=>name.toLowerCase().replace(/×/g,'x').replace(/[^a-z0-9]/g,'');
 const flip=(id,on)=>()=>{const box=$(id);if(box.checked!==on)box.click()};
@@ -15006,7 +15016,7 @@ const list=$('caRecipes');
 for(const name of ['Bot war show','Escape a convoy','Repair base'])list.add(new Option(name));
 })();
 </script>
-<script data-static53>
+<script>
 (()=>{
 const KEYS=['cedar.autosave.1','cedar.autosave.2'];
 const read=key=>{try{const item=JSON.parse(localStorage.getItem(key));return item?.map&&item.id?item:null}catch{return null}};
@@ -15074,29 +15084,6 @@ if(latest){
 setInterval(save,30000);
 addEventListener('pagehide',save);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
-})();
-</script>
-<script id="seal53">
-(()=>{
-const EXPECT='16wf4m28k8d',FANCY='𝒩𝒶𝓉𝒽𝒶𝓃 𝒞𝓇ℯℯ𝒹';
-const h53=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)};
-const code=()=>[...document.querySelectorAll('script:not([id=seal53]):not([data-dyn53])')].filter(s=>s.dataset.static53!=null).map(s=>s.textContent.replace(/\r\n?/g,'\n')).join('\u0001');
-const check=()=>{
-const host=location.hostname,web=/^https?:$/.test(location.protocol)&&!/^(localhost|[\d.]+|\[.*\])$/.test(host);
-const site=!web||/(^|\.)cedarmill\.space$/.test(host)||host==='nathancreed2018-blip.github.io';
-const sigs=[...document.querySelectorAll('.sig53')];
-const intact=h53(code())===EXPECT&&sigs.length>=2&&sigs.every(s=>s.textContent===FANCY)&&document.getElementById('version53')?.textContent==='v3.15';
-const official=site&&intact;
-document.body.classList.add(official?'official53':'unofficial53');
-const a=document.getElementById('official53')||document.createElement('a');a.id='official53';a.href='https://cedarmill.space/';a.textContent=official?'✓ Official':'Unofficial';
-a.title=official?'This is the official Cedarmille. The official website is cedarmill.space':'Unofficial copy. The official website is cedarmill.space';
-if(official){a.removeAttribute('target');a.className=''}else{a.target='_blank';a.rel='noopener';a.className='copy';document.title='Unofficial · Cedarmille'}
-document.getElementById('brand53')?.after(a);
-if(!official&&!document.getElementById('warn53')){const w=document.createElement('div');w.id='warn53';w.setAttribute('role','alert');w.innerHTML='<b>Unofficial</b> · '+(site?'This copy of Cedarmille has been changed.':'This copy of Cedarmille is hosted on another site.')+' The official website is <a href="https://cedarmill.space/" target="_blank" rel="noopener">cedarmill.space</a> <button type="button" aria-label="Close">✕</button>';w.querySelector('button').onclick=()=>w.remove();document.body.append(w)}
-if(!official){const box=document.querySelector('#use-notice .startCopy');if(box&&!document.getElementById('warn53b')){const q=document.createElement('p');q.id='warn53b';q.style.cssText='margin:0 0 10px;padding:8px 10px;border-radius:10px;background:#b3312c;color:#fff;font:600 13px system-ui';q.innerHTML='<b>Unofficial</b> · The official website is <b>cedarmill.space</b>';box.prepend(q)}}
-window.cedarOfficial53=official};
-const style=document.createElement('style');style.textContent='#version53{display:inline-block;margin-left:6px;font:italic 700 1.05em/1 Segoe Script,Brush Script MT,Snell Roundhand,Comic Sans MS,cursive;letter-spacing:.02em;color:#ffcf6b;transform:rotate(-5deg)}#official53{display:inline-block;margin:6px 0 4px;padding:4px 10px;border-radius:99px;background:#dff3e6;color:#0c5134;font:600 12.5px system-ui;text-decoration:none}#official53.copy{background:#b3312c;color:#fff}.sig53{font-weight:600}:where(button){position:relative}:where(button)::after{position:absolute;right:3px;bottom:0;font:600 6px/1 system-ui;letter-spacing:.2px;opacity:.55;pointer-events:none;white-space:nowrap}body.official53 :where(button)::after{content:"Cedar Official"}body.unofficial53 :where(button)::after{content:"Cedar Unofficial";color:#c0302a;opacity:.85}#warn53{position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:99999;max-width:94vw;background:#b3312c;color:#fff;padding:8px 12px;border-radius:10px;font:600 13px system-ui;box-shadow:0 6px 20px #0005}#warn53 a{color:#fff}#warn53 button{margin-left:8px;background:#fff3;color:#fff;border:0;border-radius:6px;cursor:pointer}#warn53 button::after{content:none!important}';document.head.append(style);
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',check);else check();
 })();
 </script>
 </body>
