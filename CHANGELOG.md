@@ -1,5 +1,34 @@
 # Changes
 
+## 3.15.6 · December 26, 2026
+
+**Traffic lights**
+- Place traffic lights from Signs, from Add building > Traffic light, or with Cedar. Each light shows its number on the map.
+- Program lights in Cedar: green, yellow and red times, start offsets, green waves, holding a color, and flashing yellow.
+- `.lights.junctions()` puts lights on every road into every junction, timed so cross traffic takes turns.
+- Traffic stops for red and yellow. You only get a ticket for running a red light.
+
+**Cedar variables**
+- `var score = 0`, `set score = score + 1` and `change score by 1` make and change variables while a program runs.
+- Use variables in conditions (`if score > 3`), in messages (`.say(Score {score})`) and in waits (`.wait({delay})`).
+- Expressions can use + - * / % and ( ), other variables, and the game numbers fuel, mph, health, ammo, damage, convoy and lights.
+
+**More Cedar**
+- New commands for fuel, breakdowns, No destruction, weather, weather events, 3D lighting, new buildings and trains.
+- New conditions: light colors, broken, fuel and lights.
+- English mode understands more, such as "add lights at junctions" and "make it rain".
+- Six new examples in the example list.
+
+**Build your own train**
+- In Railways, Build your own train lets you pick a locomotive (including a new steam locomotive) and the cars that follow, in any order. A caboose is new too.
+- Drive my train puts it on the line. Cedar can build and drive it as well.
+
+**22 new vehicles**
+- Cars: luxury sedan, family SUV, electric hatchback, coupe, retro roadster, grand tourer.
+- Trucks: utility truck, refrigerated truck, dump truck, fuel tanker truck, car carrier, logging truck, heavy hauler.
+- Military: scout car, MRAP, wheeled APC, medium tank, assault tank, mobile howitzer, multiple rocket launcher, anti-tank missile jeep, self-propelled AA gun.
+- They are numbered 63 to 84 for Cedar bots. Older vehicle numbers have not changed.
+
 ## 3.15.5 · December 26, 2026
 
 **Fuel and gas stations**

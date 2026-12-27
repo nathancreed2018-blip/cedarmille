@@ -15,6 +15,13 @@ This is the original. The official site is [cedarmill.space](https://cedarmill.s
 
 New here? Choose **Start guided drive** on the start screen.
 
+## New in 3.15.6
+
+- **Traffic lights** you can program in Cedar, or put on every junction at once.
+- **Variables** in Cedar that change while a program runs.
+- **Build your own train**: pick the locomotive and the cars that follow.
+- **22 new vehicles**: cars, trucks and military vehicles.
+
 ## New in 3.15.5
 
 - **Fuel** and gas stations, placed for you or built by hand.
@@ -47,7 +54,7 @@ New here? Choose **Start guided drive** on the start screen.
 
 ## Windows edition
 
-Download [Cedarmille 3.15.5](library/Cedarmille-3_15_5.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
+Download [Cedarmille 3.15.6](library/Cedarmille-3_15_6.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
 
 ## Help
 
