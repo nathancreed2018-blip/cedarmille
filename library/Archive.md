@@ -23,6 +23,7 @@ Version numbers come from the game window. The 2.6 copy was saved as test26.py. 
 - [Cedarmille-2.0.0.py](Cedarmille-2.0.0.py)
 - [Cedarmille-1.12.0.py](Cedarmille-1.12.0.py)
 - [Cedarmille-1.11.0.py](Cedarmille-1.11.0.py)
+- [Cedarmille-1.10.0-rebuilt.py](Cedarmille-1.10.0-rebuilt.py) — Rebuilt from the saved 1.9.0 source using the original 18-wheeler and trailer edits. The original download was overwritten. This copy passed a Python syntax check.
 - [Cedarmille-1.9.0.py](Cedarmille-1.9.0.py)
 - [Cedarmille-1.8.0.py](Cedarmille-1.8.0.py)
 - [Cedarmille-1.7.0.py](Cedarmille-1.7.0.py)
