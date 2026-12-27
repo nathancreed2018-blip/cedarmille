@@ -1,5 +1,5 @@
 CEDAR
-Command manual for Cedarmille 3.15.7 and CedarAI
+Command manual for Cedarmille 3.15.8 and CedarAI
 ================================================
 
 VEHICLE HEIGHT AND WATER (3.14.2)
@@ -62,6 +62,54 @@ drift from west to east. This replaces the 25 to 55 minute forecasts below.
 Every few minutes an anomaly can appear: fog, thunderstorm, dust storm,
 heat wave, cold snap or tornado. Tornadoes damage buildings and trees.
 Rain forms pools that grow while it falls. Land near floods fills too.
+
+MODES, RARE EVENTS, NEW ROUNDS AND SERVICE BASES (3.15.8)
+Mode: Basic, Intermediate or Hard, from the Mode menu beside Hide tools or in
+Settings > Mode. Basic shows the main tools and turns off fuel, breakdowns,
+convoy chases and permanent destruction. Intermediate adds building,
+railways, harbors, signs, bot wars and Cedar. Hard shows everything. Your
+own settings come back when you leave Basic.
+
+Rare events happen now and then, each with its own chance every minute:
+  Deer crossing        Common       about 1 in 8      traffic stops for them
+  Rainbow              Uncommon     about 1 in 12     after rain
+  Hot-air balloons     Uncommon     about 1 in 20     daytime, dry weather
+  Town parade          Uncommon     about 1 in 25
+  Celebrity convoy     Rare         about 1 in 40     limousines with escort
+  Meteor shower        Rare         about 1 in 60     at night; collect the
+                                                      meteorite that lands
+  Northern lights      Very rare    about 1 in 120    cold nights
+  UFO                  Very rare    about 1 in 200    it may beam up a car
+  Golden car           Legendary    about 1 in 500    touch it to collect it
+  Double rainbow       Legendary    about 1 in 1000
+Settings > Rare events turns them on or off and sets how often (0.25x to 4x).
+Season and scenario: Automatic follows today's date. Christmas (Santa's
+sleigh, gift trucks, more snow, lights on buildings), New Year and Fourth of
+July (fireworks), Valentine's Day (heart balloons), spring (blossom petals),
+summer (heat waves), Halloween (bats and pumpkins) and Winter storm
+(blizzards). Pick any of them on any day.
+.rare.ufo()          Start a rare event now. Also deer, rainbow, balloons,
+                     parade, celebrity, meteor, aurora, golden, double,
+                     sleigh, gifts, fireworks, hearts, petals, heat, bats and
+                     blizzard.
+.season.christmas()  Choose a season. Also auto, off, newyear, valentine,
+                     spring, july, summer, halloween and winter.
+.mode.basic()        Also intermediate and hard.
+
+New rounds for every caliber: AP (a hard, fast hit in a small area), HE (a
+medium blast) and Triple Strike (three Strike rounds in one volley, using
+three rounds). They come at the end of the ammunition list, so older
+.ammo(N) numbers have not changed. Bloom now reaches its full range, does
+more damage and no longer bursts early over roads.
+
+Settings > Service bases: choose how many EMS stations, tow lots, wreck
+yards, crew depots, fire stations, police stations, fuel depots, bus depots
+and military bases each map has, or leave them on Automatic. Repair speed
+can be Slow, Normal, Fast or Instant, and crews now drive faster.
+Fire engines make damaged buildings safe, which speeds up rebuilding. Police
+stations send patrol cars to join a chase, and during a big chase they may
+set up a roadblock ahead of you.
+Quick tour on the start screen gives six tips for new players.
 
 WEATHER ZONES (3.15.7)
 Draw a shape on the map and choose the weather inside it: clear, cloudy, rain

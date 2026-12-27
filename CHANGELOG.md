@@ -1,5 +1,33 @@
 # Changes
 
+## 3.15.8 · December 27, 2026
+
+**Rare events**
+- Surprises happen now and then, each with its own chance every minute: deer crossing (common), rainbow, hot-air balloons and a town parade (uncommon), celebrity convoy and meteor shower (rare), northern lights and a UFO (very rare), and the golden car and double rainbow (legendary).
+- Collect the meteorite after a meteor shower, and touch the golden car to catch it. The UFO may beam up a car. Deer stop traffic while they cross.
+- Settings > Rare events turns them on or off, sets how often they happen, and shows the odds and what you have seen.
+
+**Seasons and scenarios**
+- Automatic follows today's date. Christmas brings Santa's sleigh, gift trucks, more snow and lights on buildings. New Year and the Fourth of July have fireworks, Valentine's Day has heart balloons, spring has blossom petals, summer has heat waves and Halloween has bats and pumpkins. Winter storm brings blizzards.
+- Pick any season or scenario on any day, or turn them off.
+
+**Modes**
+- Basic, Intermediate and Hard decide how much of the game is shown and which systems are on. Basic keeps the main tools and turns off fuel, breakdowns, convoy chases and permanent destruction. Intermediate adds building, railways, signs, bot wars and Cedar. Hard shows everything. Your settings come back when you leave Basic.
+
+**New rounds**
+- AP, HE and Triple Strike for every caliber. Triple Strike fires three Strike rounds in one volley and uses three rounds.
+- They are added at the end of the ammunition list, so older `.ammo(N)` numbers still work.
+- Bloom is fixed: it reaches its full range, hits harder and no longer bursts early over roads.
+
+**Service bases and repairs**
+- Choose how many EMS stations, tow lots, wreck yards, crew depots, fire stations, police stations, fuel depots, bus depots and military bases each map has.
+- Repair speed: Slow, Normal, Fast or Instant. Crews drive faster.
+- Fire engines make damaged buildings safe so they are rebuilt sooner. Police stations send patrol cars to join a chase and may set up a roadblock ahead of you.
+
+**Also**
+- A quick tour for new players on the start screen.
+- Cedar: `.rare.ufo()` and the other events, `.season.christmas()`, `.mode.basic()`.
+
 ## 3.15.7 · December 27, 2026
 
 **Weather zones**

@@ -37,10 +37,11 @@ Version numbers come from the game window. The 2.6 copy was saved as test26.py. 
 - [Cedarmille-1.0.0-clean.py](Cedarmille-1.0.0-clean.py)
 - [Cedarmille-1.0.0-cedar.py](Cedarmille-1.0.0-cedar.py)
 
-## Website builds (41)
+## Website builds (42)
 
 Every version of the game page published at cedarmill.space, recovered from the site's GitHub history. Remove the final .txt after downloading to open one in a browser. Old builds may show Unofficial, or need their original host for online rooms. Where one version was published more than once, a short hash tells the copies apart. 3.14.2 to 3.14.14 exist only as website builds.
 
+- [Cedarmille-3.15.8-site.html.txt](web/Cedarmille-3.15.8-site.html.txt) · Release Cedarmille 3.15.8: rare and seasonal events, modes, new rounds and service bases
 - [Cedarmille-3.15.7-site.html.txt](web/Cedarmille-3.15.7-site.html.txt) · Release Cedarmille 3.15.7: weather zones and fairer traffic lights
 - [Cedarmille-3.15.6-site.html.txt](web/Cedarmille-3.15.6-site.html.txt) · Release Cedarmille 3.15.6: programmable traffic lights, Cedar variables, build your own train and 22 new vehicles
 - [Cedarmille-3.15.5-site.html.txt](web/Cedarmille-3.15.5-site.html.txt) · Release Cedarmille 3.15.5: fuel, gas stations, breakdowns, custom weather, more vehicle bases and No destruction
@@ -95,9 +96,9 @@ These are saved HTML sources. Remove the final .txt after downloading. Some requ
 - [Cedarmille-2.6.0.html.txt](web/Cedarmille-2.6.0.html.txt)
 - [Cedarmille-2.7.0.html.txt](web/Cedarmille-2.7.0.html.txt)
 
-## Build tools (11)
+## Build tools (13)
 
-Scripts and game modules used to make 3.3.0 to 3.5.0 and 3.15.5 to 3.15.7. Each build script patches the version before it. The tool that adds the Official seal and tamper check is not published, so these scripts alone make copies that show Unofficial.
+Scripts and game modules used to make 3.3.0 to 3.5.0 and 3.15.5 to 3.15.8. Each build script patches the version before it. The tool that adds the Official seal and tamper check is not published, so these scripts alone make copies that show Unofficial.
 
 - [build-3.3.0.py](build-tools/build-3.3.0.py) · builds 3.3.0 from 3.2.0
 - [build-3.4-3.5.py](build-tools/build-3.4-3.5.py) · builds 3.4.0 and 3.5.0 from 3.3.0
@@ -110,6 +111,8 @@ Scripts and game modules used to make 3.3.0 to 3.5.0 and 3.15.5 to 3.15.7. Each 
 - [vehicle-cloner-3.15.6.py](build-tools/vehicle-cloner-3.15.6.py) · adds the 22 new vehicles of 3.15.6
 - [build-3.15.7.py](build-tools/build-3.15.7.py) · builds 3.15.7 from 3.15.6
 - [module-3.15.7.js](build-tools/module-3.15.7.js) · weather zones
+- [build-3.15.8.py](build-tools/build-3.15.8.py) · builds 3.15.8 from 3.15.7
+- [module-3.15.8.js](build-tools/module-3.15.8.js) · modes, rare and seasonal events, service bases, repair speed, fire and police help and the tour
 
 ## Road Builder (32)
 

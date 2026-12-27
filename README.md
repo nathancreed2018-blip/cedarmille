@@ -13,7 +13,15 @@ This is the original. The official site is [cedarmill.space](https://cedarmill.s
 - **Code** up to 50 bots with Cedar commands or plain English, such as `bots 2-6 circle me`.
 - **Play together** in online rooms, or over the same Wi-Fi with the Windows edition.
 
-New here? Choose **Start guided drive** on the start screen.
+New here? Choose **Quick tour** or **Start guided drive** on the start screen.
+
+## New in 3.15.8
+
+- **Rare events** with different chances, from deer crossings to UFOs and a legendary golden car.
+- **Seasons and scenarios**: Christmas, New Year, Halloween and more, by date or picked by you.
+- **Basic, Intermediate and Hard modes** that decide how much of the game is shown.
+- **AP, HE and Triple Strike** for every caliber, and a fixed Bloom.
+- **Choose how many service bases** each map has, faster repairs, and fire and police stations that do more.
 
 ## New in 3.15.7
 
@@ -59,7 +67,7 @@ New here? Choose **Start guided drive** on the start screen.
 
 ## Windows edition
 
-Download [Cedarmille 3.15.7](library/Cedarmille-3_15_7.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
+Download [Cedarmille 3.15.8](library/Cedarmille-3_15_8.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
 
 ## Help
 
