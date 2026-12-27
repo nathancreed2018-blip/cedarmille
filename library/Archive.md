@@ -4,11 +4,12 @@
 
 Open a file and choose **Download raw file**. Keep older builds in separate folders with copies of your maps. Some are development snapshots and may need companion files or services. Python files passed syntax checks. Gameplay and compatibility vary.
 
-## Early Cedarmille versions (20)
+## Early Cedarmille versions (21)
 
 Version numbers come from the game window. The 2.6 copy was saved as test26.py. Descriptive suffixes distinguish different copies with the same version.
 
 - [Cedarmille-3.4.0.py](Cedarmille-3.4.0.py)
+- [Cedarmille-3.3.0.py](Cedarmille-3.3.0.py) · lane widths, slower acceleration, full turret turning, smarter traffic and auto crews
 - [Cedarmille-3.2.0.py](Cedarmille-3.2.0.py)
 - [Cedarmille-3.0.0.py](Cedarmille-3.0.0.py)
 - [Cedarmille-2.7.py](Cedarmille-2.7.py)
@@ -29,6 +30,51 @@ Version numbers come from the game window. The 2.6 copy was saved as test26.py. 
 - [Cedarmille-1.0.0-clean.py](Cedarmille-1.0.0-clean.py)
 - [Cedarmille-1.0.0-cedar.py](Cedarmille-1.0.0-cedar.py)
 
+## Website builds (40)
+
+Every version of the game page published at cedarmill.space, recovered from the site's GitHub history. Remove the final .txt after downloading to open one in a browser. Old builds may show Unofficial, or need their original host for online rooms. Where one version was published more than once, a short hash tells the copies apart. 3.14.2 to 3.14.14 exist only as website builds.
+
+- [Cedarmille-3.15.6-site.html.txt](web/Cedarmille-3.15.6-site.html.txt) · Release Cedarmille 3.15.6: programmable traffic lights, Cedar variables, build your own train and 22 new vehicles
+- [Cedarmille-3.15.5-site.html.txt](web/Cedarmille-3.15.5-site.html.txt) · Release Cedarmille 3.15.5: fuel, gas stations, breakdowns, custom weather, more vehicle bases and No destruction
+- [Cedarmille-3.15.1-site.html.txt](web/Cedarmille-3.15.1-site.html.txt) · Release Cedarmille 3.15.1: Official or Unofficial badge and tamper check
+- [Cedarmille-3.15-site-0b58282.html.txt](web/Cedarmille-3.15-site-0b58282.html.txt) · Add Official/Unofficial check, tamper check, Cedar button tags and fancy signature
+- [Cedarmille-3.15-site-563f752.html.txt](web/Cedarmille-3.15-site-563f752.html.txt) · Switch to a permission-required licence and add a permission request form
+- [Cedarmille-3.15-site-5457207.html.txt](web/Cedarmille-3.15-site-5457207.html.txt) · Cedarmille 3.15: convoys, bot wars, random traffic, wider world and permanent destruction
+- [Cedarmille-3.14.16-site.html.txt](web/Cedarmille-3.14.16-site.html.txt) · Release Cedarmille 3.14.16: a Vehicle button that shows every vehicle
+- [Cedarmille-3.14.15-site-87f830a.html.txt](web/Cedarmille-3.14.15-site-87f830a.html.txt) · Remove comments from the 3.14.15 site and master file
+- [Cedarmille-3.14.15-site-dc003df.html.txt](web/Cedarmille-3.14.15-site-dc003df.html.txt) · Release Cedarmille 3.14.15: The game trims small details when frames drop, then brings them back
+- [Cedarmille-3.14.14-site.html.txt](web/Cedarmille-3.14.14-site.html.txt) · Release Cedarmille 3.14.14: Wrecks show how long help will take. Ambulances and tow trucks arrive sooner
+- [Cedarmille-3.14.13-site.html.txt](web/Cedarmille-3.14.13-site.html.txt) · Release Cedarmille 3.14.13: Orange posts mark the edges of snow-covered roads
+- [Cedarmille-3.14.12-site.html.txt](web/Cedarmille-3.14.12-site.html.txt) · Release Cedarmille 3.14.12: A list of controls in Settings
+- [Cedarmille-3.14.11-site.html.txt](web/Cedarmille-3.14.11-site.html.txt) · Release Cedarmille 3.14.11: Only the tab you used last autosaves, so two tabs no longer overwrite each other
+- [Cedarmille-3.14.10-site.html.txt](web/Cedarmille-3.14.10-site.html.txt) · Release Cedarmille 3.14.10: Stop beside a Repair shop for three seconds to fix your vehicle
+- [Cedarmille-3.14.9-site.html.txt](web/Cedarmille-3.14.9-site.html.txt) · Release Cedarmille 3.14.9: Raindrops, snow and working wipers on the windshield in first person
+- [Cedarmille-3.14.8-site.html.txt](web/Cedarmille-3.14.8-site.html.txt) · Release Cedarmille 3.14.8: Sound for rain, wind and thunder. Distant thunder arrives later
+- [Cedarmille-3.14.7-site.html.txt](web/Cedarmille-3.14.7-site.html.txt) · Release Cedarmille 3.14.7: Cruise control: press C or the Cruise button
+- [Cedarmille-3.14.6-site.html.txt](web/Cedarmille-3.14.6-site.html.txt) · Release Cedarmille 3.14.6: Traffic slows near ambulances, tow trucks and snowplows
+- [Cedarmille-3.14.5-site.html.txt](web/Cedarmille-3.14.5-site.html.txt) · Release Cedarmille 3.14.5: CedarAI bots steer around trees and buildings
+- [Cedarmille-3.14.4-site.html.txt](web/Cedarmille-3.14.4-site.html.txt) · Release Cedarmille 3.14.4: Guests in the commander and loader seats can look around with the Turret buttons
+- [Cedarmille-3.14.3-site.html.txt](web/Cedarmille-3.14.3-site.html.txt) · Release Cedarmille 3.14.3: Weather fronts move across the map and depend on the land, season and time of day
+- [Cedarmille-3.14.2-site.html.txt](web/Cedarmille-3.14.2-site.html.txt) · Release Cedarmille 3.14.2: The view bar shows vehicle height and the deepest water it can cross
+- [Cedarmille-3.14.1-site.html.txt](web/Cedarmille-3.14.1-site.html.txt) · Release Cedarmille 3.14.1: bridges keep vehicles dry and flooding is slower
+- [Cedarmille-3.14.0-site.html.txt](web/Cedarmille-3.14.0-site.html.txt) · Release Cedarmille 3.14.0 with snow, natural floods, solid world, building damage and crew positions
+- [Cedarmille-3.13.2-site.html.txt](web/Cedarmille-3.13.2-site.html.txt) · Release Cedarmille 3.13.2 with autosave, faster 3D driving and a smaller toolbar
+- [Cedarmille-3.13.1-site.html.txt](web/Cedarmille-3.13.1-site.html.txt) · Release Cedarmille 3.13.1 with Settings, seasonal weather and large room improvements
+- [Cedarmille-3.13.0-site.html.txt](web/Cedarmille-3.13.0-site.html.txt) · Publish Cedarmille 3.13.0 with lighting, 48 weather districts, flooding, rescue and crew roles
+- [Cedarmille-3.12.1-site.html.txt](web/Cedarmille-3.12.1-site.html.txt) · Publish Cedarmille 3.12.1 with longer Cedar programs, batched execution and 2 GB file ceiling
+- [Cedarmille-3.12.0-site.html.txt](web/Cedarmille-3.12.0-site.html.txt) · Publish Cedarmille 3.12.0 with military hulls, expanded maps, regional weather, .cedar files and issue reporting
+- [Cedarmille-3.11.0-site-73fb5d6.html.txt](web/Cedarmille-3.11.0-site-73fb5d6.html.txt) · Add optional Lower consumption and Ultra low consumption presets to 3.11.0
+- [Cedarmille-3.11.0-site-c35fb65.html.txt](web/Cedarmille-3.11.0-site-c35fb65.html.txt) · Publish Cedarmille 3.11.0 with personal cameras, driving physics, travel badges, News and Friends
+- [Cedarmille-3.10.2-site.html.txt](web/Cedarmille-3.10.2-site.html.txt) · Publish Cedarmille 3.10.2 with free multiplayer, independent rides and mixed fleet Cedar orders
+- [Cedarmille-3.10.0-site.html.txt](web/Cedarmille-3.10.0-site.html.txt) · Publish Cedarmille 3.10.0 with railway workshop, conductor, Harbor, numbered markers and Cedar craft controls
+- [Cedarmille-3.9.0-site.html.txt](web/Cedarmille-3.9.0-site.html.txt) · Publish Cedarmille 3.9 with driver and cockpit cameras, vehicle skins, limited ammo and responsive wide maps
+- [Cedarmille-3.8.0-site.html.txt](web/Cedarmille-3.8.0-site.html.txt) · Publish Cedarmille 3.8 with 3D flight, modeled aircraft, airports and richer scenery
+- [Cedarmille-3.7.0-site.html.txt](web/Cedarmille-3.7.0-site.html.txt) · Publish Cedarmille 3.7 with a 3D chase camera, 2D editor, precision turret angles and Cedar guide
+- [Cedarmille-3.6.0-site-7525f8c.html.txt](web/Cedarmille-3.6.0-site-7525f8c.html.txt) · Improve road, water and vehicle graphics, add focused driving and extend Cedar with ranges and branching
+- [Cedarmille-3.6.0-site-b896b61.html.txt](web/Cedarmille-3.6.0-site-b896b61.html.txt) · Release Cedarmille 3.6 with Bridge Run, convoy steering, quick orders and saved Cedar programs
+- [Cedarmille-3.5.1-site.html.txt](web/Cedarmille-3.5.1-site.html.txt) · Publish Cedarmille 3.5.1 with Cedar loops, 20 free bots and online multiplayer access
+- [Cedarmille-3.5.0-site.html.txt](web/Cedarmille-3.5.0-site.html.txt) · Add Cedarmille 3.5.0 web version and custom domain
+
 ## Browser snapshots (7)
 
 These are saved HTML sources. Remove the final .txt after downloading. Some require their original host. The browser snapshots fill gaps where a matching Python master was unavailable.
@@ -40,6 +86,20 @@ These are saved HTML sources. Remove the final .txt after downloading. Some requ
 - [Cedarmille-2.5.0.html.txt](web/Cedarmille-2.5.0.html.txt)
 - [Cedarmille-2.6.0.html.txt](web/Cedarmille-2.6.0.html.txt)
 - [Cedarmille-2.7.0.html.txt](web/Cedarmille-2.7.0.html.txt)
+
+## Build tools (9)
+
+Scripts and game modules used to make 3.3.0 to 3.5.0 and 3.15.5 to 3.15.6. Each build script patches the version before it. The tool that adds the Official seal and tamper check is not published, so these scripts alone make copies that show Unofficial.
+
+- [build-3.3.0.py](build-tools/build-3.3.0.py) · builds 3.3.0 from 3.2.0
+- [build-3.4-3.5.py](build-tools/build-3.4-3.5.py) · builds 3.4.0 and 3.5.0 from 3.3.0
+- [rail-module-3.4.0.js](build-tools/rail-module-3.4.0.js) · railways, trains, service lots and map generator for 3.4.0
+- [rail-module-3.5.0.js](build-tools/rail-module-3.5.0.js) · the same module for 3.5.0, with routing, helicopters and pause
+- [build-3.15.5.py](build-tools/build-3.15.5.py) · builds 3.15.5 from 3.15.1
+- [module-3.15.5.js](build-tools/module-3.15.5.js) · fuel, gas stations, breakdowns, vehicle bases, custom weather and No destruction
+- [build-3.15.6.py](build-tools/build-3.15.6.py) · builds 3.15.6 from 3.15.5
+- [module-3.15.6.js](build-tools/module-3.15.6.js) · traffic lights, Cedar variables and commands, and the train builder
+- [vehicle-cloner-3.15.6.py](build-tools/vehicle-cloner-3.15.6.py) · adds the 22 new vehicles of 3.15.6
 
 ## Road Builder (31)
 

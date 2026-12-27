@@ -10,7 +10,7 @@
 
 ## Earlier versions and development snapshots
 
-[Browse all 71 recovered files](Archive.md) including Road Builder, versions 1.0.0 through 3.4.0, browser sources and alternate revisions. Some version numbers are missing.
+[Browse all 121 recovered files](Archive.md) including Road Builder, versions 1.0.0 through 3.4.0, every website build from 3.5.0 to 3.15.6, browser sources, build tools and alternate revisions. Some version numbers are missing.
 
 ## Choose a version
 
