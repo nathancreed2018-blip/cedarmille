@@ -108,10 +108,11 @@ Scripts and game modules used to make 3.3.0 to 3.5.0 and 3.15.5 to 3.15.6. Each 
 - [module-3.15.6.js](build-tools/module-3.15.6.js) · traffic lights, Cedar variables and commands, and the train builder
 - [vehicle-cloner-3.15.6.py](build-tools/vehicle-cloner-3.15.6.py) · adds the 22 new vehicles of 3.15.6
 
-## Road Builder (31)
+## Road Builder (32)
 
 These files display Road Builder without a version number. Names reflect the saved files. Short Git hashes distinguish copies, including host components.
 
+- [road_builder-31aa9a6.py](road-builder/road_builder-31aa9a6.py) · Recovered from editor history. This snapshot has no recorded version number.
 - [network_host-976238f.py](road-builder/network_host-976238f.py)
 - [original-f7a6c65.py](road-builder/original-f7a6c65.py)
 - [road_builder-9de9722.py](road-builder/road_builder-9de9722.py)
