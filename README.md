@@ -15,6 +15,14 @@ This is the original. The official site is [cedarmill.space](https://cedarmill.s
 
 New here? Choose **Start guided drive** on the start screen.
 
+## New in 3.15.5
+
+- **Fuel** and gas stations, placed for you or built by hand.
+- **Breakdowns**: flat tires, overheating, dead batteries and engine failures.
+- **Custom weather** with a slider for each kind of weather and event.
+- **More vehicle bases**: fire and police stations, fuel and bus depots, and military bases.
+- **No destruction** mode stops all damage, even from weapons.
+
 ## New in 3.15.1
 
 - An **Official** badge on cedarmill.space and the Windows edition, and **Unofficial** on changed or re-hosted copies.
@@ -39,7 +47,7 @@ New here? Choose **Start guided drive** on the start screen.
 
 ## Windows edition
 
-Download [Cedarmille 3.15.1](library/Cedarmille-3_15_1.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
+Download [Cedarmille 3.15.5](library/Cedarmille-3_15_5.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
 
 ## Help
 

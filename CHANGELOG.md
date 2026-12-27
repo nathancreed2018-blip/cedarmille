@@ -1,5 +1,29 @@
 # Changes
 
+## 3.15.5 · December 26, 2026
+
+**Fuel and gas stations**
+- Road vehicles use fuel as they drive. A gauge shows how much is left.
+- Stop beside a gas station to refuel. If you run dry, roadside help brings 20% after 30 seconds.
+- Gas stations can be spread randomly near towns, or you can build your own. Choose in Settings > Fuel and breakdowns.
+- Build a gas station with Add building or from Infra: Fuel & transport in the Build menu.
+- Gas stations slowly run low. Fuel tankers from a fuel depot refill them.
+
+**Breakdowns**
+- Vehicles can get a flat tire, overheat, lose their battery or have an engine failure. Damaged vehicles break down more often.
+- A slider sets how often breakdowns happen. A nearby mechanic shop, repair shop or crew depot fixes them at once.
+- Traffic breaks down too and waits with its hazard lights on.
+
+**Custom weather**
+- Settings > Weather events > Custom has a slider for each kind of sky and each event: clear, cloudy, rain, snow, fog, thunderstorms, heat waves, cold snaps, dust storms, tornadoes, floods and storm zones.
+
+**More vehicle bases**
+- Fire stations, police stations, fuel depots, bus depots and military bases appear beside the roads, or you can build them with Add building.
+- Fire engines go to wrecks and ruins, patrol cars patrol and guard wrecks, fuel tankers refill gas stations, buses stop in towns, and army patrols drive around.
+
+**No destruction**
+- A new setting in Settings > Play stops all damage and destruction, including from military vehicles and weapons. Weapons still fire, but shots do no harm.
+
 ## 3.15.1 · December 26, 2026
 
 **Official or Unofficial**
