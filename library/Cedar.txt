@@ -1,5 +1,5 @@
 CEDAR
-Command manual for Cedarmille 3.15.6 and CedarAI
+Command manual for Cedarmille 3.15.7 and CedarAI
 ================================================
 
 VEHICLE HEIGHT AND WATER (3.14.2)
@@ -62,6 +62,26 @@ drift from west to east. This replaces the 25 to 55 minute forecasts below.
 Every few minutes an anomaly can appear: fog, thunderstorm, dust storm,
 heat wave, cold snap or tornado. Tornadoes damage buildings and trees.
 Rain forms pools that grow while it falls. Land near floods fills too.
+
+WEATHER ZONES (3.15.7)
+Draw a shape on the map and choose the weather inside it: clear, cloudy, rain
+or snow. Inside a zone that weather always wins over the districts, the
+forecast and manual weather. Grip, snow on roads, floods, wind and the 3D sky
+all follow it. Where zones overlap, the one drawn last wins.
+To draw one, open Settings > Weather events or the Forecast, pick a weather
+and choose Draw a weather zone. Click points around the area, then click the
+first point, double-click or press Enter. Backspace removes the last point
+and Escape cancels. Rename, change, switch off, show or delete zones in
+Settings > Weather events. Zones are saved with the map.
+.zone.here(rain,800)            A square zone around you, 800 m across. The
+                                size can be 50 to 5000 m (default 500).
+.zone.draw(snow)                Start drawing a snow zone on the map.
+.zone(2).snow()                 Change zone 2. Also clear, cloudy and rain.
+.zone(2).off()  .zone(2).on()   Switch a zone off or on.
+.zone(2).remove()               Delete a zone.
+.zones.list()  .zones.clear()  .zones.off()  .zones.on()
+Conditions: inzone (you are in any zone), zone2 (you are in zone 2).
+English mode: make a rain zone, draw a snow zone, remove all zones.
 
 TRAFFIC LIGHTS, VARIABLES, TRAINS AND VEHICLES (3.15.6)
 Traffic lights: place them from Signs > Traffic light, from Add building >

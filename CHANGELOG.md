@@ -1,5 +1,17 @@
 # Changes
 
+## 3.15.7 · December 27, 2026
+
+**Weather zones**
+- Draw a shape on the map by clicking points around an area, then choose the weather inside it: clear, cloudy, rain or snow.
+- Inside a zone that weather always wins over the districts, the forecast and manual weather. Grip, snow on roads, floods, wind, temperature and the 3D sky follow it. Where zones overlap, the newest wins.
+- Make zones from Settings > Weather events or the Forecast. Rename, change, switch off, find or delete them in Settings. Zones are saved with the map.
+- Cedar: `.zone.here(rain,800)`, `.zone.draw(snow)`, `.zone(2).clear()`, `.zone(2).off()`, `.zone(2).remove()`, `.zones.list()`, `.zones.clear()`, and the conditions `inzone` and `zone2`.
+
+**Fixes**
+- Traffic lights only stop cars coming toward them. Before, cars leaving a junction stopped for the light on the far side and traffic piled up behind them.
+- You are no longer ticketed for a red light you have already passed.
+
 ## 3.15.6 · December 26, 2026
 
 **Traffic lights**

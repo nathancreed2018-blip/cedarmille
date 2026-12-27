@@ -15,6 +15,11 @@ This is the original. The official site is [cedarmill.space](https://cedarmill.s
 
 New here? Choose **Start guided drive** on the start screen.
 
+## New in 3.15.7
+
+- **Weather zones**: draw a shape on the map and choose the weather inside it.
+- **Fairer traffic lights**: lights only stop traffic coming toward them.
+
 ## New in 3.15.6
 
 - **Traffic lights** you can program in Cedar, or put on every junction at once.
@@ -54,7 +59,7 @@ New here? Choose **Start guided drive** on the start screen.
 
 ## Windows edition
 
-Download [Cedarmille 3.15.6](library/Cedarmille-3_15_6.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
+Download [Cedarmille 3.15.7](library/Cedarmille-3_15_7.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
 
 ## Help
 
