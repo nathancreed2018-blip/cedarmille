@@ -1,0 +1,1334 @@
+"""Road Builder, a standalone Tkinter sandbox. Run: python road_builder.py""";import argparse;from bisect import bisect_right;from time import perf_counter;from dataclasses import dataclass;from math import atan2,cos,hypot,isfinite,pi,sin,tau;import random;import tkinter as tk;from tkinter import messagebox,simpledialog,ttk;from functools import cached_property;WIDTH,HEIGHT=(8400,5600);CITY_COUNT=440;RIVER_COUNT=(9,13);LAND='#e6ecdc';INK='#1d332b';Point=tuple[float,float]
+@dataclass(frozen=True)
+class RoadType:
+ category:str;name:str;lanes:int;rate:int;color:str
+ @property
+ def label(self):
+  if self.category in (BOUNDARIES,*POINT_CLASSES):
+   return self.name
+  unit='lane'if self.lanes==1 else 'lanes';return f'{self.name} · {self.lanes} {unit}'
+BOUNDARIES='Boundaries'
+CITIES='Cities'
+INFRA='Infrastructure'
+POINT_CLASSES=(CITIES,INFRA)
+WATER_LIMIT=5
+CITY_SIZES={'Small':6,'Medium':9,'Large':18}
+P,S,T=('Primary','Secondary','Tertiary');BRIDGES='Bridges';ROAD_TYPES=(RoadType(P,'Tunnel',2,115,'#8b4059'),RoadType(P,'Tunnel',4,190,'#8b4059'),RoadType(P,'Highway',4,55,'#a64726'),RoadType(P,'Highway',6,80,'#a64726'),RoadType(P,'Highway',8,105,'#a64726'),RoadType(S,'Tunnel',2,95,'#63538d'),RoadType(S,'Highway',2,30,'#435c91'),RoadType(S,'Highway',4,48,'#435c91'),RoadType(S,'Road',2,18,'#435c91'),RoadType(T,'Tunnel',2,75,'#275f55'),RoadType(T,'Gravel road',1,4,'#876342'),RoadType(T,'Gravel road',2,7,'#876342'),RoadType(T,'Paved road',1,8,'#376857'),RoadType(T,'Paved road',2,13,'#376857'));BRIDGE_TYPES=tuple((RoadType(BRIDGES,name,lanes,rate,color)for name,color,rates in(('Beam','#495765',(65,110,155)),('Arch','#934b32',(95,150,205)),('Truss','#2f6557',(85,140,195)),('Suspension','#604681',(135,215,295)),('Cable-stayed','#305f89',(125,200,275)),('Cantilever','#825d29',(105,165,225)))for lanes,rate in zip((2,4,6),rates)))
+BOUNDARY_TYPES=(RoadType(BOUNDARIES,'Purple',0,0,'#663399'),
+                RoadType(BOUNDARIES,'Orange',0,0,'#c45100'),
+                RoadType(BOUNDARIES,'Teal',0,0,'#00786d'))
+CITY_TYPES=tuple(RoadType(CITIES,size,0,0,'#ff1493') for size in CITY_SIZES)
+INFRA_TYPES=tuple(RoadType(INFRA,name,0,0,color) for name,color in
+                  (('Hospital','#a83248'),('School','#57458b'),('Fire station','#a74829'),
+                   ('Power station','#7a550e'),('Water treatment','#1b6180')))
+@dataclass(frozen=True)
+class City:
+ center:Point;radius:int
+@dataclass(frozen=True)
+class River:
+ points:tuple[Point,...];width:int
+@dataclass(frozen=True)
+class Road:
+ start:Point;end:Point;kind:RoadType
+ @property
+ def length(self):
+  return hypot(self.end[0]-self.start[0],self.end[1]-self.start[1])
+ @property
+ def cost(self):
+  return self.length*self.kind.rate
+def make_map(seed):
+ rng=random.Random(seed);rivers=[];count=rng.randint(*RIVER_COUNT)
+ for index in range(count):
+  center=(index+0.5)*WIDTH/count;phase=rng.uniform(0,6.28);amplitude=rng.uniform(90,220);drift=rng.uniform(-145,145);points=[];offset=0
+  for y in range(-80,HEIGHT+160,70):
+   offset=offset*0.8+rng.uniform(-19,19);x=center+amplitude*sin(y/300+phase);x+=drift*(y/HEIGHT-0.5)+offset;points.append((x,y))
+  rivers.append(River(tuple(points),rng.randint(12,48)))
+ cities=[];sizes=(4,6,9,13,18)
+ while len(cities)<CITY_COUNT:
+  x=rng.randint(50,WIDTH-50);y=rng.randint(50,HEIGHT-50);radius=sizes[len(cities)]if len(cities)<len(sizes)else rng.choices(sizes,(29,30,24,12,5))[0];row,fraction=divmod(y+80,70);near_water=False
+  for river in rivers:
+   left_x=river.points[row][0];right_x=river.points[row+1][0];river_x=left_x+(right_x-left_x)*fraction/70
+   if abs(river_x-x)<river.width/2+radius+18:
+    near_water=True;break
+  if near_water or any((hypot(x-cx,y-cy)<57 for cx,cy in(city.center for city in cities))):
+   continue
+  cities.append(City((x,y),radius))
+ return(rivers,cities)
+def mountain_contours(seed):
+ rng=random.Random(f'{seed}:mountains')
+ for row in range(HEIGHT//700):
+  for column in range(WIDTH//700):
+   if(row,column)!=(0,0)and rng.random()<0.42:
+    continue
+   cx=column*700+rng.uniform(265,435);cy=row*700+rng.uniform(265,435);rx,ry=(rng.uniform(185,245),rng.uniform(130,205));angle=rng.uniform(0,tau);phase=rng.uniform(0,tau);summit=rng.randint(650,1150);outline=[]
+   for step in range(96):
+    theta=tau*step/96;shape=1+0.17*sin(3*theta+phase)+0.09*cos(5*theta);x=rx*shape*cos(theta);y=ry*shape*sin(theta);outline.append((x*cos(angle)-y*sin(angle),x*sin(angle)+y*cos(angle)))
+   for elevation in range(100,summit,100):
+    radius=(1-elevation/summit)**0.6;points=tuple(((cx+x*radius,cy+y*radius)for x,y in outline));yield(elevation,points+points[:1])
+def bridge_structure(name,panels):
+ """Return profile lines in span fractions and normalized heights."""
+ if name=='Beam':
+  yield((0,0),(1,0))
+  for index in range(1,panels):
+   x=index/panels;yield((x,0),(x,-0.45))
+ elif name=='Arch':
+  yield tuple(((i/24,-sin(pi*i/24))for i in range(25)))
+  for index in range(1,panels):
+   x=index/panels;yield((x,0),(x,-sin(pi*x)))
+ elif name=='Truss':
+  yield tuple(((i/(2*panels),0.75*(i%2))for i in range(2*panels+1)));yield((0.5/panels,0.75),(1-0.5/panels,0.75))
+ elif name=='Suspension':
+  def cable(x):
+   if 0.25<=x<=0.75:
+    return 0.2+0.8*((x-0.5)/0.25)**2
+   return min(x,1-x)*4
+  yield tuple(((i/32,cable(i/32))for i in range(33)))
+  for x in(0.25,0.75):
+   yield((x,-0.28),(x,1))
+  for index in range(1,12):
+   x=index/12;yield((x,0),(x,cable(x)))
+ elif name=='Cable-stayed':
+  for tower,anchors in((0.25,(0.02,0.1,0.4,0.48)),(0.75,(0.52,0.6,0.9,0.98))):
+   yield((tower,-0.28),(tower,1))
+   for x in anchors:
+    yield((tower,1),(x,0))
+ elif name=='Cantilever':
+  yield((0,0),(0.24,0.84),(0.42,0),(0.58,0),(0.76,0.84),(1,0))
+  for x in(0.24,0.76):
+   yield((x,-0.38),(x,0.84))
+   for offset in(-0.1,0.1):
+    yield((x+offset,0),(x,0.6))
+class Game:
+ def __init__(self,root,seed):
+  self.root=root;root.title('Road Builder');root.configure(background=LAND);screen_w,screen_h=(root.winfo_screenwidth(),root.winfo_screenheight());root.geometry(f'{min(1450,int(screen_w*0.93))}x{min(950,int(screen_h*0.86))}');root.minsize(min(620,int(screen_w*0.85)),min(380,int(screen_h*0.75)));root.columnconfigure(0,weight=1);root.rowconfigure(2,weight=1);self.category=tk.StringVar(value=P);self.choice=tk.StringVar();self.rate=tk.StringVar();self.totals=tk.StringVar();self.status=tk.StringVar();self.map_info=tk.StringVar();self.start=None;self.roads=[];self.cities=[];self.seed=seed;self.dragging=False;header=tk.Frame(root,bg=INK,padx=13,pady=8);header.grid(row=0,column=0,sticky='ew');tk.Label(header,text='Road Builder',bg=INK,fg='white',font=('TkDefaultFont',16,'bold')).pack(side='left');tk.Label(header,textvariable=self.totals,bg=INK,fg='white',justify='right',font=('TkDefaultFont',11)).pack(side='right');controls=ttk.Frame(root,padding=(8,6));controls.grid(row=1,column=0,sticky='ew');ttk.Label(controls,text='Class').grid(row=0,column=0,padx=(0,4));classes=ttk.Combobox(controls,textvariable=self.category,values=(P,S,T,BRIDGES,BOUNDARIES,*POINT_CLASSES),width=13,state='readonly');classes.grid(row=0,column=1,padx=(0,8));classes.bind('<<ComboboxSelected>>',self.change_category);self.options=ttk.Combobox(controls,textvariable=self.choice,width=24,state='readonly');self.options.grid(row=0,column=2,padx=(0,8));self.options.bind('<<ComboboxSelected>>',self.change_type);ttk.Label(controls,textvariable=self.rate).grid(row=0,column=3,sticky='w');self.undo_button=ttk.Button(controls,text='Undo',command=self.undo);self.undo_button.grid(row=1,column=0,columnspan=2,sticky='w',pady=(5,0));maps=ttk.Frame(controls);maps.grid(row=1,column=2,sticky='w',pady=(5,0));ttk.Button(maps,text='New blank',command=self.new_map).pack(side='left');ttk.Button(maps,text='New terrain',command=lambda:self.new_map(blank=False)).pack(side='left',padx=(4,0));ttk.Label(controls,textvariable=self.map_info).grid(row=1,column=3,sticky='w');view=ttk.Frame(root);view.grid(row=2,column=0,sticky='nsew');view.rowconfigure(0,weight=1);view.columnconfigure(0,weight=1);self.canvas=tk.Canvas(view,background=LAND,highlightthickness=0,borderwidth=0,cursor='crosshair',scrollregion=(0,0,WIDTH,HEIGHT));self.canvas.grid(row=0,column=0,sticky='nsew');horizontal=ttk.Scrollbar(view,orient='horizontal',command=self.canvas.xview);vertical=ttk.Scrollbar(view,orient='vertical',command=self.canvas.yview);horizontal.grid(row=1,column=0,sticky='ew');vertical.grid(row=0,column=1,sticky='ns');self.canvas.configure(xscrollcommand=horizontal.set,yscrollcommand=vertical.set);footer=ttk.Frame(root,padding=(9,4));footer.grid(row=3,column=0,sticky='ew');ttk.Label(footer,textvariable=self.status,justify='left').pack(anchor='w');ttk.Label(footer,text='Right-drag to pan · Wheel to zoom · Esc to cancel').pack(anchor='w');self.canvas.bind('<Button-1>',self.click);self.canvas.bind('<Motion>',self.preview);self.canvas.bind('<Leave>',lambda event:self.canvas.delete('preview'));self.canvas.bind('<ButtonPress-3>',self.pan_start);self.canvas.bind('<B3-Motion>',self.pan_move);self.canvas.bind('<ButtonRelease-3>',self.pan_end);self.canvas.bind('<MouseWheel>',self.wheel);self.canvas.bind('<Button-4>',self.wheel);self.canvas.bind('<Button-5>',self.wheel)
+  for key,axis,step in(('Left','x',-1),('Right','x',1),('Up','y',-1),('Down','y',1)):
+   self.canvas.bind(f'<{key}>',lambda event,a=axis,s=step:self.scroll(a,s))
+  root.bind('<Escape>',lambda event:self.cancel());root.bind('<Control-z>',lambda event:self.undo());root.bind('<F11>',self.toggle_fullscreen);self.change_category();self.draw_map();self.canvas.focus_set()
+ @property
+ def kind(self):
+  return self.available[self.options.current()]
+ def change_category(self,event=None):
+  previous=self.kind.category if hasattr(self,'available') else None
+  category=self.category.get()
+  if previous is not None and previous!=category and {previous,category}&{BOUNDARIES,*POINT_CLASSES}:
+   self.cancel()
+  self.available=[kind for kind in ROAD_TYPES+BRIDGE_TYPES+BOUNDARY_TYPES+CITY_TYPES+INFRA_TYPES if kind.category==category];self.options.configure(values=[kind.label for kind in self.available]);self.options.current(0);self.change_type()
+  if any(value in POINT_CLASSES for value in (category,previous)):
+   self.cancel()
+ def change_type(self,event=None):
+  self.rate.set({BOUNDARIES:'Free to draw',CITIES:'Click to place',INFRA:'Free map marker'}.get(self.kind.category,f'${self.kind.rate:,} / pixel'));self.canvas.delete('preview');self.canvas.focus_set()
+ def draw_map(self):
+  self.canvas.delete('all');self.roads.clear();rivers,self.cities=make_map(self.seed)
+  for x in range(200,WIDTH,200):
+   self.canvas.create_line(x,0,x,HEIGHT,fill='#dae3d2')
+  for y in range(200,HEIGHT,200):
+   self.canvas.create_line(0,y,WIDTH,y,fill='#dae3d2')
+  for elevation,contour in mountain_contours(self.seed):
+   index_line=elevation%500==0;self.canvas.create_line(*contour,fill='#8e825f'if index_line else '#ada180',width=2 if index_line else 1,tags='contour')
+  for river in rivers:
+   points=[coordinate for point in river.points for coordinate in point];self.canvas.create_line(*points,fill='#abd2d9',width=river.width+7,smooth=True,capstyle=tk.ROUND);self.canvas.create_line(*points,fill='#74b2c7',width=river.width,smooth=True,capstyle=tk.ROUND)
+  for city in self.cities:
+   x,y=city.center;r=city.radius;self.canvas.create_oval(x-r,y-r,x+r,y+r,fill=INK,outline='white',width=2,tags='city')
+  self.canvas.xview_moveto(0);self.canvas.yview_moveto(0);self.map_info.set(f'{len(self.cities)} cities · Map {self.seed}');self.cancel();self.update_totals()
+ def new_map(self,blank=True):
+  from tkinter import messagebox
+  if (self.roads or self.cities or self.facilities) and(not messagebox.askyesno('Start a new map?','Starting a new map clears your cities, roads, bridges, boundaries, and infrastructure.',parent=self.root)):
+   return
+  self.blank=blank;self.seed=random.randrange(1000000000);self.draw_map();self.canvas.focus_set()
+ def point_at(self,event):
+  x=min(WIDTH,max(0,self.canvas.canvasx(event.x)));y=min(HEIGHT,max(0,self.canvas.canvasy(event.y)))
+  for city in self.cities:
+   cx,cy=city.center
+   if hypot(cx-x,cy-y)<=city.radius+7:
+    return city.center
+  return(x,y)
+ def click(self,event):
+  self.canvas.focus_set();point=self.point_at(event)
+  if self.start is None:
+   self.start=point;x,y=point;self.canvas.create_oval(x-7,y-7,x+7,y+7,outline='#c3481e',width=3,tags='anchor');self.status.set('Click a second location to build.');return
+  road=Road(self.start,point,self.kind)
+  if road.length==0:
+   self.status.set('Choose a different end point.');return
+  tag=f'road-{len(self.roads)}';self.draw_segment(road,tag);self.canvas.tag_lower(tag,'city');self.roads.append(road);self.cancel();self.update_totals();self.status.set(f'Built {road.kind.label} · {self.estimate(road)}')
+ def draw_segment(self,road,tag):
+  coords=(*road.start,*road.end);width=2+road.kind.lanes;dash=(7,5)if road.kind.name=='Tunnel'else();self.canvas.create_line(*coords,fill='#fffaf0',width=width+3,capstyle=tk.ROUND,tags=tag);self.canvas.create_line(*coords,fill=road.kind.color,width=width,dash=dash,capstyle=tk.ROUND,tags=tag)
+  if road.kind.category==BRIDGES:
+   self.draw_bridge_structure(road,tag,width)
+ def draw_bridge_structure(self,road,tag,width):
+  (x,y),(end_x,end_y)=sorted((road.start,road.end));dx,dy=(end_x-x,end_y-y);length=road.length;nx,ny=(dy/length,-dx/length);height=min(28,length*0.23);panels=max(3,min(12,round(length/30)))
+  for side in(-1,1):
+   offset=side*(width/2+1);self.canvas.create_line(x+nx*offset,y+ny*offset,end_x+nx*offset,end_y+ny*offset,fill=road.kind.color,width=2,tags=tag)
+  for profile in bridge_structure(road.kind.name,panels):
+   points=[(x+dx*along+nx*(width/2+up*height),y+dy*along+ny*(width/2+up*height))for along,up in profile];self.canvas.create_line(*points,fill=road.kind.color,width=2,tags=tag)
+ @staticmethod
+ def estimate(road):
+  return f'{road.length:,.1f} px · ${road.cost:,.2f}'
+ def preview(self,event):
+  if self.start is None or self.dragging:
+   return
+  self.canvas.delete('preview');road=Road(self.start,self.point_at(event),self.kind);self.canvas.create_line(*road.start,*road.end,fill=road.kind.color,dash=(3,4),width=2,tags='preview');self.canvas.tag_raise('anchor');self.status.set(f'Click to build · {self.estimate(road)}')
+ def cancel(self):
+  self.start=None;self.canvas.delete('anchor','preview');self.status.set('Click a city or a map location to start building.')
+ def update_totals(self):
+  total=sum((road.cost for road in self.roads));bridges=sum((road.kind.category==BRIDGES for road in self.roads));self.totals.set(f'Roads {len(self.roads)-bridges:,}    ·    Bridges {bridges:,}    ·    Total ${total:,.2f}');self.undo_button.configure(state='normal'if self.roads else 'disabled')
+ def undo(self):
+  if self.roads:
+   self.roads.pop();self.canvas.delete(f'road-{len(self.roads)}');self.update_totals();self.cancel();self.status.set('Last segment removed. Click a location to start another.')
+  self.canvas.focus_set()
+ def pan_start(self,event):
+  self.canvas.focus_set();self.dragging=True;self.canvas.delete('preview');self.canvas.scan_mark(event.x,event.y);self.canvas.configure(cursor='fleur')
+ def pan_move(self,event):
+  self.canvas.scan_dragto(event.x,event.y,gain=1)
+ def pan_end(self,event):
+  self.dragging=False;self.canvas.configure(cursor='crosshair');self.preview(event)
+ def scroll(self,axis,amount):
+  self.canvas.delete('preview');view=self.canvas.xview_scroll if axis=='x'else self.canvas.yview_scroll;view(amount,'units');return 'break'
+ def wheel(self,event):
+  if event.num in(4,5):
+   amount=-1 if event.num==4 else 1
+  elif event.delta:
+   steps=max(1,abs(event.delta)//120);amount=-steps if event.delta>0 else steps
+  else:
+   return 'break'
+  return self.scroll('x'if event.state&1 else 'y',amount)
+ def toggle_fullscreen(self,event):
+  self.root.attributes('-fullscreen',not self.root.attributes('-fullscreen'))
+from math import exp,ceil;CELL=40;PALETTE={'Sea':('#28647b',8),'Wetland':('#668d76',2.5),'Grassland':('#91a86a',1),'Farmland':('#b7ae76',1.2),'Forest':('#456b43',1.5),'Desert':('#c9b58a',1.3),'Hills':('#827e59',1.8),'Mountains':('#77736b',4),'High mountains':('#c4c3bb',6),'River':('#397e98',5)}
+def make_waterways(seed,west_coast,south_coast):
+ rng=random.Random(f'{seed}:waterways')
+ rivers=[]
+ for index in range(rng.randint(*RIVER_COUNT)):
+  if index%3==0:
+   x=rng.uniform(1200,WIDTH-450)
+   mouth=(x,min(HEIGHT,south_coast(x)+100))
+   head=(rng.uniform(1100,WIDTH-250),rng.uniform(500,HEIGHT*0.63))
+  else:
+   y=rng.uniform(300,HEIGHT-650)
+   mouth=(max(0,west_coast(y)-100),y)
+   head=(rng.uniform(WIDTH*0.28,WIDTH-300),rng.uniform(250,HEIGHT-550))
+  dx,dy=mouth[0]-head[0],mouth[1]-head[1]
+  length=hypot(dx,dy)
+  nx,ny=-dy/length,dx/length
+  controls=[head]
+  turns=rng.randint(4,9)
+  for step in range(1,turns):
+   t=(step+rng.uniform(-0.3,0.3))/turns
+   offset=rng.uniform(-1,1)*min(750,length*0.23)*sin(pi*t)
+   controls.append((head[0]+dx*t+nx*offset,head[1]+dy*t+ny*offset))
+  controls.append(mouth)
+  points=curve(controls)
+  rivers.append(River(points,rng.randint(18,49)))
+  if rng.random()<0.65:
+   join=points[rng.randrange(len(points)//3,3*len(points)//4)]
+   side=rng.choice((-1,1))
+   reach=rng.uniform(380,1100)
+   fork=(max(80,min(WIDTH-80,join[0]+nx*reach*side-dx*0.14)),
+         max(80,min(HEIGHT-80,join[1]+ny*reach*side-dy*0.14)))
+   bend=((fork[0]+join[0])/2-dx*0.06,(fork[1]+join[1])/2-dy*0.06)
+   rivers.append(River((*curve((fork,bend,join))[:-1],join),rng.randint(10,23)))
+ return rivers
+class Terrain:
+ def __init__(self,seed,blank=False):
+  self.cities=[]
+  if blank:
+   self.cells={}
+   self.rivers=[]
+   self.river_cells={}
+   return
+  rng=random.Random(seed);self.phase=rng.uniform(0,tau);self.ridges=[]
+  for _ in range(16):
+   x,y=(rng.uniform(500,WIDTH-700),rng.uniform(400,HEIGHT-400));a=rng.uniform(0,tau)
+   for j in range(-3,4):
+    self.ridges.append((x+j*180*cos(a),y+j*180*sin(a),rng.uniform(650,1250)))
+  coast_rng=random.Random(f'{seed}:coast')
+  west_bays=[((i+0.5)*HEIGHT/4+coast_rng.uniform(-280,280),
+              coast_rng.uniform(220,560),coast_rng.uniform(520,1250)) for i in range(4)]
+  south_bays=[((i+0.5)*WIDTH/4+coast_rng.uniform(-420,420),
+               coast_rng.uniform(210,550),coast_rng.uniform(260,830)) for i in range(4)]
+  def west_coast(y):
+   return 370+155*sin(y/420+self.phase)+80*sin(y/136)+sum(
+    depth*exp(-((y-center)/spread)**2) for center,spread,depth in west_bays)
+  def south_coast(x):
+   return HEIGHT-155-85*sin(x/270+self.phase)-sum(
+    depth*exp(-((x-center)/spread)**2) for center,spread,depth in south_bays)
+  self.rivers=make_waterways(seed,west_coast,south_coast)
+  self.river_cells={}
+  for river in self.rivers:
+   radius=river.width/2
+   for a,b in zip(river.points,river.points[1:]):
+    dx,dy=b[0]-a[0],b[1]-a[1]
+    length_squared=dx*dx+dy*dy
+    if not length_squared:
+     continue
+    span=a[0],a[1],dx,dy,length_squared,radius*radius
+    for i in range(int((min(a[0],b[0])-radius)//CELL),int((max(a[0],b[0])+radius)//CELL)+1):
+     for j in range(int((min(a[1],b[1])-radius)//CELL),int((max(a[1],b[1])+radius)//CELL)+1):
+      self.river_cells.setdefault((i,j),[]).append(span)
+  west=[west_coast((j+0.5)*CELL) for j in range(ceil(HEIGHT/CELL))]
+  south=[south_coast((i+0.5)*CELL) for i in range(ceil(WIDTH/CELL))]
+  self.cells={}
+  for j in range(ceil(HEIGHT/CELL)):
+   for i in range(ceil(WIDTH/CELL)):
+    x,y=((i+0.5)*CELL,(j+0.5)*CELL);h=self.elevation(x,y);moisture=sin(x/420+self.phase)+cos(y/350)+0.45*sin((x+y)/130)
+    if x<west[j] or y>south[i]:
+     k='Sea'
+    elif h>950:
+     k='High mountains'
+    elif h>580:
+     k='Mountains'
+    elif h>300:
+     k='Hills'
+    elif x<west[j]+90 or y>south[i]-90:
+     k='Wetland'
+    elif moisture>0.65:
+     k='Forest'
+    elif moisture<-1.25:
+     k='Desert'
+    elif moisture<0.05:
+     k='Farmland'
+    else:
+     k='Grassland'
+    self.cells[i,j]=(k,h)
+ def elevation(self,x,y):
+  return max((h*exp(-((x-a)**2+(y-b)**2)/105000)for a,b,h in self.ridges))
+ def at(self,p):
+  if not self.cells:
+   return 'Grassland',0
+  x,y=p
+  cell=(min(ceil(WIDTH/CELL)-1,max(0,int(x/CELL))),
+        min(ceil(HEIGHT/CELL)-1,max(0,int(y/CELL))))
+  k,h=self.cells[cell]
+  if k!='Sea':
+   for ax,ay,dx,dy,length_squared,radius_squared in self.river_cells.get(cell,()):
+    px,py=x-ax,y-ay
+    t=max(0,min(1,(px*dx+py*dy)/length_squared))
+    if (px-t*dx)**2+(py-t*dy)**2<radius_squared:
+     return 'River',h
+  return(k,h)
+ def zone(self,p):
+  x,y=p
+  for c in sorted(self.cities,key=lambda c:c.radius,reverse=True):
+   d=hypot(x-c.center[0],y-c.center[1])
+   if c.radius>=13 and d<c.radius*4:
+    return('Urban',2.4)
+   if c.radius>=9 and d<c.radius*10:
+    return('Suburban',1.5)
+   if d<c.radius*3:
+    return('Town',1.2)
+  return('Rural',1.0)
+def curve(points):
+ if len(points)<3:
+  return tuple(points)
+ out=[points[0]]
+ for i in range(len(points)-1):
+  a,b,c,d=(points[max(0,i-1)],points[i],points[i+1],points[min(len(points)-1,i+2)]);n=max(8,ceil(hypot(c[0]-b[0],c[1]-b[1])/12))
+  for j in range(1,n+1):
+   t=j/n;out.append(tuple((max(0,min(limit,0.5*(2*b[k]+(-a[k]+c[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t*t+(-a[k]+3*b[k]-3*c[k]+d[k])*t**3)))for k,limit in enumerate((WIDTH,HEIGHT)))))
+ return tuple(out)
+@dataclass
+class Route:
+ points:tuple;kind:RoadType;terrain:Terrain
+ control_points:tuple=()
+ name:str=''
+ roundabout:bool=False
+ @property
+ def start(self):
+  return self.points[0]
+ @property
+ def end(self):
+  return self.points[-1]
+ @property
+ def length(self):
+  return sum((hypot(b[0]-a[0],b[1]-a[1])for a,b in zip(self.points,self.points[1:])))
+ @cached_property
+ def cost_breakdown(self):
+  base=0.0
+  surcharge=0.0
+  for a,b in zip(self.points,self.points[1:]):
+   length=hypot(b[0]-a[0],b[1]-a[1]);n=max(1,ceil(length/10))
+   for j in range(n):
+    t=(j+0.5)/n;p=tuple((a[k]+(b[k]-a[k])*t for k in(0,1)));terrain,h=self.terrain.at(p);m=PALETTE[terrain][1]
+    if self.kind.category==BRIDGES and terrain in('Sea','River'):
+     m=1.6
+    elif self.kind.name=='Tunnel':
+     m=1+(m-1)*0.45
+    zone_multiplier=self.terrain.zone(p)[1]
+    sample_base=length/n*self.kind.rate*zone_multiplier
+    base+=sample_base
+    surcharge+=sample_base*(m-1)
+  return base,surcharge
+ @property
+ def cost(self):
+  return sum(self.cost_breakdown)
+def drive_velocity(speed,throttle,seconds):
+ target=430*throttle if throttle>=0 else 210*throttle
+ acceleration=620 if throttle else 470
+ change=max(-acceleration*seconds,min(acceleration*seconds,target-speed))
+ return speed+change
+
+def drive_step(position,speed,throttle,seconds,length,direction=1,loop=False):
+ seconds=max(0,min(0.1,seconds))
+ next_speed=drive_velocity(speed*direction,throttle*direction,seconds)*direction
+ moved=position+(speed+next_speed)*0.5*seconds
+ if loop and length>0:
+  return moved%length,next_speed
+ next_position=max(0,min(length,moved))
+ if (next_position==0 and next_speed<0) or (next_position==length and next_speed>0):
+  next_speed=0
+ return next_position,next_speed
+
+class BudgetDialog(simpledialog.Dialog):
+ def __init__(self,root,cap,guideline,total):
+  self.cap,self.guideline,self.total=cap,guideline,total
+  super().__init__(root,'Budgets')
+ def body(self,frame):
+  ttk.Label(frame,text='Absolute cap blocks spending. The guideline only warns.').grid(row=0,columnspan=2,pady=(0,10))
+  self.fields=[]
+  for row,(label,value) in enumerate((('Absolute cap ($)',self.cap),('Guideline ($)',self.guideline)),1):
+   ttk.Label(frame,text=label).grid(row=row,column=0,sticky='w',padx=(0,10),pady=3)
+   entry=ttk.Entry(frame)
+   entry.grid(row=row,column=1,sticky='ew')
+   if value is not None:
+    entry.insert(0,f'{value:.2f}')
+   self.fields.append(entry)
+  ttk.Label(frame,text='Leave a field blank to turn it off.').grid(row=3,columnspan=2,sticky='w')
+  ttk.Button(frame,text='Generate amounts',command=self.generate).grid(row=4,columnspan=2,sticky='w',pady=(8,0))
+  return self.fields[0]
+ def generate(self):
+  guideline=max(25000,ceil(self.total*1.25/1000)*1000)
+  for entry,value in zip(self.fields,(ceil(guideline*1.25/1000)*1000,guideline)):
+   entry.delete(0,'end')
+   entry.insert(0,str(value))
+ def validate(self):
+  try:
+   values=tuple(round(float(field.get().replace(',','')),2) if field.get().strip() else None for field in self.fields)
+   if any(value is not None and (not isfinite(value) or value<0) for value in values):
+    raise ValueError
+  except ValueError:
+   messagebox.showerror('Invalid budget','Enter a nonnegative dollar amount or leave the field blank.',parent=self)
+   return False
+  if values[0] is not None and values[0]<round(self.total,2):
+   messagebox.showerror('Cap below current spending',f'Current spending is ${self.total:,.2f}.',parent=self)
+   return False
+  self.result=values
+  return True
+
+LOGO_EXAMPLE='F 30\nL 120\nF 30\nL 120\nF 30'
+
+def turtle_logo(commands):
+ x=y=heading=0
+ pen=True
+ segments=[]
+ lines=commands.splitlines()
+ if len(lines)>100:
+  raise ValueError('Use up to 100 commands.')
+ for number,line in enumerate(lines,1):
+  parts=line.upper().split()
+  if not parts:
+   continue
+  command=parts[0]
+  if command in ('PU','PD') and len(parts)==1:
+   pen=command=='PD'
+   continue
+  try:
+   if command not in ('F','L','R') or len(parts)!=2:
+    raise ValueError
+   value=float(parts[1])
+   if not isfinite(value) or abs(value)>10000:
+    raise ValueError
+  except ValueError:
+   raise ValueError(f'Line {number}: use F distance, L degrees, R degrees, PU, or PD.') from None
+  if command=='F':
+   nx,ny=x+cos(heading)*value,y+sin(heading)*value
+   if pen and (nx!=x or ny!=y):
+    segments.append((x,y,nx,ny))
+   x,y=nx,ny
+  else:
+   heading+=(1 if command=='R' else -1)*value*pi/180
+ return segments
+
+def logo_coordinates(segments,x,y,size):
+ if not segments:
+  return ()
+ xs=[value for segment in segments for value in segment[::2]]
+ ys=[value for segment in segments for value in segment[1::2]]
+ cx,cy=(min(xs)+max(xs))/2,(min(ys)+max(ys))/2
+ scale=size/max(max(xs)-min(xs),max(ys)-min(ys))
+ return tuple((x+(a-cx)*scale,y+(b-cy)*scale,x+(c-cx)*scale,y+(d-cy)*scale) for a,b,c,d in segments)
+
+class LogoDialog(simpledialog.Dialog):
+ def __init__(self,root,kind,commands):
+  self.kind,self.commands=kind,commands
+  super().__init__(root,'Road logo · '+kind.label)
+ def body(self,frame):
+  ttk.Label(frame,text='F distance · L/R degrees · PU pen up · PD pen down').grid(row=0,columnspan=2,sticky='w')
+  self.input=tk.Text(frame,width=28,height=9,wrap='none')
+  self.input.grid(row=1,column=0,padx=(0,8),pady=7)
+  self.input.insert('1.0',self.commands)
+  self.preview_canvas=tk.Canvas(frame,width=140,height=140,background='#faf8f1',highlightthickness=1)
+  self.preview_canvas.grid(row=1,column=1)
+  self.message=tk.StringVar(master=frame)
+  ttk.Label(frame,textvariable=self.message).grid(row=2,columnspan=2,sticky='w')
+  ttk.Button(frame,text='Example',command=self.example).grid(row=3,column=0,sticky='w')
+  ttk.Button(frame,text='Preview',command=self.render).grid(row=3,column=1)
+  self.input.bind('<KeyRelease>',lambda event:self.render())
+  self.input.bind('<Return>',self.new_command)
+  self.render()
+  return self.input
+ def new_command(self,event):
+  self.input.insert('insert','\n')
+  return 'break'
+ def example(self):
+  self.input.delete('1.0','end');self.input.insert('1.0',LOGO_EXAMPLE);self.render()
+ def render(self):
+  commands=self.input.get('1.0','end-1c')
+  self.preview_canvas.delete('all')
+  try:
+   segments=turtle_logo(commands)
+  except ValueError as error:
+   self.message.set(str(error));return None
+  for coords in logo_coordinates(segments,70,70,105):
+   self.preview_canvas.create_line(*coords,fill=self.kind.color,width=3,capstyle=tk.ROUND)
+  self.message.set('Leave blank to remove the logo.' if not segments else '')
+  return commands,segments
+ def validate(self):
+  self.result=self.render()
+  return self.result is not None
+
+class AdvancedGame(Game):
+ BOUNDARY_SNAP_RADIUS=4
+ ZOOM_STEPS=(20,25,32,40,50,64,80,100,125,160,200,250,320,400,500,640,800)
+ def __init__(self,root,seed,blank=True):
+  self.blank=blank
+  self.budget_cap=self.budget_guideline=None
+  self.budget_text=tk.StringVar(master=root)
+  self.driving=tk.BooleanVar(master=root)
+  self.naming=tk.BooleanVar(master=root)
+  self.roundabout=tk.BooleanVar(master=root)
+  self.joining=tk.BooleanVar(master=root)
+  self.join_first=None
+  self.road_logos={}
+  self.drive=None
+  self.drive_job=None
+  self.drive_keys=set()
+  self.zoom=100;self.sx=self.sy=1;self.viewport=(0,0);self.waypoints=[];self.history=[];self.terrain=None;self.edit_drag=None;self.editing=tk.BooleanVar(master=root);self.deleting=tk.BooleanVar(master=root);self.zoom_label=tk.StringVar(master=root);super().__init__(root,seed)
+  controls=root.grid_slaves(row=1,column=0)[0];bar=ttk.Frame(controls);bar.grid(row=2,column=0,columnspan=4,sticky='w',pady=(5,0))
+  for label,cmd,width in (('−',lambda:self.zoom_by(-1),3),('+',lambda:self.zoom_by(1),3),('Fit map',lambda:self.set_zoom(20),8),('Finish path',self.finish,11),('Help',self.help,5)):
+   ttk.Button(bar,text=label,command=cmd,width=width).pack(side='left',padx=(0,4))
+   if label=='−':
+    ttk.Label(bar,textvariable=self.zoom_label,width=5,anchor='center').pack(side='left')
+  ttk.Checkbutton(bar,text='Delete mode',variable=self.deleting,command=lambda:self.change_mode(self.editing)).pack(side='left',padx=4)
+  ttk.Checkbutton(bar,text='Edit lines',variable=self.editing,command=lambda:self.change_mode(self.deleting)).pack(side='left',padx=4)
+  budget_bar=ttk.Frame(controls)
+  budget_bar.grid(row=3,column=0,columnspan=4,sticky='w',pady=(4,0))
+  ttk.Button(budget_bar,text='Budgets',command=self.configure_budget).pack(side='left')
+  ttk.Button(budget_bar,text='Generate cities',command=self.generate_cities).pack(side='left',padx=(4,0))
+  ttk.Checkbutton(budget_bar,text='Name road or city',variable=self.naming,command=self.start_naming).pack(side='left',padx=(4,0))
+  ttk.Checkbutton(budget_bar,text='Roundabout',variable=self.roundabout,command=self.change_roundabout).pack(side='left',padx=(4,0))
+  logo_bar=ttk.Frame(controls)
+  logo_bar.grid(row=4,column=0,columnspan=4,sticky='w',pady=(4,0))
+  ttk.Checkbutton(logo_bar,text='Join roads',variable=self.joining,command=self.change_join).pack(side='left')
+  ttk.Button(logo_bar,text='Draw road logo',command=self.configure_logo).pack(side='left',padx=(5,0))
+  ttk.Label(logo_bar,textvariable=self.budget_text).pack(side='left',padx=7)
+  ttk.Checkbutton(bar,text='Drive',variable=self.driving,command=self.change_drive_mode).pack(side='left',padx=4)
+  for key in ('Up','Down','Left','Right','w','a','s','d','W','A','S','D'):
+   self.canvas.bind(f'<KeyPress-{key}>',lambda event,k=key:self.press_drive_key(k))
+   self.canvas.bind(f'<KeyRelease-{key}>',lambda event,k=key:self.release_drive_key(k))
+  self.canvas.bind('<FocusOut>',lambda event:self.drive_keys.clear())
+  root.bind('<Escape>',lambda event:self.escape())
+  self.canvas.bind('<B1-Motion>',self.drag_line)
+  self.canvas.bind('<ButtonRelease-1>',self.release_line)
+  self.zoom_label.set('100%');self.canvas.bind('<Shift-Button-1>',self.waypoint);root.bind('<Return>',lambda e:self.finish());self.canvas.bind('<Configure>',self.resize)
+  self.resize()
+ def help(self):
+  messagebox.showinfo('Road Builder Help',
+   'Choose a road or bridge type. Click the start and end to build. Click inside a pink city circle to snap to its center.\n\n'
+   'Shift-click to add waypoints. Click the final point, press Enter, or use Finish path to finish. Bridges use straight spans between waypoints. Esc cancels.\n\n'
+   'Choose Cities and a size to place a city, or use Generate cities to populate the current map. Use New blank or New terrain to start a fresh map.\n\n'
+   'Choose Infrastructure to place a facility marker. Check Name road or city and click any number of items. Check Roundabout, click its center, then click the edge. Roads snap to the circle.\n\n'
+   'Check Join roads, then click two different roads to add a connector. Draw road logo opens a turtle pen editor for the chosen road type.\n\n'
+   'Choose Boundaries and a color. Click a start and an end, then start a new line. Hold Shift while clicking to add corners. Points snap to nearby cities and lines.\n\n'
+   'Turn on Drive and click a road or bridge. Use WASD or the arrow keys. W/Up goes forward, S/Down reverses, and A/Left or D/Right steers off the road. Release steering near a road or bridge to snap onto it. Esc exits Drive. Water fills the car in five seconds unless you are on a bridge or in a tunnel.\n\n'
+   'Use +, −, or the wheel to zoom. Fit map shows the whole map at 20%. Right-drag, use the scrollbars or arrow keys, or Shift-scroll to pan sideways.\n\n'
+   'Turn on Edit lines and drag a line to bend it. Drag near a corner or endpoint to move that point. Bridges bend through straight spans.\n\n'
+   'Turn on Delete mode and click a road, bridge, or boundary to remove it. Undo (Ctrl+Z) reverses the last build, deletion, line edit, or city placement.',parent=self.root)
+  self.canvas.focus_set()
+ def resize(self,event=None):
+  size=(event.width,event.height) if event else (self.canvas.winfo_width(),self.canvas.winfo_height())
+  if min(size)>1 and size!=self.viewport:
+   self.set_zoom(self.zoom,size=size)
+ def set_zoom(self,z,event=None,size=None):
+  z=max(20,min(self.ZOOM_STEPS[-1],z));width,height=size or self.viewport
+  if not width or not height or (z==self.zoom and (width,height)==self.viewport):
+   return
+  old_width,old_height=self.viewport
+  ex,ey=(event.x,event.y) if event else (width/2,height/2)
+  cx=self.canvas.canvasx(event.x if event else old_width/2)/self.sx
+  cy=self.canvas.canvasy(event.y if event else old_height/2)/self.sy
+  sx,sy=width*z/(20*WIDTH),height*z/(20*HEIGHT)
+  self.canvas.delete('preview');self.canvas.scale('all',0,0,sx/self.sx,sy/self.sy)
+  self.zoom=z;self.sx,self.sy=sx,sy;self.viewport=(width,height);self.zoom_label.set(f'{z}%')
+  self.canvas.configure(scrollregion=(0,0,WIDTH*sx,HEIGHT*sy))
+  self.update_map_symbols()
+  for road in self.roads:
+   tag=self.road_tag(road)
+   if road.name:
+    self.draw_road_name(road,tag)
+   if road.kind in self.road_logos:
+    self.draw_road_logo(road,tag)
+  self.canvas.xview_moveto((cx*sx-ex)/(WIDTH*sx));self.canvas.yview_moveto((cy*sy-ey)/(HEIGHT*sy))
+  self.canvas.focus_set()
+ def zoom_by(self,direction,event=None):
+  steps=self.ZOOM_STEPS if direction>0 else reversed(self.ZOOM_STEPS)
+  z=next((step for step in steps if (step-self.zoom)*direction>0),self.zoom)
+  self.set_zoom(z,event)
+ def wheel(self,event):
+  if event.state&1:
+   return super().wheel(event)
+  if event.num in (4,5) or event.delta:
+   self.zoom_by(1 if event.num==4 or event.delta>0 else -1,event)
+  return 'break'
+ def draw_map(self):
+  self.driving.set(False);self.naming.set(False);self.roundabout.set(False);self.joining.set(False);self.stop_drive()
+  self.canvas.delete('all');self.roads.clear();self.history.clear();self.terrain=Terrain(self.seed,self.blank);self.cities=self.terrain.cities;self.canvas.configure(background='#faf8f1' if self.blank else LAND);rng=random.Random(self.seed)
+  for(i,j),(k,h)in self.terrain.cells.items():
+   color=PALETTE[k][0];v=int(color[1:],16);noise=rng.randint(-5,5);color='#'+''.join((f'{max(0,min(255,(v>>shift&255)+noise)):02x}'for shift in(16,8,0)));self.canvas.create_rectangle(*self.coords(((i*CELL,j*CELL),((i+1)*CELL,(j+1)*CELL))),fill=color,outline='',tags='sea' if k=='Sea' else ())
+  for(i,j),(k,h)in self.terrain.cells.items():
+   if k=='Sea':
+    continue
+   for di,dj in((1,0),(0,1)):
+    other=self.terrain.cells.get((i+di,j+dj))
+    if other and other[0]!='Sea'and(int(h/150)!=int(other[1]/150)):
+     x,y=(i*CELL,j*CELL);points=((x+CELL,y),(x+CELL,y+CELL))if di else((x,y+CELL),(x+CELL,y+CELL));self.canvas.create_line(*self.coords(points),fill='#665f50',width=1)
+  self.river_items=[self.canvas.create_line(*self.coords(r.points),fill='#397e98',capstyle=tk.ROUND) for r in self.terrain.rivers]
+  self.canvas.tag_raise('sea')
+  self.city_items=[]
+  self.city_names={}
+  self.facilities=[]
+  self.update_map_symbols();self.canvas.xview_moveto(0);self.canvas.yview_moveto(0)
+  self.cancel();self.update_totals();self.update_city_count()
+ def update_city_count(self):
+  name='Blank map' if self.blank else f'Map {self.seed}'
+  self.map_info.set(f'{len(self.cities)} cities · {len(self.facilities)} facilities · {name}')
+ def place_city(self,event):
+  x=self.canvas.canvasx(event.x)/self.sx
+  y=self.canvas.canvasy(event.y)/self.sy
+  if not (0<=x<=WIDTH and 0<=y<=HEIGHT):
+   return
+  size=self.kind.name
+  city=City((x,y),CITY_SIZES[size])
+  if self.add_cities([city]):
+   self.status.set(f'{size} city placed. Click to place another.')
+ def generate_cities(self):
+  rng=random.Random(f'{self.seed}:settlements')
+  batch=[]
+  for _ in range(800):
+   point=(rng.uniform(100,WIDTH-100),rng.uniform(100,HEIGHT-100))
+   if self.terrain.at(point)[0] in ('Sea','River','Wetland','Mountains','High mountains'):
+    continue
+   if any(hypot(point[0]-city.center[0],point[1]-city.center[1])<280 for city in (*self.cities,*batch)):
+    continue
+   size=('Large','Medium','Small','Small','Medium','Small')[len(batch)%6]
+   batch.append(City(point,CITY_SIZES[size]))
+   if len(batch)==18:
+    break
+  if not batch:
+   self.status.set('No room for more generated cities.')
+  elif self.add_cities(batch):
+   self.status.set(f'Placed {len(batch)} cities. Undo removes the whole batch.')
+  self.canvas.focus_set()
+ def add_cities(self,batch):
+  index=len(self.cities)
+  self.cities.extend(batch)
+  if self.budget_cap is not None:
+   try:
+    projected=sum(Route(road.points,road.kind,self.terrain).cost for road in self.roads if road.kind.rate)
+   except Exception:
+    del self.cities[index:]
+    raise
+   if not self.budget_allows(projected):
+    del self.cities[index:]
+    return False
+  for city in batch:
+   self.draw_city(city)
+  self.history.append(('cities',index,len(batch)))
+  self.refresh_city_costs()
+  return True
+ def draw_city(self,city):
+  x,y=city.center
+  cx,cy=self.coords((city.center,))
+  rx,ry=self.city_marker_radii(city)
+  item=self.canvas.create_oval(cx-rx,cy-ry,cx+rx,cy+ry,fill='#ff1493',
+                               outline='#fff4fa',width=1,tags='city')
+  zone_tag=f'city-zone-{item}'
+  for factor,color in ((10,'#aaa18c'),(4,'#817d78')):
+   if city.radius < (9 if factor==10 else 13):
+    continue
+   radius=city.radius*factor
+   self.canvas.create_oval(*self.coords(((x-radius,y-radius),(x+radius,y+radius))),
+                           outline=color,width=2,dash=(4,3),tags=zone_tag)
+  self.canvas.tag_lower(zone_tag,self.road_tag(self.roads[0]) if self.roads else 'city')
+  self.city_items.append(item)
+ def refresh_city_costs(self):
+  for road in self.roads:
+   road.__dict__.pop('cost_breakdown',None)
+  self.update_city_count()
+  self.update_totals()
+ def city_marker_radii(self,city):
+  # Keep the smallest settlement visible while preserving size ratios at fit zoom.
+  return city.radius*max(0.65,self.sx),city.radius*max(0.65,self.sy)
+ def update_map_symbols(self):
+  for item,river in zip(self.river_items,self.terrain.rivers):
+   self.canvas.itemconfigure(item,width=max(1,river.width*self.sx))
+  for item,city in zip(self.city_items,self.cities):
+   x,y=self.coords((city.center,));rx,ry=self.city_marker_radii(city)
+   self.canvas.coords(item,x-rx,y-ry,x+rx,y+ry)
+   self.canvas.coords(f'city-name-{item}',x,y+ry+3)
+ def point_at(self,event,city_snap_limit=None):
+  x=self.canvas.canvasx(event.x);y=self.canvas.canvasy(event.y);nearest=None;best=float('inf')
+  for city in self.cities:
+   dx=city.center[0]*self.sx-x;dy=city.center[1]*self.sy-y;distance=dx*dx+dy*dy
+   rx,ry=self.city_marker_radii(city)
+   if city_snap_limit is not None:
+    rx,ry=min(rx,city_snap_limit),min(ry,city_snap_limit)
+   if distance<best and (dx/rx)**2+(dy/ry)**2<=1:
+    nearest,best=city.center,distance
+  return nearest if nearest is not None else (max(0,min(WIDTH,x/self.sx)),max(0,min(HEIGHT,y/self.sy)))
+ def coords(self,points):
+  return tuple(v for x,y in points for v in (x*self.sx,y*self.sy))
+ def waypoint(self,event):
+  if self.naming.get() or self.roundabout.get() or self.joining.get() or self.driving.get() or self.deleting.get() or self.editing.get() or self.kind.category in POINT_CLASSES:
+   return self.click(event)
+  self.canvas.focus_set();self.waypoints.append(self.drawing_point(event));self.start=self.waypoints[0];self.preview(event);return 'break'
+ def click(self,event):
+  self.canvas.focus_set()
+  if self.naming.get():
+   self.name_at(event);return 'break'
+  if self.joining.get():
+   self.join_at(event);return 'break'
+  if self.roundabout.get():
+   self.waypoints.append(self.roundabout_point(event))
+   if len(self.waypoints)==2:
+    self.finish()
+   else:
+    self.status.set('Click the edge to set the roundabout radius.')
+   return 'break'
+  if self.driving.get():
+   self.select_drive_road(event);return 'break'
+  if self.deleting.get():
+   self.delete_at(event);return 'break'
+  if self.editing.get():
+   self.pick_line(event);return 'break'
+  if self.kind.category==CITIES:
+   self.place_city(event);return 'break'
+  if self.kind.category==INFRA:
+   self.place_facility(event);return 'break'
+  self.waypoints.append(self.drawing_point(event));self.start=self.waypoints[0]
+  if len(self.waypoints)>1:
+   self.finish()
+  else:
+   self.status.set('Click the end point to finish. Shift-click adds waypoints.')
+ def place_facility(self,event):
+  x,y=self.canvas.canvasx(event.x),self.canvas.canvasy(event.y)
+  if not (0<=x<=WIDTH*self.sx and 0<=y<=HEIGHT*self.sy):
+   return
+  kind=self.kind
+  item=self.canvas.create_text(x,y,text='◆ '+kind.name,fill=kind.color,
+                               font=('TkDefaultFont',10,'bold'),tags='facility')
+  self.facilities.append(item)
+  self.history.append(('facility',len(self.facilities)-1,item))
+  self.update_city_count();self.update_totals()
+  self.status.set(f'Placed {kind.name.lower()}.')
+ def clear_other_modes(self):
+  self.driving.set(False);self.editing.set(False);self.deleting.set(False)
+  self.stop_drive()
+  self.canvas.configure(cursor='crosshair')
+  self.canvas.focus_set()
+ def start_naming(self):
+  if self.naming.get():
+   self.joining.set(False);self.roundabout.set(False)
+   self.clear_other_modes()
+  self.cancel()
+ def change_roundabout(self):
+  if self.roundabout.get():
+   self.joining.set(False);self.naming.set(False)
+   self.clear_other_modes()
+  self.cancel()
+ def change_join(self):
+  if self.joining.get():
+   self.naming.set(False);self.roundabout.set(False)
+   self.clear_other_modes()
+  self.cancel()
+ def connector_kind(self):
+  return self.kind if self.kind.category in (P,S,T) else ROAD_TYPES[-2]
+ def join_hit(self,event):
+  return self.nearest_line(self.canvas.canvasx(event.x),self.canvas.canvasy(event.y),
+                           tolerance=18,drivable=True)
+ def join_at(self,event):
+  hit=self.join_hit(event)
+  if hit is None:
+   self.status.set('Click closer to a road or bridge.')
+   return
+  if self.join_first is None:
+   self.join_first=hit
+   self.status.set('Click a different road or bridge to connect.')
+   self.preview(event)
+   return
+  if hit[0]==self.join_first[0]:
+   self.status.set('Click a different road or bridge to connect.')
+   return
+  points=(self.join_first[2],hit[2])
+  connector=Route(points,self.connector_kind(),self.terrain,points)
+  if connector.length<1:
+   self.cancel()
+   self.status.set('Those roads already meet at this point.')
+   return
+  self.commit_route(connector)
+ def configure_logo(self):
+  kind=self.kind
+  if kind.category not in (P,S,T,BRIDGES):
+   self.status.set('Choose a road or bridge type to draw its logo.')
+   return
+  commands,_=self.road_logos.get(kind,('',()))
+  dialog=LogoDialog(self.root,kind,commands)
+  if dialog.result is not None:
+   commands,segments=dialog.result
+   if segments:
+    self.road_logos[kind]=(commands,segments)
+   else:
+    self.road_logos.pop(kind,None)
+   for road in self.roads:
+    if road.kind==kind:
+     self.draw_road_logo(road,self.road_tag(road))
+   self.status.set('Road logo saved.' if segments else 'Road logo cleared.')
+  self.canvas.focus_set()
+ def draw_road_logo(self,road,tag):
+  label=tag+'-logo'
+  self.canvas.delete(label)
+  saved=self.road_logos.get(road.kind)
+  if not saved:
+   return
+  point=road.points[(len(road.points)-1)//4]
+  if len(road.points)==2:
+   a,b=road.points
+   point=(.75*a[0]+.25*b[0],.75*a[1]+.25*b[1])
+  x,y=self.coords((point,))
+  y-=15
+  self.canvas.create_oval(x-10,y-10,x+10,y+10,fill='#faf8f1',outline=road.kind.color,tags=(tag,label))
+  for coords in logo_coordinates(saved[1],x,y,13):
+   self.canvas.create_line(*coords,fill=road.kind.color,width=1.5,capstyle=tk.ROUND,tags=(tag,label))
+ def roundabout_point(self,event):
+  x,y=self.canvas.canvasx(event.x),self.canvas.canvasy(event.y)
+  if self.waypoints:
+   hit=self.nearest_line(x,y,tolerance=10,drivable=True)
+   if hit:
+    return hit[2]
+  return max(0,min(WIDTH,x/self.sx)),max(0,min(HEIGHT,y/self.sy))
+ def roundabout_route(self,edge):
+  x,y=self.waypoints[0]
+  radius=min(hypot(edge[0]-x,edge[1]-y),x,y,WIDTH-x,HEIGHT-y)
+  if radius<8:
+   return None
+  steps=max(48,min(240,ceil(tau*radius/10)))
+  angle=atan2(edge[1]-y,edge[0]-x)
+  points=tuple((x+radius*cos(angle+tau*i/steps),y+radius*sin(angle+tau*i/steps)) for i in range(steps))
+  points+=points[:1]
+  kind=self.kind if self.kind.category in (P,S,T) and self.kind.name!='Tunnel' else ROAD_TYPES[-2]
+  return Route(points,kind,self.terrain,points,roundabout=True)
+ def name_at(self,event):
+  x,y=self.canvas.canvasx(event.x),self.canvas.canvasy(event.y)
+  target=None
+  for index,city in enumerate(self.cities):
+   cx,cy=self.coords((city.center,))
+   rx,ry=self.city_marker_radii(city)
+   if ((x-cx)/rx)**2+((y-cy)/ry)**2<=1:
+    target=('city',index)
+    break
+  if target is None:
+   hit=self.nearest_line(x,y,tolerance=13,drivable=True)
+   if hit is None:
+    return
+   target=('road',hit[0])
+  kind,index=target
+  old=self.city_names.get(self.city_items[index],'') if kind=='city' else self.roads[index].name
+  value=simpledialog.askstring('Name '+kind,'Enter a name. Leave blank to clear it.',initialvalue=old,parent=self.root)
+  self.cancel()
+  if value is not None and old!=value.strip()[:60]:
+   self.apply_name(kind,index,value.strip()[:60])
+   self.history.append(('name',index,(kind,old)))
+   self.update_totals()
+   self.status.set('Name updated. Click another road, bridge, or city to name it.')
+  self.canvas.focus_set()
+ def apply_name(self,kind,index,name):
+  if kind=='city':
+   city,item=self.cities[index],self.city_items[index]
+   tag=f'city-name-{item}'
+   self.canvas.delete(tag)
+   self.city_names[item]=name
+   if name:
+    x,y=self.coords((city.center,))
+    _,ry=self.city_marker_radii(city)
+    self.canvas.create_text(x,y+ry+3,text=name,anchor='n',fill=INK,
+                            font=('TkDefaultFont',10,'bold'),tags=('city',tag))
+  else:
+   road=self.roads[index]
+   road.name=name
+   self.draw_road_name(road,self.road_tag(road))
+ def draw_road_name(self,road,tag):
+  label=tag+'-name'
+  self.canvas.delete(label)
+  if road.name:
+   remaining=road.length/2
+   for a,b in zip(road.points,road.points[1:]):
+    span=hypot(b[0]-a[0],b[1]-a[1])
+    if span and remaining<=span:
+     fraction=remaining/span
+     point=(a[0]+(b[0]-a[0])*fraction,a[1]+(b[1]-a[1])*fraction)
+     x,y=self.coords((point,))
+     angle=-atan2((b[1]-a[1])*self.sy,(b[0]-a[0])*self.sx)*180/pi
+     angle=(angle+90)%180-90
+     for dx,dy in ((-1,0),(1,0),(0,-1),(0,1)):
+      self.canvas.create_text(x+dx,y+dy,text=road.name,angle=angle,fill=INK,
+                              font=('TkDefaultFont',9,'bold'),tags=(tag,label))
+     self.canvas.create_text(x,y,text=road.name,angle=angle,fill='#fffaf0',
+                             font=('TkDefaultFont',9,'bold'),tags=(tag,label))
+     break
+    remaining-=span
+ def drawing_point(self,event):
+  if self.kind.category!=BOUNDARIES:
+   point=self.point_at(event)
+   x,y=self.canvas.canvasx(event.x),self.canvas.canvasy(event.y)
+   hit=self.nearest_line(x,y,tolerance=10,roundabouts_only=True)
+   return hit[2] if hit else point
+  x,y=self.canvas.canvasx(event.x),self.canvas.canvasy(event.y)
+  if len(set(self.waypoints))>=3:
+   start_x,start_y=self.coords((self.start,))
+   if hypot(x-start_x,y-start_y)<=self.BOUNDARY_SNAP_RADIUS:
+    return self.start
+  point=self.snap_to_line(event)
+  if self.waypoints and point==self.waypoints[-1]:
+   return max(0,min(WIDTH,x/self.sx)),max(0,min(HEIGHT,y/self.sy))
+  return point
+ def snap_to_line(self,event,exclude=None):
+  point=self.point_at(event,city_snap_limit=self.BOUNDARY_SNAP_RADIUS)
+  x,y=self.canvas.canvasx(event.x),self.canvas.canvasy(event.y)
+  raw=(max(0,min(WIDTH,x/self.sx)),max(0,min(HEIGHT,y/self.sy)))
+  if point!=raw:
+   return point
+  hit=self.nearest_line(x,y,exclude=exclude,tolerance=self.BOUNDARY_SNAP_RADIUS)
+  return hit[2] if hit else raw
+ def nearest_line(self,x,y,exclude=None,tolerance=9,drivable=False,roundabouts_only=False):
+  tags={tag for item in self.canvas.find_overlapping(x-tolerance,y-tolerance,x+tolerance,y+tolerance)
+        for tag in self.canvas.gettags(item)}
+  best=tolerance*tolerance
+  result=None
+  for index in range(len(self.roads)-1,-1,-1):
+   road=self.roads[index]
+   if road is exclude or self.road_tag(road) not in tags or (drivable and road.kind.category==BOUNDARIES) or (roundabouts_only and not road.roundabout):
+    continue
+   for segment,(a,b) in enumerate(zip(road.points,road.points[1:])):
+    ax,ay,bx,by=self.coords((a,b))
+    dx,dy=bx-ax,by-ay
+    length_squared=dx*dx+dy*dy
+    if not length_squared:
+     continue
+    t=max(0,min(1,((x-ax)*dx+(y-ay)*dy)/length_squared))
+    distance=(x-ax-t*dx)**2+(y-ay-t*dy)**2
+    if distance<best:
+     best=distance
+     point=tuple(start+t*(end-start) for start,end in zip(a,b))
+     result=index,segment,point
+  return result
+ def pick_line(self,event):
+  x,y=self.canvas.canvasx(event.x),self.canvas.canvasy(event.y)
+  hit=self.nearest_line(x,y)
+  if hit is None:
+   self.status.set('Click and drag a road, bridge, or boundary.')
+   return
+  index,segment,point=hit
+  road=self.roads[index]
+  controls=list(road.control_points or road.points)
+  closed=len(controls)>2 and controls[0]==controls[-1]
+  distances=[hypot(px-x,py-y) for px,py in (self.coords((p,)) for p in controls)]
+  corner=min(range(len(controls)),key=distances.__getitem__)
+  if distances[corner]>8:
+   corner=segment+1
+   if len(road.points)!=len(controls):
+    sampled=0
+    for corner,(a,b) in enumerate(zip(controls,controls[1:]),1):
+     sampled+=max(8,ceil(hypot(b[0]-a[0],b[1]-a[1])/12))
+     if segment<sampled:
+      break
+   controls.insert(corner,point)
+  self.edit_drag=(index,controls,corner,closed,x,y)
+  self.status.set('Drag to reshape the line. Release to apply.')
+ def reshaped_line(self,event):
+  if self.edit_drag is None:
+   return None
+  index,controls,corner,closed,x,y=self.edit_drag
+  if hypot(self.canvas.canvasx(event.x)-x,self.canvas.canvasy(event.y)-y)<3:
+   return None
+  road=self.roads[index]
+  controls=controls.copy()
+  point=self.snap_to_line(event,exclude=road) if road.kind.category==BOUNDARIES else self.point_at(event)
+  controls[corner]=point
+  if closed and corner in (0,len(controls)-1):
+   controls[0]=controls[-1]=point
+  points=tuple(controls) if road.kind.category==BRIDGES else curve(controls)
+  return Route(points,road.kind,self.terrain,tuple(controls),road.name,road.roundabout)
+ def drag_line(self,event):
+  if self.edit_drag is None:
+   return
+  road=self.reshaped_line(event)
+  self.canvas.delete('preview')
+  if road is not None and road.length>=1:
+   self.draw_segment(road,'preview')
+  return 'break'
+ def release_line(self,event):
+  if self.edit_drag is None:
+   return
+  road=self.reshaped_line(event)
+  index=self.edit_drag[0]
+  old=self.roads[index]
+  self.cancel()
+  if road is not None and road.length>=1:
+   if not self.budget_allows(self.spending()+road.cost-old.cost):
+    return 'break'
+   self.replace_line(index,road)
+   self.history.append(('edit',index,old))
+   self.update_totals()
+   message='Boundary updated.' if road.kind.category==BOUNDARIES else f'Line updated.\n{self.estimate(road)}'
+   self.status.set(message)
+  return 'break'
+ def replace_line(self,index,road):
+  old_tag=self.road_tag(self.roads[index])
+  tag=self.road_tag(road)
+  self.draw_segment(road,tag)
+  self.canvas.tag_lower(tag,old_tag)
+  self.canvas.delete(old_tag,old_tag+'-logo')
+  self.roads[index]=road
+ def finish(self):
+  if self.driving.get() or self.deleting.get() or self.editing.get() or self.naming.get() or len(self.waypoints)<2 or (self.kind.category in POINT_CLASSES and not self.roundabout.get()):
+   return
+  if self.roundabout.get():
+   road=self.roundabout_route(self.waypoints[-1])
+  else:
+   pts=tuple(self.waypoints) if self.kind.category in (BRIDGES,BOUNDARIES) else curve(self.waypoints)
+   road=Route(pts,self.kind,self.terrain,tuple(self.waypoints))
+  if road is None or road.length<1:
+   self.waypoints.pop();self.status.set('Choose a different end point.');return
+  if not self.commit_route(road):
+   self.waypoints.pop()
+   self.canvas.delete('preview')
+ def commit_route(self,road):
+  if not self.budget_allows(self.spending()+road.cost):
+   return False
+  index=len(self.roads);self.draw_segment(road,self.road_tag(road));self.roads.append(road);self.history.append(('build',index,road));self.cancel();self.update_totals()
+  if road.roundabout:
+   self.status.set(f'Built roundabout · {self.estimate(road)}')
+  elif road.kind.category==BOUNDARIES:
+   self.status.set(f'Drew {road.kind.label.lower()} boundary.')
+  else:
+   self.status.set(f'Built {road.kind.label}\n{self.estimate(road)}')
+  return True
+ @staticmethod
+ def road_tag(road):
+  return f'route-{id(road)}'
+ def draw_segment(self,road,tag):
+  if road.kind.category==BOUNDARIES:
+   self.draw_boundary(road.points,road.kind.color,tag)
+   return
+  w=2+road.kind.lanes;points=self.coords(road.points);self.canvas.create_line(*points,fill='#fffaf0',width=w+2,tags=tag,capstyle=tk.ROUND,joinstyle=tk.ROUND);self.canvas.create_line(*points,fill=road.kind.color,width=w,tags=tag,dash=(7,5)if road.kind.name=='Tunnel'else(),capstyle=tk.ROUND,joinstyle=tk.ROUND)
+  if road.kind.category==BRIDGES:
+   for a,b in zip(road.points,road.points[1:]):
+    if a==b:
+     continue
+    temp=Road(a,b,road.kind);marker=tag+'-profile';super().draw_bridge_structure(temp,marker,w);self.canvas.scale(marker,0,0,self.sx,self.sy);self.canvas.addtag_withtag(tag,marker);self.canvas.dtag(marker,marker)
+  self.draw_road_name(road,tag)
+  self.draw_road_logo(road,tag)
+  self.canvas.tag_raise('city')
+ def draw_boundary(self,points,color,tag):
+  coords=self.coords(points)
+  self.canvas.create_line(*coords,fill='#fffaf0',width=5,tags=tag,capstyle=tk.ROUND,joinstyle=tk.ROUND)
+  self.canvas.create_line(*coords,fill=color,width=3,tags=tag,capstyle=tk.ROUND,joinstyle=tk.ROUND)
+  self.canvas.tag_raise('city')
+ def change_mode(self,other):
+  self.naming.set(False);self.roundabout.set(False);self.joining.set(False)
+  self.driving.set(False);self.stop_drive()
+  other.set(False)
+  self.cancel()
+  self.canvas.configure(cursor='X_cursor' if self.deleting.get() else 'crosshair')
+  self.canvas.focus_set()
+ def delete_at(self,event):
+  x=self.canvas.canvasx(event.x);y=self.canvas.canvasy(event.y)
+  for tolerance in (0.5,2,4,6):
+   for item in reversed(self.canvas.find_overlapping(x-tolerance,y-tolerance,x+tolerance,y+tolerance)):
+    tags=self.canvas.gettags(item)
+    if item in self.facilities:
+     index=self.facilities.index(item)
+     self.facilities.pop(index);self.canvas.itemconfigure(item,state='hidden')
+     self.history.append(('facility-delete',index,item))
+     self.update_city_count();self.update_totals();self.status.set('Facility removed.')
+     return
+    if not tags or not tags[0].startswith('route-'):
+     continue
+    index=next(i for i,road in enumerate(self.roads) if self.road_tag(road)==tags[0]);road=self.roads.pop(index)
+    self.canvas.delete(tags[0],tags[0]+'-logo');self.history.append(('delete',index,road));self.update_totals()
+    name=f'{road.kind.label.lower()} boundary' if road.kind.category==BOUNDARIES else road.kind.label
+    self.status.set(f'Deleted {name}. Click another segment or use Undo.');return
+  self.status.set('No road, bridge, or boundary here. Click closer to a segment.')
+ @staticmethod
+ def format_cost(base,surcharge,total):
+  return f'Base ${base:,.2f} · Terrain surcharge ${surcharge:,.2f} · Total ${total:,.2f}'
+ @staticmethod
+ def estimate(road):
+  return f'{road.length:,.1f} px · {AdvancedGame.format_cost(*road.cost_breakdown,road.cost)}'
+ def spending(self):
+  return sum(road.cost for road in self.roads if road.kind.rate)
+ def budget_allows(self,projected):
+  if self.budget_cap is None or round(projected,2)<=self.budget_cap:
+   return True
+  self.status.set(f'Budget cap ${self.budget_cap:,.2f} · this change would total ${projected:,.2f}.')
+  return False
+ def configure_budget(self):
+  dialog=BudgetDialog(self.root,self.budget_cap,self.budget_guideline,self.spending())
+  if dialog.result is not None:
+   self.budget_cap,self.budget_guideline=dialog.result
+   self.update_totals()
+  self.canvas.focus_set()
+ def update_totals(self):
+  billable=[road for road in self.roads if road.kind.category!=BOUNDARIES]
+  base=sum(road.cost_breakdown[0] for road in billable)
+  surcharge=sum(road.cost_breakdown[1] for road in billable)
+  total=sum(road.cost for road in billable)
+  bridges=sum(road.kind.category==BRIDGES for road in billable)
+  counts=f'Roads {len(billable)-bridges:,} · Bridges {bridges:,}'
+  self.totals.set(f'{counts}\n{self.format_cost(base,surcharge,total)}')
+  cap='Off' if self.budget_cap is None else f'${self.budget_cap:,.2f}'
+  guideline='Off' if self.budget_guideline is None else f'${self.budget_guideline:,.2f}'
+  warning=' · Over guideline' if self.budget_guideline is not None and round(total,2)>self.budget_guideline else ''
+  self.budget_text.set(f'Cap {cap} · Guideline {guideline}{warning}')
+  self.undo_button.configure(state='normal' if self.history else 'disabled')
+ def undo(self):
+  self.stop_drive()
+  if self.history:
+   action,index,road=self.history[-1]
+   if action in ('edit','delete'):
+    replaced=self.roads[index].cost if action=='edit' else 0
+    if not self.budget_allows(self.spending()+road.cost-replaced):
+     return
+   self.history.pop()
+   if action=='facility':
+    self.facilities.pop(index);self.canvas.delete(road);self.update_city_count()
+    status='Facility placement undone.'
+   elif action=='facility-delete':
+    self.facilities.insert(index,road);self.canvas.itemconfigure(road,state='normal');self.update_city_count()
+    status='Facility restored.'
+   elif action=='name':
+    self.apply_name(road[0],index,road[1])
+    status='Previous name restored.'
+   elif action=='cities':
+    for item in self.city_items[index:index+road]:
+     self.canvas.delete(item,f'city-zone-{item}',f'city-name-{item}')
+     self.city_names.pop(item,None)
+    del self.cities[index:index+road]
+    del self.city_items[index:index+road]
+    self.refresh_city_costs()
+    status=f'Removed {road} cities.' if road>1 else 'Last city removed.'
+   elif action=='build':
+    self.roads.pop(index);tag=self.road_tag(road);self.canvas.delete(tag,tag+'-logo');status='Last build removed.'
+   elif action=='edit':
+    self.replace_line(index,road);status='Previous line shape restored.'
+   else:
+    self.roads.insert(index,road);tag=self.road_tag(road);self.draw_segment(road,tag)
+    if index+1<len(self.roads):
+     self.canvas.tag_lower(tag,self.road_tag(self.roads[index+1]))
+    status='Deleted segment restored.'
+   self.cancel();self.update_totals();self.status.set(status)
+  self.canvas.focus_set()
+ def preview(self,event):
+  if self.joining.get():
+   self.canvas.delete('preview')
+   if self.join_first:
+    a=self.join_first[2];x,y=self.coords((a,))
+    self.canvas.create_oval(x-5,y-5,x+5,y+5,outline='#a7542d',width=2,tags='preview')
+    hit=self.join_hit(event)
+    if hit and hit[0]!=self.join_first[0]:
+     road=Route((a,hit[2]),self.connector_kind(),self.terrain)
+     self.canvas.create_line(*self.coords(road.points),fill='#a7542d',width=3,dash=(4,3),tags='preview')
+     self.status.set(f'Click to connect · {self.estimate(road)}')
+   return
+  if self.roundabout.get():
+   self.canvas.delete('preview')
+   if self.waypoints:
+    road=self.roundabout_route(self.roundabout_point(event))
+    if road:
+     self.canvas.create_line(*self.coords(road.points),fill='#a7542d',width=3,dash=(4,3),tags='preview')
+     self.status.set(f'Click the edge to build · {self.estimate(road)}')
+   return
+  if self.naming.get() or self.dragging or self.driving.get() or self.deleting.get() or self.editing.get() or self.kind.category in POINT_CLASSES:
+   return
+  if self.kind.category==BOUNDARIES:
+   self.canvas.delete('preview')
+   if self.waypoints:
+    self.draw_boundary([*self.waypoints,self.drawing_point(event)],self.kind.color,'preview')
+    self.status.set('Click the end point to finish · Shift-click adds a corner')
+   else:
+    self.status.set('Click to start a boundary.')
+   return
+  p=self.point_at(event);k,h=self.terrain.at(p);zone,m=self.terrain.zone(p);self.canvas.delete('preview')
+  if not self.waypoints:
+   self.status.set(f'{k} · {h:.0f} m · {zone} · Click to start');return
+  pts=self.waypoints+[p];pts=tuple(pts)if self.kind.category==BRIDGES else curve(pts);r=Route(pts,self.kind,self.terrain);self.canvas.create_line(*self.coords(pts),fill='#fff4bc',width=3,dash=(4,3),tags='preview');self.status.set(f'{k} · {zone} · Shift-click waypoint / click finish\n{self.estimate(r)}')
+ def cancel(self):
+  self.join_first=None;self.edit_drag=None;self.waypoints.clear();super().cancel()
+  if self.deleting.get():
+   self.status.set('Click a road, bridge, boundary, or facility to delete it.')
+  elif self.editing.get():
+   self.status.set('Click and drag a road, bridge, or boundary to reshape it.')
+  elif self.driving.get():
+   self.status.set('Click a road or bridge to start driving.')
+  elif self.naming.get():
+   self.status.set('Click a road, bridge, or city to name it.')
+  elif self.roundabout.get():
+   self.status.set('Click the center of the roundabout.')
+  elif self.joining.get():
+   self.status.set('Click the first road or bridge to join.')
+  elif self.kind.category==CITIES:
+   self.status.set('Choose a city size and click the map to place it.')
+  elif self.kind.category==INFRA:
+   self.status.set('Choose a facility and click the map to place it.')
+ def change_drive_mode(self):
+  self.stop_drive()
+  if self.driving.get():
+   self.naming.set(False);self.roundabout.set(False);self.joining.set(False)
+   self.editing.set(False)
+   self.deleting.set(False)
+  self.cancel()
+  self.canvas.configure(cursor='crosshair')
+  self.canvas.focus_set()
+ def escape(self):
+  self.naming.set(False);self.roundabout.set(False);self.joining.set(False)
+  if self.driving.get():
+   self.driving.set(False)
+   self.change_drive_mode()
+  else:
+   self.cancel()
+ def stop_drive(self):
+  if self.drive_job is not None:
+   self.root.after_cancel(self.drive_job)
+   self.drive_job=None
+  self.drive=None
+  self.drive_keys.clear()
+  self.canvas.delete('car')
+ def press_drive_key(self,key):
+  if self.driving.get():
+   self.drive_keys.add(key.lower() if len(key)==1 else key)
+   return 'break'
+  scroll={'Up':('y',-1),'Down':('y',1),'Left':('x',-1),'Right':('x',1)}
+  if key in scroll:
+   return self.scroll(*scroll[key])
+ def release_drive_key(self,key):
+  self.drive_keys.discard(key.lower() if len(key)==1 else key)
+ def select_drive_road(self,event):
+  x,y=self.canvas.canvasx(event.x),self.canvas.canvasy(event.y)
+  hit=self.nearest_line(x,y,tolerance=13,drivable=True)
+  if hit is None:
+   if self.drive is None:
+    self.status.set('Click a road or bridge to start driving.')
+   return
+  self.stop_drive()
+  self.attach_drive_road(hit,0,perf_counter())
+  self.set_zoom(max(160,self.zoom))
+  self.tick_drive()
+ def attach_drive_road(self,hit,speed,now,heading=None,water=0):
+  index,segment,point=hit
+  road=self.roads[index]
+  distances=[0]
+  for a,b in zip(road.points,road.points[1:]):
+   distances.append(distances[-1]+hypot(b[0]-a[0],b[1]-a[1]))
+  a,b=road.points[segment:segment+2]
+  angle=atan2(b[1]-a[1],b[0]-a[0])
+  direction=-1 if heading is not None and cos(heading-angle)<0 else 1
+  self.drive={'road':road,'distances':distances,'position':distances[segment]+hypot(point[0]-a[0],point[1]-a[1]),
+              'speed':speed,'direction':direction,'time':now,'water':water}
+ def drive_road_pose(self,drive):
+  distances=drive['distances']
+  position=drive['position']
+  index=min(len(distances)-2,bisect_right(distances,position)-1)
+  a,b=drive['road'].points[index:index+2]
+  span=distances[index+1]-distances[index]
+  fraction=(position-distances[index])/span if span else 0
+  angle=atan2(b[1]-a[1],b[0]-a[0])+(pi if drive['direction']<0 else 0)
+  return a[0]+(b[0]-a[0])*fraction,a[1]+(b[1]-a[1])*fraction,angle
+ def tick_drive(self):
+  self.drive_job=None
+  drive=self.drive
+  if drive is None:
+   return
+  now=perf_counter()
+  forward=bool(self.drive_keys & {'Up','w'})
+  reverse=bool(self.drive_keys & {'Down','s'})
+  elapsed=max(0,min(.1,now-drive['time']))
+  throttle=int(forward)-int(reverse)
+  steer=int(bool(self.drive_keys & {'Right','d'}))-int(bool(self.drive_keys & {'Left','a'}))
+  drive['time']=now
+  if 'free' not in drive:
+   if not steer:
+    direction=drive['direction']
+    position,speed=drive_step(drive['position'],drive['speed']*direction,throttle*direction,
+                              elapsed,drive['distances'][-1],direction,drive['road'].roundabout)
+    drive.update(position=position,speed=speed*direction)
+   wx,wy,angle=self.drive_road_pose(drive)
+   if steer:
+    drive['free']=(wx,wy,angle)
+  if 'free' in drive:
+   wx,wy,angle=drive['free']
+   speed=drive_velocity(drive['speed'],throttle,elapsed)
+   travel=(drive['speed']+speed)*.5*elapsed
+   turn=steer*1.8*elapsed
+   heading=angle+turn*.5
+   wx=max(0,min(WIDTH,wx+cos(heading)*travel))
+   wy=max(0,min(HEIGHT,wy+sin(heading)*travel))
+   angle+=turn
+   drive.update(speed=speed,free=(wx,wy,angle))
+   if not steer:
+    x,y=self.coords(((wx,wy),))
+    hit=self.nearest_line(x,y,tolerance=13,drivable=True)
+    if hit is not None:
+     self.attach_drive_road(hit,speed,now,angle,drive['water'])
+     drive=self.drive
+     wx,wy,angle=self.drive_road_pose(drive)
+  speed=drive['speed']
+  protected='free' not in drive and (drive['road'].kind.category==BRIDGES or drive['road'].kind.name=='Tunnel')
+  if not protected and self.terrain.at((wx,wy))[0] in ('Sea','River'):
+   drive['water']+=elapsed
+  if drive['water']>=WATER_LIMIT-1e-8:
+   self.stop_drive()
+   self.status.set('Your car sank. Click a road or bridge to try again.')
+   return
+  x,y=self.coords(((wx,wy),))
+  dx,dy=cos(angle)*self.sx,sin(angle)*self.sy
+  length=hypot(dx,dy)
+  ux,uy=dx/length,dy/length
+  def car_points(outline):
+   return tuple(v for front,side in outline for v in (x+ux*front-uy*side,y+uy*front+ux*side))
+  self.canvas.delete('car')
+  self.canvas.create_polygon(*car_points(((-10,-6),(7,-6),(11,-4),(11,4),(7,6),(-10,6))),
+                             fill='#ebae54',outline='#203431',width=2,tags='car')
+  self.canvas.create_polygon(*car_points(((2,-4),(6,-4),(6,4),(2,4))),fill='#294953',tags='car')
+  width,height=self.viewport
+  self.canvas.xview_moveto((x-width/2)/(WIDTH*self.sx))
+  self.canvas.yview_moveto((y-height/2)/(HEIGHT*self.sy))
+  self.status.set(f'Driving · {abs(speed):.0f} px/s · Water {int(100*drive["water"]/WATER_LIMIT)}% · WASD or arrow keys · Esc exits')
+  self.drive_job=self.root.after(16,self.tick_drive)
+ def pan_end(self,event):
+  super().pan_end(event)
+  if self.deleting.get():
+   self.canvas.configure(cursor='X_cursor')
+Game=AdvancedGame
+def main():
+ parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--seed',type=int,help='recreate a particular map');parser.add_argument('--terrain',action='store_true',help='start with generated terrain');args=parser.parse_args();root=tk.Tk();seed=args.seed if args.seed is not None else random.randrange(1000000000);Game(root,seed,blank=not (args.terrain or args.seed is not None));root.mainloop()
+if __name__=='__main__':
+ main()
+

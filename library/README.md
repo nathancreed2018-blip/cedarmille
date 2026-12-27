@@ -8,6 +8,10 @@
 2. On Windows with Python 3 and Tkinter installed, open a terminal in your download folder.
 3. Run `py Cedarmille-3_15_6.py`. The game and command manual are included in the file.
 
+## Earlier versions and development snapshots
+
+[Browse all 71 recovered files](Archive.md) including Road Builder, versions 1.0.0 through 3.4.0, browser sources and alternate revisions. Some version numbers are missing.
+
 ## Choose a version
 
 | Python file | Notes |
