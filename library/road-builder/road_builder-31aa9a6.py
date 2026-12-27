@@ -1,0 +1,490 @@
+"""Road Builder, a standalone Tkinter sandbox. Run: python road_builder.py"""
+
+import argparse
+from dataclasses import dataclass
+from math import cos, hypot, pi, sin, tau
+import random
+import tkinter as tk
+from tkinter import ttk
+
+
+WIDTH, HEIGHT = 4200, 2800
+CITY_COUNT = 110
+LAND = "#e6ecdc"
+INK = "#1d332b"
+Point = tuple[float, float]
+
+
+@dataclass(frozen=True)
+class RoadType:
+    category: str
+    name: str
+    lanes: int
+    rate: int
+    color: str
+
+    @property
+    def label(self):
+        unit = "lane" if self.lanes == 1 else "lanes"
+        return f"{self.name} · {self.lanes} {unit}"
+
+
+P, S, T = "Primary", "Secondary", "Tertiary"
+BRIDGES = "Bridges"
+ROAD_TYPES = (
+    RoadType(P, "Tunnel", 2, 115, "#8b4059"),
+    RoadType(P, "Tunnel", 4, 190, "#8b4059"),
+    RoadType(P, "Highway", 4, 55, "#a64726"),
+    RoadType(P, "Highway", 6, 80, "#a64726"),
+    RoadType(P, "Highway", 8, 105, "#a64726"),
+    RoadType(S, "Tunnel", 2, 95, "#63538d"),
+    RoadType(S, "Highway", 2, 30, "#435c91"),
+    RoadType(S, "Highway", 4, 48, "#435c91"),
+    RoadType(S, "Road", 2, 18, "#435c91"),
+    RoadType(T, "Tunnel", 2, 75, "#275f55"),
+    RoadType(T, "Gravel road", 1, 4, "#876342"),
+    RoadType(T, "Gravel road", 2, 7, "#876342"),
+    RoadType(T, "Paved road", 1, 8, "#376857"),
+    RoadType(T, "Paved road", 2, 13, "#376857"),
+)
+
+BRIDGE_TYPES = tuple(
+    RoadType(BRIDGES, name, lanes, rate, color)
+    for name, color, rates in (
+        ("Beam", "#495765", (65, 110, 155)),
+        ("Arch", "#934b32", (95, 150, 205)),
+        ("Truss", "#2f6557", (85, 140, 195)),
+        ("Suspension", "#604681", (135, 215, 295)),
+        ("Cable-stayed", "#305f89", (125, 200, 275)),
+        ("Cantilever", "#825d29", (105, 165, 225)),
+    )
+    for lanes, rate in zip((2, 4, 6), rates)
+)
+
+
+@dataclass(frozen=True)
+class City:
+    center: Point
+    radius: int
+
+
+@dataclass(frozen=True)
+class River:
+    points: tuple[Point, ...]
+    width: int
+
+
+@dataclass(frozen=True)
+class Road:
+    start: Point
+    end: Point
+    kind: RoadType
+
+    @property
+    def length(self):
+        return hypot(self.end[0] - self.start[0], self.end[1] - self.start[1])
+
+    @property
+    def cost(self):
+        return self.length * self.kind.rate
+
+
+def make_map(seed):
+    rng = random.Random(seed)
+    rivers = []
+    for index in range(7):
+        center = (index + 0.5) * WIDTH / 7
+        phase = rng.uniform(0, 6.28)
+        amplitude = rng.uniform(90, 220)
+        drift = rng.uniform(-145, 145)
+        points = []
+        offset = 0
+        for y in range(-80, HEIGHT + 160, 70):
+            offset = offset * 0.8 + rng.uniform(-19, 19)
+            x = center + amplitude * sin(y / 300 + phase)
+            x += drift * (y / HEIGHT - 0.5) + offset
+            points.append((x, y))
+        rivers.append(River(tuple(points), rng.randint(13, 36)))
+
+    cities = []
+    sizes = (4, 6, 9, 13, 18)
+    while len(cities) < CITY_COUNT:
+        x = rng.randint(50, WIDTH - 50)
+        y = rng.randint(50, HEIGHT - 50)
+        radius = (sizes[len(cities)] if len(cities) < len(sizes)
+                  else rng.choices(sizes, (29, 30, 24, 12, 5))[0])
+        row, fraction = divmod(y + 80, 70)
+        near_water = False
+        for river in rivers:
+            left_x = river.points[row][0]
+            right_x = river.points[row + 1][0]
+            river_x = left_x + (right_x - left_x) * fraction / 70
+            if abs(river_x - x) < river.width / 2 + radius + 18:
+                near_water = True
+                break
+        if near_water or any(hypot(x - cx, y - cy) < 57
+                             for cx, cy in (city.center for city in cities)):
+            continue
+        cities.append(City((x, y), radius))
+    return rivers, cities
+
+
+def mountain_contours(seed):
+    rng = random.Random(f"{seed}:mountains")
+    for row in range(4):
+        for column in range(6):
+            if (row, column) != (0, 0) and rng.random() < .42:
+                continue
+            cx = column * 700 + rng.uniform(265, 435)
+            cy = row * 700 + rng.uniform(265, 435)
+            rx, ry = rng.uniform(185, 245), rng.uniform(130, 205)
+            angle = rng.uniform(0, tau)
+            phase = rng.uniform(0, tau)
+            summit = rng.randint(650, 1150)
+            # Sample nested isolines at 100 m intervals on an irregular peak.
+            outline = []
+            for step in range(96):
+                theta = tau * step / 96
+                shape = 1 + .17 * sin(3 * theta + phase) + .09 * cos(5 * theta)
+                x = rx * shape * cos(theta)
+                y = ry * shape * sin(theta)
+                outline.append((x * cos(angle) - y * sin(angle),
+                                x * sin(angle) + y * cos(angle)))
+            for elevation in range(100, summit, 100):
+                radius = (1 - elevation / summit) ** .6
+                points = tuple((cx + x * radius, cy + y * radius)
+                               for x, y in outline)
+                yield elevation, points + points[:1]
+
+
+def bridge_structure(name, panels):
+    """Return profile lines in span fractions and normalized heights."""
+    if name == "Beam":
+        yield ((0, 0), (1, 0))
+        for index in range(1, panels):
+            x = index / panels
+            yield ((x, 0), (x, -.45))
+    elif name == "Arch":
+        yield tuple((i / 24, -sin(pi * i / 24)) for i in range(25))
+        for index in range(1, panels):
+            x = index / panels
+            yield ((x, 0), (x, -sin(pi * x)))
+    elif name == "Truss":
+        yield tuple((i / (2 * panels), .75 * (i % 2))
+                    for i in range(2 * panels + 1))
+        yield ((.5 / panels, .75), (1 - .5 / panels, .75))
+    elif name == "Suspension":
+        def cable(x):
+            if .25 <= x <= .75:
+                return .20 + .80 * ((x - .5) / .25) ** 2
+            return min(x, 1 - x) * 4
+
+        yield tuple((i / 32, cable(i / 32)) for i in range(33))
+        for x in (.25, .75):
+            yield ((x, -.28), (x, 1))
+        for index in range(1, 12):
+            x = index / 12
+            yield ((x, 0), (x, cable(x)))
+    elif name == "Cable-stayed":
+        for tower, anchors in ((.25, (.02, .10, .40, .48)),
+                               (.75, (.52, .60, .90, .98))):
+            yield ((tower, -.28), (tower, 1))
+            for x in anchors:
+                yield ((tower, 1), (x, 0))
+    elif name == "Cantilever":
+        yield ((0, 0), (.24, .84), (.42, 0), (.58, 0),
+               (.76, .84), (1, 0))
+        for x in (.24, .76):
+            yield ((x, -.38), (x, .84))
+            for offset in (-.10, .10):
+                yield ((x + offset, 0), (x, .60))
+
+
+class Game:
+    def __init__(self, root, seed):
+        self.root = root
+        root.title("Road Builder")
+        root.configure(background=LAND)
+        screen_w, screen_h = root.winfo_screenwidth(), root.winfo_screenheight()
+        root.geometry(f"{min(1450, int(screen_w * .93))}x{min(950, int(screen_h * .86))}")
+        root.minsize(min(620, int(screen_w * .85)), min(380, int(screen_h * .75)))
+        root.columnconfigure(0, weight=1)
+        root.rowconfigure(2, weight=1)
+
+        self.category = tk.StringVar(value=P)
+        self.choice = tk.StringVar()
+        self.rate = tk.StringVar()
+        self.totals = tk.StringVar()
+        self.status = tk.StringVar()
+        self.map_info = tk.StringVar()
+        self.start = None
+        self.roads = []
+        self.cities = []
+        self.seed = seed
+        self.dragging = False
+
+        header = tk.Frame(root, bg=INK, padx=13, pady=8)
+        header.grid(row=0, column=0, sticky="ew")
+        tk.Label(header, text="Road Builder", bg=INK, fg="white",
+                 font=("TkDefaultFont", 16, "bold")).pack(side="left")
+        tk.Label(header, textvariable=self.totals, bg=INK, fg="white",
+                 font=("TkDefaultFont", 11)).pack(side="right")
+
+        controls = ttk.Frame(root, padding=(8, 6))
+        controls.grid(row=1, column=0, sticky="ew")
+        ttk.Label(controls, text="Class").grid(row=0, column=0, padx=(0, 4))
+        classes = ttk.Combobox(controls, textvariable=self.category, values=(P, S, T, BRIDGES),
+                               width=10, state="readonly")
+        classes.grid(row=0, column=1, padx=(0, 8))
+        classes.bind("<<ComboboxSelected>>", self.change_category)
+        self.options = ttk.Combobox(controls, textvariable=self.choice, width=24,
+                                    state="readonly")
+        self.options.grid(row=0, column=2, padx=(0, 8))
+        self.options.bind("<<ComboboxSelected>>", self.change_type)
+        ttk.Label(controls, textvariable=self.rate).grid(row=0, column=3, sticky="w")
+        self.undo_button = ttk.Button(controls, text="Undo", command=self.undo)
+        self.undo_button.grid(row=1, column=0, columnspan=2, sticky="w", pady=(5, 0))
+        ttk.Button(controls, text="New map", command=self.new_map).grid(
+            row=1, column=2, sticky="w", pady=(5, 0))
+        ttk.Label(controls, textvariable=self.map_info).grid(row=1, column=3, sticky="w")
+
+        view = ttk.Frame(root)
+        view.grid(row=2, column=0, sticky="nsew")
+        view.rowconfigure(0, weight=1)
+        view.columnconfigure(0, weight=1)
+        self.canvas = tk.Canvas(view, background=LAND, highlightthickness=1,
+                                highlightbackground="#a9b4a7", cursor="crosshair",
+                                scrollregion=(0, 0, WIDTH, HEIGHT))
+        self.canvas.grid(row=0, column=0, sticky="nsew")
+        horizontal = ttk.Scrollbar(view, orient="horizontal", command=self.canvas.xview)
+        vertical = ttk.Scrollbar(view, orient="vertical", command=self.canvas.yview)
+        horizontal.grid(row=1, column=0, sticky="ew")
+        vertical.grid(row=0, column=1, sticky="ns")
+        self.canvas.configure(xscrollcommand=horizontal.set, yscrollcommand=vertical.set)
+
+        footer = ttk.Frame(root, padding=(9, 4))
+        footer.grid(row=3, column=0, sticky="ew")
+        ttk.Label(footer, textvariable=self.status).pack(anchor="w")
+        ttk.Label(footer, text="Pan with scrollbars, arrow keys, or right-drag. "
+                              "Shift + wheel scrolls sideways. Esc cancels.").pack(anchor="w")
+
+        self.canvas.bind("<Button-1>", self.click)
+        self.canvas.bind("<Motion>", self.preview)
+        self.canvas.bind("<Leave>", lambda event: self.canvas.delete("preview"))
+        self.canvas.bind("<ButtonPress-3>", self.pan_start)
+        self.canvas.bind("<B3-Motion>", self.pan_move)
+        self.canvas.bind("<ButtonRelease-3>", self.pan_end)
+        self.canvas.bind("<MouseWheel>", self.wheel)
+        self.canvas.bind("<Button-4>", self.wheel)
+        self.canvas.bind("<Button-5>", self.wheel)
+        for key, axis, step in (("Left", "x", -1), ("Right", "x", 1),
+                                ("Up", "y", -1), ("Down", "y", 1)):
+            self.canvas.bind(f"<{key}>", lambda event, a=axis, s=step: self.scroll(a, s))
+        root.bind("<Escape>", lambda event: self.cancel())
+        root.bind("<Control-z>", lambda event: self.undo())
+        root.bind("<F11>", self.toggle_fullscreen)
+
+        self.change_category()
+        self.draw_map()
+        self.canvas.focus_set()
+
+    @property
+    def kind(self):
+        return self.available[self.options.current()]
+
+    def change_category(self, event=None):
+        self.available = [kind for kind in ROAD_TYPES + BRIDGE_TYPES
+                          if kind.category == self.category.get()]
+        self.options.configure(values=[kind.label for kind in self.available])
+        self.options.current(0)
+        self.change_type()
+
+    def change_type(self, event=None):
+        self.rate.set(f"${self.kind.rate:,} / pixel")
+        self.canvas.delete("preview")
+        self.canvas.focus_set()
+
+    def draw_map(self):
+        self.canvas.delete("all")
+        self.roads.clear()
+        rivers, self.cities = make_map(self.seed)
+        for x in range(200, WIDTH, 200):
+            self.canvas.create_line(x, 0, x, HEIGHT, fill="#dae3d2")
+        for y in range(200, HEIGHT, 200):
+            self.canvas.create_line(0, y, WIDTH, y, fill="#dae3d2")
+        for elevation, contour in mountain_contours(self.seed):
+            index_line = elevation % 500 == 0
+            self.canvas.create_line(*contour, fill="#8e825f" if index_line else "#ada180",
+                                    width=2 if index_line else 1, tags="contour")
+        for river in rivers:
+            points = [coordinate for point in river.points for coordinate in point]
+            self.canvas.create_line(*points, fill="#abd2d9", width=river.width + 7,
+                                    smooth=True, capstyle=tk.ROUND)
+            self.canvas.create_line(*points, fill="#74b2c7", width=river.width,
+                                    smooth=True, capstyle=tk.ROUND)
+        for city in self.cities:
+            x, y = city.center
+            r = city.radius
+            self.canvas.create_oval(x-r, y-r, x+r, y+r, fill=INK, outline="white",
+                                    width=2, tags="city")
+        self.canvas.xview_moveto(0)
+        self.canvas.yview_moveto(0)
+        self.map_info.set(f"{len(self.cities)} cities · Map {self.seed}")
+        self.cancel()
+        self.update_totals()
+
+    def new_map(self):
+        # Each click generates a fresh seed and starts a new sandbox.
+        from tkinter import messagebox
+        if self.roads and not messagebox.askyesno(
+            "Start a new map?", "Starting a new map clears the roads and bridges you built.",
+            parent=self.root,
+        ):
+            return
+        self.seed = random.randrange(1_000_000_000)
+        self.draw_map()
+        self.canvas.focus_set()
+
+    def point_at(self, event):
+        x = min(WIDTH, max(0, self.canvas.canvasx(event.x)))
+        y = min(HEIGHT, max(0, self.canvas.canvasy(event.y)))
+        for city in self.cities:
+            cx, cy = city.center
+            if hypot(cx - x, cy - y) <= city.radius + 7:
+                return city.center
+        return x, y
+
+    def click(self, event):
+        self.canvas.focus_set()
+        point = self.point_at(event)
+        if self.start is None:
+            self.start = point
+            x, y = point
+            self.canvas.create_oval(x-7, y-7, x+7, y+7, outline="#c3481e",
+                                    width=3, tags="anchor")
+            self.status.set("Click a second location to build.")
+            return
+        road = Road(self.start, point, self.kind)
+        if road.length == 0:
+            self.status.set("Choose a different end point.")
+            return
+        tag = f"road-{len(self.roads)}"
+        self.draw_segment(road, tag)
+        self.canvas.tag_lower(tag, "city")
+        self.roads.append(road)
+        self.cancel()
+        self.update_totals()
+        self.status.set(f"Built {road.kind.label} · {self.estimate(road)}")
+
+    def draw_segment(self, road, tag):
+        coords = (*road.start, *road.end)
+        width = 2 + road.kind.lanes
+        dash = (7, 5) if road.kind.name == "Tunnel" else ()
+        self.canvas.create_line(*coords, fill="#fffaf0", width=width + 3,
+                                capstyle=tk.ROUND, tags=tag)
+        self.canvas.create_line(*coords, fill=road.kind.color, width=width,
+                                dash=dash, capstyle=tk.ROUND, tags=tag)
+        if road.kind.category == BRIDGES:
+            self.draw_bridge_structure(road, tag, width)
+
+    def draw_bridge_structure(self, road, tag, width):
+        # Keep the profile on the same side when reversing the endpoints.
+        (x, y), (end_x, end_y) = sorted((road.start, road.end))
+        dx, dy = end_x - x, end_y - y
+        length = road.length
+        nx, ny = dy / length, -dx / length
+        height = min(28, length * .23)
+        panels = max(3, min(12, round(length / 30)))
+        for side in (-1, 1):
+            offset = side * (width / 2 + 1)
+            self.canvas.create_line(x + nx * offset, y + ny * offset,
+                                    end_x + nx * offset, end_y + ny * offset,
+                                    fill=road.kind.color, width=2, tags=tag)
+        for profile in bridge_structure(road.kind.name, panels):
+            points = [(x + dx * along + nx * (width / 2 + up * height),
+                       y + dy * along + ny * (width / 2 + up * height))
+                      for along, up in profile]
+            self.canvas.create_line(*points, fill=road.kind.color, width=2, tags=tag)
+
+    @staticmethod
+    def estimate(road):
+        return f"{road.length:,.1f} px · ${road.cost:,.2f}"
+
+    def preview(self, event):
+        if self.start is None or self.dragging:
+            return
+        self.canvas.delete("preview")
+        road = Road(self.start, self.point_at(event), self.kind)
+        self.canvas.create_line(*road.start, *road.end, fill=road.kind.color,
+                                dash=(3, 4), width=2, tags="preview")
+        self.canvas.tag_raise("anchor")
+        self.status.set(f"Click to build · {self.estimate(road)}")
+
+    def cancel(self):
+        self.start = None
+        self.canvas.delete("anchor", "preview")
+        self.status.set("Click a city or a map location to start building.")
+
+    def update_totals(self):
+        total = sum(road.cost for road in self.roads)
+        bridges = sum(road.kind.category == BRIDGES for road in self.roads)
+        self.totals.set(f"Roads {len(self.roads) - bridges:,}    ·    Bridges {bridges:,}"
+                        f"    ·    Total ${total:,.2f}")
+        self.undo_button.configure(state="normal" if self.roads else "disabled")
+
+    def undo(self):
+        if self.roads:
+            self.roads.pop()
+            self.canvas.delete(f"road-{len(self.roads)}")
+            self.update_totals()
+            self.cancel()
+            self.status.set("Last segment removed. Click a location to start another.")
+        self.canvas.focus_set()
+
+    def pan_start(self, event):
+        self.canvas.focus_set()
+        self.dragging = True
+        self.canvas.delete("preview")
+        self.canvas.scan_mark(event.x, event.y)
+        self.canvas.configure(cursor="fleur")
+
+    def pan_move(self, event):
+        self.canvas.scan_dragto(event.x, event.y, gain=1)
+
+    def pan_end(self, event):
+        self.dragging = False
+        self.canvas.configure(cursor="crosshair")
+        self.preview(event)
+
+    def scroll(self, axis, amount):
+        self.canvas.delete("preview")
+        view = self.canvas.xview_scroll if axis == "x" else self.canvas.yview_scroll
+        view(amount, "units")
+        return "break"
+
+    def wheel(self, event):
+        if event.num in (4, 5):
+            amount = -1 if event.num == 4 else 1
+        elif event.delta:
+            steps = max(1, abs(event.delta) // 120)
+            amount = -steps if event.delta > 0 else steps
+        else:
+            return "break"
+        return self.scroll("x" if event.state & 1 else "y", amount)
+
+    def toggle_fullscreen(self, event):
+        self.root.attributes("-fullscreen", not self.root.attributes("-fullscreen"))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--seed", type=int, help="recreate a particular map")
+    args = parser.parse_args()
+    root = tk.Tk()
+    seed = args.seed if args.seed is not None else random.randrange(1_000_000_000)
+    Game(root, seed)
+    root.mainloop()
+
+
+if __name__ == "__main__":
+    main()
