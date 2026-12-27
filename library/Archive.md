@@ -4,6 +4,12 @@
 
 Open a file and choose **Download raw file**. Keep older builds in separate folders with copies of your maps. Some are development snapshots and may need companion files or services. Python files passed syntax checks. Gameplay and compatibility vary.
 
+## 0.0 · First Road Builder
+
+[Download the first completed Python game](road-builder/road_builder-9de9722.py) · 27 November 2026
+
+This is the original standalone Road Builder with city snapping, 14 road options, scrolling and construction costs. The creator calls this release 0.0. The original window title has no version number. The same file is listed below under Road Builder.
+
 ## Early Cedarmille versions (21)
 
 Version numbers come from the game window. The 2.6 copy was saved as test26.py. Descriptive suffixes distinguish different copies with the same version.
