@@ -15,10 +15,11 @@ button,select{font:600 13px system-ui;padding:6px 10px;border-radius:8px;border:
 button:hover{background:#1d4239}button.go{background:var(--accent);border-color:#3cc9a3}button.stop{background:#5a2620;border-color:#a84b3f}
 button:disabled{opacity:.5;cursor:default}
 main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr);height:calc(100% - 82px)}
-@media (max-width:860px){main{grid-template-columns:1fr;height:auto}#editorWrap{height:55vh}#side{height:60vh}}
+@media (max-width:860px){main{grid-template-columns:1fr;height:auto}#editorWrap{height:55vh}#side{height:60vh}header{gap:5px}header h1 small{display:none}button,select{padding:6px 8px;font-size:12.5px}}
+@media (max-width:420px){footer span:last-child{display:none}}
 #editorWrap{position:relative;border-right:1px solid var(--line);display:flex;min-height:0}
-#gutter{width:46px;padding:10px 6px 10px 0;text-align:right;color:#56756c;font:13px/20px ui-monospace,Consolas,monospace;background:#0d1f1b;overflow:hidden;user-select:none;white-space:pre}
-#gutter .err{color:var(--bad);font-weight:700}#gutter .warn{color:var(--warn)}#gutter .run{color:#3cc9a3;font-weight:700}
+#gutter{cursor:pointer;width:46px;padding:10px 6px 10px 0;text-align:right;color:#56756c;font:13px/20px ui-monospace,Consolas,monospace;background:#0d1f1b;overflow:hidden;user-select:none;white-space:pre}
+#gutter .bp{color:#fff;background:#b8322a;border-radius:8px;padding:0 3px}#gutter .err{color:var(--bad);font-weight:700}#gutter .warn{color:var(--warn)}#gutter .run{color:#3cc9a3;font-weight:700}
 #codeBox{position:relative;flex:1;min-width:0}
 #hl,#code{position:absolute;inset:0;margin:0;padding:10px 12px;font:13px/20px ui-monospace,Consolas,monospace;white-space:pre;overflow:auto;tab-size:2;border:0}
 #hl{pointer-events:none;color:var(--text)}
@@ -46,7 +47,7 @@ footer{height:28px;display:flex;align-items:center;gap:14px;padding:0 12px;font-
 </head>
 <body>
 <header>
-  <h1>CedarComp <small>Cedar IDE and compiler · 1.0</small></h1>
+  <h1>CedarComp <small>Cedar IDE, compiler and debugger · 1.1</small></h1>
   <select id="lang" title="Language version"><option value="2">Cedar 2</option><option value="1">Cedar 1 (classic)</option></select>
   <button id="bNew" type="button">New</button>
   <button id="bOpen" type="button">Open</button>
@@ -54,6 +55,9 @@ footer{height:28px;display:flex;align-items:center;gap:14px;padding:0 12px;font-
   <select id="examples"><option value="">Examples…</option></select>
   <button id="bCheck" type="button">Compile</button>
   <button id="bRun" type="button" class="go">▶ Run</button>
+  <button id="bDebug" type="button" title="Run paused on the first line, then step through">🐞 Debug</button>
+  <button id="bStep" type="button" disabled title="Run the next line (F10)">Step</button>
+  <button id="bCont" type="button" disabled title="Run until the next breakpoint (F8)">Continue</button>
   <button id="bStop" type="button" class="stop" disabled>■ Stop</button>
   <select id="speed" title="Run speed"><option value="1">1× speed</option><option value="4">4× speed</option><option value="20">20× speed</option><option value="0">Instant</option></select>
   <button id="bCopy" type="button" title="Copy the program to paste into Cedarmille">Copy for Cedarmille</button>
@@ -297,6 +301,8 @@ function fmt(text,ctx,fx={}){return text.replace(/\{([^{}]{1,80})\}/g,(s,n)=>{co
 function* runBlock(nodes,ctx){
   for(const n of nodes){
     ctx.line=n.no;ctx.steps++;
+    if(ctx.dbg&&ctx.dbg.resumed!==n&&(ctx.dbg.stepping||ctx.dbg.bps.has(n.no))){ctx.dbg.stepping=false;ctx.dbg.at=n;yield {pause:n.no}}
+    if(ctx.dbg)ctx.dbg.resumed=null;
     if(ctx.steps>ctx.limit)throw new CedarError(n.no,'The program ran '+ctx.limit+' steps without stopping. Add a .wait() or a break inside the loop.');
     switch(n.t){
       case 'let':if(n.name.length===1)ctx.letters[n.name]=n.value;else ctx.V[n.name]=n.value;break;
@@ -362,18 +368,20 @@ function doCompile(show=true){
 }
 function goLine(n){const ls=code.value.split('\n');let pos=0;for(let i=0;i<n-1&&i<ls.length;i++)pos+=ls[i].length+1;code.focus();code.setSelectionRange(pos,pos+(ls[n-1]||'').length);code.scrollTop=Math.max(0,(n-5)*20)}
 let timer=0;
-function run(){
+const BPS=new Set();
+function run(debug=false){
   stop(true);const c=doCompile(false);if(!c)return;
   $('console').innerHTML='';tab('console');
-  const ctx={V:{},letters:{},funcs:c.funcs,clock:0,steps:0,limit:200000,depth:0,line:0,out:(k,t)=>out(k,t,ctx.clock),exprOf:null};
+  const ctx={V:{},letters:{},funcs:c.funcs,clock:0,steps:0,limit:200000,depth:0,line:0,out:(k,t)=>out(k,t,ctx.clock),dbg:{bps:BPS,stepping:!!debug,resumed:null,at:null}};
   for(const n of c.vars)ctx.V[n]=0;
   const gen=runBlock(c.prog,ctx);running={gen,ctx,wait:0,cond:null};
-  out('ok','▶ Running on Cedar '+ver()+' (simulated game)',0);
+  out('ok',(debug?'🐞 Debugging':'▶ Running')+' on Cedar '+ver()+' (simulated game)'+(BPS.size?' · '+BPS.size+' breakpoint'+(BPS.size>1?'s':''):''),0);
   $('bRun').disabled=true;$('bStop').disabled=false;$('stRun').textContent='Running';
   let last=performance.now();
   timer=setInterval(()=>{
     if(!running)return;const now=performance.now(),dt=Math.min(.25,(now-last)/1000);last=now;
     const sp=+$('speed').value,r=running;
+    if(r.paused)return;
     if(sp){const adv=dt*sp;r.ctx.clock+=adv;r.wait-=adv;simulate(adv)}
     let budget=sp?3000:40000,skips=0;
     try{
@@ -382,7 +390,7 @@ function run(){
         if(r.wait>0){if(sp)break;r.ctx.clock+=r.wait;simulate(Math.min(r.wait,10));r.wait=0;if(++skips>2000)break}
         const step=r.gen.next();
         if(step.done){finish('■ Finished after '+r.ctx.clock.toFixed(1)+' s');break}
-        const v=step.value;if(v.t)r.wait=v.t;if(v.c)r.cond=v.c;
+        const v=step.value;if(v.pause){r.paused=true;markRun(v.pause);renderVars(r.ctx);setDbg(true,v.pause);break}if(v.t)r.wait=v.t;if(v.c)r.cond=v.c;
         markRun(r.ctx.line);
       }
       if(running===r)renderVars(r.ctx);
@@ -391,8 +399,11 @@ function run(){
       const line=e.line||r.ctx.line;marks[line]='err';paint();out('err','✕ Line '+line+' · '+e.message,r.ctx.clock);finish('■ Stopped with an error')}
   },20);
 }
-function finish(msg){if(running){out('ok',msg,running.ctx.clock);renderVars(running.ctx)}running=null;clearInterval(timer);$('bRun').disabled=false;$('bStop').disabled=true;$('stRun').textContent='Idle';delete marks.run;paint()}
-function stop(quiet){if(running&&!quiet)out('info','■ Stopped',running.ctx.clock);running=null;clearInterval(timer);$('bRun').disabled=false;$('bStop').disabled=true;$('stRun').textContent='Idle'}
+function setDbg(paused,line){$('bStep').disabled=!paused;$('bCont').disabled=!paused;$('stRun').textContent=paused?'Paused on line '+line:running?'Running':'Idle';if(paused){tab('vars');goLineSoft(line)}}
+function goLineSoft(n){code.scrollTop=Math.max(0,(n-6)*20)}
+function resume(step){const r=running;if(!r||!r.paused)return;r.ctx.dbg.resumed=r.ctx.dbg.at;r.ctx.dbg.stepping=!!step;r.paused=false;setDbg(false);$('stRun').textContent=step?'Stepping':'Running'}
+function finish(msg){setTimeout(()=>{$('bStep').disabled=true;$('bCont').disabled=true});if(running){out('ok',msg,running.ctx.clock);renderVars(running.ctx)}running=null;clearInterval(timer);$('bRun').disabled=false;$('bStop').disabled=true;$('stRun').textContent='Idle';delete marks.run;paint()}
+function stop(quiet){if(running&&!quiet)out('info','■ Stopped',running.ctx.clock);running=null;$('bStep').disabled=true;$('bCont').disabled=true;clearInterval(timer);$('bRun').disabled=false;$('bStop').disabled=true;$('stRun').textContent='Idle'}
 let runLine=0;function markRun(n){if(n!==runLine){runLine=n;paintGutter()}}
 function renderVars(ctx){
   const rows=Object.entries(ctx.V).map(([k,v])=>'<tr><td>'+esc(k)+'</td><td>'+esc(v)+'</td></tr>').join('');
@@ -425,7 +436,7 @@ function renderGame(soft){
   gg.oninput=e=>{const t=e.target;if(t.dataset.k)G[t.dataset.k]=+t.value||0;if(t.dataset.f)G[t.dataset.f]=t.checked;if(t.dataset.s)G[t.dataset.s]=t.value};
 }
 /* reference */
-$('ref').innerHTML=`<h3>Cedar 1 and Cedar 2</h3><p>Cedar 1 is the classic language from Cedarmille 3.15.8 and earlier. Cedar 2 comes with Cedarmille 3.16 and adds adaptive loops, functions, math and many new game numbers, conditions and commands. Pick the version at the top. In Cedar 1 mode the compiler tells you when you use something that needs Cedar 2.</p>
+$('ref').innerHTML=`<h3>Debugger</h3><p>Click a line number to set a breakpoint (●). Press <b>🐞 Debug</b> to start paused on the first line, or <b>▶ Run</b> to run until a breakpoint. While paused, the Variables tab shows every value. <b>Step</b> (F10) runs one line, <b>Continue</b> (F8) runs to the next breakpoint.</p><h3>Cedar 1 and Cedar 2</h3><p>Cedar 1 is the classic language from Cedarmille 3.15.8 and earlier. Cedar 2 comes with Cedarmille 3.16 and adds adaptive loops, functions, math and many new game numbers, conditions and commands. Pick the version at the top. In Cedar 1 mode the compiler tells you when you use something that needs Cedar 2.</p>
 <h3>Variables</h3><p><code>var score = 0</code> <code>set score = score + 1</code> <code>change score by 1</code> <code>let angle = 30</code> then <code>$angle</code></p><p>Names need two letters or more. Single letters are loop letters.</p>
 <h3>Blocks</h3><p><code>if speed > 20</code> … <code>else</code> … <code>end</code> · <code>while driving</code> · <code>until fuel &lt; 20</code> · <code>repeat 3</code> · <code>for i from 1 to 6</code> · <code>for each bot</code> · <code>break</code> · <code>continue</code> · <code>wait until stopped</code></p><p>Indent instead of writing end if you like. Use one style per program.</p>
 <h3>Adaptive loops <span class="tag2">Cedar 2</span></h3><p><code>every 5</code> · <code>every 10 while driving</code> · <code>every 3 until time > 60</code> · <code>forever</code> · <code>repeat laps</code> · <code>repeat laps * 2</code> · <code>repeat until done > 0</code> · <code>while mph &lt; 30 max 50</code> · <code>for lap from 1 to laps step 2</code> · <code>wait while flying</code> · <code>exit</code></p>
@@ -449,14 +460,15 @@ function highlight(src){
     return h+(com?'<span class="m">'+esc(com)+'</span>':'');
   }).join('\n')+'\n';
 }
-function paintGutter(){const n=code.value.split('\n').length;let s='';for(let i=1;i<=n;i++){const m=marks[i];s+=(runLine===i&&running?'<span class="run">▶'+i+'</span>':m?'<span class="'+m+'">'+i+'</span>':i)+'\n'}gutter.innerHTML=s;gutter.scrollTop=code.scrollTop}
+function paintGutter(){const n=code.value.split('\n').length;let s='';for(let i=1;i<=n;i++){const m=marks[i],bp=BPS.has(i);s+=(runLine===i&&running?'<span class="run">▶'+i+'</span>':bp?'<span class="bp">●'+i+'</span>':m?'<span class="'+m+'">'+i+'</span>':i)+'\n'}gutter.innerHTML=s;gutter.scrollTop=code.scrollTop}
+gutter.addEventListener('click',e=>{const r=gutter.getBoundingClientRect(),line=Math.floor((e.clientY-r.top-10+code.scrollTop)/20)+1;if(line<1||line>code.value.split('\n').length)return;BPS.has(line)?BPS.delete(line):BPS.add(line);paintGutter();toast(BPS.has(line)?'Breakpoint on line '+line:'Breakpoint removed')});
 function paint(){hl.innerHTML=highlight(code.value);paintGutter();hl.scrollTop=code.scrollTop;hl.scrollLeft=code.scrollLeft}
 code.addEventListener('input',()=>{marks={};paint();save();$('stComp').textContent='Changed · not compiled'});
 code.addEventListener('scroll',()=>{hl.scrollTop=code.scrollTop;hl.scrollLeft=code.scrollLeft;gutter.scrollTop=code.scrollTop});
 const pos=()=>{const v=code.value.slice(0,code.selectionStart).split('\n');$('stPos').textContent='Ln '+v.length+', Col '+(v.at(-1).length+1)};
 code.addEventListener('keyup',pos);code.addEventListener('click',pos);
 code.addEventListener('keydown',e=>{
-  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run();return}
+  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run(false);return}
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();download();return}
   if(e.key==='Tab'){e.preventDefault();const a=code.selectionStart,b=code.selectionEnd,v=code.value,l=v.lastIndexOf('\n',a-1)+1;
     if(a===b&&!e.shiftKey){code.setRangeText('  ',a,a,'end')}else{const end=v.indexOf('\n',b-1)<0?v.length:v.indexOf('\n',b-(b>a&&v[b-1]==='\n'?1:0));const chunk=v.slice(l,end).split('\n').map(s=>e.shiftKey?s.replace(/^ {1,2}/,''):'  '+s).join('\n');code.setRangeText(chunk,l,end,'select')}
@@ -470,7 +482,8 @@ function download(){const a=document.createElement('a');a.href=URL.createObjectU
 $('bSave').onclick=download;$('bOpen').onclick=()=>$('file').click();
 $('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;fname=f.name.replace(/[^\w .-]/g,'')||'program.cedar';code.value=await f.text();$('file').value='';code.dispatchEvent(new Event('input'));toast('Opened '+fname)};
 $('bNew').onclick=()=>{if(code.value.trim()&&!confirm('Start a new program? Unsaved changes are lost.'))return;code.value='# My Cedar program\n.say(Hello from Cedar '+ver()+')\n';fname='program.cedar';code.dispatchEvent(new Event('input'))};
-$('bCheck').onclick=()=>doCompile(true);$('bRun').onclick=run;$('bStop').onclick=()=>stop(false);
+$('bCheck').onclick=()=>doCompile(true);$('bRun').onclick=()=>run(false);$('bDebug').onclick=()=>run(true);$('bStep').onclick=()=>resume(true);$('bCont').onclick=()=>resume(false);$('bStop').onclick=()=>stop(false);
+addEventListener('keydown',e=>{if(e.key==='F10'){e.preventDefault();resume(true)}if(e.key==='F8'){e.preventDefault();resume(false)}});
 $('bCopy').onclick=async()=>{try{await navigator.clipboard.writeText(code.value);toast('Copied. Paste it into the Cedar box in Cedarmille and press Run.')}catch{code.select();document.execCommand('copy');toast('Copied.')}};
 $('lang').onchange=()=>{$('stLang').textContent='Cedar '+ver();save();if(compiled||marks)doCompile(false)};
 /* examples */
@@ -492,7 +505,7 @@ $('examples').onchange=e=>{const k=e.target.value;if(!EX[k])return;code.value=EX
 /* start */
 try{code.value=localStorage.getItem('cedarcomp.code')||EX['Every 5 seconds'];const l=localStorage.getItem('cedarcomp.lang');if(l)$('lang').value=l}catch{code.value=EX['Every 5 seconds']}
 $('stLang').textContent='Cedar '+ver();paint();renderGame();renderVars({V:{},letters:{},clock:0,steps:0});
-out('info','Welcome to CedarComp. Write a Cedar program, press Compile to check it, and ▶ Run to test it here. Ctrl+Enter runs, Ctrl+S saves.');
+out('info','Welcome to CedarComp. Write a Cedar program, press Compile to check it, ▶ Run to test it, or 🐞 Debug to step through it line by line. Click a line number for a breakpoint. Ctrl+Enter runs, Ctrl+S saves.');
 window.CedarComp={compile,run,stop,G,get compiled(){return compiled},get running(){return running}};
 </script>
 </body>

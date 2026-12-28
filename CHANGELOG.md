@@ -1,5 +1,41 @@
 # Changes
 
+## 3.17 · December 28, 2026
+
+**Impacts and damage**
+- Shells explode on impact. A round that meets a car, truck, crew vehicle, base vehicle, train, wreck or building explodes right there, at every zoom level. Before, rounds could pass through vehicles when you were zoomed out: in a test, a shell passing beside a car hit it 0 times out of 6 in 3.16 and 5 out of 6 in 3.17.
+- Every vehicle takes damage and shows a health bar: ambulances, tow trucks, repair crews, fire engines, patrol cars, buses, fuel tankers and army patrols. Sturdy vehicles take less damage. A destroyed fuel tanker explodes.
+- Trains can be hit. Hits slow the train, and at 100% damage it derails into wrecks and rescue crews are sent.
+
+**Celebrity convoy**
+- The convoy is five real cars: a police escort, three black limousines (the celebrity's car has a ⭐ label) and another escort.
+- Attack it and the escorts chase you while the limousines speed away.
+
+**Smarter traffic**
+- Cars slow down and stop behind wrecks, overtake on two-lane roads when it is clear, and change lanes on wider roads.
+
+**Real-scale aircraft and ships**
+- Every plane has its real length and wingspan, such as a 72.7 m superjumbo with a 79.8 m wingspan.
+- Every boat and ship has its real length and beam, from a 4 m kayak to a 270 m battleship and a 300 m container ship, in 2D and 3D.
+
+**Trophies**
+- Three missions at a time and 26 achievements, such as Golden touch, Most wanted, Off the rails and Cedar 2 coder. Open Trophies next to Downloads.
+
+**Help**
+- Help mode: press Help, then tap or hover any button to see what it does.
+- Help.txt in Downloads: getting started, controls, every tool, and fixes for common problems.
+
+**Every screen size**
+- Phones: the toolbars become one row you can swipe, the drive buttons wrap into big touch buttons, and you can pinch to zoom the map.
+- Big monitors get larger buttons and text.
+
+**Faster in big crashes**
+- In a test pile-up, 3.17 runs at about 20 frames per second against 10 in 3.16.1. Crews no longer search the whole crew list and every road for each decision, and the map autosave no longer slows down when there are many wrecks.
+
+**CedarComp 1.1**
+- A debugger: click a line number for a breakpoint, press 🐞 Debug to start paused, then Step (F10) or Continue (F8) and watch the variables.
+- CedarComp fits phone screens better.
+
 ## 3.16.1 · December 27, 2026
 
 **Rescue crews fixed**

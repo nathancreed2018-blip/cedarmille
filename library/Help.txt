@@ -1,0 +1,158 @@
+CEDARMILLE HELP
+Version 3.17 · https://cedarmill.space
+================================================
+
+Cedarmille is a road, rail and driving sandbox. Build roads, bridges, railways
+and towns, then drive anything from a hatchback to a siege tank, a jumbo jet
+or a battleship through traffic, weather and surprises.
+
+Quick help inside the game: press Help, then tap or hover any button to see
+what it does. Press Esc or Help again to finish.
+
+
+1. GETTING STARTED
+------------------
+Start guided drive   A short race between towns. The best way to learn.
+Build freely         Close the start screen and build your own map.
+Quick tour           Six tips for new players.
+Starter map          A ready-made map to try things on (in the tools panel).
+Generate             In the Map tools: make a random map with towns and roads.
+
+Your map, saves and Cedar programs are saved in this browser. Use Map > Save
+to keep a copy as a file.
+
+
+2. MODES
+--------
+Choose the mode from the Mode menu beside Hide tools, or in Settings > Mode.
+Basic          The main tools only. Fuel, breakdowns, convoy chases and
+               permanent destruction are off. Good for a first visit.
+Intermediate   Adds building, railways, harbors, signs, bot wars and Cedar.
+Hard           Everything, including host controls and every setting.
+Most of the game lives in Hard mode. Your own settings come back when you
+leave Basic.
+
+
+3. BUILDING
+-----------
+Class and Type       Pick the kind of road, bridge, boundary, town or building.
+Lane width           Narrow, Standard, Wide or Extra wide.
+Click the map        Start a road. Click again for each bend.
+Finish path / Enter  End the road.
+Apply width          Give an existing road the chosen lane width.
+Connect, Edit        Join, reshape, trim, extend or rename roads.
+Add building         Place gas stations, traffic lights, fire and police
+                     stations, EMS stations, tow lots, crew depots, fuel and
+                     bus depots and military bases.
+Railways             Lay track, choose the gauge, and build your own train.
+Harbor               Launch boats and ships on water.
+Signs                Speed limits, stop and yield signs, No entry, school zones
+                     and buoys.
+
+
+4. DRIVING
+----------
+Drive            Press Drive, then click a road.
+W / Up           Forward          S / Down   Brake, then reverse
+A D / Left Right Steer            Space      Handbrake
+Q / E            Turn the turret  F          Fire weapon
+Boost            A short burst of speed.
+Cruise           Keep your current speed.
+U-turn           Turn around on the road.
+First person     Look from the driver's seat. 2D view / 3D view switches.
+Seat menu        Driver or Gunner. "Driver needed" means nobody is driving:
+                 switch the seat back to Driver.
+Bail out         Jump out. It can also get you out of a chase.
+Fuel             When fuel is on, refuel at gas stations.
+On phones and tablets, use the big buttons at the bottom of the screen and
+pinch the map to zoom.
+
+
+5. WEAPONS
+----------
+Military vehicles have guns. Choose the round in the ammunition menu.
+Strike     All-round round.        Swift   Fast and accurate.
+Bloom      Wide blast.             Beacon  Long range.
+AP         Hard hit, small area.   HE      Medium blast.
+Triple Strike   Three Strike rounds in one volley.
+Rounds explode when they hit a vehicle, train, wreck or building, or where
+they land. Big shells destroy roads. If you want to drive on the road
+afterwards, use 57 mm or smaller, or turn on Partial destruction.
+No destruction (Settings) stops all damage for a peaceful game.
+
+
+6. TRAFFIC, CREWS AND CHASES
+----------------------------
+Traffic          None to Extreme, in the toolbar. Cars stop behind wrecks
+                 and overtake when the road is clear.
+Wrecks           An ambulance and a tow truck come for every wreck. Crews pull
+                 onto the shoulder while they work and go around anything in
+                 their way. If roads are cut, a rescue helicopter flies in.
+Remove wreckage  Clears every wreck at once.
+Repairs          Road crews fix damaged roads. Settings > Service bases sets
+                 the repair speed (Slow to Instant) and how many bases each
+                 map has.
+Police           Damage things and the police chase you. Your wanted level
+                 goes from 1 to 5. Patrol cars join from nearby police
+                 stations, and helicopters come at high levels.
+Everything can be hit: traffic, police cars, ambulances, tow trucks, fire
+engines, buses, fuel tankers, army patrols, trains, helicopters and planes.
+Damaged vehicles show a health bar. Wrecked trains derail.
+
+
+7. WEATHER
+----------
+Forecast          The weather where you are and for the coming days.
+Weather zones     Draw an area on the map by clicking points, and give it its
+                  own weather.
+Place weather     In the Forecast: choose rain, snow, fog, a thunderstorm, a
+                  tornado, a flood and more, pick a size, then click the map.
+Flood depth       Shallow, Medium, Deep or Mixed (Settings > Weather events).
+Custom weather    Settings > Weather events has a slider for each event.
+
+
+8. RARE EVENTS, SEASONS AND TROPHIES
+------------------------------------
+Rare events happen now and then: deer, rainbows, balloons, parades, a
+celebrity convoy, meteor showers, northern lights, UFOs and the legendary
+golden car. Settings > Rare events sets how often.
+Seasons follow the date (Christmas, New Year, Halloween and more), or pick one
+yourself.
+Trophies          Three missions at a time and 26 achievements. Open Trophies
+                  next to Downloads.
+
+
+9. CEDAR AND CEDARCOMP
+----------------------
+Cedar is the game's programming language. Open the CedarAI panel, type a
+program and press Run. Example:
+  every 5 while driving
+    .status()
+  end
+The full manual is Cedar.txt (Downloads). CedarComp is the Cedar IDE,
+compiler and debugger: write, check, run and step through programs outside the
+game, then press Copy for Cedarmille.
+
+
+10. COMMON PROBLEMS
+-------------------
+My vehicle will not move     Check the seat is Driver, not Gunner. Check you
+                             have fuel. Press Drive and click a road.
+Ambulances are stuck         Since 3.16.1 crews go around blockages. Remove
+                             wreckage clears everything at once.
+The road is broken           Big shells destroy roads. Wait for crews, set
+                             Repair speed to Fast or Instant, or turn on
+                             Partial destruction.
+I cannot find a tool         You may be in Basic mode. Switch to Hard.
+The game is slow             Lower the traffic, use 2D view, or remove wreckage.
+It says Unofficial           You are not on cedarmill.space. Play the official
+                             game there.
+Something is broken          Press Report issue, or open an issue on GitHub.
+
+
+11. THE RULES
+-------------
+Cedarmille is free to play. Copying, changing or re-uploading the game needs
+written permission from Nathan Creed: ask on the cedarmille GitHub page. Your
+own maps, saves and Cedar programs are yours. Videos and streams of any length
+are welcome with credit and a link to cedarmill.space.

@@ -4,9 +4,9 @@
 
 ## Run the current edition
 
-1. Open [Cedarmille 3.16.1](Cedarmille-3_16_1.py) and choose **Download raw file**.
+1. Open [Cedarmille 3.17](Cedarmille-3_17.py) and choose **Download raw file**.
 2. On Windows with Python 3 and Tkinter installed, open a terminal in your download folder.
-3. Run `py Cedarmille-3_16_1.py`. The game and command manual are included in the file.
+3. Run `py Cedarmille-3_17.py`. The game and command manual are included in the file.
 
 ## Earlier versions and development snapshots
 
@@ -16,7 +16,8 @@
 
 | Python file | Notes |
 | --- | --- |
-| [3.16.1](Cedarmille-3_16_1.py) | Current master. Rescue crews no longer freeze in pile-ups, realistic base and vehicle sizes, wide vehicles stay on the road. |
+| [3.17](Cedarmille-3_17.py) | Current master. Impacts and damage for every vehicle and train, real convoy, smarter traffic, real-scale aircraft and ships, trophies, help mode, every screen size. |
+| [3.16.1](Cedarmille-3_16_1.py) | Rescue crews no longer freeze in pile-ups, realistic base and vehicle sizes, wide vehicles stay on the road. |
 | [3.16](Cedarmille-3_16.py) | Cedar 2, place weather, flood depth, rescue helicopters, hittable response vehicles and aircraft crashes. |
 | [3.15.8](Cedarmille-3_15_8.py) | Rare and seasonal events, Basic, Intermediate and Hard modes, new rounds and service base choices. |
 | [3.15.7](Cedarmille-3_15_7.py) | Weather zones you draw on the map, and fairer traffic lights. |
@@ -48,10 +49,14 @@
 
 ## Archive notes
 
-The 3.5 files come from saved copies. The masters from 3.6.0 through the 3.10.1 preview were rebuilt from the saved version scripts. They passed the local launch check. Their exact contents may differ from earlier downloads. The 3.10.2 master was archived from the previous release. The 3.16.1 master matches the current desktop release.
+The 3.5 files come from saved copies. The masters from 3.6.0 through the 3.10.1 preview were rebuilt from the saved version scripts. They passed the local launch check. Their exact contents may differ from earlier downloads. The 3.10.2 master was archived from the previous release. The 3.17 master matches the current desktop release.
 
-The manual covers 3.16.1 and Cedar 2. Older versions support fewer commands. Online links in older masters may open the current multiplayer service. Keep separate map backups when trying older versions.
+The manual covers 3.17 and Cedar 2. Older versions support fewer commands. Online links in older masters may open the current multiplayer service. Keep separate map backups when trying older versions.
 
 ## CedarComp
 
-[CedarComp.html](CedarComp.html) is the Cedar IDE and compiler. Download it and open it in any browser to write, compile and test Cedar 1 and Cedar 2 programs, even offline. It is also online at [cedarmill.space/cedarcomp.html](https://cedarmill.space/cedarcomp.html).
+[CedarComp.html](CedarComp.html) is the Cedar IDE, compiler and debugger. Download it and open it in any browser to write, compile and test Cedar 1 and Cedar 2 programs, even offline. It is also online at [cedarmill.space/cedarcomp.html](https://cedarmill.space/cedarcomp.html).
+
+## Help
+
+[Help.txt](Help.txt) explains getting started, controls, every mode and tool, and fixes for common problems.

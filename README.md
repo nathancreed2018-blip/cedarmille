@@ -15,6 +15,15 @@ This is the original. The official site is [cedarmill.space](https://cedarmill.s
 
 New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
+## New in 3.17
+
+- **Shells explode on impact** and **every vehicle and train takes damage**.
+- **A real celebrity convoy**, **smarter traffic** and **real-scale aircraft and ships**.
+- **Trophies**: missions and 26 achievements.
+- **Help mode** and a [Help.txt](library/Help.txt) file.
+- **Fits every screen**, from phones to big monitors, and **twice as fast** in big crashes.
+- **CedarComp 1.1** with a debugger.
+
 ## New in 3.16.1
 
 - **Rescue crews fixed**: no more frozen queues of ambulances and tow trucks in big pile-ups.
@@ -79,7 +88,7 @@ New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
 ## Windows edition
 
-Download [Cedarmille 3.16.1](library/Cedarmille-3_16_1.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
+Download [Cedarmille 3.17](library/Cedarmille-3_17.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
 
 ## Help
 

@@ -1,5 +1,5 @@
 CEDAR
-Command manual for Cedarmille 3.16.1 and CedarAI
+Command manual for Cedarmille 3.17 and CedarAI
 ================================================
 
 VEHICLE HEIGHT AND WATER (3.14.2)
@@ -62,6 +62,38 @@ drift from west to east. This replaces the 25 to 55 minute forecasts below.
 Every few minutes an anomaly can appear: fog, thunderstorm, dust storm,
 heat wave, cold snap or tornado. Tornadoes damage buildings and trees.
 Rain forms pools that grow while it falls. Land near floods fills too.
+
+WHAT IS NEW IN 3.17
+Shells explode on impact. A round that meets a car, truck, crew vehicle, base
+vehicle, train, wreck or building explodes right there instead of flying
+through it, at every zoom level. A round that runs out of range lands on the
+ground and explodes where it lands.
+Every vehicle takes damage. Ambulances, tow trucks, repair crews, fire engines,
+patrol cars, buses, fuel tankers and army patrols now have health bars like
+traffic. A near miss damages them, and they are wrecked at 100%. Sturdy
+vehicles take less damage: army patrols the least, then fire engines, buses
+and tow trucks. A destroyed fuel tanker explodes.
+Trains can be hit. Each hit slows the train and adds damage. At 100% the train
+derails into wrecks and rescue crews are sent.
+Celebrity convoy: the convoy is now five real cars on the road, a police
+escort, three black limousines and another escort. The celebrity's car has a
+star label. Attack the convoy and the escorts chase you while the limousines
+speed away.
+Smarter traffic: cars slow down and stop behind wrecks. On two-lane roads they
+overtake after a few seconds, and on wider roads they change lanes.
+Real-scale aircraft and ships: planes and ships have their real lengths and
+wingspans, from a 4 m kayak to a 300 m container ship and an 80 m superjumbo
+wingspan. Big ships really are big now.
+Trophies: open Trophies for three missions at a time and 26 achievements, such
+as Golden touch, Most wanted, Off the rails and Cedar 2 coder. Trophies are
+saved in your browser.
+Help mode: press Help, then tap or hover any button to see what it does. Press
+Esc or Help again to finish. Downloads also has Help.txt.
+Every screen size: the toolbars scroll sideways on phones, the drive buttons
+wrap into big touch buttons, you can pinch to zoom the map, and big monitors
+get larger buttons.
+Faster in big crashes: rescue crews no longer slow the game down when hundreds
+of them are on the map.
 
 RESCUE CREWS, PILE-UPS AND SIZES (3.16.1)
 Ambulances and tow trucks pull onto the shoulder while they work or wait at a
