@@ -1,5 +1,21 @@
 # Changes
 
+## 3.17.2 · December 28, 2026
+
+**Trophy ladders**
+- 111 trophies in 29 ladders, covering driving, flying, boating, building, weather, Cedar, rare events, seasons, the celebrity convoy, chases, combat, crime, missions and playtime.
+- Each card shows only the trophy you are working on, with a progress bar. When you earn it the next one in that ladder appears, and the pop-up tells you what is next.
+- Filter the ladders by category. New Cedar game number: trophies.
+
+**Police**
+- Patrol cars leave from the nearest police station, then the next closest, instead of appearing just behind you.
+- Patrol cars left when a chase ends stay parked and join the next chase first. After about two minutes they drive to the closest station.
+- Smarter chasing: some cars chase you, some race ahead to cut you off and some come alongside to box you in. They follow roads from far away and steer round wrecks, traffic and roadblocks.
+- Cordons at wanted level 4 and 5: a ring of roadblocks with parked police cars on every road round you for about a minute. Smash through one at more than 45 mph.
+- At wanted level 5 the army joins with armored trucks and tanks from the nearest military base, then the next closest.
+- Police cars and army vehicles that collide are both wrecked.
+- At wanted level 1 you are pulled over and fined $150 and then drive on, instead of being arrested.
+
 ## 3.17.1 · December 28, 2026
 
 **Fines**

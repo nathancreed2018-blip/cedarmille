@@ -15,6 +15,13 @@ This is the original. The official site is [cedarmill.space](https://cedarmill.s
 
 New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
+## New in 3.17.2
+
+- **Trophy ladders**: 111 trophies in 29 ladders. Earn one and the next appears.
+- **Police from the stations**: the nearest station first, then the next closest. Leftover patrol cars stay parked.
+- **Smarter chases**: cars that cut you off and box you in, cordons at level 4, and the army at level 5.
+- **Level 1** is now a $150 fine and you drive on.
+
 ## New in 3.17.1
 
 - **Fines** for getting caught at wanted level 2 to 5, from $250 to $25,000.
@@ -94,7 +101,7 @@ New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
 ## Windows edition
 
-Download [Cedarmille 3.17.1](library/Cedarmille-3_17_1.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
+Download [Cedarmille 3.17.2](library/Cedarmille-3_17_2.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
 
 ## Help
 

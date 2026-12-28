@@ -10,10 +10,11 @@ Open a file and choose **Download raw file**. Keep older builds in separate fold
 
 This is the original standalone Road Builder with city snapping, 14 road options, scrolling and construction costs. The creator calls this release 0.0. The original window title has no version number. The same file is listed below under Road Builder.
 
-## Previous desktop masters (30)
+## Previous desktop masters (31)
 
 Earlier releases of the Windows edition, newest first. The current version is not listed here: get it from the [library](README.md) or Downloads in the game.
 
+- [Cedarmille-3_17_1.py](Cedarmille-3_17_1.py) · 3.17.1
 - [Cedarmille-3_17.py](Cedarmille-3_17.py) · 3.17
 - [Cedarmille-3_16_1.py](Cedarmille-3_16_1.py) · 3.16.1
 - [Cedarmille-3_16.py](Cedarmille-3_16.py) · 3.16
@@ -72,10 +73,11 @@ Version numbers come from the game window. The 2.6 copy was saved as test26.py. 
 - [Cedarmille-1.0.0-clean.py](Cedarmille-1.0.0-clean.py)
 - [Cedarmille-1.0.0-cedar.py](Cedarmille-1.0.0-cedar.py)
 
-## Website builds (45)
+## Website builds (46)
 
 Every version of the game page published at cedarmill.space, recovered from the site's GitHub history. Remove the final .txt after downloading to open one in a browser. Old builds may show Unofficial, or need their original host for online rooms. Where one version was published more than once, a short hash tells the copies apart. 3.14.2 to 3.14.14 exist only as website builds.
 
+- [Cedarmille-3.17.1-site.html.txt](web/Cedarmille-3.17.1-site.html.txt) · Release Cedarmille 3.17.1: fines, criminal charges with degrees, criminal record
 - [Cedarmille-3.17-site.html.txt](web/Cedarmille-3.17-site.html.txt) · Release Cedarmille 3.17: impacts and damage, real convoy, real-scale aircraft and ships, trophies, help, every screen
 - [Cedarmille-3.16.1-site.html.txt](web/Cedarmille-3.16.1-site.html.txt) · Release Cedarmille 3.16.1: rescue crews fixed, realistic sizes
 - [Cedarmille-3.16-site.html.txt](web/Cedarmille-3.16-site.html.txt) · Release Cedarmille 3.16: Cedar 2, CedarComp, Downloads, place weather, flood depth, rescue helicopters and aircraft crashes
