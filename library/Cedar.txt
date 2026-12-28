@@ -1,5 +1,5 @@
 CEDAR
-Command manual for Cedarmille 3.17 and CedarAI
+Command manual for Cedarmille 3.17.1 and CedarAI
 ================================================
 
 VEHICLE HEIGHT AND WATER (3.14.2)
@@ -62,6 +62,36 @@ drift from west to east. This replaces the 25 to 55 minute forecasts below.
 Every few minutes an anomaly can appear: fog, thunderstorm, dust storm,
 heat wave, cold snap or tornado. Tornadoes damage buildings and trees.
 Rain forms pools that grow while it falls. Land near floods fills too.
+
+FINES AND CRIMINAL CHARGES (3.17.1)
+Getting caught: stop with a police car right beside you for 2 seconds and you
+are arrested. Your drive ends and the chase is cleared.
+Wanted level 1 is only a warning: no fine.
+Level 2  $250      Level 3  $1,000      Level 4  $5,000      Level 5  $25,000
+Fines show in the header next to the Total, count toward the budget cap, and
+are saved with your map. A new map starts with no fines.
+Cedar: the game number fines is the total you have been fined on this map.
+Criminal charges: an arrest report lists every charge from that drive. Serious
+charges have a degree (third, second or first, by how much you did) and each is
+a felony, a misdemeanor or an infraction.
+Infractions    Speeding, Running a red light, Running a stop sign, Failure to
+               yield
+Misdemeanors   Driving the wrong way, Speeding in a school or work zone,
+               Reckless driving (30 mph over the limit, or above 130 mph),
+               Trespassing on a military base, Abandoning a vehicle in a chase,
+               Failure to stop for police
+With degrees   Evading police (3rd at level 2, 2nd at 3 and 4, 1st at 5),
+               Hit and run, Unlawful discharge of a weapon, Reckless use of
+               explosives, Destruction of property, Damaging a public
+               building, Vehicular assault, Assault on a police officer,
+               Attacking emergency services, Attacking a celebrity
+Always 1st     Shooting down an aircraft, Derailing a train
+Every charge goes on your criminal record, shown in Trophies.
+Cedar: arrests and charges are the number of arrests and charges on your record.
+Trophies: Small-time crook ($1,000 in fines), Rap sheet ($10,000), Repeat
+offender ($50,000), Public enemy ($250,000) and Kingpin ($1,000,000), plus
+Jailbird (10 arrests), Laundry list (5 charges in one arrest), Felon (a
+felony charge) and Mastermind (3 first-degree felonies in one arrest).
 
 WHAT IS NEW IN 3.17
 Shells explode on impact. A round that meets a car, truck, crew vehicle, base

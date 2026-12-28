@@ -15,6 +15,12 @@ This is the original. The official site is [cedarmill.space](https://cedarmill.s
 
 New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
+## New in 3.17.1
+
+- **Fines** for getting caught at wanted level 2 to 5, from $250 to $25,000.
+- **Criminal charges** with felony, misdemeanor and infraction classes and first, second and third degrees, on an arrest report and your criminal record.
+- **New trophies** up to Kingpin for $1,000,000 in fines.
+
 ## New in 3.17
 
 - **Shells explode on impact** and **every vehicle and train takes damage**.
@@ -88,7 +94,7 @@ New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
 ## Windows edition
 
-Download [Cedarmille 3.17](library/Cedarmille-3_17.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
+Download [Cedarmille 3.17.1](library/Cedarmille-3_17_1.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
 
 ## Help
 

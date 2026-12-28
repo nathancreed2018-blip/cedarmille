@@ -1,5 +1,5 @@
 CEDARMILLE HELP
-Version 3.17 · https://cedarmill.space
+Version 3.17.1 · https://cedarmill.space
 ================================================
 
 Cedarmille is a road, rail and driving sandbox. Build roads, bridges, railways
@@ -95,6 +95,15 @@ Repairs          Road crews fix damaged roads. Settings > Service bases sets
 Police           Damage things and the police chase you. Your wanted level
                  goes from 1 to 5. Patrol cars join from nearby police
                  stations, and helicopters come at high levels.
+Getting caught   Stop with a police car beside you for 2 seconds and you are
+                 arrested. Keep moving and they cannot arrest you.
+Fines            Level 1: a warning. Level 2: $250. Level 3: $1,000.
+                 Level 4: $5,000. Level 5: $25,000. Fines show next to the
+                 Total and count toward your budget.
+Charges          Every arrest comes with an arrest report. Charges are
+                 felonies, misdemeanors or infractions, and serious ones have
+                 a degree: third, second or first, by how much you did.
+                 They all go on your criminal record in Trophies.
 Everything can be hit: traffic, police cars, ambulances, tow trucks, fire
 engines, buses, fuel tankers, army patrols, trains, helicopters and planes.
 Damaged vehicles show a health bar. Wrecked trains derail.

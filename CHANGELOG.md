@@ -1,5 +1,27 @@
 # Changes
 
+## 3.17.1 · December 28, 2026
+
+**Fines**
+- Get caught at wanted level 2 or higher and you are fined: $250 at level 2, $1,000 at level 3, $5,000 at level 4 and $25,000 at level 5. Level 1 is still only a warning.
+- Fines show in the header next to the Total, count toward your budget cap, and are saved with your map. A new map starts with no fines.
+
+**Criminal charges**
+- Every arrest comes with an arrest report listing every charge from that drive, more than 20 kinds. Infractions include Speeding, Running a red light and Running a stop sign. Misdemeanors include Driving the wrong way, Reckless driving and Trespassing on a military base. Felonies include Assault on a police officer, Derailing a train and Shooting down an aircraft.
+- Serious charges have a degree, third, second or first, by how much you did. Evading police is third degree at level 2, second degree at levels 3 and 4, and first degree at level 5.
+- Every charge goes on your criminal record, shown in Trophies.
+
+**Trophies**
+- Fine trophies: Small-time crook ($1,000), Rap sheet ($10,000), Repeat offender ($50,000), Public enemy ($250,000) and Kingpin ($1,000,000).
+- Jailbird (10 arrests), Laundry list (5 charges in one arrest), Felon (a felony charge) and Mastermind (3 first-degree felonies in one arrest).
+
+**Cedar**
+- New game numbers: fines, arrests and charges.
+
+**Fixes**
+- Generating a random map no longer counts its roads toward building missions and trophies.
+- The celebrity convoy now always uses real cars when the map has a long enough road.
+
 ## 3.17 · December 28, 2026
 
 **Impacts and damage**

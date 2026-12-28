@@ -4,9 +4,9 @@
 
 ## Run the current edition
 
-1. Open [Cedarmille 3.17](Cedarmille-3_17.py) and choose **Download raw file**.
+1. Open [Cedarmille 3.17.1](Cedarmille-3_17_1.py) and choose **Download raw file**.
 2. On Windows with Python 3 and Tkinter installed, open a terminal in your download folder.
-3. Run `py Cedarmille-3_17.py`. The game and command manual are included in the file.
+3. Run `py Cedarmille-3_17_1.py`. The game and command manual are included in the file.
 
 ## Earlier versions and development snapshots
 
@@ -16,7 +16,8 @@
 
 | Python file | Notes |
 | --- | --- |
-| [3.17](Cedarmille-3_17.py) | Current master. Impacts and damage for every vehicle and train, real convoy, smarter traffic, real-scale aircraft and ships, trophies, help mode, every screen size. |
+| [3.17.1](Cedarmille-3_17_1.py) | Current master. Fines, criminal charges with degrees, criminal record and new trophies. |
+| [3.17](Cedarmille-3_17.py) | Impacts and damage for every vehicle and train, real convoy, smarter traffic, real-scale aircraft and ships, trophies, help mode, every screen size. |
 | [3.16.1](Cedarmille-3_16_1.py) | Rescue crews no longer freeze in pile-ups, realistic base and vehicle sizes, wide vehicles stay on the road. |
 | [3.16](Cedarmille-3_16.py) | Cedar 2, place weather, flood depth, rescue helicopters, hittable response vehicles and aircraft crashes. |
 | [3.15.8](Cedarmille-3_15_8.py) | Rare and seasonal events, Basic, Intermediate and Hard modes, new rounds and service base choices. |
@@ -49,9 +50,9 @@
 
 ## Archive notes
 
-The 3.5 files come from saved copies. The masters from 3.6.0 through the 3.10.1 preview were rebuilt from the saved version scripts. They passed the local launch check. Their exact contents may differ from earlier downloads. The 3.10.2 master was archived from the previous release. The 3.17 master matches the current desktop release.
+The 3.5 files come from saved copies. The masters from 3.6.0 through the 3.10.1 preview were rebuilt from the saved version scripts. They passed the local launch check. Their exact contents may differ from earlier downloads. The 3.10.2 master was archived from the previous release. The 3.17.1 master matches the current desktop release.
 
-The manual covers 3.17 and Cedar 2. Older versions support fewer commands. Online links in older masters may open the current multiplayer service. Keep separate map backups when trying older versions.
+The manual covers 3.17.1 and Cedar 2. Older versions support fewer commands. Online links in older masters may open the current multiplayer service. Keep separate map backups when trying older versions.
 
 ## CedarComp
 
