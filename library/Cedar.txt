@@ -1,5 +1,5 @@
 CEDAR
-Command manual for Cedarmille 3.15.8 and CedarAI
+Command manual for Cedarmille 3.16 and CedarAI
 ================================================
 
 VEHICLE HEIGHT AND WATER (3.14.2)
@@ -62,6 +62,138 @@ drift from west to east. This replaces the 25 to 55 minute forecasts below.
 Every few minutes an anomaly can appear: fog, thunderstorm, dust storm,
 heat wave, cold snap or tornado. Tornadoes damage buildings and trees.
 Rain forms pools that grow while it falls. Land near floods fills too.
+
+CEDAR 2 (3.16): ADAPTIVE LOOPS, FUNCTIONS AND MORE
+Cedarmille 3.16 brings Cedar 2. Cedar 1 is the classic language from 3.15.8
+and earlier, and every Cedar 1 program still works. CedarComp, the Cedar IDE
+and compiler, lets you write and test Cedar 1 and Cedar 2 programs outside the
+game: open it from Downloads or the CedarComp button in the Cedar panel.
+Adaptive loops
+every 5            Run the block, wait 5 seconds, and run it again.
+  .status()        Stops when the program stops or at break.
+end
+every 10 while driving     Repeat every 10 seconds while the condition holds.
+every 3 until time > 60    Repeat every 3 seconds until the condition is true.
+every gap                  The wait can be a variable or math: every gap * 2.
+forever            Loop until break or exit. Also: loop
+  if wanted > 3
+    break
+  end
+  .wait(1)
+end
+repeat laps        Repeat as many times as a variable says (0 to 1000).
+repeat laps * 2    Counts can be math. repeat 200 also works.
+repeat while fuel > 10     Same as while. Also repeat until ...
+while mph < 30 max 50      Stop after 50 passes at most, even if the
+                           condition still holds. Also until ... max N.
+for lap from 1 to laps     A loop with a named variable that changes each
+  .say(Lap {lap})          pass. Use any name of two letters or more.
+end                        The ends can be numbers, variables or math.
+for lap from 10 to 0 step -2      Count down in twos.
+wait while flying          Wait until the condition stops being true.
+wait until speed > 20      Wait until the condition is true.
+break / continue           Leave a loop, or skip to its next pass.
+exit                       End the whole program. Also: stop program
+
+Functions
+func warn(level)           Make your own command. Inputs are variables
+  .say(Level {level})      inside the function. Names need two letters
+end                        or more. Make functions outside other blocks.
+call warn(3)               Run it. warn(3) works too once it is defined.
+                           Inputs can be math: call warn(wanted + 1).
+func double(num)
+  return num * 2           return leaves the function. return with a value
+end                        stores it in result.
+call double(4)
+.say({result})             Says 8.
+Functions can call other functions, up to 40 deep.
+
+Math in expressions
+random(1,6)       A whole number from 1 to 6. random(10) is 1 to 10.
+chance(25)        1 a quarter of the time, otherwise 0.
+min(a,b,...)  max(a,b,...)  abs(x)  round(x)  round(x,2)  floor(x)
+ceil(x)  sqrt(x)  pow(a,b)  sign(x)  clamp(x,low,high)  between(x,a,b)
+Use them anywhere a number goes: var roll = random(1,6),
+set best = max(best, mph), if between(mph, 30, 50).
+Math works inside .say: .say(Next roll {random(1,6)}, double {laps * 2}).
+
+New game numbers (use in conditions, math and {braces})
+time          Seconds since the program started.
+wrecks        Wrecks on the map.          traffic     Cars on the map.
+police        Police cars chasing you.    wanted      Wanted level 0 to 5.
+helicopters   Police and rescue helicopters in the air.
+downed        Helicopters and planes shot down.
+roadsdamaged  Damaged or destroyed road spots.
+caught        Golden cars caught.         meteorites  Meteorites collected.
+rareevents    Rare events happening now.  zones       Weather zones.
+altitude      Your altitude in feet when flying.
+x  y          Your position in meters.    heading     Your heading 0 to 359.
+water         Water depth where you are, in centimeters.
+temp          Temperature where you are.
+Also from before: mph, fuel, health, ammo, damage, convoy, lights.
+
+New conditions
+flying  crashed  helicopter  golden  rareevent  wanted  flooded  night
+chance 30            True about 30% of the times it is checked.
+event ufo            True while that rare event is happening.
+season christmas     True during that season or scenario.
+mode basic           True in that mode. Also intermediate and hard.
+weather rain         True when the weather where you are is rain.
+                     Also clear, cloudy and snow.
+Combine them with and, or and not: if wanted >= 3 and not flying.
+
+New commands
+.weather.here(rain,800)     Place weather where you are, 800 m across.
+                            Use rain, snow, cloudy, clear, fog, thunder,
+                            heat, cold, dust, tornado, flood or storm.
+.weather.at(2000,1500,fog,1200)   Place weather at a spot, in meters.
+.flood.here(800)            Start a flood where you are.
+.flood.depth(medium)        Also shallow, deep and mixed.
+.heli.on()                  Rescue helicopters fly in when no road reaches
+                            a wreck. .heli.off() keeps crews on roads.
+                            .heli.always() sends helicopters every time.
+.repair.fast()              Also slow, normal and instant.
+.depot.fire(3)              Bases of one type on each map, 0 to 10, or
+                            auto. Use ems, tow, yard, crew, fire, police,
+                            fuel, bus or army.
+.vehicle(Manta amphibious carrier)   Choose a vehicle by name.
+.wrecks.clear()             Remove all wrecks.
+.status()                   Show time, speed, fuel, wanted level, wrecks,
+                            traffic, helicopters and weather.
+.log(Lap {lap} done)        Write a line in the Cedar log, without a pop-up.
+.pick(Left|Right|Straight)  Say one of the choices at random.
+English: "make floods medium", "put rain here", "helicopters off",
+"repairs instant", "status", "clear wrecks", "use the manta".
+
+PLACE WEATHER AND FLOOD DEPTH (3.16)
+Forecast > Place weather: choose the weather and a size from 300 m to 5 km,
+then press Click the map to place and click where you want it, or press Here
+to put it where you are. Rain, snow, clouds and clear sky become weather
+zones that stay until you remove them. Fog, thunderstorms, heat waves, cold
+snaps, dust storms and tornadoes start there and drift slowly with the wind.
+Floods and storms start there and fade after a few minutes. Press Escape to
+cancel. The same tool is in Settings > Weather events.
+Flood depth (Settings > Weather events or the Forecast): Shallow floods let
+most vehicles through, Medium floods stop small cars, Deep floods stop almost
+everything. Mixed varies from flood to flood.
+
+HELICOPTERS, HITTING RESPONSE VEHICLES AND AIRCRAFT CRASHES (3.16)
+When no road reaches a wreck, help comes by air: an air ambulance and a
+heavy-lift helicopter fly straight there, and the heavy-lift helicopter
+carries the wreck away. This helps most with permanent destruction, when
+destroyed roads stay cut.
+Every response vehicle can be hit: ambulances, tow trucks, repair crews,
+snowplows, fire engines, police station cars, buses, fuel trucks, army
+trucks and helicopters. Shells aim at them directly. A destroyed one leaves
+a wreck, and more help is sent for it.
+Police helicopters, air ambulances and heavy-lift helicopters can be shot
+down. They spin down trailing smoke and crash. A downed police helicopter
+is replaced after about a minute.
+Aircraft that are shot down glide down trailing smoke and fire, then crash.
+Where any aircraft or helicopter crashes, the blast damages roads,
+buildings and nearby cars, following your destruction settings: No
+destruction stops it, Partial destruction keeps it lighter, and permanent
+destruction leaves the damage for good.
 
 MODES, RARE EVENTS, NEW ROUNDS AND SERVICE BASES (3.15.8)
 Mode: Basic, Intermediate or Hard, from the Mode menu beside Hide tools or in

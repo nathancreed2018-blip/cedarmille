@@ -1,7 +1,8 @@
 import sys
-sys.path.insert(0,'/home/claude/seal')
-from clone156 import clone,options,NEW
-MOD=open('/home/claude/seal/m156.js',encoding='utf-8').read()
+sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
+import importlib.util as _u,os as _o
+_s=_u.spec_from_file_location('clone156',_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'vehicle-cloner-3.15.6.py'));_m=_u.module_from_spec(_s);_s.loader.exec_module(_m);clone,options,NEW=_m.clone,_m.options,_m.NEW
+MOD=open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'module-3.15.6.js'),encoding='utf-8').read()
 MANUAL_LINES="""TRAFFIC LIGHTS, VARIABLES, TRAINS AND VEHICLES (3.15.6)
 Traffic lights: place them from Signs > Traffic light, from Add building >
 Traffic light (it goes just ahead of you on the road), or with Cedar. Each

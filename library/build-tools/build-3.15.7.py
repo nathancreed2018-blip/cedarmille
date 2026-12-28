@@ -1,5 +1,5 @@
 import sys
-MOD=open('/home/claude/seal/m157.js',encoding='utf-8').read()
+MOD=open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'module-3.15.7.js'),encoding='utf-8').read()
 MANUAL_LINES="""WEATHER ZONES (3.15.7)
 Draw a shape on the map and choose the weather inside it: clear, cloudy, rain
 or snow. Inside a zone that weather always wins over the districts, the

@@ -10,6 +10,38 @@ Open a file and choose **Download raw file**. Keep older builds in separate fold
 
 This is the original standalone Road Builder with city snapping, 14 road options, scrolling and construction costs. The creator calls this release 0.0. The original window title has no version number. The same file is listed below under Road Builder.
 
+## Previous desktop masters (27)
+
+Earlier releases of the Windows edition, newest first. The current version is not listed here: get it from the [library](README.md) or Downloads in the game.
+
+- [Cedarmille-3_15_8.py](Cedarmille-3_15_8.py) · 3.15.8
+- [Cedarmille-3_15_7.py](Cedarmille-3_15_7.py) · 3.15.7
+- [Cedarmille-3_15_6.py](Cedarmille-3_15_6.py) · 3.15.6
+- [Cedarmille-3_15_5.py](Cedarmille-3_15_5.py) · 3.15.5
+- [Cedarmille-3_15_1.py](Cedarmille-3_15_1.py) · 3.15.1
+- [Cedarmille-3_15.py](Cedarmille-3_15.py) · 3.15
+- [Cedarmille-3_14_16.py](Cedarmille-3_14_16.py) · 3.14.16
+- [Cedarmille-3_14_15.py](Cedarmille-3_14_15.py) · 3.14.15
+- [Cedarmille-3_14_1.py](Cedarmille-3_14_1.py) · 3.14.1
+- [Cedarmille-3_14_0.py](Cedarmille-3_14_0.py) · 3.14.0
+- [Cedarmille-3_13_2.py](Cedarmille-3_13_2.py) · 3.13.2
+- [Cedarmille-3_13_1.py](Cedarmille-3_13_1.py) · 3.13.1
+- [Cedarmille-3_13_0.py](Cedarmille-3_13_0.py) · 3.13.0
+- [Cedarmille-3_12_1.py](Cedarmille-3_12_1.py) · 3.12.1
+- [Cedarmille-3_12_0.py](Cedarmille-3_12_0.py) · 3.12.0
+- [Cedarmille-3_11_0.py](Cedarmille-3_11_0.py) · 3.11.0
+- [Cedarmille-3.10.2.py](Cedarmille-3.10.2.py) · 3.10.2
+- [Cedarmille-3.10.1-preview.py](Cedarmille-3.10.1-preview.py) · 3.10.1-preview
+- [Cedarmille-3.10.0.py](Cedarmille-3.10.0.py) · 3.10.0
+- [Cedarmille-3.9.0.py](Cedarmille-3.9.0.py) · 3.9.0
+- [Cedarmille-3.8.0.py](Cedarmille-3.8.0.py) · 3.8.0
+- [Cedarmille-3.7.0.py](Cedarmille-3.7.0.py) · 3.7.0
+- [Cedarmille-3.6.0.py](Cedarmille-3.6.0.py) · 3.6.0
+- [Cedarmille-3.5.1-CedarAI.py](Cedarmille-3.5.1-CedarAI.py) · 3.5.1-CedarAI
+- [Cedarmille-3.5.1-original.py](Cedarmille-3.5.1-original.py) · 3.5.1-original
+- [Cedarmille-3.5.0-alternate.py](Cedarmille-3.5.0-alternate.py) · 3.5.0-alternate
+- [Cedarmille-3.5.0.py](Cedarmille-3.5.0.py) · 3.5.0
+
 ## Early Cedarmille versions (22)
 
 Version numbers come from the game window. The 2.6 copy was saved as test26.py. Descriptive suffixes distinguish different copies with the same version.

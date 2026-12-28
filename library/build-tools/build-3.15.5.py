@@ -1,5 +1,5 @@
 import sys
-MOD=open('/home/claude/seal/m155.js',encoding='utf-8').read()
+MOD=open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'module-3.15.5.js'),encoding='utf-8').read()
 ND=[
 ("function explodeNow53(point,radius,fromPlayer,power,source,z){\n  blast50(",
  "function explodeNow53(point,radius,fromPlayer,power,source,z){\n  if(window.nd55){blasts.push({point:{...point},radius,expires:performance.now()+720});repaint();return false}\n  blast50("),

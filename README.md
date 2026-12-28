@@ -15,6 +15,13 @@ This is the original. The official site is [cedarmill.space](https://cedarmill.s
 
 New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
+## New in 3.16
+
+- **Cedar 2**: adaptive loops, your own functions, math, and many new game numbers, conditions and commands.
+- **CedarComp**: the Cedar IDE and compiler. [Open CedarComp](https://cedarmill.space/cedarcomp.html) or get it from **Downloads** in the game.
+- **Place weather** exactly where you click, and choose how deep floods get.
+- **Rescue helicopters**, response vehicles you can hit, and aircraft that crash where they fall.
+
 ## New in 3.15.8
 
 - **Rare events** with different chances, from deer crossings to UFOs and a legendary golden car.
@@ -67,7 +74,7 @@ New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
 ## Windows edition
 
-Download [Cedarmille 3.15.8](library/Cedarmille-3_15_8.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
+Download [Cedarmille 3.16](library/Cedarmille-3_16.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
 
 ## Help
 

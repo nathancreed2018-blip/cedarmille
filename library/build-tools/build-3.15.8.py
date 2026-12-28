@@ -1,5 +1,5 @@
 import sys
-MOD=open('/home/claude/seal/m158.js',encoding='utf-8').read()
+MOD=open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'module-3.15.8.js'),encoding='utf-8').read()
 MANUAL_LINES="""MODES, RARE EVENTS, NEW ROUNDS AND SERVICE BASES (3.15.8)
 Mode: Basic, Intermediate or Hard, from the Mode menu beside Hide tools or in
 Settings > Mode. Basic shows the main tools and turns off fuel, breakdowns,

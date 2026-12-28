@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CedarComp · Cedar IDE and compiler</title>
+<style>
+:root{--bg:#0b1a17;--panel:#11241f;--line:#21403a;--text:#e8f3ef;--dim:#9ab8ae;--accent:#2a8f74;--warn:#e8b04a;--bad:#ff7b6b;--key:#7fd1ff;--cmd:#ffd27a;--num:#c3a6ff;--com:#6f8f86;--str:#9fe39a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:#0e2420;border-bottom:1px solid var(--line)}
+header h1{font-size:18px;margin:0 8px 0 0;letter-spacing:.3px}
+header h1 small{font-weight:500;color:var(--dim);font-size:12px;margin-left:6px}
+button,select{font:600 13px system-ui;padding:6px 10px;border-radius:8px;border:1px solid #3d6a60;background:#16322c;color:var(--text);cursor:pointer}
+button:hover{background:#1d4239}button.go{background:var(--accent);border-color:#3cc9a3}button.stop{background:#5a2620;border-color:#a84b3f}
+button:disabled{opacity:.5;cursor:default}
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr);height:calc(100% - 82px)}
+@media (max-width:860px){main{grid-template-columns:1fr;height:auto}#editorWrap{height:55vh}#side{height:60vh}}
+#editorWrap{position:relative;border-right:1px solid var(--line);display:flex;min-height:0}
+#gutter{width:46px;padding:10px 6px 10px 0;text-align:right;color:#56756c;font:13px/20px ui-monospace,Consolas,monospace;background:#0d1f1b;overflow:hidden;user-select:none;white-space:pre}
+#gutter .err{color:var(--bad);font-weight:700}#gutter .warn{color:var(--warn)}#gutter .run{color:#3cc9a3;font-weight:700}
+#codeBox{position:relative;flex:1;min-width:0}
+#hl,#code{position:absolute;inset:0;margin:0;padding:10px 12px;font:13px/20px ui-monospace,Consolas,monospace;white-space:pre;overflow:auto;tab-size:2;border:0}
+#hl{pointer-events:none;color:var(--text)}
+#code{background:transparent;color:transparent;caret-color:#fff;resize:none;outline:none}
+#code::selection{background:#2a8f7466;color:transparent}
+.k{color:var(--key);font-weight:600}.c{color:var(--cmd)}.n{color:var(--num)}.m{color:var(--com);font-style:italic}.s{color:var(--str)}.f{color:#ff9ecf}
+#side{display:flex;flex-direction:column;min-height:0}
+#tabs{display:flex;gap:2px;padding:6px 8px 0;background:#0e2420;border-bottom:1px solid var(--line)}
+#tabs button{border-radius:8px 8px 0 0;border-bottom:0;background:#11241f}#tabs button.on{background:var(--panel);border-color:var(--accent)}
+.pane{flex:1;overflow:auto;padding:10px 12px;background:var(--panel);display:none;min-height:0}.pane.on{display:block}
+#console div{font:13px/1.5 ui-monospace,Consolas,monospace;padding:1px 0;border-bottom:1px dashed #ffffff0d;white-space:pre-wrap;word-break:break-word}
+#console .t{color:#56756c;margin-right:6px}#console .say{color:#fff}#console .cmd{color:var(--cmd)}#console .err{color:var(--bad)}#console .info{color:var(--dim)}#console .ok{color:#6fe0b8}
+#problems div{padding:6px 8px;margin:4px 0;border-radius:8px;background:#0d1f1b;cursor:pointer}#problems .err{border-left:3px solid var(--bad)}#problems .warn{border-left:3px solid var(--warn)}#problems .ok{border-left:3px solid #3cc9a3}
+table{border-collapse:collapse;width:100%}td,th{padding:4px 6px;border-bottom:1px solid #ffffff12;text-align:left;font-size:13px}th{color:var(--dim);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.grid label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--dim);background:#0d1f1b;padding:6px 8px;border-radius:8px}
+.grid input[type=number],.grid select{width:100%;padding:4px 6px;border-radius:6px;border:1px solid #3d6a60;background:#16322c;color:#fff;font:600 13px system-ui}
+.grid label.chk{flex-direction:row;align-items:center;gap:6px;color:var(--text)}
+footer{height:28px;display:flex;align-items:center;gap:14px;padding:0 12px;font-size:12px;color:var(--dim);background:#0e2420;border-top:1px solid var(--line);overflow:hidden;white-space:nowrap}
+#toast{position:fixed;right:16px;bottom:40px;background:#123d33;border:1px solid #3cc9a3;padding:10px 14px;border-radius:10px;max-width:360px;opacity:0;transition:opacity .25s;pointer-events:none}
+#toast.on{opacity:1}
+.ref h3{margin:14px 0 6px;font-size:14px;color:#bfe9da}.ref code{font:12.5px ui-monospace,Consolas,monospace;background:#0d1f1b;padding:1px 5px;border-radius:5px;color:var(--cmd)}.ref p{margin:4px 0;color:#d6e8e2}
+.tag2{display:inline-block;font-size:10.5px;padding:0 5px;border-radius:5px;background:#2a8f74;color:#fff;margin-left:4px;vertical-align:1px}
+</style>
+</head>
+<body>
+<header>
+  <h1>CedarComp <small>Cedar IDE and compiler · 1.0</small></h1>
+  <select id="lang" title="Language version"><option value="2">Cedar 2</option><option value="1">Cedar 1 (classic)</option></select>
+  <button id="bNew" type="button">New</button>
+  <button id="bOpen" type="button">Open</button>
+  <button id="bSave" type="button">Save</button>
+  <select id="examples"><option value="">Examples…</option></select>
+  <button id="bCheck" type="button">Compile</button>
+  <button id="bRun" type="button" class="go">▶ Run</button>
+  <button id="bStop" type="button" class="stop" disabled>■ Stop</button>
+  <select id="speed" title="Run speed"><option value="1">1× speed</option><option value="4">4× speed</option><option value="20">20× speed</option><option value="0">Instant</option></select>
+  <button id="bCopy" type="button" title="Copy the program to paste into Cedarmille">Copy for Cedarmille</button>
+  <input id="file" type="file" accept=".cedar,.txt" hidden>
+</header>
+<main>
+  <div id="editorWrap"><div id="gutter">1</div><div id="codeBox"><pre id="hl" aria-hidden="true"></pre><textarea id="code" spellcheck="false" aria-label="Cedar program"></textarea></div></div>
+  <div id="side">
+    <div id="tabs"><button class="on" data-p="console">Console</button><button data-p="problems">Problems</button><button data-p="vars">Variables</button><button data-p="game">Game</button><button data-p="ref">Reference</button></div>
+    <div class="pane on" id="console"></div>
+    <div class="pane" id="problems"></div>
+    <div class="pane" id="vars"></div>
+    <div class="pane" id="game"></div>
+    <div class="pane ref" id="ref"></div>
+  </div>
+</main>
+<footer><span id="stLang">Cedar 2</span><span id="stPos">Ln 1, Col 1</span><span id="stComp">Not compiled yet</span><span id="stRun">Idle</span><span style="margin-left:auto">© 2026 Nathan Creed · Cedarmille · cedarmill.space</span></footer>
+<div id="toast"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const code=$('code'),hl=$('hl'),gutter=$('gutter');
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+/* ================= LANGUAGE TABLES ================= */
+const KEYWORDS=['if','else','end','while','until','repeat','for','from','to','step','each','bot','every','forever','loop','max','break','continue','wait','func','function','def','call','return','exit','var','set','change','by','let','and','or','not'];
+const CEDAR2_BUILTINS=['wrecks','traffic','police','wanted','helicopters','downed','roadsdamaged','caught','meteorites','rareevents','altitude','zones','x','y','heading','water','temp'];
+const CEDAR1_BUILTINS=['time','bots','speed','hull','flood','power','mph','fuel','health','ammo','damage','convoy','lights'];
+const FN={
+  random:(a,b)=>a==null?Math.random():b==null?Math.floor(Math.random()*Math.max(1,Math.floor(a)))+1:Math.floor(Math.min(a,b)+Math.random()*(Math.abs(b-a)+1)),
+  chance:p=>Math.random()*100<p?1:0,min:(...a)=>a.length?Math.min(...a):0,max:(...a)=>a.length?Math.max(...a):0,
+  abs:Math.abs,floor:Math.floor,ceil:Math.ceil,sign:Math.sign,sqrt:x=>Math.sqrt(Math.max(0,x)),
+  round:(x,d=0)=>{const k=10**Math.max(0,Math.min(6,Math.round(d)));return Math.round(x*k)/k},
+  pow:Math.pow,clamp:(x,a,b)=>Math.min(Math.max(x,Math.min(a,b)),Math.max(a,b)),between:(x,a,b)=>x>=Math.min(a,b)&&x<=Math.max(a,b)?1:0
+};
+const TRUTH1=['driving','moving','stopped','raining','snowing','swimming','sinking','aboard','pursuit','aimed','chased','war','broken','inzone'];
+const TRUTH2=['flying','crashed','helicopter','golden','rareevent','wanted','flooded','night'];
+/* game commands: [pattern, what it does, needs Cedar 2] */
+const CMDS=[
+ [/^\.bots\((\d+)\)$/,'Create $1 bot cars',0,(m)=>{G.bots=+m[1]}],
+ [/^\.(follow|stop|fast|slow|patrol|explore|park|home|race|scatter|convoy|wander)\(\)$/,'All bots: $1',0],
+ [/^bots\.(all|bot\d+(?:-\d+)?)\.[a-z]+\((-?\d+)?\)$/,'Bot command',0],
+ [/^bots\.(all|bot\d+(?:-\d+)?)\.[a-z]+$/,'Bot command',0],
+ [/^(?:bots\.(?:all|bot\d+(?:-\d+)?)\.|player\.control\.)?\.?(turretset|turretrotate|gunangle|ammo)\((-?\d+(?:\.\d+)?)?\)$/,'Gun: $1 $2',0],
+ [/^crew\.(p\d+|me)\.[a-z]+\(\)$/,'Crew job',0],
+ [/^(boat|train)\.[a-z]+\((-?\d+)?\)$/,'$1 command',0],
+ [/^\.traffic\.(none|light|medium|heavy|veryheavy|extreme)\(\)$/,'Traffic: $1',0],
+ [/^\.war\.(start|stop)\(\)$/,'Bot war: $1',0,(m)=>{G.war=m[1]==='start'}],
+ [/^\.convoy\.(on|off)\(\)$/,'Convoy chases: $1',0],
+ [/^\.lights\.(add|junctions|auto|red|green|yellow|flash|remove|list)\(\)$/,'Traffic lights: $1',0,(m)=>{if(m[1]==='junctions')G.lights=Math.max(G.lights,12);if(m[1]==='add')G.lights++;if(m[1]==='remove')G.lights=0}],
+ [/^\.lights\.(pattern\(\d+,\d+,\d+\)|wave\(\d+\))$/,'Traffic lights: $1',0],
+ [/^\.light\(\d+(?:-\d+)?\)\.(red|green|yellow|flash|auto|remove|pattern\(\d+,\d+,\d+\)|offset\(-?\d+\))\(?\)?$/,'One traffic light: $1',0],
+ [/^\.fuel\.(on|off|fill)\(\)$/,'Fuel: $1',0,(m)=>{if(m[1]==='fill')G.fuel=100}],
+ [/^\.breakdowns\.(on|off)\(\)$/,'Breakdowns: $1',0],[/^\.nodestroy\.(on|off)\(\)$/,'No destruction: $1',0],
+ [/^\.build\.(gas|fire|police|fueldepot|bus|army|light|mechanic|depot|ems|tow)\(\)$/,'Build: $1',0],
+ [/^\.weather\.(clear|cloudy|rain|snow|auto|custom)\(\)$/,'Weather: $1',0,(m)=>{if(m[1]!=='auto'&&m[1]!=='custom')G.weather=m[1]}],
+ [/^\.event\.(fog|thunder|heat|cold|dust|tornado|flood|storm)\(\)$/,'Weather event: $1',0],
+ [/^\.time\.(day|sunset|night|auto)\(\)$/,'3D lighting: $1',0,(m)=>{G.night=m[1]==='night'}],
+ [/^\.train\.(loco\([a-z]+(?:,\d)?\)|add\([a-z]+(?:,\d+)?\)|clear\(\)|drive\(\)|use\(\)|random\(\))$/,'Train builder: $1',0],
+ [/^\.zone\.(here\((clear|cloudy|rain|snow)(,\d+)?\)|draw\((clear|cloudy|rain|snow)\))$/,'Weather zone: $1',0,()=>{G.zones++}],
+ [/^\.zone\(\d+\)\.(clear|cloudy|rain|snow|on|off|remove)\(\)$/,'Weather zone: $1',0],[/^\.zones\.(clear|list|on|off)\(\)$/,'Weather zones: $1',0,(m)=>{if(m[1]==='clear')G.zones=0}],
+ [/^\.rare\.([a-z]+)\(\)$/,'Start rare event: $1',0,(m)=>{G.event=m[1];G.rareevents=1}],
+ [/^\.season\.([a-z]+)\(\)$/,'Season: $1',0,(m)=>{G.season=m[1]}],[/^\.mode\.(basic|intermediate|hard)\(\)$/,'Mode: $1',0,(m)=>{G.mode=m[1]}],
+ [/^\.heli(?:copters)?\.(on|off|always)\(\)$/,'Rescue helicopters: $1',1],
+ [/^\.repair\.(slow|normal|fast|instant)\(\)$/,'Repair speed: $1',1],
+ [/^\.flood\.depth\((shallow|medium|deep|mixed)\)$/,'Flood depth: $1',1],
+ [/^\.flood\.here\((\d+)?\)$/,'Flood where you are',1,()=>{G.water=Math.max(G.water,60)}],
+ [/^\.weather\.here\((rain|snow|cloudy|clear|fog|thunder|heat|cold|dust|tornado|flood|storm)(?:,(\d+))?\)$/,'Place $1 where you are',1,(m)=>{if(['rain','snow','cloudy','clear'].includes(m[1])){G.weather=m[1];G.zones++}}],
+ [/^\.weather\.at\(-?\d+,-?\d+,(rain|snow|cloudy|clear|fog|thunder|heat|cold|dust|tornado|flood|storm)(?:,\d+)?\)$/,'Place $1 at a spot',1],
+ [/^\.depot\.(ems|tow|yard|yards|crew|crews|fire|police|fuel|bus|army|military)\((\d+|auto)\)$/,'Bases: $1 = $2',1],
+ [/^\.vehicle\((.{2,60})\)$/,'Vehicle: $1',1],[/^\.wrecks\.clear\(\)$/,'Clear wrecks',1,()=>{G.wrecks=0}],
+ [/^\.status\(\)$/,'Status',1],
+];
+
+/* ================= SIMULATED GAME ================= */
+const G={mph:0,fuel:100,health:100,ammo:40,damage:0,convoy:0,lights:0,bots:0,hull:100,flood:0,power:0,wrecks:0,traffic:120,police:0,wanted:0,helicopters:0,downed:0,roadsdamaged:0,caught:0,meteorites:0,rareevents:0,altitude:0,zones:0,x:1200,y:800,heading:90,water:0,temp:12,
+  driving:true,flying:false,crashed:false,golden:false,night:false,broken:false,war:false,aimed:false,swimming:false,sinking:false,aboard:false,inzone:false,
+  weather:'clear',season:'christmas',mode:'hard',event:'',sim:true};
+const NUMKEYS=['mph','fuel','health','ammo','damage','convoy','lights','bots','hull','flood','power','wrecks','traffic','police','wanted','helicopters','downed','roadsdamaged','caught','meteorites','rareevents','altitude','zones','x','y','heading','water','temp'];
+const FLAGS=['driving','flying','crashed','golden','night','broken','war','aimed','swimming','sinking','aboard','inzone'];
+function builtin(name,clock){
+  if(name==='time')return Math.round(clock*10)/10;
+  if(name==='speed')return G.mph;
+  if(name==='fuel')return Math.round(G.fuel);
+  return Object.hasOwn(G,name)&&typeof G[name]==='number'?G[name]:undefined;
+}
+function truth(name){
+  switch(name){
+    case 'moving':return G.mph>1;case 'stopped':return G.mph<=1;case 'raining':return G.weather==='rain';case 'snowing':return G.weather==='snow';
+    case 'helicopter':return G.helicopters>0;case 'rareevent':return G.rareevents>0||!!G.event;case 'wanted':return G.wanted>0;case 'flooded':return G.water>5;
+    case 'pursuit':case 'chased':return G.police>0||G.convoy>0;
+    default:return !!G[name];
+  }
+}
+
+/* ================= COMPILER ================= */
+class CedarError extends Error{constructor(line,msg){super(msg);this.line=line}}
+function prepare(src){
+  const raw=[];
+  src.split('\n').forEach((s,i)=>{const spaces=s.match(/^\s*/)[0].replace(/\t/g,'  ').length;const body=s.replace(/#.*$/,'');for(const part of body.split(';'))if(part.trim())raw.push({text:part.trim().replace(/:$/,'').replace(/\s+/g,' '),no:i+1,spaces})});
+  const isHead=t=>/^(for|repeat|while|until|if|every|func|function|def)\s|^(forever|loop)$/i.test(t);
+  if(raw.some(l=>l.text.toLowerCase()==='end')||!raw.some(l=>isHead(l.text)))return raw;
+  const out=[],levels=[raw[0]?.spaces||0];let header=null;
+  for(const line of raw){
+    if(header){if(line.spaces<=levels.at(-1))throw new CedarError(line.no,'Indent the block under line '+header.no+', or add end.');levels.push(line.spaces);header=null}
+    else{while(levels.length>1&&line.spaces<levels.at(-1)){levels.pop();if(line.text.toLowerCase()!=='else'||line.spaces!==levels.at(-1))out.push({text:'end',no:line.no,inserted:true})}
+      if(line.spaces!==levels.at(-1))throw new CedarError(line.no,'Line this up with the start of its block.')}
+    if(isHead(line.text)||line.text.toLowerCase()==='else')header=line;out.push(line)
+  }
+  if(header)throw new CedarError(header.no,'Add an indented command under this line.');
+  while(levels.length>1){levels.pop();out.push({text:'end',no:raw.at(-1).no,inserted:true})}
+  return out;
+}
+function compile(src,ver){
+  const v2=ver===2,warnings=[],lines=prepare(src),declared=new Set(),funcs={},calls=[],stats={commands:0,loops:0,functions:0};
+  let j=0;
+  const need2=(no,what)=>{if(!v2)throw new CedarError(no,what+' needs Cedar 2. Switch the version to Cedar 2, or rewrite it the classic way.')};
+  // pre-scan functions
+  for(const l of lines){const m=l.text.toLowerCase().match(/^(?:func|function|def)\s+([a-z][a-z0-9_]{1,23})(?:\(([^)]*)\))?$/);if(m){need2(l.no,'Functions');funcs[m[1]]={params:(m[2]||'').split(',').map(x=>x.trim()).filter(Boolean),body:null,no:l.no};for(const p of funcs[m[1]].params){if(!/^[a-z][a-z0-9_]{1,23}$/.test(p))throw new CedarError(l.no,'Name each input with two letters or more, for example func jump(times).');declared.add(p)}}}
+  if(lines.some(l=>/^return\s+/i.test(l.text)))declared.add('result');
+  function tokens(src,no){const out=[],re=/\s*(\d+(?:\.\d+)?|[a-z_][a-z0-9_]*|[-+*\/%(),])/giy;let i=0;src=src.trim();while(i<src.length){re.lastIndex=i;const m=re.exec(src);if(!m)throw new CedarError(no,'I do not understand "'+src+'". Use numbers, names and + - * / % ( ).');out.push(m[1].toLowerCase());i=re.lastIndex;while(src[i]===' ')i++}return out}
+  function expr(src,no,letters){
+    const tk=tokens(src,no);let k=0;
+    const atom=()=>{const t=tk[k++];if(t==null)throw new CedarError(no,'Something is missing in "'+src+'".');
+      if(t==='('){const e=sum();if(tk[k++]!==')')throw new CedarError(no,'A ) is missing in "'+src+'".');return e}
+      if(t==='-'){const e=atom();return ctx=>-e(ctx)}
+      if(/^\d/.test(t)){const n=+t;return ()=>n}
+      if(Object.hasOwn(FN,t)&&tk[k]==='('){need2(no,'The function '+t+'()');k++;const args=[];if(tk[k]!==')'){args.push(sum());while(tk[k]===','){k++;args.push(sum())}}if(tk[k++]!==')')throw new CedarError(no,'A ) is missing after '+t+'.');const f=FN[t];return ctx=>{const r=f(...args.map(a=>a(ctx)));return Number.isFinite(r)?r:0}}
+      if(t.length===1&&letters.has(t))return ctx=>ctx.letters[t]??0;
+      if(CEDAR1_BUILTINS.includes(t))return ctx=>builtin(t,ctx.clock);
+      if(CEDAR2_BUILTINS.includes(t)&&!(t.length===1&&letters.has(t))){need2(no,'The game number '+t);return ctx=>builtin(t,ctx.clock)}
+      if(!declared.has(t))throw new CedarError(no,'Create '+t+' first, for example var '+t+' = 0.');
+      return ctx=>{const v=ctx.V[t];return typeof v==='number'?v:Number(v)||0}};
+    const prod=()=>{let a=atom();while(['*','/','%'].includes(tk[k])){const op=tk[k++],b=atom(),x=a;a=op==='*'?c=>x(c)*b(c):op==='/'?c=>{const d=b(c);return d?x(c)/d:0}:c=>{const d=b(c);return d?x(c)%d:0}}return a};
+    const sum=()=>{let a=prod();while(['+','-'].includes(tk[k])){const op=tk[k++],b=prod(),x=a;a=op==='+'?c=>x(c)+b(c):c=>x(c)-b(c)}return a};
+    const f=sum();if(k<tk.length)throw new CedarError(no,'Check "'+src+'". Something extra is at the end.');
+    return c=>{const r=f(c);return Number.isFinite(r)?Math.round(r*1000)/1000:0};
+  }
+  function cond(text,no,letters){
+    const t=text.trim().toLowerCase();
+    const or=splitTop(t,' or ');if(or.length>1){const p=or.map(x=>cond(x,no,letters));return c=>p.some(f=>f(c))}
+    const and=splitTop(t,' and ');if(and.length>1){const p=and.map(x=>cond(x,no,letters));return c=>p.every(f=>f(c))}
+    if(t.startsWith('not ')){const f=cond(t.slice(4),no,letters);return c=>!f(c)}
+    if(TRUTH1.includes(t))return ()=>truth(t);
+    if(TRUTH2.includes(t)){need2(no,'The condition '+t);return ()=>truth(t)}
+    let m;
+    if(m=t.match(/^chance\s+(\d+(?:\.\d+)?)%?$/)){need2(no,'chance');const p=+m[1];return ()=>Math.random()*100<p}
+    if(m=t.match(/^event\s+([a-z]+)$/)){need2(no,'event');return ()=>G.event===m[1]}
+    if(m=t.match(/^season\s+([a-z]+)$/)){need2(no,'season');return ()=>G.season===m[1]}
+    if(m=t.match(/^mode\s+(basic|intermediate|hard)$/)){need2(no,'mode');return ()=>G.mode===m[1]}
+    if(m=t.match(/^weather\s+(clear|cloudy|rain|snow)$/)){need2(no,'weather');return ()=>G.weather===m[1]}
+    if(m=t.match(/^light\s*\(?(\d+)\)?\s*(?:is\s*)?(red|green|yellow|flash)$/))return ()=>false;
+    if(m=t.match(/^zone\s*(\d+)$/))return ()=>G.inzone;
+    if(m=t.match(/^(.+?)\s*(<=|>=|==|!=|<|>)\s*(.+)$/)){const a=expr(m[1],no,letters),b=expr(m[3],no,letters),op=m[2];return c=>{const x=a(c),y=b(c);return {'<':x<y,'>':x>y,'==':x===y,'!=':x!==y,'>=':x>=y,'<=':x<=y}[op]}}
+    throw new CedarError(no,'I do not know the condition "'+text+'". Try driving, moving, speed > 20, fuel < 30 or wanted >= 2.');
+  }
+  function splitTop(t,sep){const out=[];let d=0,cur='';for(let i=0;i<t.length;i++){const ch=t[i];if(ch==='(')d++;if(ch===')')d--;if(!d&&t.startsWith(sep,i)){out.push(cur);cur='';i+=sep.length-1;continue}cur+=ch}out.push(cur);return out.map(s=>s.trim()).filter(Boolean)}
+  const fmtCheck=(text,no,letters,fx={})=>{for(const m of text.matchAll(/\{([^{}]{1,80})\}/g)){const q=m[1].trim().toLowerCase();if(!/^[a-z][a-z0-9_]*$/.test(q))need2(no,'Math inside { } in messages');try{fx[q]=expr(q,no,letters)}catch(e){if(/^[a-z][a-z0-9_]*$/.test(q))warnings.push({line:no,msg:'{'+q+'} is not a variable yet. It will show as {'+q+'}.'});else throw e}}return fx};
+  function block(depth,letters,inLoop,inFunc){
+    if(depth>8)throw new CedarError(lines[j-1]?.no||1,'Use at most eight levels of blocks.');
+    const out=[];
+    while(j<lines.length){
+      const L=lines[j],low=L.text.toLowerCase(),no=L.no;
+      if(low==='end'||low==='else')break;
+      j++;let m;
+      // let constants
+      if(m=low.match(/^let\s+([a-z][a-z0-9_]{0,23})\s*=\s*(-?\d+(?:\.\d+)?)$/)){if(depth)throw new CedarError(no,'Use let outside blocks.');letters=new Set(letters);out.push({t:'let',name:m[1],value:+m[2],no});if(m[1].length===1)letters.add(m[1]);else declared.add(m[1]);continue}
+      // variables
+      if(m=low.match(/^(var|set)\s+([a-z][a-z0-9_]{0,23})\s*=\s*(.+)$/)){
+        const name=m[2];if(name.length<2||KEYWORDS.includes(name)||CEDAR1_BUILTINS.includes(name)||CEDAR2_BUILTINS.includes(name))throw new CedarError(no,name+' is a reserved word or a loop letter. Choose a longer name, for example score.');
+        if(m[1]==='set'&&!declared.has(name))throw new CedarError(no,'Create '+name+' first, for example var '+name+' = 0.');
+        declared.add(name);const rhs=L.text.slice(L.text.indexOf('=')+1).trim();const str=rhs.match(/^"([^"]{0,80})"$|^'([^']{0,80})'$/);
+        out.push(str?{t:'setstr',name,value:str[1]??str[2],no}:{t:'set',name,e:expr(rhs,no,letters),no});continue}
+      if(m=low.match(/^change\s+([a-z][a-z0-9_]{0,23})\s+by\s+(.+)$/)){if(!declared.has(m[1]))throw new CedarError(no,'Create '+m[1]+' first, for example var '+m[1]+' = 0.');out.push({t:'change',name:m[1],e:expr(m[2],no,letters),no});continue}
+      // control
+      if(low==='break'||low==='continue'){if(!inLoop)throw new CedarError(no,'Use '+low+' inside a loop.');out.push({t:low,no});continue}
+      if(low==='exit'||low==='stop program'){need2(no,'exit');out.push({t:'exit',no});continue}
+      if(low==='return'||low.startsWith('return ')){need2(no,'return');if(!inFunc)throw new CedarError(no,'Use return inside a function.');out.push({t:'return',e:low==='return'?null:expr(low.slice(7),no,letters),no});continue}
+      if(m=low.match(/^wait\s+(until|while)\s+(.+)$/)){if(m[1]==='while')need2(no,'wait while');out.push({t:'waitc',until:m[1]==='until',c:cond(m[2],no,letters),no});continue}
+      if(m=low.match(/^(?:func|function|def)\s+([a-z][a-z0-9_]{1,23})/)){if(depth)throw new CedarError(no,'Make functions at the start of a line, outside other blocks.');const body=block(depth+1,letters,false,true);if(lines[j]?.text.toLowerCase()!=='end')throw new CedarError(no,'Missing end for func '+m[1]+'.');j++;if(!body.length)throw new CedarError(no,'Add commands inside the function.');funcs[m[1]].body=body;stats.functions++;continue}
+      if(/^(?:func|function|def)\b/.test(low))throw new CedarError(no,'Name the function with two letters or more, for example func jump(times), then end.');
+      if(m=low.match(/^(?:call\s+)?([a-z][a-z0-9_]{1,23})\s*\((.*)\)$/)){if(funcs[m[1]]||low.startsWith('call ')){need2(no,'Calling a function');if(!funcs[m[1]])throw new CedarError(no,'There is no function called '+m[1]+'. Make one with func '+m[1]+'().');const args=splitTop(m[2],',').map(a=>expr(a,no,letters));calls.push({name:m[1],n:args.length,no});out.push({t:'call',name:m[1],args,no});continue}}
+      const head=(low==='forever'||low==='loop'?'while forever':low).match(/^(if|while|until|repeat|for|every)\s+(.+)$/);
+      if(head){
+        const [,kind,ex]=head;let node;const inner=new Set(letters);
+        if(kind==='if'){node={t:'if',c:cond(ex,no,letters),no}}
+        else{stats.loops++;
+          if(kind==='every'){need2(no,'every');const em=ex.match(/^(\{?[^{}\s]+\}?|\([^()]*\))\s*(?:s|sec|secs|second|seconds)?(?:\s+(while|until)\s+(.+))?$/);if(!em)throw new CedarError(no,'Use every 5, every 5 while driving or every 5 until time > 60, then end.');const raw=em[1].replace(/[{}]/g,'');node={t:'loop',mode:em[2]==='until'?'until':'while',c:em[3]?cond(em[3],no,letters):()=>true,gap:/^\d+(\.\d+)?$/.test(raw)?(()=>{const g=+raw;if(g<.25||g>3600)throw new CedarError(no,'Use 0.25 to 3600 seconds.');return ()=>g})():expr(raw,no,letters),no}}
+          else if((kind==='while'||kind==='until')&&ex==='forever'){need2(no,'forever');node={t:'loop',mode:'while',c:()=>true,no}}
+          else if(kind==='while'||kind==='until'){const mm=ex.match(/^(.+?)\s+max\s+(\d+)$/);if(mm)need2(no,'max');node={t:'loop',mode:kind,c:cond(mm?mm[1]:ex,no,letters),max:mm?+mm[2]:null,no}}
+          else{ // repeat / for
+            let mm;
+            if(mm=ex.match(/^(while|until)\s+(.+?)(?:\s+max\s+(\d+))?$/)){need2(no,'repeat '+mm[1]);node={t:'loop',mode:mm[1],c:cond(mm[2],no,letters),max:mm[3]?+mm[3]:null,no}}
+            else if(ex==='forever'){need2(no,'forever');node={t:'loop',mode:'while',c:()=>true,no}}
+            else if(kind==='for'&&ex==='each bot'){inner.add('i');node={t:'for',letter:'i',a:()=>1,b:()=>G.bots,st:null,no}}
+            else if(kind==='for'&&(mm=ex.match(/^([a-z][a-z0-9_]{0,23})\s+(?:from\s+|=\s*)?(.+?)\s+to\s+(.+?)(?:\s+step\s+(.+))?$/))){
+              const name=mm[1],strip=s=>s.replace(/[{}]/g,'');
+              if(name.length===1){if(!v2&&!/^\d+$/.test(mm[2]+mm[3]+(mm[4]?mm[4].replace('-',''):'')))need2(no,'A loop letter with variable ends');inner.add(name);node={t:'for',letter:name,a:expr(strip(mm[2]),no,letters),b:expr(strip(mm[3]),no,letters),st:mm[4]?expr(strip(mm[4]),no,letters):null,no}}
+              else{need2(no,'A named loop variable');declared.add(name);node={t:'for',name,a:expr(strip(mm[2]),no,letters),b:expr(strip(mm[3]),no,letters),st:mm[4]?expr(strip(mm[4]),no,letters):null,no}}
+            }
+            else if(/^\d+$/.test(ex)){const n=+ex;if(n<1||n>(v2?1000:50))throw new CedarError(no,v2?'Use 1 to 1000 passes.':'Use 1 to 50 passes. Cedar 2 allows up to 1000.');node={t:'loop',count:()=>n,no}}
+            else{need2(no,'A count from a variable');node={t:'loop',count:expr(ex.replace(/[{}]/g,''),no,letters),no}}
+          }
+        }
+        node.body=block(depth+1,inner,kind!=='if'||inLoop,inFunc);
+        if(!node.body.length)throw new CedarError(no,'Add commands inside the block.');
+        if(kind==='if'&&lines[j]?.text.toLowerCase()==='else'){j++;node.alt=block(depth+1,letters,inLoop,inFunc);if(!node.alt.length)throw new CedarError(no,'The else block is empty.')}
+        if(lines[j]?.text.toLowerCase()!=='end')throw new CedarError(no,'Missing end for this '+kind+'.');
+        j++;out.push(node);continue
+      }
+      if(/^(if|while|until|repeat|for|every)$/.test(low))throw new CedarError(no,'Finish the '+low+' line, for example '+({if:'if speed > 20',while:'while driving',until:'until fuel < 20',repeat:'repeat 3',for:'for i from 1 to 6',every:'every 5'})[low]+'.');
+      // messages
+      if(m=L.text.match(/^\.say\((.{1,200})\)$/i)){const text=m[1].replace(/^["']|["']$/g,'');out.push({t:'say',text,fx:fmtCheck(text,no,letters),no});continue}
+      if(m=L.text.match(/^\.log\((.{1,200})\)$/i)){need2(no,'.log');const text=m[1].replace(/^["']|["']$/g,'');out.push({t:'log',text,fx:fmtCheck(text,no,letters),no});continue}
+      if(m=L.text.match(/^\.pick\(([^()]{1,300})\)$/i)){need2(no,'.pick');const opts=m[1].split('|').map(x=>x.trim()).filter(Boolean);if(opts.length<2)throw new CedarError(no,'Give choices split by |, for example .pick(Left|Right).');const fx={};for(const o of opts)fmtCheck(o,no,letters,fx);out.push({t:'pick',opts,fx,no});continue}
+      if(m=low.match(/^\.show\(([a-z][a-z0-9_]*)\)$/)){expr(m[1],no,letters);out.push({t:'show',name:m[1],e:expr(m[1],no,letters),no});continue}
+      if(m=low.match(/^\.wait\((\d+(?:\.\d+)?)\)$/)){out.push({t:'wait',e:(n=>()=>n)(+m[1]),no});continue}
+      if(m=low.match(/^\.wait\(\{?([^{}()]+(?:\([^()]*\))?[^{}()]*)\}?\)$/)){out.push({t:'wait',e:expr(m[1],no,letters),no});continue}
+      if(m=low.match(/^time\.wait\.s(\d+)\(\)$/)){out.push({t:'wait',e:(n=>()=>n)(+m[1]),no});continue}
+      // game commands
+      const flat=low.replace(/\s+/g,'').replace(/\$([a-z][a-z0-9_]*)/g,(s,n)=>{if(!letters.has(n)&&!declared.has(n))throw new CedarError(no,'Define $'+n+' before using it.');return '0'});
+      const vflat=L.text.trim().replace(/\$([a-z][a-z0-9_]*)/gi,'0');
+      const hit=CMDS.find(([re])=>re.test(flat)||re.test(vflat));
+      stats.commands++;
+      if(hit){if(hit[2])need2(no,'The command '+L.text);out.push({t:'cmd',text:L.text,info:hit,no});continue}
+      if(/^[.a-z][a-z0-9_.]*(\(.*\))?$/i.test(low)){warnings.push({line:no,msg:'"'+L.text+'" is not a command CedarComp knows. It may still work in Cedarmille. Check the spelling and the Reference tab.'});out.push({t:'cmd',text:L.text,info:null,no});continue}
+      throw new CedarError(no,'I do not understand "'+L.text+'". Commands start with a dot, like .say(Hello) or .weather.rain().');
+    }
+    return out;
+  }
+  const prog=block(0,new Set(),false,false);
+  if(j<lines.length)throw new CedarError(lines[j].no,'This '+lines[j].text+' has no block to close. Remove it or add the block above.');
+  for(const c of calls){const f=funcs[c.name];if(f.params.length!==c.n)warnings.push({line:c.no,msg:c.name+' takes '+f.params.length+' input'+(f.params.length===1?'':'s')+' but gets '+c.n+'. Missing inputs are 0.'})}
+  if(!prog.length&&!Object.keys(funcs).length)throw new CedarError(1,'The program is empty. Add a command, for example .say(Hello).');
+  return {prog,funcs,warnings,stats,vars:[...declared]};
+}
+
+/* ================= RUNTIME ================= */
+class Signal{constructor(kind,val){this.kind=kind;this.val=val}}
+function fmt(text,ctx,fx={}){return text.replace(/\{([^{}]{1,80})\}/g,(s,n)=>{const q=n.trim().toLowerCase();if(Object.hasOwn(ctx.V,q)&&typeof ctx.V[q]==='string')return ctx.V[q];if(fx[q])return String(fx[q](ctx));return s})}
+function* runBlock(nodes,ctx){
+  for(const n of nodes){
+    ctx.line=n.no;ctx.steps++;
+    if(ctx.steps>ctx.limit)throw new CedarError(n.no,'The program ran '+ctx.limit+' steps without stopping. Add a .wait() or a break inside the loop.');
+    switch(n.t){
+      case 'let':if(n.name.length===1)ctx.letters[n.name]=n.value;else ctx.V[n.name]=n.value;break;
+      case 'set':ctx.V[n.name]=n.e(ctx);break;case 'setstr':ctx.V[n.name]=n.value;break;
+      case 'change':ctx.V[n.name]=(Number(ctx.V[n.name])||0)+n.e(ctx);break;
+      case 'say':{const t=fmt(n.text,ctx,n.fx);ctx.out('say','💬 '+(t[0]?t[0].toUpperCase()+t.slice(1):t));toast(t);break}
+      case 'log':ctx.out('info','📝 '+fmt(n.text,ctx,n.fx));break;
+      case 'pick':{const t=fmt(n.opts[Math.floor(Math.random()*n.opts.length)],ctx,n.fx);ctx.out('say','💬 '+t);toast(t);break}
+      case 'show':ctx.out('info',n.name+' = '+n.e(ctx));break;
+      case 'wait':{const s=Math.max(0,n.e(ctx));yield {t:s};break}
+      case 'waitc':yield {c:()=>n.until?n.c(ctx):!n.c(ctx)};break;
+      case 'cmd':{const text=n.text.replace(/\$([a-z][a-z0-9_]*)/gi,(s,k)=>k.length===1&&k in ctx.letters?ctx.letters[k]:Object.hasOwn(ctx.V,k)?ctx.V[k]:s);
+        let desc='';if(n.info){const m=text.replace(/\s+/g,'').toLowerCase().match(n.info[0])||text.trim().match(n.info[0]);desc=n.info[1].replace(/\$(\d)/g,(s,i)=>m?.[i]??'');if(m&&n.info[3])n.info[3](m)}
+        if(/^\.status\(\)$/i.test(text.replace(/\s+/g,'')))desc='Time '+builtin('time',ctx.clock)+' s · '+G.mph+' mph · fuel '+G.fuel+'% · wanted '+G.wanted+' · wrecks '+G.wrecks+' · traffic '+G.traffic+' · weather '+G.weather;
+        ctx.out('cmd','▸ '+text+(desc?'  — '+desc:'')+(n.info?'':'  (unknown here)'));renderGame(true);yield {t:0};break}
+      case 'if':if(n.c(ctx))yield* runBlock(n.body,ctx);else if(n.alt)yield* runBlock(n.alt,ctx);break;
+      case 'loop':case 'for':{
+        let count=null,a=0,st=1;
+        if(n.t==='for'){a=n.a(ctx);const b=n.b(ctx);st=n.st?n.st(ctx):(a<=b?1:-1);if(!st)st=1;count=(b-a)*st>=0?Math.min(1000,Math.floor((b-a)/st+1e-9)+1):0}
+        else if(n.count)count=Math.max(0,Math.min(1000,Math.round(n.count(ctx))));
+        for(let pass=0;;pass++){
+          if(n.max!=null&&pass>=n.max)break;
+          if(count!=null){if(pass>=count)break}else{const ok=n.c(ctx);if(n.mode==='until'?ok:!ok)break}
+          if(n.t==='for'){const val=a+pass*st;if(n.letter)ctx.letters[n.letter]=val;else ctx.V[n.name]=val}
+          try{yield* runBlock(n.body,ctx)}catch(e){if(e instanceof Signal&&e.kind==='break')break;if(!(e instanceof Signal&&e.kind==='continue'))throw e}
+          yield {t:n.gap?Math.min(3600,Math.max(.25,n.gap(ctx))):.25};
+        }
+        break}
+      case 'break':throw new Signal('break');case 'continue':throw new Signal('continue');
+      case 'exit':throw new Signal('exit');
+      case 'return':throw new Signal('return',n.e?n.e(ctx):undefined);
+      case 'call':{const f=ctx.funcs[n.name];if(++ctx.depth>40)throw new CedarError(n.no,'Too many functions calling each other. Check '+n.name+'.');
+        const vals=n.args.map(x=>x(ctx));f.params.forEach((p,i)=>{ctx.V[p]=vals[i]??0});
+        try{yield* runBlock(f.body,ctx)}catch(e){if(!(e instanceof Signal&&e.kind==='return'))throw e;if(e.val!==undefined)ctx.V.result=e.val}finally{ctx.depth--}
+        break}
+    }
+  }
+}
+
+/* ================= IDE ================= */
+let compiled=null,running=null;
+const ver=()=>+$('lang').value;
+function out(kind,text,clock){const d=document.createElement('div');d.className=kind;d.innerHTML='<span class="t">'+(clock==null?'':clock.toFixed(1)+'s')+'</span>'+esc(text);const c=$('console');c.append(d);while(c.children.length>800)c.firstChild.remove();c.scrollTop=c.scrollHeight}
+let toastT=0;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2600)}
+function tab(p){for(const b of $('tabs').children)b.classList.toggle('on',b.dataset.p===p);for(const x of document.querySelectorAll('.pane'))x.classList.toggle('on',x.id===p)}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.p)};
+let marks={};
+function doCompile(show=true){
+  marks={};
+  try{
+    compiled=compile(code.value,ver());
+    for(const w of compiled.warnings)marks[w.line]='warn';
+    const P=$('problems');P.innerHTML='';
+    const ok=document.createElement('div');ok.className='ok';ok.textContent='✓ Compiled for Cedar '+ver()+': '+compiled.stats.commands+' game commands, '+compiled.stats.loops+' loops, '+compiled.stats.functions+' functions, '+compiled.vars.length+' variables.';P.append(ok);
+    for(const w of compiled.warnings){const d=document.createElement('div');d.className='warn';d.textContent='Line '+w.line+' · '+w.msg;d.onclick=()=>goLine(w.line);P.append(d)}
+    $('stComp').textContent=compiled.warnings.length?'Compiled · '+compiled.warnings.length+' warning'+(compiled.warnings.length>1?'s':''):'Compiled OK';
+    if(show)tab('problems');paint();return compiled;
+  }catch(e){
+    compiled=null;const line=e.line||1;marks[line]='err';
+    const P=$('problems');P.innerHTML='';const d=document.createElement('div');d.className='err';d.textContent='Line '+line+' · '+e.message;d.onclick=()=>goLine(line);P.append(d);
+    $('stComp').textContent='Error on line '+line;tab('problems');paint();return null;
+  }
+}
+function goLine(n){const ls=code.value.split('\n');let pos=0;for(let i=0;i<n-1&&i<ls.length;i++)pos+=ls[i].length+1;code.focus();code.setSelectionRange(pos,pos+(ls[n-1]||'').length);code.scrollTop=Math.max(0,(n-5)*20)}
+let timer=0;
+function run(){
+  stop(true);const c=doCompile(false);if(!c)return;
+  $('console').innerHTML='';tab('console');
+  const ctx={V:{},letters:{},funcs:c.funcs,clock:0,steps:0,limit:200000,depth:0,line:0,out:(k,t)=>out(k,t,ctx.clock),exprOf:null};
+  for(const n of c.vars)ctx.V[n]=0;
+  const gen=runBlock(c.prog,ctx);running={gen,ctx,wait:0,cond:null};
+  out('ok','▶ Running on Cedar '+ver()+' (simulated game)',0);
+  $('bRun').disabled=true;$('bStop').disabled=false;$('stRun').textContent='Running';
+  let last=performance.now();
+  timer=setInterval(()=>{
+    if(!running)return;const now=performance.now(),dt=Math.min(.25,(now-last)/1000);last=now;
+    const sp=+$('speed').value,r=running;
+    if(sp){const adv=dt*sp;r.ctx.clock+=adv;r.wait-=adv;simulate(adv)}
+    let budget=sp?3000:40000,skips=0;
+    try{
+      while(running===r&&budget-->0){
+        if(r.cond){if(r.cond())r.cond=null;else if(sp)break;else{r.ctx.clock+=.25;simulate(.25);if(++skips>2000)break;continue}}
+        if(r.wait>0){if(sp)break;r.ctx.clock+=r.wait;simulate(Math.min(r.wait,10));r.wait=0;if(++skips>2000)break}
+        const step=r.gen.next();
+        if(step.done){finish('■ Finished after '+r.ctx.clock.toFixed(1)+' s');break}
+        const v=step.value;if(v.t)r.wait=v.t;if(v.c)r.cond=v.c;
+        markRun(r.ctx.line);
+      }
+      if(running===r)renderVars(r.ctx);
+    }catch(e){if(e instanceof Signal&&e.kind==='exit'){finish('■ Program finished (exit)');return}
+      if(e instanceof Signal){finish('■ '+e.kind+' was used outside its block');return}
+      const line=e.line||r.ctx.line;marks[line]='err';paint();out('err','✕ Line '+line+' · '+e.message,r.ctx.clock);finish('■ Stopped with an error')}
+  },20);
+}
+function finish(msg){if(running){out('ok',msg,running.ctx.clock);renderVars(running.ctx)}running=null;clearInterval(timer);$('bRun').disabled=false;$('bStop').disabled=true;$('stRun').textContent='Idle';delete marks.run;paint()}
+function stop(quiet){if(running&&!quiet)out('info','■ Stopped',running.ctx.clock);running=null;clearInterval(timer);$('bRun').disabled=false;$('bStop').disabled=true;$('stRun').textContent='Idle'}
+let runLine=0;function markRun(n){if(n!==runLine){runLine=n;paintGutter()}}
+function renderVars(ctx){
+  const rows=Object.entries(ctx.V).map(([k,v])=>'<tr><td>'+esc(k)+'</td><td>'+esc(v)+'</td></tr>').join('');
+  const lets=Object.entries(ctx.letters).map(([k,v])=>'<tr><td>$'+esc(k)+'</td><td>'+esc(v)+'</td></tr>').join('');
+  $('vars').innerHTML='<table><tr><th>Variable</th><th>Value</th></tr>'+(rows||'<tr><td colspan=2>No variables yet</td></tr>')+lets+'</table><p style="color:var(--dim);font-size:12px">Time '+ctx.clock.toFixed(1)+' s · '+ctx.steps+' steps</p>';
+}
+/* simulated driving */
+function simulate(dt){
+  if(!G.sim||!G.driving)return;
+  G.mph=Math.max(0,Math.min(75,Math.round(G.mph+(Math.random()-.45)*6*dt*4)));
+  G.fuel=Math.max(0,Math.round((G.fuel-G.mph*dt*.004)*100)/100);
+  G.heading=Math.round((G.heading+(Math.random()-.5)*20*dt+360)%360);
+  G.x=Math.round(G.x+Math.cos(G.heading*Math.PI/180)*G.mph*.44*dt);G.y=Math.round(G.y+Math.sin(G.heading*Math.PI/180)*G.mph*.44*dt);
+  if(Math.random()<dt*.02)G.wrecks++;
+  if(document.getElementById('game').classList.contains('on')&&Math.random()<.2)renderGame(true);
+}
+function renderGame(soft){
+  const box=$('game');
+  if(soft&&box.dataset.built){for(const k of NUMKEYS){const i=box.querySelector('[data-k="'+k+'"]');if(i&&document.activeElement!==i)i.value=G[k]}return}
+  if(soft)return;
+  box.dataset.built=1;
+  box.innerHTML='<p style="margin:0 0 8px;color:var(--dim)">CedarComp runs your program against a pretend game. Change these numbers while it runs to test your ifs and loops. Commands that would change the game are shown in the console.</p><div class="grid" id="gg"></div>';
+  const gg=box.querySelector('#gg');
+  const add=h=>{const d=document.createElement('div');d.innerHTML=h;gg.append(d.firstChild)};
+  add('<label class="chk"><input type="checkbox" data-f="sim" '+(G.sim?'checked':'')+'> Simulate driving</label>');
+  for(const k of NUMKEYS)add('<label>'+k+(CEDAR2_BUILTINS.includes(k)?'<span class="tag2">Cedar 2</span>':'')+'<input type="number" data-k="'+k+'" value="'+G[k]+'"></label>');
+  for(const f of FLAGS)add('<label class="chk"><input type="checkbox" data-f="'+f+'" '+(G[f]?'checked':'')+'> '+f+'</label>');
+  const selects={weather:['clear','cloudy','rain','snow'],season:['christmas','newyear','valentine','spring','july','summer','halloween','winter','off'],mode:['basic','intermediate','hard'],event:['','deer','rainbow','balloons','parade','celebrity','meteor','aurora','ufo','golden','double']};
+  for(const [k,opts] of Object.entries(selects))add('<label>'+k+'<select data-s="'+k+'">'+opts.map(o=>'<option'+(G[k]===o?' selected':'')+' value="'+o+'">'+(o||'none')+'</option>').join('')+'</select></label>');
+  gg.oninput=e=>{const t=e.target;if(t.dataset.k)G[t.dataset.k]=+t.value||0;if(t.dataset.f)G[t.dataset.f]=t.checked;if(t.dataset.s)G[t.dataset.s]=t.value};
+}
+/* reference */
+$('ref').innerHTML=`<h3>Cedar 1 and Cedar 2</h3><p>Cedar 1 is the classic language from Cedarmille 3.15.8 and earlier. Cedar 2 comes with Cedarmille 3.16 and adds adaptive loops, functions, math and many new game numbers, conditions and commands. Pick the version at the top. In Cedar 1 mode the compiler tells you when you use something that needs Cedar 2.</p>
+<h3>Variables</h3><p><code>var score = 0</code> <code>set score = score + 1</code> <code>change score by 1</code> <code>let angle = 30</code> then <code>$angle</code></p><p>Names need two letters or more. Single letters are loop letters.</p>
+<h3>Blocks</h3><p><code>if speed > 20</code> … <code>else</code> … <code>end</code> · <code>while driving</code> · <code>until fuel &lt; 20</code> · <code>repeat 3</code> · <code>for i from 1 to 6</code> · <code>for each bot</code> · <code>break</code> · <code>continue</code> · <code>wait until stopped</code></p><p>Indent instead of writing end if you like. Use one style per program.</p>
+<h3>Adaptive loops <span class="tag2">Cedar 2</span></h3><p><code>every 5</code> · <code>every 10 while driving</code> · <code>every 3 until time > 60</code> · <code>forever</code> · <code>repeat laps</code> · <code>repeat laps * 2</code> · <code>repeat until done > 0</code> · <code>while mph &lt; 30 max 50</code> · <code>for lap from 1 to laps step 2</code> · <code>wait while flying</code> · <code>exit</code></p>
+<h3>Functions <span class="tag2">Cedar 2</span></h3><p><code>func warn(level)</code> … <code>end</code>, then <code>call warn(3)</code> or <code>warn(3)</code>. <code>return num * 2</code> stores the answer in <code>result</code>.</p>
+<h3>Math <span class="tag2">Cedar 2</span></h3><p><code>random(1,6)</code> <code>chance(25)</code> <code>min</code> <code>max</code> <code>abs</code> <code>round(x,2)</code> <code>floor</code> <code>ceil</code> <code>sqrt</code> <code>pow</code> <code>sign</code> <code>clamp(x,0,10)</code> <code>between(x,1,5)</code>. Math works in messages too: <code>.say(Roll {random(1,6)})</code></p>
+<h3>Game numbers</h3><p>Cedar 1: <code>${CEDAR1_BUILTINS.join('</code> <code>')}</code></p><p>Cedar 2 adds: <code>${CEDAR2_BUILTINS.join('</code> <code>')}</code></p>
+<h3>Conditions</h3><p>Cedar 1: <code>${TRUTH1.join('</code> <code>')}</code>, comparisons like <code>fuel &lt; 20</code>, and <code>and</code> <code>or</code> <code>not</code>.</p><p>Cedar 2 adds: <code>${TRUTH2.join('</code> <code>')}</code> <code>chance 30</code> <code>event ufo</code> <code>season christmas</code> <code>mode basic</code> <code>weather rain</code></p>
+<h3>Messages and waits</h3><p><code>.say(Hello {score})</code> <code>.show(score)</code> <code>.wait(5)</code> <code>.wait({delay})</code> · Cedar 2: <code>.log(text)</code> <code>.pick(A|B|C)</code></p>
+<h3>Game commands</h3><p>${CMDS.map(c=>'<code>'+esc(c[0].source.replace(/^\^|\$$/g,'').replace(/\\\./g,'.').replace(/\\\(/g,'(').replace(/\\\)/g,')').slice(0,60))+'</code>'+(c[2]?'<span class="tag2">2</span>':'')).join(' ')}</p>
+<p style="color:var(--dim)">Copy a program with <b>Copy for Cedarmille</b>, then paste it into the Cedar box in the game and press Run.</p>`;
+
+/* ================= EDITOR ================= */
+function highlight(src){
+  return src.split('\n').map(line=>{
+    const hash=line.indexOf('#');let body=hash>=0?line.slice(0,hash):line,com=hash>=0?line.slice(hash):'';
+    let h=esc(body).replace(/(\{[^{}]*\})/g,'<span class="s">$1</span>')
+      .replace(/(^|[^\w.])(\.[a-z][\w.]*|bots\.[\w.\-]+|crew\.[\w.]+|player\.[\w.]+)(?=\(|\s|$)/gi,'$1<span class="c">$2</span>')
+      .replace(new RegExp('\\b('+KEYWORDS.join('|')+')\\b','g'),'<span class="k">$1</span>')
+      .replace(new RegExp('\\b('+Object.keys(FN).join('|')+')(?=\\()','g'),'<span class="f">$1</span>')
+      .replace(/(^|[^\w#])(-?\d+(?:\.\d+)?)(?![\w])/g,'$1<span class="n">$2</span>');
+    return h+(com?'<span class="m">'+esc(com)+'</span>':'');
+  }).join('\n')+'\n';
+}
+function paintGutter(){const n=code.value.split('\n').length;let s='';for(let i=1;i<=n;i++){const m=marks[i];s+=(runLine===i&&running?'<span class="run">▶'+i+'</span>':m?'<span class="'+m+'">'+i+'</span>':i)+'\n'}gutter.innerHTML=s;gutter.scrollTop=code.scrollTop}
+function paint(){hl.innerHTML=highlight(code.value);paintGutter();hl.scrollTop=code.scrollTop;hl.scrollLeft=code.scrollLeft}
+code.addEventListener('input',()=>{marks={};paint();save();$('stComp').textContent='Changed · not compiled'});
+code.addEventListener('scroll',()=>{hl.scrollTop=code.scrollTop;hl.scrollLeft=code.scrollLeft;gutter.scrollTop=code.scrollTop});
+const pos=()=>{const v=code.value.slice(0,code.selectionStart).split('\n');$('stPos').textContent='Ln '+v.length+', Col '+(v.at(-1).length+1)};
+code.addEventListener('keyup',pos);code.addEventListener('click',pos);
+code.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run();return}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();download();return}
+  if(e.key==='Tab'){e.preventDefault();const a=code.selectionStart,b=code.selectionEnd,v=code.value,l=v.lastIndexOf('\n',a-1)+1;
+    if(a===b&&!e.shiftKey){code.setRangeText('  ',a,a,'end')}else{const end=v.indexOf('\n',b-1)<0?v.length:v.indexOf('\n',b-(b>a&&v[b-1]==='\n'?1:0));const chunk=v.slice(l,end).split('\n').map(s=>e.shiftKey?s.replace(/^ {1,2}/,''):'  '+s).join('\n');code.setRangeText(chunk,l,end,'select')}
+    code.dispatchEvent(new Event('input'));return}
+  if(e.key==='Enter'&&!e.shiftKey){const p=code.value.slice(0,code.selectionStart).split('\n').at(-1),pad=p.match(/^\s*/)[0];const more=/^(if|while|until|repeat|for|every|func|function|def|else)\b|^(forever|loop)$/i.test(p.trim())?'  ':'';e.preventDefault();code.setRangeText('\n'+pad+more,code.selectionStart,code.selectionEnd,'end');code.dispatchEvent(new Event('input'))}
+});
+/* files */
+let fname='program.cedar';
+const save=()=>{try{localStorage.setItem('cedarcomp.code',code.value);localStorage.setItem('cedarcomp.lang',$('lang').value)}catch{}};
+function download(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([code.value],{type:'text/plain;charset=utf-8'}));a.download=fname;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Saved '+fname)}
+$('bSave').onclick=download;$('bOpen').onclick=()=>$('file').click();
+$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;fname=f.name.replace(/[^\w .-]/g,'')||'program.cedar';code.value=await f.text();$('file').value='';code.dispatchEvent(new Event('input'));toast('Opened '+fname)};
+$('bNew').onclick=()=>{if(code.value.trim()&&!confirm('Start a new program? Unsaved changes are lost.'))return;code.value='# My Cedar program\n.say(Hello from Cedar '+ver()+')\n';fname='program.cedar';code.dispatchEvent(new Event('input'))};
+$('bCheck').onclick=()=>doCompile(true);$('bRun').onclick=run;$('bStop').onclick=()=>stop(false);
+$('bCopy').onclick=async()=>{try{await navigator.clipboard.writeText(code.value);toast('Copied. Paste it into the Cedar box in Cedarmille and press Run.')}catch{code.select();document.execCommand('copy');toast('Copied.')}};
+$('lang').onchange=()=>{$('stLang').textContent='Cedar '+ver();save();if(compiled||marks)doCompile(false)};
+/* examples */
+const EX={
+ 'Hello':'# Say hello, then count to three\n.say(Hello from Cedar)\nrepeat 3\n  .say(Tick)\n  .wait(1)\nend',
+ 'Classic speed check (Cedar 1)':'.bots(6)\nwhile driving\n  if time >= 30\n    break\n  end\n  if speed > 30\n    .fast()\n  else\n    .slow()\n  end\n  .wait(1)\nend',
+ 'Count with variables (Cedar 1)':'var laps = 0\nvar best = 0\nwhile laps < 5\n  change laps by 1\n  set best = best + mph\n  .say(Lap {laps}. Fuel {fuel}%. Speed total {best})\n  .wait(2)\nend\n.say(Done after {laps} laps)',
+ 'Every 5 seconds':'# Cedar 2: runs every 5 seconds until 30 seconds have passed\nevery 5 until time > 30\n  .status()\nend\n.say(Done)',
+ 'Functions':'func warn(level)\n  if level >= 3\n    .say(Wanted level {level}! Lose them)\n  else\n    .say(Wanted level {level})\n  end\nend\n\nfor stars from 1 to 4\n  call warn(stars)\n  .wait(1)\nend',
+ 'Return values':'func double(num)\n  return num * 2\nend\n\nvar total = 1\nrepeat 5\n  call double(total)\n  set total = result\n  .say(Now {total})\nend',
+ 'Dice and chance':'var rolls = 0\nrepeat 6\n  change rolls by 1\n  .say(Roll {rolls}: {random(1,6)})\n  if chance 30\n    .pick(Lucky!|Jackpot!|Nice one!)\n  end\n  .wait(1)\nend',
+ 'Adaptive laps':'var laps = random(2,5)\n.say(Driving {laps} laps)\nfor lap from 1 to laps\n  .say(Lap {lap} of {laps} at {mph} mph)\n  wait until speed > 10\n  .wait(3)\nend\n.say(All {laps} laps done)',
+ 'Weather show':'.flood.depth(medium)\n.weather.here(rain,2000)\n.wait(5)\n.weather.here(thunder)\n.wait(5)\n.flood.here(800)\n.say(Water is {water} cm deep)',
+ 'Chase helper':'.heli.on()\nwhile time < 120 max 40\n  if helicopter\n    .say(Helicopter overhead! Find a tunnel)\n  end\n  if wanted >= 4 and chance 50\n    .repair.instant()\n  end\n  .wait(3)\nend',
+ 'Fuel watch':'.fuel.on()\nevery 4 while driving\n  if fuel < 20\n    .say(Fuel {round(fuel)}%. Find a gas station)\n  else\n    .log(Fuel fine at {round(fuel)}%)\n  end\nend'
+};
+for(const k of Object.keys(EX))$('examples').add(new Option(k,k));
+$('examples').onchange=e=>{const k=e.target.value;if(!EX[k])return;code.value=EX[k];e.target.selectedIndex=0;if(/Cedar 1/.test(k))$('lang').value='1';code.dispatchEvent(new Event('input'));$('lang').onchange();toast('Example loaded: '+k)};
+/* start */
+try{code.value=localStorage.getItem('cedarcomp.code')||EX['Every 5 seconds'];const l=localStorage.getItem('cedarcomp.lang');if(l)$('lang').value=l}catch{code.value=EX['Every 5 seconds']}
+$('stLang').textContent='Cedar '+ver();paint();renderGame();renderVars({V:{},letters:{},clock:0,steps:0});
+out('info','Welcome to CedarComp. Write a Cedar program, press Compile to check it, and ▶ Run to test it here. Ctrl+Enter runs, Ctrl+S saves.');
+window.CedarComp={compile,run,stop,G,get compiled(){return compiled},get running(){return running}};
+</script>
+</body>
+</html>

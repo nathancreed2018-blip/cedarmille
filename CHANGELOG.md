@@ -1,5 +1,37 @@
 # Changes
 
+## 3.16 · December 27, 2026
+
+**Cedar 2**
+- Cedar 2 is the next generation of Cedar. Cedar 1 is the classic language from 3.15.8 and earlier, and every Cedar 1 program still works.
+- Adaptive loops: `every 5`, `every 10 while driving`, `every 3 until time > 60`, `forever`, `repeat laps`, `repeat laps * 2`, `repeat until …`, `while … max 50`, `for lap from 1 to laps step 2`, `wait while …` and `exit`.
+- Your own functions: `func warn(level)` … `end`, `call warn(3)`, and `return` with a value stored in `result`. Functions can call each other.
+- Math: `random`, `chance`, `min`, `max`, `abs`, `round`, `floor`, `ceil`, `sqrt`, `pow`, `sign`, `clamp` and `between`, also inside `.say({…})`.
+- New game numbers: time, wrecks, traffic, police, wanted, helicopters, downed, roadsdamaged, caught, meteorites, rareevents, altitude, zones, x, y, heading, water and temp.
+- New conditions: flying, crashed, helicopter, golden, rareevent, wanted, flooded, night, `chance 30`, `event ufo`, `season christmas`, `mode basic` and `weather rain`.
+- New commands: `.weather.here()`, `.weather.at()`, `.flood.here()`, `.flood.depth()`, `.heli.on()`, `.repair.fast()`, `.depot.fire(3)`, `.vehicle()`, `.wrecks.clear()`, `.status()`, `.log()` and `.pick()`.
+- Clearer error messages and seven new examples.
+
+**CedarComp**
+- CedarComp is the Cedar IDE and compiler. Write, compile and test Cedar 1 and Cedar 2 programs outside the game, with an editor, errors by line, a console, live variables and a pretend game to test against. It runs in any browser, even offline.
+- Open it from the new Downloads button, the CedarComp button in the Cedar panel, or [cedarmill.space/cedarcomp.html](https://cedarmill.space/cedarcomp.html).
+
+**Downloads**
+- A Downloads button in the toolbar and on the start screen links CedarComp, the Windows edition, the Cedar manual and older versions.
+
+**Weather**
+- Place weather: in the Forecast, choose any weather and a size, then click the map to put it exactly there, or press Here.
+- Flood depth: Shallow, Medium, Deep or Mixed, in Settings > Weather events and the Forecast.
+
+**Helicopters and crashes**
+- When no road reaches a wreck, an air ambulance and a heavy-lift helicopter fly in. The heavy-lift helicopter carries the wreck away.
+- Every response vehicle can be hit: ambulances, tow trucks, repair crews, snowplows, fire engines, police station cars, buses, fuel and army trucks, and helicopters. Shells aim at them directly.
+- Police helicopters, air ambulances and heavy-lift helicopters can be shot down. They spin down and crash. A downed police helicopter is replaced after about a minute.
+- Planes that are shot down glide down trailing smoke and fire, then crash. Every crash damages what it lands on, following your destruction settings.
+
+**Fixes**
+- The 3D view no longer stops working when you fly through snow.
+
 ## 3.15.8 · December 27, 2026
 
 **Rare events**
