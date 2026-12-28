@@ -10,10 +10,11 @@ Open a file and choose **Download raw file**. Keep older builds in separate fold
 
 This is the original standalone Road Builder with city snapping, 14 road options, scrolling and construction costs. The creator calls this release 0.0. The original window title has no version number. The same file is listed below under Road Builder.
 
-## Previous desktop masters (27)
+## Previous desktop masters (28)
 
 Earlier releases of the Windows edition, newest first. The current version is not listed here: get it from the [library](README.md) or Downloads in the game.
 
+- [Cedarmille-3_16.py](Cedarmille-3_16.py) · 3.16
 - [Cedarmille-3_15_8.py](Cedarmille-3_15_8.py) · 3.15.8
 - [Cedarmille-3_15_7.py](Cedarmille-3_15_7.py) · 3.15.7
 - [Cedarmille-3_15_6.py](Cedarmille-3_15_6.py) · 3.15.6
@@ -69,10 +70,11 @@ Version numbers come from the game window. The 2.6 copy was saved as test26.py. 
 - [Cedarmille-1.0.0-clean.py](Cedarmille-1.0.0-clean.py)
 - [Cedarmille-1.0.0-cedar.py](Cedarmille-1.0.0-cedar.py)
 
-## Website builds (42)
+## Website builds (43)
 
 Every version of the game page published at cedarmill.space, recovered from the site's GitHub history. Remove the final .txt after downloading to open one in a browser. Old builds may show Unofficial, or need their original host for online rooms. Where one version was published more than once, a short hash tells the copies apart. 3.14.2 to 3.14.14 exist only as website builds.
 
+- [Cedarmille-3.16-site.html.txt](web/Cedarmille-3.16-site.html.txt) · Release Cedarmille 3.16: Cedar 2, CedarComp, Downloads, place weather, flood depth, rescue helicopters and aircraft crashes
 - [Cedarmille-3.15.8-site.html.txt](web/Cedarmille-3.15.8-site.html.txt) · Release Cedarmille 3.15.8: rare and seasonal events, modes, new rounds and service bases
 - [Cedarmille-3.15.7-site.html.txt](web/Cedarmille-3.15.7-site.html.txt) · Release Cedarmille 3.15.7: weather zones and fairer traffic lights
 - [Cedarmille-3.15.6-site.html.txt](web/Cedarmille-3.15.6-site.html.txt) · Release Cedarmille 3.15.6: programmable traffic lights, Cedar variables, build your own train and 22 new vehicles

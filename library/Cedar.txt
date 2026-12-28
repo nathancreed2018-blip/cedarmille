@@ -1,5 +1,5 @@
 CEDAR
-Command manual for Cedarmille 3.16 and CedarAI
+Command manual for Cedarmille 3.16.1 and CedarAI
 ================================================
 
 VEHICLE HEIGHT AND WATER (3.14.2)
@@ -62,6 +62,26 @@ drift from west to east. This replaces the 25 to 55 minute forecasts below.
 Every few minutes an anomaly can appear: fog, thunderstorm, dust storm,
 heat wave, cold snap or tornado. Tornadoes damage buildings and trees.
 Rain forms pools that grow while it falls. Land near floods fills too.
+
+RESCUE CREWS, PILE-UPS AND SIZES (3.16.1)
+Ambulances and tow trucks pull onto the shoulder while they work or wait at a
+wreck, so they no longer block the lane for crews heading to other wrecks.
+A crew that is blocked for about 6 seconds pulls into the other lane and goes
+around whatever is in front of it, including your vehicle.
+A crew that makes no progress for 25 seconds is replaced by a rescue
+helicopter (unless you turned helicopters off with .heli.off()).
+A tow truck waits at most 40 seconds for its ambulance, then starts work.
+"An ambulance is waiting for you to move" only appears when your vehicle is
+the one in the way.
+Bases now have sensible sizes: a military base is about twice the size of an
+EMS station, and bus depots, wreck yards and fire stations are a little larger.
+Fire engines, buses, fuel tankers, patrol cars, army patrols, ambulances and
+tow trucks are drawn at real-world lengths and widths for their lanes.
+Vehicles wider than their lane no longer hang off the edge of the road. They
+shift toward the middle of the road so only the inner side overhangs.
+Crews keep working at full speed even when a big crash slows your computer.
+Crew labels in the 3D view and the EMS countdowns on the map no longer pile on
+top of each other in big crashes.
 
 CEDAR 2 (3.16): ADAPTIVE LOOPS, FUNCTIONS AND MORE
 Cedarmille 3.16 brings Cedar 2. Cedar 1 is the classic language from 3.15.8

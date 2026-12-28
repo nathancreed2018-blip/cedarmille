@@ -1,5 +1,22 @@
 # Changes
 
+## 3.16.1 · December 27, 2026
+
+**Rescue crews fixed**
+- Ambulances and tow trucks no longer freeze in big pile-ups. Before, a crew stopped behind any other crew in its lane, even one parked at a different wreck, and waited forever. In a test with six wrecks at one junction, 3.16 cleared none in 150 seconds. 3.16.1 cleared all six in about 30 seconds.
+- Crews pull onto the shoulder while they work or wait at a wreck.
+- A crew that is blocked for about 6 seconds goes around in the other lane, including around your vehicle.
+- A crew that makes no progress for 25 seconds is replaced by a rescue helicopter.
+- A tow truck waits at most 40 seconds for its ambulance.
+- Crews keep working at full speed even when a big crash slows your computer.
+- "Waiting for you to move" only shows when your vehicle is really in the way.
+- Crew labels in 3D and EMS countdowns on the map no longer stack on top of each other.
+
+**Sizes**
+- Bases have sensible sizes: a military base is about twice the size of an EMS station, and bus depots, wreck yards, fire stations and fuel depots are a little larger. This applies in 2D and 3D.
+- Fire engines, buses, fuel tankers, patrol cars, army patrols, ambulances and tow trucks are drawn at real-world lengths and widths. Fire engines and buses were almost twice as wide as they should be.
+- Vehicles wider than their lane no longer hang off the edge of the road. They shift toward the middle of the road so only the inner side overhangs. This applies to you, bots and traffic.
+
 ## 3.16 · December 27, 2026
 
 **Cedar 2**

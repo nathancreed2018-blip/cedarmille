@@ -15,6 +15,11 @@ This is the original. The official site is [cedarmill.space](https://cedarmill.s
 
 New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
+## New in 3.16.1
+
+- **Rescue crews fixed**: no more frozen queues of ambulances and tow trucks in big pile-ups.
+- **Realistic sizes** for bases and service vehicles, and wide vehicles stay on the road.
+
 ## New in 3.16
 
 - **Cedar 2**: adaptive loops, your own functions, math, and many new game numbers, conditions and commands.
@@ -74,7 +79,7 @@ New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
 ## Windows edition
 
-Download [Cedarmille 3.16](library/Cedarmille-3_16.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
+Download [Cedarmille 3.16.1](library/Cedarmille-3_16_1.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
 
 ## Help
 
