@@ -10,10 +10,11 @@ Open a file and choose **Download raw file**. Keep older builds in separate fold
 
 This is the original standalone Road Builder with city snapping, 14 road options, scrolling and construction costs. The creator calls this release 0.0. The original window title has no version number. The same file is listed below under Road Builder.
 
-## Previous desktop masters (32)
+## Previous desktop masters (33)
 
 Earlier releases of the Windows edition, newest first. The current version is not listed here: get it from the [library](README.md) or Downloads in the game.
 
+- [Cedarmille-3_17_3.py](Cedarmille-3_17_3.py) · 3.17.3
 - [Cedarmille-3_17_2.py](Cedarmille-3_17_2.py) · 3.17.2
 - [Cedarmille-3_17_1.py](Cedarmille-3_17_1.py) · 3.17.1
 - [Cedarmille-3_17.py](Cedarmille-3_17.py) · 3.17
@@ -74,10 +75,11 @@ Version numbers come from the game window. The 2.6 copy was saved as test26.py. 
 - [Cedarmille-1.0.0-clean.py](Cedarmille-1.0.0-clean.py)
 - [Cedarmille-1.0.0-cedar.py](Cedarmille-1.0.0-cedar.py)
 
-## Website builds (47)
+## Website builds (48)
 
 Every version of the game page published at cedarmill.space, recovered from the site's GitHub history. Remove the final .txt after downloading to open one in a browser. Old builds may show Unofficial, or need their original host for online rooms. Where one version was published more than once, a short hash tells the copies apart. 3.14.2 to 3.14.14 exist only as website builds.
 
+- [Cedarmille-3.17.3-site.html.txt](web/Cedarmille-3.17.3-site.html.txt) · Release Cedarmille 3.17.3: wanted levels 6 and 7, air force, runways and helipads, jail
 - [Cedarmille-3.17.2-site.html.txt](web/Cedarmille-3.17.2-site.html.txt) · Release Cedarmille 3.17.2: trophy ladders, police from stations, cordons, the army
 - [Cedarmille-3.17.1-site.html.txt](web/Cedarmille-3.17.1-site.html.txt) · Release Cedarmille 3.17.1: fines, criminal charges with degrees, criminal record
 - [Cedarmille-3.17-site.html.txt](web/Cedarmille-3.17-site.html.txt) · Release Cedarmille 3.17: impacts and damage, real convoy, real-scale aircraft and ships, trophies, help, every screen

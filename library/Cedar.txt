@@ -1,5 +1,5 @@
 CEDAR
-Command manual for Cedarmille 3.17.3 and CedarAI
+Command manual for Cedarmille 4.0 and CedarAI
 ================================================
 
 VEHICLE HEIGHT AND WATER (3.14.2)
@@ -62,6 +62,33 @@ drift from west to east. This replaces the 25 to 55 minute forecasts below.
 Every few minutes an anomaly can appear: fog, thunderstorm, dust storm,
 heat wave, cold snap or tornado. Tornadoes damage buildings and trees.
 Rain forms pools that grow while it falls. Land near floods fills too.
+
+CEDARMILLE 4.0
+Escaping: get out of sight of the police and stay hidden. The green Hidden
+meter on the chase bar fills while no police car can see you, and you escape
+when it is full: 8 seconds at level 1 up to a minute at level 7. Helicopters
+slow it down unless you are in a tunnel. At level 6 and 7, jets and missiles
+can see you too.
+Crashes count: ramming a car raises your wanted level, or starts a chase as a
+hit-and-run. Ramming and wrecking a police car or army vehicle raises it more.
+Wrecks: you may survive a wreck, depending on what happened. A crash over the
+wreck limit is usually survivable; a fatal-speed crash, a train or your
+vehicle being destroyed usually is not. Armored vehicles protect you better.
+If you survive, press Bail out to get out and run. In a chase, if you stay in
+the wreck, the police catch you.
+No quitting out: leaving the drive in a chase does not end it. Start a new
+drive within 2 minutes and the chase picks up at the same wanted level.
+Chase bar: your stars, heat to the next star, the police, army, helicopters
+and jets after you, and the Hidden meter. After every chase you get a report
+with your time, top level, distance, cars rammed and police wrecked, and your
+personal bests.
+Jail now stops flying and sailing too.
+Graphics: choose Classic, Enhanced or Cinematic next to 3D lighting. Enhanced
+adds richer colour and a soft vignette. Cinematic adds sun glow, deeper night
+skies, wet roads and raindrops on the lens, snow, speed lines, the glow of
+police lights, and a flash and shake when something explodes near you.
+Lower consumption turns the effects off.
+Cedar: the game numbers escape (Hidden meter %), heat and chases.
 
 WANTED LEVELS 6 AND 7, JAIL AND THE FUGITIVE LIST (3.17.3)
 Wanted levels now go up to 7. Keep evading at level 5 and you reach level 6:

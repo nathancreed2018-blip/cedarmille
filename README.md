@@ -15,6 +15,14 @@ This is the original. The official site is [cedarmill.space](https://cedarmill.s
 
 New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
+## New in 4.0
+
+- **Escape for real**: break line of sight and stay hidden until the meter fills.
+- **Crashes count**: ramming raises your wanted level. Survive a wreck, bail out and run.
+- **No quitting out** of a chase by leaving the drive.
+- **Chase bar and chase reports** with personal bests.
+- **New graphics**: Enhanced and Cinematic looks.
+
 ## New in 3.17.3
 
 - **Wanted levels 6 and 7**: fighter jets, attack planes, bombers, stealth fighters and tracking missiles.
@@ -108,7 +116,7 @@ New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
 ## Windows edition
 
-Download [Cedarmille 3.17.3](library/Cedarmille-3_17_3.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
+Download [Cedarmille 4.0](library/Cedarmille-4_0.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
 
 ## Help
 

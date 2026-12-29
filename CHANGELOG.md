@@ -1,5 +1,32 @@
 # Changes
 
+## 4.0 · December 28, 2026
+
+**Escape for real**
+- Chases can now be escaped. Get out of sight of every police car and stay hidden until the green Hidden meter fills: 8 seconds at level 1 up to a minute at level 7. Helicopters slow it down unless you are in a tunnel, and jets and missiles can see you at level 6 and 7.
+
+**Crashes count**
+- Ramming a car raises your wanted level, or starts a chase as a hit-and-run. Ramming and wrecking a police car or army vehicle raises it more.
+- You may survive a wreck, depending on what happened: a crash over the wreck limit is usually survivable, a fatal-speed crash, a train or your vehicle being destroyed usually is not. Armored vehicles protect you better.
+- If you survive, your vehicle is wrecked and smoking. Press Bail out to get out and run. You cannot get back in. In a chase, if you stay in the wreck, the police catch you.
+
+**No quitting out**
+- Leaving the drive during a chase no longer ends it. Start a new drive within 2 minutes and the chase picks up at the same wanted level.
+
+**Chase bar and chase reports**
+- A chase bar shows your stars, heat to the next star, the police, army, helicopters and jets after you, and the Hidden meter.
+- After every chase, a report shows the outcome, time, top level, distance, cars rammed and police wrecked, with your personal bests.
+
+**Graphics**
+- New Graphics picker next to 3D lighting: Classic, Enhanced (the default) and Cinematic.
+- Enhanced adds richer colour and a soft vignette. Cinematic adds sun glow, deeper night skies, wet roads and raindrops on the lens, snow, speed lines, the glow of nearby police lights, and a flash and camera shake when something explodes near you. A wrecked vehicle shows a red pulse and a cracked screen.
+- Lower consumption turns the effects off.
+
+**Also**
+- Jail now stops flying and sailing too.
+- A What's new window the first time you open 4.0.
+- New Cedar game numbers: escape, heat and chases.
+
 ## 3.17.3 · December 28, 2026
 
 **Wanted levels 6 and 7**
