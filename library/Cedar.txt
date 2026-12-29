@@ -1,5 +1,5 @@
 CEDAR
-Command manual for Cedarmille 4.1.0 and CedarAI
+Command manual for Cedarmille 5.0 and CedarAI
 ================================================
 
 VEHICLE HEIGHT AND WATER (3.14.2)
@@ -62,6 +62,37 @@ drift from west to east. This replaces the 25 to 55 minute forecasts below.
 Every few minutes an anomaly can appear: fog, thunderstorm, dust storm,
 heat wave, cold snap or tornado. Tornadoes damage buildings and trees.
 Rain forms pools that grow while it falls. Land near floods fills too.
+
+CEDARMILLE 5.0
+Starter goals: a goals card shows what to try first: drive 1 km, build a
+road, visit a stadium, get a wanted level, escape a chase and earn your
+first paycheck. Finish them and a second set appears. Close the card to
+hide it.
+Career mode: choose Career mode on the welcome screen, or open Career next
+to Regions. Pick a job: delivery driver, taxi driver, bus driver, tow truck
+operator, paramedic, truck driver or race driver. Your work vehicle is
+chosen for you. Drive to the green marker and stop to finish each trip.
+Pay per trip depends on the distance, how fast you were, damage, your
+rating, your rank and the region's economy. Each 5-minute day you get a
+salary that varies, and rent and bills come out of your bank. Police fines
+and repairs do too. Get promoted from Trainee to Manager for higher pay.
+A low rating, an arrest or jail can get you fired. Repeat offenders cannot
+get some jobs. Fall more than $2,000 into debt and you lose your home.
+Regions react to you: crimes make a region angry. At -40 it brings in strict
+police, at -70 martial law. Jobs and building roads make it like you. At +40
+it grows new towns and its biggest city gets bigger, and it pays better.
+Regions shows how each one feels about you.
+Graphics: cities now mix glass towers, shops with awnings, apartments,
+houses, warehouses, churches and parks, with more buildings in bigger
+cities. Vehicles have side windows, mirrors, and lights that glow at night,
+and the new vehicles have their own details. Smoke and fire now show in 3D:
+explosions leave rising smoke columns and scorch marks, and wrecks smoke for
+a while. Explosions have a flash, a shockwave, debris and embers.
+Sound: choose Sound Classic or Rich next to Graphics. Rich adds engines that
+change gear, deep tank engines, tyre screech, layered explosions that arrive
+later the farther away they are, crashes, and stadium crowds that cheer
+goals.
+Cedar: the game numbers bank, rating, day and trips.
 
 CEDARMILLE 4.1.0: REPEAT OFFENDERS, REGIONS, STADIUMS AND PARKING
 Repeat offenders: every arrest is a strike on your record, and jail adds

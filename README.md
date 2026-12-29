@@ -15,6 +15,14 @@ This is the original. The official site is [cedarmill.space](https://cedarmill.s
 
 New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
+## New in 5.0
+
+- **Career mode**: seven jobs, pay per trip, a salary that varies, rent, bills, promotions and getting fired.
+- **Starter goals** for your first minutes.
+- **Regions that react to you**: crack down when you misbehave, grow when you help.
+- **New graphics**: varied cities, detailed vehicles, night lights, 3D smoke and fire, big explosions.
+- **Rich sound**: engines with gears, tyre screech, explosions, crashes and crowds.
+
 ## New in 4.1.0
 
 - **Regions with governments and laws**, placed for you or by you.
@@ -123,7 +131,7 @@ New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
 ## Windows edition
 
-Download [Cedarmille 4.1.0](library/Cedarmille-4_1_0.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
+Download [Cedarmille 5.0](library/Cedarmille-5_0.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
 
 ## Help
 

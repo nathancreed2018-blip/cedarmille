@@ -1,5 +1,35 @@
 # Changes
 
+## 5.0 · December 29, 2026
+
+**Starter goals**
+- A goals card shows what to try first: drive 1 km, build a road, visit a stadium, get a wanted level, escape a chase and earn your first paycheck. Finish them and a second set appears: reach 100 mph, survive a wreck, take off in a plane, watch a match, reach wanted level 4 and get promoted.
+
+**Career mode**
+- Start it from Career mode on the welcome screen, or open Career next to Regions.
+- Seven jobs: delivery driver, taxi driver, bus driver, tow truck operator, paramedic, truck driver and race driver. Your work vehicle is chosen for you, and a green marker and the job bar show where to go.
+- Pay for each trip depends on the distance, how fast you were, damage, your rating, your rank and the region's economy. Taxi drivers get tips; race drivers earn prize money for fast finishes.
+- Each 5-minute day pays a salary that varies with your rating, rank and region, and takes rent for your home (none, room, apartment, house or mansion) and bills. Police fines and repairs also come out of your bank. Fall more than $2,000 into debt and you are evicted.
+- Ranks from Trainee to Manager raise your pay. A rating below 1.5 stars, an arrest or jail can get you fired, and repeat offenders cannot get some jobs.
+- A bank statement, and a bank balance in the header.
+
+**Regions react to you**
+- Each region has a reputation for you. Crimes, chases, explosions and wrecked police make it angry: at -40 it brings in strict police, at -70 martial law with weapons banned.
+- Jobs and building roads make it like you: at +25 it lifts its emergency laws, at +40 it grows new towns and its biggest city gets bigger, and it pays better.
+- The Regions window shows how each region feels about you.
+
+**Graphics**
+- Cities mix glass towers with lit windows and red aircraft lights, shops with awnings, apartments, houses, warehouses, churches and parks. Bigger cities have more buildings, with towers in the middle.
+- Vehicles have side windows, mirrors and headlights and taillights that glow at night. The new vehicles have their own details, like the double-decker's upper deck, the crane's boom, the monster truck's huge wheels and the ice cream truck's cone.
+- Smoke and fire now show in 3D. Explosions have a flash, a shockwave, debris and embers, and leave a rising smoke column and a scorch mark. Wrecks keep smoking for a while.
+
+**Sound**
+- A new Sound picker next to Graphics: Classic or Rich (the default).
+- Rich adds engines that change gear, with different sounds for cars, sports cars, heavy vehicles, bikes and tanks, plus tyre screech when cornering or braking hard, layered explosions that arrive later the farther away they are, metal crashes, and stadium crowds that cheer goals.
+
+**Also**
+- New Cedar game numbers: bank, rating, day and trips.
+
 ## 4.1.0 · December 29, 2026
 
 **Repeat offenders**

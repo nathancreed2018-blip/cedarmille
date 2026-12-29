@@ -1,5 +1,5 @@
 CEDARMILLE HELP
-Version 4.1.0 · https://cedarmill.space
+Version 5.0 · https://cedarmill.space
 ================================================
 
 Cedarmille is a road, rail and driving sandbox. Build roads, bridges, railways
@@ -153,6 +153,19 @@ Chase bar        Your stars, heat to the next star, who is after you and the
 Graphics         Classic, Enhanced or Cinematic, next to 3D lighting.
                  Cinematic adds sun glow, wet roads, rain on the lens, snow,
                  speed lines, police light glow and explosion shake.
+Starter goals    A goals card shows what to try first. Finish them for a
+                 second set. Close it with the X.
+Career           Choose Career mode on the welcome screen, or open Career
+                 next to Regions. Pick a job; your work vehicle is chosen
+                 for you. Drive to the green marker and stop to finish a
+                 trip. Pay depends on distance, speed, damage, rating, rank
+                 and the region. Each 5-minute day pays a salary that
+                 varies, and rent and bills come out of your bank, as do
+                 fines and repairs. Get promoted, or get fired.
+Region mood      Crimes anger a region: strict police at -40, martial law
+                 at -70. Jobs and building make it like you: new towns at
+                 +40, and better pay.
+Sound            Sound Classic or Rich, next to Graphics.
 Repeat offender  Each arrest is a strike, and jail adds another. 3 strikes:
                  fines x2, longer sentences, jail from level 3, and chases
                  start a star higher. 5 strikes: fines x3, jail from level 2.
