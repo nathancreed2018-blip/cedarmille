@@ -15711,7 +15711,7 @@ function openCareer(){
 window.openCareer50=openCareer;
 function addButtons(){
   for(const b of [...document.querySelectorAll('button')]){
-    if(b.textContent.trim().startsWith('Regions')&&!b.nextElementSibling?.dataset?.c50){const n=b.cloneNode(false);delete n.dataset.r41;n.textContent='Career';n.dataset.c50=1;n.title='Jobs, salary, rent and your bank';n.onclick=e=>{e.preventDefault();openCareer()};b.after(n)}
+    if(b.textContent.trim().startsWith('Regions')&&!b.closest('#use-notice')&&!b.nextElementSibling?.dataset?.c50){const n=b.cloneNode(false);delete n.dataset.r41;n.textContent='Career';n.dataset.c50=1;n.title='Jobs, salary, rent and your bank';n.onclick=e=>{e.preventDefault();openCareer()};b.after(n)}
   }
   const form=document.querySelector('#use-notice form');const free=[...(form?.querySelectorAll('button')||[])].find(b=>/Build freely/.test(b.textContent));
   if(free&&!form.querySelector('[data-c50w]')){const n=free.cloneNode(false);n.textContent='Career mode';n.dataset.c50w=1;n.type='button';n.onclick=()=>{document.getElementById('use-notice').close();C.on=true;saveC();chip();setTimeout(openCareer,300)};free.after(n)}
@@ -15819,7 +15819,7 @@ if(window.cedar56){const B=cedar56.BUILTIN;B.bank=()=>Math.round(C.bank);B.ratin
 </script>
 <script id="seal53">
 (()=>{
-const EXPECT='15dwxmked25',FANCY='𝒩𝒶𝓉𝒽𝒶𝓃 𝒞𝓇ℯℯ𝒹';
+const EXPECT='16qbfu76kxk',FANCY='𝒩𝒶𝓉𝒽𝒶𝓃 𝒞𝓇ℯℯ𝒹';
 const h53=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)};
 const code=()=>[...document.querySelectorAll('script:not([id=seal53]):not([data-dyn53])')].filter(s=>s.dataset.static53!=null).map(s=>s.textContent.replace(/\r\n?/g,'\n')).join('\u0001');
 const check=()=>{
