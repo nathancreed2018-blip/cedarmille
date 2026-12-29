@@ -1,5 +1,5 @@
 CEDAR
-Command manual for Cedarmille 5.0 and CedarAI
+Command manual for Cedarmille 5.1 and CedarAI
 ================================================
 
 VEHICLE HEIGHT AND WATER (3.14.2)
@@ -62,6 +62,26 @@ drift from west to east. This replaces the 25 to 55 minute forecasts below.
 Every few minutes an anomaly can appear: fog, thunderstorm, dust storm,
 heat wave, cold snap or tornado. Tornadoes damage buildings and trees.
 Rain forms pools that grow while it falls. Land near floods fills too.
+
+CEDARMILLE 5.1
+GPS: career trips now show the shortest route along the roads, as a green
+line on the map and glowing arrows on the road in 3D. The job bar shows the
+distance by road. The route updates if you take a wrong turn.
+Garage and dealership: in career mode you drive what you own, plus your
+work vehicle. You start with a microcar. Open Career, then Garage and
+dealership, to buy any vehicle, from a $3,000 scooter to a jumbo jet, or
+sell one for 60% of its price. Choosing a vehicle you do not own offers to
+sell it to you.
+Career clock: choose Light, Career clock next to Graphics and the sky
+follows your work day, from morning to night every 5 minutes.
+Radio: while you drive, the radio plays music made live: Cedar FM (lo-fi),
+Highway 88 (synthwave), Pursuit FM (drum and bass) and Country Road. Change
+station with the arrows. With the siren box ticked, the radio switches to
+chase music at wanted level 3. The radio plays with Sound Rich.
+Photo mode: press Photo to hide everything but the view, pick a look, and
+save a picture with Save picture. Esc leaves photo mode.
+New trophies: career jobs, rank, money in the bank, vehicles owned, photos
+and time listening to the radio.
 
 CEDARMILLE 5.0
 Starter goals: a goals card shows what to try first: drive 1 km, build a

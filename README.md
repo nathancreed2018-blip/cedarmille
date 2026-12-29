@@ -15,6 +15,14 @@ This is the original. The official site is [cedarmill.space](https://cedarmill.s
 
 New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
+## New in 5.1 · The epic update
+
+- **GPS routes** along the roads for career trips.
+- **Cedar Motors and your own garage**: buy and sell any vehicle in career mode.
+- **Car radio**: four stations of live music, plus chase music.
+- **Photo mode** to save pictures of your world.
+- **Career clock** for the sky, and six new trophy ladders.
+
 ## New in 5.0
 
 - **Career mode**: seven jobs, pay per trip, a salary that varies, rent, bills, promotions and getting fired.
@@ -131,7 +139,7 @@ New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
 ## Windows edition
 
-Download [Cedarmille 5.0](library/Cedarmille-5_0.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
+Download [Cedarmille 5.1](library/Cedarmille-5_1.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
 
 ## Help
 

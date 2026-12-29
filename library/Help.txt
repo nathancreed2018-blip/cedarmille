@@ -1,5 +1,5 @@
 CEDARMILLE HELP
-Version 5.0 · https://cedarmill.space
+Version 5.1 · https://cedarmill.space
 ================================================
 
 Cedarmille is a road, rail and driving sandbox. Build roads, bridges, railways
@@ -162,6 +162,15 @@ Career           Choose Career mode on the welcome screen, or open Career
                  and the region. Each 5-minute day pays a salary that
                  varies, and rent and bills come out of your bank, as do
                  fines and repairs. Get promoted, or get fired.
+GPS              Career trips show the shortest route along the roads: a
+                 green line on the map and glowing arrows in 3D.
+Garage           In career mode you drive what you own, plus your work
+                 vehicle. Career > Garage and dealership to buy or sell.
+Radio            Four stations while you drive, with the arrows on the
+                 radio. Tick the siren for chase music at wanted level 3.
+Photo mode       Photo hides everything but the view. Save picture saves a
+                 PNG. Esc leaves.
+Career clock     Light > Career clock: the sky follows your work day.
 Region mood      Crimes anger a region: strict police at -40, martial law
                  at -70. Jobs and building make it like you: new towns at
                  +40, and better pay.

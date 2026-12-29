@@ -1,5 +1,28 @@
 # Changes
 
+## 5.1 · December 29, 2026 · The epic update
+
+**GPS navigation**
+- Career trips now show the shortest route along the roads: a green line on the 2D map and glowing arrows on the road in 3D. The job bar shows the distance by road, and the route updates if you take a wrong turn.
+
+**Garage and dealership**
+- In career mode you drive what you own, plus your work vehicle. You start with a microcar.
+- Cedar Motors sells every vehicle in the game, from a $3,000 scooter to airliners, priced by type and top speed. Sell any vehicle back for 60%.
+- Choosing a vehicle you do not own offers to sell it to you. Open it from Career, then Garage and dealership.
+
+**Car radio**
+- Music made live in the browser while you drive, on four stations: Cedar FM (lo-fi beats), Highway 88 (synthwave), Pursuit FM (drum and bass) and Country Road.
+- Change station with the arrows on the radio. With the siren box ticked, the radio switches to chase music at wanted level 3 and back when the chase ends.
+
+**Photo mode**
+- Photo, in the drive bar or next to Help, hides everything but the view. Pick Classic, Enhanced or Cinematic, then Save picture to download a PNG with a Cedarmille caption. Esc leaves.
+
+**Career clock**
+- A new Light, Career clock setting: the 3D sky goes from morning to night with each 5-minute career day.
+
+**New trophies**
+- Six new ladders: career jobs, rank, money in the bank, vehicles owned, photos saved and radio time.
+
 ## 5.0 · December 29, 2026
 
 **Starter goals**
