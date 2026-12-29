@@ -1,5 +1,5 @@
 CEDAR
-Command manual for Cedarmille 5.2 and CedarAI
+Command manual for Cedarmille 5.3 and CedarAI
 ================================================
 
 VEHICLE HEIGHT AND WATER (3.14.2)
@@ -62,6 +62,13 @@ drift from west to east. This replaces the 25 to 55 minute forecasts below.
 Every few minutes an anomaly can appear: fog, thunderstorm, dust storm,
 heat wave, cold snap or tornado. Tornadoes damage buildings and trees.
 Rain forms pools that grow while it falls. Land near floods fills too.
+
+CEDARMILLE 5.3
+Autosave now uses IndexedDB, the browser's large storage. Big maps save
+too, not just ones under 4 MB. If IndexedDB is not available, for example
+in some private windows, the game falls back to the smaller storage. School
+and shared computers that wipe browser data at log out still lose autosaves:
+use Save to keep your map as a file.
 
 CEDARMILLE 5.2
 New jobs in career mode:

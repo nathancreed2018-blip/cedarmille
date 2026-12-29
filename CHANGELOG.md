@@ -1,5 +1,17 @@
 # Changes
 
+## 5.3 · December 29, 2026
+
+**Bigger autosaves**
+- Autosave now uses IndexedDB, the browser's large built-in storage. Big maps autosave too: a test map of nearly 12 MB saved and loaded back in full, where 5.2 stopped at about 4 MB.
+- Saves from 5.2 are still offered when you come back. If IndexedDB is not available, for example in some private windows, the game falls back to the smaller storage.
+
+**Downloads**
+- 5.3W for Windows, 5.3M for Mac and 5.3L for Linux.
+
+**Checked**
+- Every module is now checked to load on the website, Windows, Mac and Linux editions.
+
 ## 5.2 · December 29, 2026 · The grand update
 
 **Windows, Mac and Linux**

@@ -1,5 +1,5 @@
 CEDARMILLE HELP
-Version 5.2 · https://cedarmill.space
+Version 5.3 · https://cedarmill.space
 ================================================
 
 Cedarmille is a road, rail and driving sandbox. Build roads, bridges, railways
@@ -168,9 +168,11 @@ Houses           Career > Property: buy a home to stop paying rent. Other
                  homes you own are rented out and pay you daily.
 Businesses       Buy gas stations, garages and companies for daily profit.
 Mayor            When a region likes you (+50), run for mayor from Career.
-Autosave         Your map is saved as you play. Coming back offers to
-                 continue it.
-Mac and Linux    Run python3 Cedarmille-5_2-M.py (Mac) or -L.py (Linux).
+Autosave         Your map is saved as you play, in the browser's large
+                 storage, so big maps save too. Coming back offers to
+                 continue it. Shared computers that wipe browser data at
+                 log out still lose it: use Save to keep a file.
+Mac and Linux    Run python3 Cedarmille-5_3-M.py (Mac) or -L.py (Linux).
                  The game opens in your browser. Keep the window open.
 GPS              Career trips show the shortest route along the roads: a
                  green line on the map and glowing arrows in 3D.
