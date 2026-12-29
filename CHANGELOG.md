@@ -1,5 +1,19 @@
 # Changes
 
+## 5.3.1 · December 29, 2026
+
+**Emergency vehicles can speed**
+- In the police interceptor, ambulance, paramedic SUV or fire engine, speeding, red lights, stop signs and other signs give no ticket, no fine and no chase. Crashes still count: ramming cars or wrecking police cars starts a chase as before.
+
+**Fairer careers**
+- Career fines are smaller: an arrest takes 10% of the police fine from your career bank, at most $10,000. The fine on the map total is unchanged.
+- Fixed: loading or continuing a map charged its old fines to your career bank again.
+- No time limits on jobs. The job timer counts up from 0:00, and you are never paid less or rated down for being slow. Finishing fast still earns the fast bonus. A suspect only gets away if you lose them.
+- Every career starts over once in 5.3.1, with a fresh bank, job, vehicles, houses and businesses.
+
+**Downloads**
+- 5.3.1W for Windows, 5.3.1M for Mac and 5.3.1L for Linux.
+
 ## 5.3 · December 29, 2026
 
 **Bigger autosaves**

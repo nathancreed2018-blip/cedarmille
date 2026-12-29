@@ -10,10 +10,13 @@ Open a file and choose **Download raw file**. Keep older builds in separate fold
 
 This is the original standalone Road Builder with city snapping, 14 road options, scrolling and construction costs. The creator calls this release 0.0. The original window title has no version number. The same file is listed below under Road Builder.
 
-## Previous desktop masters (40)
+## Previous desktop masters (43)
 
 Earlier releases of the Windows edition, newest first. The current version is not listed here: get it from the [library](README.md) or Downloads in the game.
 
+- [Cedarmille-5_3-W.py](Cedarmille-5_3-W.py) · 5.3W for Windows
+- [Cedarmille-5_3-M.py](Cedarmille-5_3-M.py) · 5.3M for Mac
+- [Cedarmille-5_3-L.py](Cedarmille-5_3-L.py) · 5.3L for Linux
 - [Cedarmille-5_2-W.py](Cedarmille-5_2-W.py) · 5.2W for Windows
 - [Cedarmille-5_2-M.py](Cedarmille-5_2-M.py) · 5.2M for Mac
 - [Cedarmille-5_2-L.py](Cedarmille-5_2-L.py) · 5.2L for Linux
@@ -82,10 +85,11 @@ Version numbers come from the game window. The 2.6 copy was saved as test26.py. 
 - [Cedarmille-1.0.0-clean.py](Cedarmille-1.0.0-clean.py)
 - [Cedarmille-1.0.0-cedar.py](Cedarmille-1.0.0-cedar.py)
 
-## Website builds (53)
+## Website builds (54)
 
 Every version of the game page published at cedarmill.space, recovered from the site's GitHub history. Remove the final .txt after downloading to open one in a browser. Old builds may show Unofficial, or need their original host for online rooms. Where one version was published more than once, a short hash tells the copies apart. 3.14.2 to 3.14.14 exist only as website builds.
 
+- [Cedarmille-5.3-site.html.txt](web/Cedarmille-5.3-site.html.txt) · Release Cedarmille 5.3: IndexedDB autosave for big maps
 - [Cedarmille-5.2-site.html.txt](web/Cedarmille-5.2-site.html.txt) · Release Cedarmille 5.2: police, construction and firefighter jobs, houses, businesses, mayor, autosave
 - [Cedarmille-5.1-site.html.txt](web/Cedarmille-5.1-site.html.txt) · Release Cedarmille 5.1: GPS, garage and dealership, radio, photo mode
 - [Cedarmille-5.0-site.html.txt](web/Cedarmille-5.0-site.html.txt) · Release Cedarmille 5.0: career mode, starter goals, living regions, new graphics and sound

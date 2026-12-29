@@ -15,10 +15,15 @@ This is the original. The official site is [cedarmill.space](https://cedarmill.s
 
 New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
+## New in 5.3.1
+
+- **Emergency vehicles can speed**: no tickets or chases for speeding and red lights in police, ambulance, paramedic and fire vehicles.
+- **Fairer careers**: smaller career fines, no job time limits (the timer counts up from 0:00), and every career starts over fresh.
+- Downloads: [5.3.1W for Windows](library/Cedarmille-5_3_1-W.py), [5.3.1M for Mac](library/Cedarmille-5_3_1-M.py), [5.3.1L for Linux](library/Cedarmille-5_3_1-L.py).
+
 ## New in 5.3
 
 - **Bigger autosaves**: big maps now autosave too, using the browser's large storage.
-- Downloads: [5.3W for Windows](library/Cedarmille-5_3-W.py), [5.3M for Mac](library/Cedarmille-5_3-M.py), [5.3L for Linux](library/Cedarmille-5_3-L.py).
 
 ## New in 5.2 · The grand update
 
@@ -151,7 +156,7 @@ New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
 ## Windows edition
 
-Download [Cedarmille 5.3W for Windows](library/Cedarmille-5_3-W.py), [5.3M for Mac](library/Cedarmille-5_3-M.py), [5.3L for Linux](library/Cedarmille-5_3-L.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
+Download [Cedarmille 5.3.1W for Windows](library/Cedarmille-5_3_1-W.py), [5.3.1M for Mac](library/Cedarmille-5_3_1-M.py), [5.3.1L for Linux](library/Cedarmille-5_3_1-L.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
 
 ## Help
 

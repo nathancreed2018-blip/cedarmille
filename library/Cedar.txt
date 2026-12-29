@@ -1,5 +1,5 @@
 CEDAR
-Command manual for Cedarmille 5.3 and CedarAI
+Command manual for Cedarmille 5.3.1 and CedarAI
 ================================================
 
 VEHICLE HEIGHT AND WATER (3.14.2)
@@ -62,6 +62,20 @@ drift from west to east. This replaces the 25 to 55 minute forecasts below.
 Every few minutes an anomaly can appear: fog, thunderstorm, dust storm,
 heat wave, cold snap or tornado. Tornadoes damage buildings and trees.
 Rain forms pools that grow while it falls. Land near floods fills too.
+
+CEDARMILLE 5.3.1
+Emergency vehicles can speed: in the police interceptor, ambulance,
+paramedic SUV or fire engine, speeding, red lights, stop signs and other
+traffic signs do not get you a ticket, a fine or a chase. Crashes still
+count: ramming cars or wrecking police cars starts a chase as before.
+Career fines are smaller: an arrest takes 10% of the police fine from your
+career bank, at most $10,000. The fine on the map total is unchanged.
+Loading or continuing a map no longer charges its old fines again.
+No time limits on jobs: the job timer counts up from 0:00 and you are
+never paid less or rated down for being slow. Finish quickly and you still
+get the fast bonus. A suspect only gets away if you lose them.
+Every career starts over in 5.3.1, once: your bank, job, vehicles, houses
+and businesses are reset to a fresh start.
 
 CEDARMILLE 5.3
 Autosave now uses IndexedDB, the browser's large storage. Big maps save
