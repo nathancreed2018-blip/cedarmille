@@ -74,6 +74,10 @@ Loading or continuing a map no longer charges its old fines again.
 No time limits on jobs: the job timer counts up from 0:00 and you are
 never paid less or rated down for being slow. Finish quickly and you still
 get the fast bonus. A suspect only gets away if you lose them.
+Honk: press H, N or the Honk button in any vehicle. Every car in front of you,
+including buses, trucks and patrol cars, pulls to the edge of their lane and slow down so you can get past. In an
+emergency vehicle the horn reaches farther and clears cars on every side.
+Trucks, buses and fire engines have a deep air horn; scooters and bikes beep.
 Fire calls go to the closest incident: a wreck within 3 km, a house fire in
 the nearest town, or a car or grass fire on a road near you.
 Every career starts over in 5.3.1, once: your bank, job, vehicles, houses

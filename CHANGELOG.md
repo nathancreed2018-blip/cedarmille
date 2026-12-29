@@ -5,6 +5,10 @@
 **Emergency vehicles can speed**
 - In the police interceptor, ambulance, paramedic SUV or fire engine, speeding, red lights, stop signs and other signs give no ticket, no fine and no chase. Crashes still count: ramming cars or wrecking police cars starts a chase as before.
 
+**Honk**
+- Press H, N or the new Honk button in any vehicle. Every car in front of you, including buses, trucks and patrol cars, pulls to the edge of its lane and slows down so you can get past. In an emergency vehicle the horn reaches farther and clears cars on every side.
+- Trucks, buses and fire engines have a deep air horn; scooters and bikes beep.
+
 **Fairer careers**
 - Career fines are smaller: an arrest takes 10% of the police fine from your career bank, at most $10,000. The fine on the map total is unchanged.
 - Fixed: loading or continuing a map charged its old fines to your career bank again.
