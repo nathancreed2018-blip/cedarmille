@@ -9,6 +9,7 @@
 - Career fines are smaller: an arrest takes 10% of the police fine from your career bank, at most $10,000. The fine on the map total is unchanged.
 - Fixed: loading or continuing a map charged its old fines to your career bank again.
 - No time limits on jobs. The job timer counts up from 0:00, and you are never paid less or rated down for being slow. Finishing fast still earns the fast bonus. A suspect only gets away if you lose them.
+- Fire calls go to the closest incident: a wreck within 3 km, a house fire in the nearest town, or a car or grass fire on a road near you.
 - Every career starts over once in 5.3.1, with a fresh bank, job, vehicles, houses and businesses.
 
 **Downloads**

@@ -18,7 +18,7 @@ New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 ## New in 5.3.1
 
 - **Emergency vehicles can speed**: no tickets or chases for speeding and red lights in police, ambulance, paramedic and fire vehicles.
-- **Fairer careers**: smaller career fines, no job time limits (the timer counts up from 0:00), and every career starts over fresh.
+- **Fairer careers**: smaller career fines, no job time limits (the timer counts up from 0:00), fire calls close to you, and every career starts over fresh.
 - Downloads: [5.3.1W for Windows](library/Cedarmille-5_3_1-W.py), [5.3.1M for Mac](library/Cedarmille-5_3_1-M.py), [5.3.1L for Linux](library/Cedarmille-5_3_1-L.py).
 
 ## New in 5.3
