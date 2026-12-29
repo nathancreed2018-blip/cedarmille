@@ -1,5 +1,31 @@
 # Changes
 
+## 4.1.0 · December 29, 2026
+
+**Repeat offenders**
+- Every arrest is a strike on your record, and jail adds another.
+- 1 to 2 strikes, known offender: fines ×1.25 to ×1.5. 3 to 4, repeat offender: fines ×2, sentences ×1.5, jail from wanted level 3, and chases start one star higher. 5 or more, habitual offender: fines ×3, sentences ×2, jail from level 2, chases start two stars higher, and trackers last twice as long.
+- A new Repeat offender charge. Every 5 km of clean driving, with no chase and no ticket, removes a strike.
+
+**Regions and governments**
+- The map is split into regions, each governing the land closest to its capital: republics, kingdoms, federations, free states, military juntas and commonwealths. New maps place them automatically, and older maps get them when they open.
+- Open Regions next to Trophies to rename regions, change their government or laws, add one at the middle of the view, remove one, or place them again automatically.
+- Laws: police (Lenient, Normal, Strict or Martial law), fines, jail sentences, whether the army joins chases, and whether weapons are allowed. Strict police build heat faster and jail you sooner, martial law brings the army from level 3, and firing where weapons are banned brings the police.
+- Borders and capitals show on the map, and a message tells you when you cross into another region. Escaping into a region with lenient police cools a chase down.
+
+**Stadiums and parking lots**
+- Add building now has Stadium and Parking lot, and new maps place stadiums and parking lots by themselves.
+- Stadiums host match days every few minutes: the stands fill, the floodlights come on, the live score shows on the map, police park outside, and fireworks go off at full time.
+- Stop in a parking lot, or on the road right beside it, to park. In a chase, parking by other cars hides you: the Hidden meter fills twice as fast.
+- Stadiums and parking lots show in 3D and are saved with the map.
+
+**Vehicles**
+- 17 new vehicles: microcar, executive sedan, drift car, Le Mans prototype, pony car, safari truck, monster truck, food truck, ice cream truck, double-decker bus, coach bus, armored cash truck, street sweeper, paramedic SUV, mobile crane, light utility jeep and command vehicle.
+- The vehicle list and the Vehicle window are arranged into clear groups, each in A to Z order: everyday cars, sports and performance, SUVs and off-road, vans and buses, trucks, emergency and service, two wheels, four military groups and three aircraft groups.
+
+**Also**
+- New Cedar game numbers: strikes, regions, stadiums and parked.
+
 ## 4.0 · December 28, 2026
 
 **Escape for real**

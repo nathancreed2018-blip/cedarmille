@@ -15,6 +15,13 @@ This is the original. The official site is [cedarmill.space](https://cedarmill.s
 
 New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
+## New in 4.1.0
+
+- **Regions with governments and laws**, placed for you or by you.
+- **Repeat offenders** face bigger fines, longer sentences and tougher chases.
+- **Stadiums** with match days, and **parking lots** you can hide in.
+- **17 new vehicles** and a tidier, grouped vehicle list.
+
 ## New in 4.0
 
 - **Escape for real**: break line of sight and stay hidden until the meter fills.
@@ -116,7 +123,7 @@ New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
 ## Windows edition
 
-Download [Cedarmille 4.0](library/Cedarmille-4_0.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
+Download [Cedarmille 4.1.0](library/Cedarmille-4_1_0.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
 
 ## Help
 

@@ -1,5 +1,5 @@
 CEDAR
-Command manual for Cedarmille 4.0 and CedarAI
+Command manual for Cedarmille 4.1.0 and CedarAI
 ================================================
 
 VEHICLE HEIGHT AND WATER (3.14.2)
@@ -62,6 +62,38 @@ drift from west to east. This replaces the 25 to 55 minute forecasts below.
 Every few minutes an anomaly can appear: fog, thunderstorm, dust storm,
 heat wave, cold snap or tornado. Tornadoes damage buildings and trees.
 Rain forms pools that grow while it falls. Land near floods fills too.
+
+CEDARMILLE 4.1.0: REPEAT OFFENDERS, REGIONS, STADIUMS AND PARKING
+Repeat offenders: every arrest is a strike on your record, and jail adds
+another. 1 to 2 strikes: known offender, fines x1.25 to x1.5. 3 to 4: repeat
+offender, fines x2, sentences x1.5, jail from wanted level 3, and chases start
+one star higher. 5 or more: habitual offender, fines x3, sentences x2, jail
+from level 2, chases start two stars higher, and trackers last twice as long.
+Every 5 km of clean driving, with no chase and no ticket, removes one strike.
+Regions: the map is split into regions, each governing the land closest to
+its capital. New maps get them automatically. Open Regions next to Trophies
+to rename them, change the government or the laws, add a region at the
+middle of the view, or place them again automatically. Laws: police
+(Lenient, Normal, Strict or Martial law), fines, jail sentences, whether the
+army joins chases, and whether weapons are allowed. Strict police build heat
+faster and jail you sooner. Under martial law the army joins from level 3.
+Where weapons are banned, firing brings the police. Crossing into a region
+with lenient police during a chase cools it down.
+Stadiums: choose Stadium in Add building, or let new maps place them. Match
+days come every few minutes: the stands fill, the floodlights come on, the
+score shows on the map, police park outside, and fireworks go off at full
+time.
+Parking lots: choose Parking lot in Add building. Stop in one, or on the road
+right beside it, to park. In a chase, parking by other cars hides you: the Hidden meter fills twice as
+fast while you stay still and out of sight.
+More vehicles: microcar, executive sedan, drift car, Le Mans prototype, pony
+car, safari truck, monster truck, food truck, ice cream truck, double-decker
+bus, coach bus, armored cash truck, street sweeper, paramedic SUV, mobile
+crane, light utility jeep and command vehicle. The vehicle list is now in
+clear groups: everyday cars, sports, SUVs and off-road, vans and buses,
+trucks, emergency and service, two wheels, four military groups and three
+aircraft groups, each in A to Z order.
+Cedar: the game numbers strikes, regions, stadiums and parked.
 
 CEDARMILLE 4.0
 Escaping: get out of sight of the police and stay hidden. The green Hidden
