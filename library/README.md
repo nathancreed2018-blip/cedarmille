@@ -4,9 +4,9 @@
 
 ## Run the current edition
 
-1. Open [Cedarmille 3.17.2](Cedarmille-3_17_2.py) and choose **Download raw file**.
+1. Open [Cedarmille 3.17.3](Cedarmille-3_17_3.py) and choose **Download raw file**.
 2. On Windows with Python 3 and Tkinter installed, open a terminal in your download folder.
-3. Run `py Cedarmille-3_17_2.py`. The game and command manual are included in the file.
+3. Run `py Cedarmille-3_17_3.py`. The game and command manual are included in the file.
 
 ## Earlier versions and development snapshots
 
@@ -16,7 +16,8 @@
 
 | Python file | Notes |
 | --- | --- |
-| [3.17.2](Cedarmille-3_17_2.py) | Current master. Trophy ladders, police from the nearest stations, parked patrol cars, smarter chases, cordons, the army at level 5, and a fine at level 1. |
+| [3.17.3](Cedarmille-3_17_3.py) | Current master. Wanted levels 6 and 7 with the air force, runways and helipads built by crews, the fugitive list, jail and police trackers. |
+| [3.17.2](Cedarmille-3_17_2.py) | Trophy ladders, police from the nearest stations, parked patrol cars, smarter chases, cordons, the army at level 5, and a fine at level 1. |
 | [3.17.1](Cedarmille-3_17_1.py) | Fines, criminal charges with degrees, criminal record and new trophies. |
 | [3.17](Cedarmille-3_17.py) | Impacts and damage for every vehicle and train, real convoy, smarter traffic, real-scale aircraft and ships, trophies, help mode, every screen size. |
 | [3.16.1](Cedarmille-3_16_1.py) | Rescue crews no longer freeze in pile-ups, realistic base and vehicle sizes, wide vehicles stay on the road. |
@@ -53,7 +54,7 @@
 
 The 3.5 files come from saved copies. The masters from 3.6.0 through the 3.10.1 preview were rebuilt from the saved version scripts. They passed the local launch check. Their exact contents may differ from earlier downloads. The 3.10.2 master was archived from the previous release. The 3.17.1 master matches the current desktop release.
 
-The manual covers 3.17.2 and Cedar 2. Older versions support fewer commands. Online links in older masters may open the current multiplayer service. Keep separate map backups when trying older versions.
+The manual covers 3.17.3 and Cedar 2. Older versions support fewer commands. Online links in older masters may open the current multiplayer service. Keep separate map backups when trying older versions.
 
 ## CedarComp
 

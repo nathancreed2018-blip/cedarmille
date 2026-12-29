@@ -15,6 +15,13 @@ This is the original. The official site is [cedarmill.space](https://cedarmill.s
 
 New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
+## New in 3.17.3
+
+- **Wanted levels 6 and 7**: fighter jets, attack planes, bombers, stealth fighters and tracking missiles.
+- **Construction crews build runways and helipads**, so planes and helicopters take off from real places.
+- **The fugitive list**: survive 20 missiles and they close the case, until someone spots you.
+- **Jail** for getting caught at level 5 or above, then a **police tracker** on your vehicles.
+
 ## New in 3.17.2
 
 - **Trophy ladders**: 111 trophies in 29 ladders. Earn one and the next appears.
@@ -101,7 +108,7 @@ New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
 ## Windows edition
 
-Download [Cedarmille 3.17.2](library/Cedarmille-3_17_2.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
+Download [Cedarmille 3.17.3](library/Cedarmille-3_17_3.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
 
 ## Help
 

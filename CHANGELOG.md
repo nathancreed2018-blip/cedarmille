@@ -1,5 +1,31 @@
 # Changes
 
+## 3.17.3 · December 28, 2026
+
+**Wanted levels 6 and 7**
+- Keep evading at wanted level 5 and you reach level 6: the air force joins with fighter jets and close-support attack planes. At level 7 come heavy bombers, stealth fighters and tracking missiles. The longer you last, the more planes come.
+- Red rings warn where bombs and rockets will land. Shells can shoot planes and missiles down, and downed planes crash and damage what they hit.
+- Fines of $100,000 at level 6 and $500,000 at level 7. More patrol cars, helicopters and army vehicles at the new levels.
+
+**Runways and helipads**
+- Planes take off from runways. If the map has none, construction crews from the crew depot drive out and build an airstrip on flat, open ground. Building takes time, set by the repair speed.
+- Keep evading and the crews build more airstrips closer to you, then airports and a military airbase.
+- Crews build a helipad at each police station, military base, EMS station and tow lot. Police helicopters, air ambulances and heavy-lift helicopters take off from them instead of appearing out of nowhere.
+
+**Fugitive list**
+- At level 7, tracking missiles follow your exact position. Survive 20 and the military closes the case: the chase ends and you go on the fugitive list.
+- As a fugitive, any patrol car, police station, military base or roadblock that spots you starts the chase again at level 5.
+
+**Jail and trackers**
+- Caught at level 5 or above, you go to jail: 2 minutes at level 5, 4 at level 6 and 7 at level 7, plus 1:30 for a fugitive. You cannot drive until you have served your time. Jails appear next to police stations.
+- After release, a police tracker is fitted to your vehicles for three times your sentence of driving. A patrol car stays near you, and any offence starts a chase at level 3 straight away.
+- New charges: Evading the military and Fugitive from justice.
+
+**Also**
+- Police cars, army vehicles, roadblocks, construction crews, planes and missiles now show in the 3D view.
+- New trophies: Air force target (level 6), Enemy of the state (level 7), and a jet ladder: Dogfighter, Flak master and Air defense.
+- New Cedar game numbers: jail, tracker, fugitive and jets.
+
 ## 3.17.2 · December 28, 2026
 
 **Trophy ladders**

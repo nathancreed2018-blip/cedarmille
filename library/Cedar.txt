@@ -1,5 +1,5 @@
 CEDAR
-Command manual for Cedarmille 3.17.1 and CedarAI
+Command manual for Cedarmille 3.17.3 and CedarAI
 ================================================
 
 VEHICLE HEIGHT AND WATER (3.14.2)
@@ -63,11 +63,65 @@ Every few minutes an anomaly can appear: fog, thunderstorm, dust storm,
 heat wave, cold snap or tornado. Tornadoes damage buildings and trees.
 Rain forms pools that grow while it falls. Land near floods fills too.
 
+WANTED LEVELS 6 AND 7, JAIL AND THE FUGITIVE LIST (3.17.3)
+Wanted levels now go up to 7. Keep evading at level 5 and you reach level 6:
+the air force joins with fighter jets and attack planes. At level 7 come heavy
+bombers, stealth fighters and tracking missiles. Red rings warn where bombs and
+rockets are about to land. Shells can shoot planes and missiles down.
+Planes take off from runways. If the map has none, construction crews from the
+crew depot drive out and build an airstrip on flat, open ground. It takes time,
+faster or slower with Settings > Service bases > Repair speed. Keep evading and
+they build more airstrips closer to you, and at level 7 airports and a military
+airbase. The longer you last, the more planes come.
+Helicopters take off from helipads. Crews build a helipad at each police
+station, military base, EMS station and tow lot. Rescue helicopters use them too.
+At level 7, tracking missiles follow your exact position. Survive 20 and the
+military closes the case: the chase ends and you go on the FUGITIVE list. If a
+patrol car, a police station, a military base or a roadblock spots you, the
+chase starts again at level 5.
+Caught at level 5 or above, you go to jail: 2 minutes at level 5, 4 at level 6,
+7 at level 7, plus 1:30 if you were a fugitive. You cannot drive until you have
+served your time. Then a police tracker is fitted to your vehicles for three
+times your sentence of driving: a patrol car stays near you, and any offence
+starts a chase at level 3 straight away.
+Fines: level 6 $100,000, level 7 $500,000.
+Cedar: the game numbers jail, tracker (seconds left), fugitive (1 or 0) and jets.
+
+POLICE STATIONS, CORDONS AND THE ARMY (3.17.2)
+Patrol cars now leave from the nearest police station, then the next
+closest, and so on, instead of appearing just behind you. Cars left over
+when a chase ends stay parked where they stopped, and join the next chase
+first. After about two minutes they drive to the closest station.
+Police cars now drive smarter: some chase you, some race ahead to cut you
+off, and some come alongside to box you in. They follow roads from far
+away and steer round wrecks, traffic and roadblocks.
+At wanted level 4 and 5 the police set up a cordon: a ring of roadblocks
+on every road round you for about a minute. Find a gap or smash through a
+roadblock at more than 45 mph (that raises your heat).
+At wanted level 5 the army joins in with armored trucks and tanks from the
+nearest military base, then the next closest. They are slower but tougher.
+Any police car or military vehicle that collides with another one is wrecked,
+both of them.
+At wanted level 1 you are no longer arrested. The police pull you over,
+fine you $150 and let you drive on.
+
+TROPHY LADDERS (3.17.2)
+Trophies now come in 30 ladders with 116 trophies in all, across Driving,
+Flying, Boating, Building, Weather, Cedar, Rare events, Seasons, Celebrity,
+Chases, Combat, Crime, Missions and Playtime. Each card shows only the trophy
+you are working on, with a progress bar. Earn it and the next trophy in that
+ladder appears, for example Learner (1 km), then Commuter (10 km), then Long
+hauler (50 km), then Road warrior (250 km), then Coast to coast (1,000 km).
+The trophy pop-up also tells you what is next. Filter the ladders by category
+at the top of the Trophies window.
+Cedar: the game number trophies is how many trophies you have earned.
+
 FINES AND CRIMINAL CHARGES (3.17.1)
 Getting caught: stop with a police car right beside you for 2 seconds and you
 are arrested. Your drive ends and the chase is cleared.
-Wanted level 1 is only a warning: no fine.
+At wanted level 1 you are pulled over, fined $150 and drive on.
 Level 2  $250      Level 3  $1,000      Level 4  $5,000      Level 5  $25,000
+Level 6  $100,000  Level 7  $500,000
 Fines show in the header next to the Total, count toward the budget cap, and
 are saved with your map. A new map starts with no fines.
 Cedar: the game number fines is the total you have been fined on this map.
@@ -202,7 +256,7 @@ Math works inside .say: .say(Next roll {random(1,6)}, double {laps * 2}).
 New game numbers (use in conditions, math and {braces})
 time          Seconds since the program started.
 wrecks        Wrecks on the map.          traffic     Cars on the map.
-police        Police cars chasing you.    wanted      Wanted level 0 to 5.
+police        Police cars chasing you.    wanted      Wanted level 0 to 7.
 helicopters   Police and rescue helicopters in the air.
 downed        Helicopters and planes shot down.
 roadsdamaged  Damaged or destroyed road spots.

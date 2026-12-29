@@ -1,5 +1,5 @@
 CEDARMILLE HELP
-Version 3.17.2 · https://cedarmill.space
+Version 3.17.3 · https://cedarmill.space
 ================================================
 
 Cedarmille is a road, rail and driving sandbox. Build roads, bridges, railways
@@ -93,7 +93,7 @@ Repairs          Road crews fix damaged roads. Settings > Service bases sets
                  the repair speed (Slow to Instant) and how many bases each
                  map has.
 Police           Damage things and the police chase you. Your wanted level
-                 goes from 1 to 5. Patrol cars leave from the nearest police
+                 goes from 1 to 7. Patrol cars leave from the nearest police
                  station, then the next closest, and helicopters come at high
                  levels. Some chase you, some race ahead to cut you off and
                  some come alongside to box you in. They follow the roads and
@@ -109,12 +109,37 @@ The army         At wanted level 5, armored trucks and tanks join from the
                  but tougher.
 Collisions       Police cars and army vehicles that hit each other are both
                  wrecked.
+Level 6          Keep evading at level 5 and the air force joins: fighter
+                 jets and attack planes. Red rings show where bombs and
+                 rockets will land. Shells can shoot planes down.
+Level 7          Heavy bombers, stealth fighters and tracking missiles that
+                 follow your exact position. The longer you last, the more
+                 planes come.
+Runways          Planes take off from runways. If there are none,
+                 construction crews from the crew depot build an airstrip on
+                 flat, open ground. It takes time (Settings > Service bases >
+                 Repair speed). Keep evading and they build more airstrips,
+                 then airports.
+Helipads         Crews build a helipad at each police station, military
+                 base, EMS station and tow lot. Police and rescue
+                 helicopters take off from them.
+Fugitive         Survive 20 tracking missiles and the military closes the
+                 case. You go on the fugitive list. If a patrol car, a
+                 station, a base or a roadblock spots you, the chase starts
+                 again at level 5.
+Jail             Caught at level 5 or above, you go to jail: 2 minutes at
+                 level 5, 4 at level 6, 7 at level 7, plus 1:30 for a
+                 fugitive. You cannot drive until you have served it.
+Tracker          After jail, a police tracker is fitted to your vehicles for
+                 three times your sentence of driving. A patrol car stays
+                 near you, and any offence starts a chase at level 3.
 Getting caught   Stop with a police car beside you for 2 seconds and you are
                  caught. At level 1 you are pulled over, fined $150 and drive
                  on. From level 2 you are arrested. Keep moving and they
                  cannot catch you.
 Fines            Level 1: $150, and you drive on. Level 2: $250. Level 3: $1,000.
-                 Level 4: $5,000. Level 5: $25,000. Fines show next to the
+                 Level 4: $5,000. Level 5: $25,000. Level 6: $100,000.
+                 Level 7: $500,000. Fines show next to the
                  Total and count toward your budget.
 Charges          Every arrest comes with an arrest report. Charges are
                  felonies, misdemeanors or infractions, and serious ones have
@@ -143,7 +168,7 @@ celebrity convoy, meteor showers, northern lights, UFOs and the legendary
 golden car. Settings > Rare events sets how often.
 Seasons follow the date (Christmas, New Year, Halloween and more), or pick one
 yourself.
-Trophies          Three missions at a time and 111 trophies in 29 ladders.
+Trophies          Three missions at a time and 116 trophies in 30 ladders.
                   Each card shows the trophy you are working on. Earn it and
                   the next one in that ladder appears. Open Trophies next to
                   Downloads.
