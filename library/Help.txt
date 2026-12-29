@@ -129,12 +129,12 @@ Fugitive         Survive 20 tracking missiles and the military closes the
                  again at level 5.
 Jail             Caught at level 5 or above, you go to jail: 2 minutes at
                  level 5, 4 at level 6, 7 at level 7, plus 1:30 for a
-                 fugitive. You cannot drive until you have served it. Jail stops flying
-                 and sailing too.
+                 fugitive. You cannot drive, fly or sail until you have
+                 served it.
 Tracker          After jail, a police tracker is fitted to your vehicles for
                  three times your sentence of driving. A patrol car stays
                  near you, and any offence starts a chase at level 3.
-Escaping        Get out of sight of the police and stay hidden. The green
+Escaping         Get out of sight of the police and stay hidden. The green
                  Hidden meter on the chase bar fills while no police car can
                  see you. Fill it to escape: 8 seconds at level 1 up to a
                  minute at level 7. Helicopters slow it, unless you are in a
