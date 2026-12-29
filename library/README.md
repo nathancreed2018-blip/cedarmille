@@ -4,9 +4,9 @@
 
 ## Run the current edition
 
-1. Open [Cedarmille 5.1](Cedarmille-5_1.py) and choose **Download raw file**.
+1. Open [Cedarmille 5.2W](Cedarmille-5_2-W.py), [5.2M](Cedarmille-5_2-M.py), [5.2L](Cedarmille-5_2-L.py) and choose **Download raw file**.
 2. On Windows with Python 3 and Tkinter installed, open a terminal in your download folder.
-3. Run `py Cedarmille-5_1.py`. The game and command manual are included in the file.
+3. Run `py Cedarmille-5_2-W.py` on Windows, or `python3 Cedarmille-5_2-M.py` on Mac and `python3 Cedarmille-5_2-L.py` on Linux. The game and command manual are included in the file.
 
 ## Earlier versions and development snapshots
 
@@ -16,7 +16,8 @@
 
 | Python file | Notes |
 | --- | --- |
-| [5.1](Cedarmille-5_1.py) | Current master. The epic update: GPS routes, garage and dealership, car radio with chase music, photo mode, career clock and new trophies. |
+| [5.2W](Cedarmille-5_2-W.py) · [5.2M](Cedarmille-5_2-M.py) · [5.2L](Cedarmille-5_2-L.py) | Current masters for Windows, Mac and Linux. Police, construction and firefighter jobs, houses, businesses, mayor elections and autosave. |
+| [5.1](Cedarmille-5_1.py) | The epic update: GPS routes, garage and dealership, car radio with chase music, photo mode, career clock and new trophies. |
 | [5.0](Cedarmille-5_0.py) | Career mode, starter goals, regions that react to you, new city buildings and vehicle detail, 3D smoke and explosions, and rich sound. |
 | [4.1.0](Cedarmille-4_1_0.py) | Regions with governments and laws, repeat offenders, stadiums, parking lots, 17 new vehicles and a grouped vehicle list. |
 | [4.0](Cedarmille-4_0.py) | Real escapes, crashes that count, surviving wrecks and bailing out, no quitting out of chases, chase bar and reports, Enhanced and Cinematic graphics. |
@@ -58,7 +59,7 @@
 
 The 3.5 files come from saved copies. The masters from 3.6.0 through the 3.10.1 preview were rebuilt from the saved version scripts. They passed the local launch check. Their exact contents may differ from earlier downloads. The 3.10.2 master was archived from the previous release. The 3.17.1 master matches the current desktop release.
 
-The manual covers 5.1 and Cedar 2. Older versions support fewer commands. Online links in older masters may open the current multiplayer service. Keep separate map backups when trying older versions.
+The manual covers 5.2 and Cedar 2. Older versions support fewer commands. Online links in older masters may open the current multiplayer service. Keep separate map backups when trying older versions.
 
 ## CedarComp
 

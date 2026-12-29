@@ -10,10 +10,11 @@ Open a file and choose **Download raw file**. Keep older builds in separate fold
 
 This is the original standalone Road Builder with city snapping, 14 road options, scrolling and construction costs. The creator calls this release 0.0. The original window title has no version number. The same file is listed below under Road Builder.
 
-## Previous desktop masters (36)
+## Previous desktop masters (37)
 
 Earlier releases of the Windows edition, newest first. The current version is not listed here: get it from the [library](README.md) or Downloads in the game.
 
+- [Cedarmille-5_1.py](Cedarmille-5_1.py) · 5.1
 - [Cedarmille-5_0.py](Cedarmille-5_0.py) · 5.0
 - [Cedarmille-4_1_0.py](Cedarmille-4_1_0.py) · 4.1.0
 - [Cedarmille-4_0.py](Cedarmille-4_0.py) · 4.0
@@ -78,10 +79,11 @@ Version numbers come from the game window. The 2.6 copy was saved as test26.py. 
 - [Cedarmille-1.0.0-clean.py](Cedarmille-1.0.0-clean.py)
 - [Cedarmille-1.0.0-cedar.py](Cedarmille-1.0.0-cedar.py)
 
-## Website builds (51)
+## Website builds (52)
 
 Every version of the game page published at cedarmill.space, recovered from the site's GitHub history. Remove the final .txt after downloading to open one in a browser. Old builds may show Unofficial, or need their original host for online rooms. Where one version was published more than once, a short hash tells the copies apart. 3.14.2 to 3.14.14 exist only as website builds.
 
+- [Cedarmille-5.1-site.html.txt](web/Cedarmille-5.1-site.html.txt) · Release Cedarmille 5.1: GPS, garage and dealership, radio, photo mode
 - [Cedarmille-5.0-site.html.txt](web/Cedarmille-5.0-site.html.txt) · Release Cedarmille 5.0: career mode, starter goals, living regions, new graphics and sound
 - [Cedarmille-4.1.0-site.html.txt](web/Cedarmille-4.1.0-site.html.txt) · Release Cedarmille 4.1.0: regions, repeat offenders, stadiums, parking lots, new vehicles
 - [Cedarmille-4.0-site.html.txt](web/Cedarmille-4.0-site.html.txt) · Release Cedarmille 4.0: real escapes, crashes count, survive wrecks, chase bar, new graphics

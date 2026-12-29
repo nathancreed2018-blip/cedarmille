@@ -1,5 +1,29 @@
 # Changes
 
+## 5.2 · December 29, 2026 · The grand update
+
+**Windows, Mac and Linux**
+- Cedarmille 5.2 comes in three desktop editions: 5.2W for Windows, 5.2M for Mac and 5.2L for Linux. Mac and Linux need only Python 3: run the file and the game opens in your web browser, and it shows ✓ Official.
+- The Downloads window has a button for each.
+
+**New jobs**
+- Police officer, for players with a clean record. Respond to calls, or chase suspects who flee along the roads, and stay close until the arrest bar fills. On duty, small offences do not start a chase against you.
+- Construction worker. Drive the dump truck to damaged roads and roadworks and stop until the repair is done.
+- Firefighter. Drive the fire engine to burning wrecks and house fires and stop near the flames until they are out.
+
+**Property, businesses and politics**
+- Buy apartments, townhouses, houses, villas and mansions in the biggest towns. Live in one to stop paying rent; the rest are rented out and pay you every day.
+- Buy the gas stations, garages, fuel depots, bus, towing and construction companies on the map for daily profit that grows with traffic.
+- Run for mayor of a region that likes you. The campaign costs at least $50,000. Win and you earn $1,500 a day; an arrest ends your term.
+
+**Autosave**
+- Your map is saved in the browser as you play. When you come back, the game offers to continue your last map. Before, a generated or built map was lost on reload.
+
+**Also**
+- New trophy ladders: police arrests, repairs and fires, houses and businesses owned, and elections won.
+- New Cedar game numbers: houses, suspects, businesses and mayor.
+- Fixed: arrests at chase distance, suspects spawning out of reach, and the construction job's vehicle.
+
 ## 5.1 · December 29, 2026 · The epic update
 
 **GPS navigation**

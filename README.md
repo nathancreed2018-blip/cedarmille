@@ -15,6 +15,13 @@ This is the original. The official site is [cedarmill.space](https://cedarmill.s
 
 New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
+## New in 5.2 · The grand update
+
+- **Windows, Mac and Linux**: [5.2W](library/Cedarmille-5_2-W.py), [5.2M](library/Cedarmille-5_2-M.py) and [5.2L](library/Cedarmille-5_2-L.py).
+- **Be a police officer, a construction worker or a firefighter.**
+- **Buy houses and businesses, and run for mayor.**
+- **Autosave**: continue your last map when you come back.
+
 ## New in 5.1 · The epic update
 
 - **GPS routes** along the roads for career trips.
@@ -139,7 +146,7 @@ New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
 ## Windows edition
 
-Download [Cedarmille 5.1](library/Cedarmille-5_1.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
+Download [Cedarmille 5.2W for Windows](library/Cedarmille-5_2-W.py), [5.2M for Mac](library/Cedarmille-5_2-M.py), [5.2L for Linux](library/Cedarmille-5_2-L.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
 
 ## Help
 
