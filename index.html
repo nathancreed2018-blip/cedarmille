@@ -16073,7 +16073,7 @@ box.querySelector('[data-k="+"]').onclick=()=>{st=(st+1)%STATIONS.length;keep('c
 chaseBox.onchange=()=>{chaseAuto=chaseBox.checked;keep('cedar.chasemusic51',chaseAuto?'1':'0')};
 box.addEventListener('pointerdown',()=>{ctx();A?.resume?.()});
 function ui(){const S=STATIONS[cur??st];nameEl.innerHTML=S.bpm?'📻 <b>'+S.name+'</b> <span style="opacity:.7">'+S.tag+'</span>'+(cur!==st?' <span style="color:#ff8a8a">· chase</span>':''):'📻 Radio off'}
-setInterval(()=>{box.hidden=!state.drive||!!state.drive?.swim49;if(!box.hidden)ui()},500);
+const vis=()=>{const show=!!state.drive&&!state.drive.swim49&&!document.body.classList.contains('photo51');box.style.display=show?'flex':'none';if(show)ui()};vis();setInterval(vis,500);
 window.radio51={get station(){return STATIONS[st].name},set(i){st=i;keep('cedar.radio51',st);ui()},stations:STATIONS.map(s=>s.name)};
 })();
 </script>
@@ -16120,7 +16120,7 @@ addButtons();setTimeout(addButtons,3000);
 </script>
 <script id="seal53">
 (()=>{
-const EXPECT='n4n1oy5kn5',FANCY='𝒩𝒶𝓉𝒽𝒶𝓃 𝒞𝓇ℯℯ𝒹';
+const EXPECT='1gzuz5x88xq',FANCY='𝒩𝒶𝓉𝒽𝒶𝓃 𝒞𝓇ℯℯ𝒹';
 const h53=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)};
 const code=()=>[...document.querySelectorAll('script:not([id=seal53]):not([data-dyn53])')].filter(s=>s.dataset.static53!=null).map(s=>s.textContent.replace(/\r\n?/g,'\n')).join('\u0001');
 const check=()=>{
