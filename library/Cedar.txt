@@ -1,5 +1,5 @@
 CEDAR
-Command manual for Cedarmille 5.5 and CedarAI
+Command manual for Cedarmille 6.0 and CedarAI
 ================================================
 
 VEHICLE HEIGHT AND WATER (3.14.2)
@@ -62,6 +62,89 @@ drift from west to east. This replaces the 25 to 55 minute forecasts below.
 Every few minutes an anomaly can appear: fog, thunderstorm, dust storm,
 heat wave, cold snap or tornado. Tornadoes damage buildings and trees.
 Rain forms pools that grow while it falls. Land near floods fills too.
+
+CEDARMILLE 6.0
+Ranks and command: every job now has a ladder of ranks. Each job or desk task
+you finish earns XP toward promotion, and higher ranks earn more.
+- Army enlisted (E): private, private first class, corporal (4 to 5
+  privates), sergeant (3 corporals), staff sergeant (3 sergeants), sergeant
+  first class, master sergeant, sergeant major, command sergeant major and
+  sergeant major of the army.
+- Army officers (O, new job, needs a college diploma and age 21): second
+  lieutenant (a platoon), first lieutenant, captain (a company), major,
+  lieutenant colonel (a battalion), colonel (a brigade), brigadier general,
+  major general (a division), lieutenant general (a corps) and general.
+- Police: officer up to chief of police. Fire: firefighter up to fire chief.
+  Every other job: worker, team leader, supervisor, manager, director, vice
+  president and CEO.
+From corporal, sergeant, lieutenant or team leader up (and for every army
+officer) you work at a desk. Orders come into the command panel: send one of
+your units, or press Go myself to drive out and lead. Units have morale.
+Overworked or failing units lose morale, and a unit with very low morale can
+mutiny: talk them down, report it, or send loyal units. A staffing shortage
+some days puts commanders back in the field.
+The Navy and the Air Force are jobs too, each with enlisted and officer
+ranks. Navy enlisted: seaman recruit up to master chief petty officer of
+the Navy; officers: ensign up to admiral. Units run from work centres and
+divisions through departments, ships, destroyer squadrons and carrier strike
+groups to fleets. Air Force enlisted: airman basic up to chief master
+sergeant of the Air Force; officers: second lieutenant up to general. Units
+run from sections and flights through squadrons, groups and wings to
+numbered air forces and major commands.
+Army MOS: as an army soldier pick your specialty in Career: 11B infantry,
+19K armor, 13B artillery, 19D cavalry scout, 88M motor transport, 68W combat
+medic, 12B combat engineer, 14S air defense, 31B military police and 25U
+signals. Each has its own vehicle and missions.
+Military units: you are posted to a real-style unit, for example 2nd Squad,
+1st Platoon, B Company, 1st Battalion, 22nd Infantry Regiment, 3rd Brigade
+Combat Team, 4th Infantry Division. As you rise you command fireteams,
+squads, platoons, companies, battalions, brigade combat teams, divisions and
+finally corps, each led by a soldier of the right rank. Officers use U.S.
+Army officer ranks.
+Day length: in Career choose slow (10 min), medium (5 min) or fast (2.5 min)
+game days.
+More jobs (54 in all, including the Navy and Air Force): doctor and lawyer (university degree), teacher and
+programmer (college), news reporter and mail carrier.
+NPC criminals: car thieves, drunk drivers, smugglers, bank robbers, armed
+gangs and violent criminals now drive the roads. Police cars chase them.
+Violent ones crash into traffic and may sideswipe you. On duty as police, a
+soldier, an army officer, a cash guard or a CCTV guard, drive close to one to
+arrest them.
+Rebellions are rare: rebels set up roadblocks in a region. Clear them by
+stopping next to them, or order your units to. If a rebellion fizzles out,
+people get angry. Coups are rarer still, and more likely when things go wrong
+(rebellions, mutinies, a region that dislikes you). A coup brings martial
+law. High-ranking soldiers and officers choose to join it, defend the
+government or stay out of it, and the outcome can mean promotion, a medal,
+a court martial or being thrown out of the army.
+Wars and civil wars: depending on what is happening, things can escalate.
+A region with lots of unrest (failed rebellions, mutinies, bad reputation)
+can fall into civil war: martial law, rebel roadblocks and rebel fighters
+for a few days, and the rebels may win and change the government. A
+military junta next to a region with a different government can go to war
+with it: enemy convoys cross the border, both regions go under martial law,
+and the loser may have to take the winner's laws. Invade button: army officers from lieutenant colonel up get an Invade button
+in Career (and Plan an invasion in the command panel) for every other region.
+Your units march on it; morale and rank decide the result. Win and the region
+answers to yours, with a big war bonus; lose and unrest grows at home.
+Invasions: now and then a neighbouring military junta, or a foreign power
+from beyond the edge of the map, invades a region. Invading convoys head for
+the region; police, soldiers and your units must stop them. Stop more than
+get through and the invaders are driven out; otherwise the region is
+occupied under martial law until it is liberated. Soldiers and officers are
+deployed and get hazard pay on every job and order until the fighting ends.
+More things to carry: binoculars, a police scanner, a two-way radio,
+handcuffs, a camera, a medical bag, a toolkit and night vision goggles, each
+helping certain jobs or activities.
+A more realistic career: income tax is taken from each day's earnings
+(the first $100 is tax free; 15%, or 25% on big days), and you pay
+utilities for each home and a phone bill. Every five days you get a performance review: great ratings earn a
+pay rise, and two bad reviews get you let go. In a life from birth you
+retire at 65 with a daily pension.
+Bank: keep money in savings (1% interest a day) or borrow up to $10,000
+(3% a day). Every seventh day is a weekend with no work calls, and you can
+book a holiday ($800) to rest, raise your rating and make your family happy.
+Career stats show your jobs done, total earnings and best ranks.
 
 CEDARMILLE 5.5
 Life from birth: in Career, press Start a new life from birth. Grow up to 5,

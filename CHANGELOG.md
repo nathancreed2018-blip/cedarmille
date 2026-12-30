@@ -1,5 +1,30 @@
 # Changes
 
+## 6.0 · December 30, 2026
+
+**Ranks and command**
+- Every job has a ladder of ranks, earned with XP from each job or task. Higher ranks pay more.
+- Army enlisted ranks from private to sergeant major of the army, and a new Army officer job from second lieutenant to general.
+- Navy and Air Force jobs, each with enlisted and officer ranks: seaman recruit to master chief petty officer of the Navy, ensign to admiral, airman basic to chief master sergeant of the Air Force, and second lieutenant to general.
+- Police, fire and every other job have their own ladders, up to chief of police, fire chief or CEO.
+- From corporal, petty officer, staff sergeant, sergeant, lieutenant or team leader up (and for every officer) you work at a desk. Orders arrive in the command panel: send a unit, or go out yourself. Units have morale and can rarely mutiny. Staffing shortages put commanders back in the field.
+- Real-style military units with random numbers, from fireteams and squads up to divisions and corps, divisions and departments up to fleets, and flights and squadrons up to major commands.
+- Army MOS specialties, each with its own vehicle and missions.
+
+**Crime and conflict**
+- NPC criminals drive the roads, from car thieves to armed gangs, and the police chase them. Violent ones crash into traffic. On duty in law or the military you can arrest them.
+- Rare rebellions with roadblocks to clear, coups, civil wars, wars between regions, and invasions from a neighbour or from abroad, depending on what is happening. Soldiers are deployed with hazard pay.
+- Senior officers get an Invade button to send their forces against another region.
+
+**A more realistic career**
+- Slow, medium or fast day length.
+- Income tax, utilities and phone bills, performance reviews with pay rises or warnings, retirement at 65 with a pension, savings with interest, bank loans, weekends and holidays, and career stats.
+- Seven more jobs (57 in all): doctor, lawyer, teacher, programmer, news reporter, mail carrier and army officer, plus the four Navy and Air Force jobs.
+- More things to carry: binoculars, a police scanner, a two-way radio, handcuffs, a camera, a medical bag, a toolkit and night vision goggles.
+
+**Downloads**
+- 6.0W for Windows, 6.0M for Mac and 6.0L for Linux.
+
 ## 5.5 · December 29, 2026
 
 **Life from birth**

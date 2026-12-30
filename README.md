@@ -15,6 +15,14 @@ This is the original. The official site is [cedarmill.space](https://cedarmill.s
 
 New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
+## New in 6.0
+
+- **Ranks and command** for every job, with Army, Navy and Air Force enlisted and officer ranks, real-style units and army MOS. From the first command rank you give orders from a desk.
+- **NPC criminals**, and rare **rebellions, coups, civil wars, wars and invasions**. Senior officers can order an invasion.
+- **A more realistic career**: day length, taxes, bills, reviews, retirement, savings, loans, weekends and holidays.
+- **More jobs and things to carry.**
+- Downloads: [6.0W for Windows](library/Cedarmille-6_0-W.py), [6.0M for Mac](library/Cedarmille-6_0-M.py), [6.0L for Linux](library/Cedarmille-6_0-L.py).
+
 ## New in 5.5
 
 - **Life from birth**: grow up, go to school, college and university.
@@ -23,7 +31,6 @@ New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 - **Things you carry**, including licensed or illegal firearms.
 - **House interiors** with stairs, burglary, CCTV, alarms, guard dogs and home security.
 - **Jail and prison cell blocks** you can try to escape from.
-- Downloads: [5.5W for Windows](library/Cedarmille-5_5-W.py), [5.5M for Mac](library/Cedarmille-5_5-M.py), [5.5L for Linux](library/Cedarmille-5_5-L.py).
 
 ## New in 5.4
 
@@ -174,7 +181,7 @@ New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
 ## Windows edition
 
-Download [Cedarmille 5.5W for Windows](library/Cedarmille-5_5-W.py), [5.5M for Mac](library/Cedarmille-5_5-M.py), [5.5L for Linux](library/Cedarmille-5_5-L.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
+Download [Cedarmille 6.0W for Windows](library/Cedarmille-6_0-W.py), [6.0M for Mac](library/Cedarmille-6_0-M.py), [6.0L for Linux](library/Cedarmille-6_0-L.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
 
 ## Help
 
