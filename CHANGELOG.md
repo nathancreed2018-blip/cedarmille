@@ -23,7 +23,7 @@
 - More things to carry: binoculars, a police scanner, a two-way radio, handcuffs, a camera, a medical bag, a toolkit and night vision goggles.
 
 **Online multiplayer**
-- Play with friends now uses real Cedarmille accounts: sign up with an email and a player name, and confirm your email.
+- Play with friends now uses real Cedarmille accounts: continue with Google, or sign up with an email and confirm it, then pick a player name.
 - Host a room on your map and send the link: cedarmill.space/multiplayer/join/CODE. Up to 50 players see each other drive, with chat. Hosts can remove players.
 - The old chatgpt.site link is gone. Wi-Fi rooms in the Windows edition still work.
 

@@ -18331,13 +18331,15 @@ function render(){
   const d=panel();let h=css+'<div style="padding:18px 20px"><div class="row" style="justify-content:space-between"><div><small style="letter-spacing:2px;color:#ffce76">CEDARMILLE ONLINE</small><h2 style="margin:2px 0 0">Play with friends</h2></div><button class="alt" data-x="close">Close</button></div>';
   if(!user){
     h+=`<p>Create a free Cedarmille account to play online. ${pendingJoin?'<b>You were invited to room '+esc(pendingJoin)+'.</b> ':''}Your email is only used to sign in.</p>
+    <button data-x="google" style="width:100%;background:#fff;color:#1f1f1f;padding:10px;font-size:14px;margin:4px 0 10px"><b style="color:#4285f4;font:800 16px system-ui">G</b>&nbsp; Continue with Google</button>
+    <div style="text-align:center;opacity:.6;font-size:12px;margin-bottom:6px">or use your email</div>
     <div class="row"><button class="${tab==='in'?'':'alt'}" data-x="tabin">Sign in</button><button class="${tab==='up'?'':'alt'}" data-x="tabup">Create account</button></div>
     <div class="box">${tab==='up'?'<label>Player name<input id="mpName" maxlength="20" placeholder="2 to 20 letters or numbers"></label>':''}
     <label>Email<input id="mpEmail" type="email" autocomplete="email"></label>
     <label>Password<input id="mpPass" type="password" autocomplete="${tab==='up'?'new-password':'current-password'}" placeholder="${tab==='up'?'At least 8 characters':''}"></label>
     <button data-x="${tab==='up'?'signup':'signin'}">${tab==='up'?'Create account':'Sign in'}</button>${tab==='in'?'<button class="alt" data-x="forgot">Forgot password</button>':''}</div>`;
   }else if(!profile){
-    h+=`<p>Signed in as ${esc(user.email||'')}. Pick the name other players will see.</p><div class="box"><label>Player name<input id="mpName" maxlength="20" placeholder="2 to 20 letters or numbers"></label><button data-x="mkprofile">Save name</button><button class="alt" data-x="signout">Sign out</button></div>`;
+    h+=`<p>Signed in as ${esc(user.email||'')}. Pick the name other players will see.</p><div class="box"><label>Player name<input id="mpName" maxlength="20" placeholder="2 to 20 letters or numbers" value="${esc(suggestName())}"></label><button data-x="mkprofile">Save name</button><button class="alt" data-x="signout">Sign out</button></div>`;
   }else if(!room){
     h+=`<p>Hi <b>${esc(profile.name)}</b>! Your player code is <code>${esc(profile.code||'')}</code>.</p>
     <div class="box"><b>Host a room</b><br><small>Friends join your map with a link. Up to 50 players.</small><div class="row"><button data-x="host">Host a room</button></div></div>
@@ -18357,6 +18359,8 @@ function render(){
   const sayI=d.querySelector('#mpSay');if(sayI)sayI.onkeydown=e=>{if(e.key==='Enter')act('send')};
   const c=d.querySelector('#mpChat');if(c)c.scrollTop=c.scrollHeight;
 }
+const suggestName=()=>String(user?.user_metadata?.full_name||user?.user_metadata?.name||'').replace(/[^A-Za-z0-9 _-]/g,'').trim().slice(0,20);
+const back=()=>SITE+(pendingJoin?'/?join='+pendingJoin:'/?friends=1');
 const val=id=>dlg.querySelector('#'+id)?.value?.trim()||'';
 const goodName=n=>/^[A-Za-z0-9 _-]{2,20}$/.test(n);
 async function act(x){
@@ -18365,11 +18369,12 @@ async function act(x){
     if(x==='close'){dlg.close();return}
     if(x==='tabin'||x==='tabup'){tab=x==='tabin'?'in':'up';return}
     await connect();
+    if(x==='google'){const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:back()}});if(error)throw Error(/provider is not enabled|Unsupported provider/i.test(error.message)?'Google sign-in is not switched on yet. Use email for now.':error.message);return}
     if(x==='signup'){const name=val('mpName'),email=val('mpEmail'),pass=dlg.querySelector('#mpPass').value;
       if(!goodName(name))throw Error('Pick a player name of 2 to 20 letters, numbers or spaces.');
       if(pass.length<8)throw Error('Use a password of at least 8 characters.');
       localStorage.setItem('cedar.mp60name',name);
-      const {data,error}=await sb.auth.signUp({email,password:pass,options:{emailRedirectTo:SITE+(pendingJoin?'/multiplayer/join/'+pendingJoin:'/?friends=1'),data:{name}}});
+      const {data,error}=await sb.auth.signUp({email,password:pass,options:{emailRedirectTo:back(),data:{name}}});
       if(error)throw error;
       if(data.session){user=data.session.user;await ensureProfile(name)}else msg='Almost done! We sent a link to '+email+'. Open it to confirm your account, then sign in.';
     }
@@ -18501,7 +18506,7 @@ if(pendingJoin||authInUrl||new URLSearchParams(location.search).has('friends'))s
 </script>
 <script id="seal53">
 (()=>{
-const EXPECT='29m782xko6g',FANCY='𝒩𝒶𝓉𝒽𝒶𝓃 𝒞𝓇ℯℯ𝒹';
+const EXPECT='1olzag1icso',FANCY='𝒩𝒶𝓉𝒽𝒶𝓃 𝒞𝓇ℯℯ𝒹';
 const h53=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)};
 const code=()=>[...document.querySelectorAll('script:not([id=seal53]):not([data-dyn53])')].filter(s=>s.dataset.static53!=null).map(s=>s.textContent.replace(/\r\n?/g,'\n')).join('\u0001');
 const check=()=>{
