@@ -1,5 +1,5 @@
 CEDAR
-Command manual for Cedarmille 5.3.1 and CedarAI
+Command manual for Cedarmille 5.4 and CedarAI
 ================================================
 
 VEHICLE HEIGHT AND WATER (3.14.2)
@@ -62,6 +62,58 @@ drift from west to east. This replaces the 25 to 55 minute forecasts below.
 Every few minutes an anomaly can appear: fog, thunderstorm, dust storm,
 heat wave, cold snap or tornado. Tornadoes damage buildings and trees.
 Rain forms pools that grow while it falls. Land near floods fills too.
+
+CEDARMILLE 5.4
+Thirty new careers, for 37 in all. The job board in Career is grouped into
+Driving, Emergency and security, City services, Trucking, Outdoors and Business:
+- Garbage collector (garbage truck): stop by the bins to load them; after
+  four pickups the truck is full and goes to the dump.
+- Street sweeper: sweep a road under 25 mph for a bonus.
+- Roadside mechanic (utility truck): stop beside broken-down cars to fix them.
+- Food delivery rider (scooter): short trips with tips.
+- Limo chauffeur: drive VIPs to stadiums, galas and city hall. A bump costs
+  you the VIP bonus.
+- School bus driver: pick the children up, then drop them at school.
+- Ice cream seller and food truck chef: park and sell. Crowds at a stadium
+  match pay the most.
+- Cash transport guard (armored cash truck): needs a clean record, and a
+  police chase loses the run.
+- Army soldier (military 4x4): patrol checkpoints and run supplies to bases.
+- Emergency dispatcher: a desk job. Calls appear in the dispatch centre; send
+  the right crew (police, fire, ambulance or tow) and watch it drive there.
+  Quick, correct dispatches pay the most; wrong crews and missed calls cost
+  rating.
+- Coach driver, tour guide, motorcycle courier, farmer, park ranger, safari
+  guide, travel vlogger, monster truck star, rally driver, fuel tanker driver,
+  cement mixer driver, logging truck driver, crane operator, car transporter,
+  grocery supplier and heavy haulage driver (keep under 35 mph).
+Families: in Career, find a partner and go on dates (love goes up each date).
+At 75% love you can propose ($1,500). Your married partner earns money for the
+family every day. Have a baby or adopt ($3,000; needs at least an apartment),
+up to four children. Children grow a year every two game days, cost money each
+day and need school runs. At 18 they move out.
+Family trips work in any vehicle that fits everyone: school run, family day
+out and date night. Follow the pink marker.
+Family mood: arrests and jail upset your family, and a partner may leave if
+the mood hits rock bottom. Promotions, owning your home, school runs and days
+out make them happy. A happy family raises your work rating; an unhappy one
+lowers it.
+Siren: in a police interceptor, ambulance, paramedic SUV or fire engine,
+press K or the Siren button. While it wails, traffic ahead keeps pulling over.
+Police escort: in Career, hire an escort for the rest of today and tomorrow.
+Level 1 ($2,500): a patrol car leads you and clears traffic. Level 2 ($7,500):
+two cars, and no tickets for speeding or red lights. Level 3 ($20,000): three
+cars and a motorbike, no tickets, and police ignore small offences. The police
+will not escort you during a chase or with 3 strikes.
+Shifts: you no longer have to work all day. In Career pick a short shift
+(75 s), half day, full day or overtime (+60% pay). When the shift ends you get
+shift pay for the time you worked and go off duty: drive freely, then start
+another shift whenever you like. You can also clock off early.
+Hard mode is now called Advanced mode. It still shows every tool.
+Lottery: $20 a ticket in Career, up to 10 per draw. The draw is at the end of
+each day: $50, $1,000, $10,000 or a very rare $250,000 jackpot.
+Lost money: in career mode, cash and lost wallets turn up near the roads.
+Drive over them. Handing in a wallet pays a reward and pleases the region.
 
 CEDARMILLE 5.3.1
 Emergency vehicles can speed: in the police interceptor, ambulance,

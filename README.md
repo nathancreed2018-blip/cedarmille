@@ -15,12 +15,20 @@ This is the original. The official site is [cedarmill.space](https://cedarmill.s
 
 New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
+## New in 5.4
+
+- **37 careers**, including an emergency dispatcher desk job, grouped on the job board.
+- **Shifts**: short, half day, full day or overtime.
+- **Families**: partners, marriage, children who grow up, school runs and family days out.
+- **Police escorts**, a **lottery** and **lost money** to find on the roads.
+- **Sirens** for emergency vehicles. Hard mode is now **Advanced**.
+- Downloads: [5.4W for Windows](library/Cedarmille-5_4-W.py), [5.4M for Mac](library/Cedarmille-5_4-M.py), [5.4L for Linux](library/Cedarmille-5_4-L.py).
+
 ## New in 5.3.1
 
 - **Emergency vehicles can speed**: no tickets or chases for speeding and red lights in police, ambulance, paramedic and fire vehicles.
 - **Honk**: press H or the Honk button in any vehicle and cars in your way pull over.
 - **Fairer careers**: smaller career fines, no job time limits (the timer counts up from 0:00), fire calls close to you, and every career starts over fresh.
-- Downloads: [5.3.1W for Windows](library/Cedarmille-5_3_1-W.py), [5.3.1M for Mac](library/Cedarmille-5_3_1-M.py), [5.3.1L for Linux](library/Cedarmille-5_3_1-L.py).
 
 ## New in 5.3
 
@@ -157,7 +165,7 @@ New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
 ## Windows edition
 
-Download [Cedarmille 5.3.1W for Windows](library/Cedarmille-5_3_1-W.py), [5.3.1M for Mac](library/Cedarmille-5_3_1-M.py), [5.3.1L for Linux](library/Cedarmille-5_3_1-L.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
+Download [Cedarmille 5.4W for Windows](library/Cedarmille-5_4-W.py), [5.4M for Mac](library/Cedarmille-5_4-M.py), [5.4L for Linux](library/Cedarmille-5_4-L.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
 
 ## Help
 

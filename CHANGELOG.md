@@ -1,5 +1,32 @@
 # Changes
 
+## 5.4 · December 29, 2026
+
+**30 new careers, 37 in all**
+- The job board is grouped into Driving, Emergency and security, City services, Trucking, Outdoors and Business.
+- Emergency dispatcher: a desk job. Calls come into the dispatch centre and you send the right police, fire, ambulance or tow crew, then watch it drive there.
+- Garbage collector, street sweeper, roadside mechanic, food delivery rider, limo chauffeur, school bus driver, ice cream seller, food truck chef, cash transport guard, army soldier, coach driver, tour guide, motorcycle courier, farmer, park ranger, safari guide, travel vlogger, monster truck star, rally driver, fuel tanker driver, cement mixer driver, logging truck driver, crane operator, car transporter, grocery supplier and heavy haulage driver.
+
+**Shifts**
+- Pick a short shift, half day, full day or overtime (+60% pay). When it ends you get shift pay and go off duty. You can clock off early.
+
+**Families**
+- Find a partner, go on dates and propose. Your married partner earns money for the family each day.
+- Have a baby or adopt, up to four children. Children grow a year every two days, cost money each day, need school runs and move out at 18.
+- Family trips in any vehicle that fits everyone: school run, family day out and date night.
+- Your family reacts: arrests and jail upset them and a partner may leave; promotions, owning your home and days out make them happy. A happy family raises your work rating.
+
+**Money and luck**
+- Police escort, levels 1 to 3 ($2,500, $7,500, $20,000): patrol cars clear traffic, and the higher levels stop tickets and small chases.
+- Lottery: $20 tickets drawn at the end of each day, with a very rare $250,000 jackpot.
+- Lost cash and wallets turn up near the roads in career mode.
+
+**Other**
+- Siren for emergency vehicles (K or the Siren button): traffic ahead keeps pulling over.
+- Hard mode is now called Advanced mode.
+- New trophies for jobs, families, school runs, food trucks and luck.
+- Downloads: 5.4W for Windows, 5.4M for Mac and 5.4L for Linux.
+
 ## 5.3.1 · December 29, 2026
 
 **Emergency vehicles can speed**
