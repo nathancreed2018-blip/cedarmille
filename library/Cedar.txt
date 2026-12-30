@@ -1,5 +1,5 @@
 CEDAR
-Command manual for Cedarmille 5.4 and CedarAI
+Command manual for Cedarmille 5.5 and CedarAI
 ================================================
 
 VEHICLE HEIGHT AND WATER (3.14.2)
@@ -62,6 +62,53 @@ drift from west to east. This replaces the 25 to 55 minute forecasts below.
 Every few minutes an anomaly can appear: fog, thunderstorm, dust storm,
 heat wave, cold snap or tornado. Tornadoes damage buildings and trees.
 Rain forms pools that grow while it falls. Land near floods fills too.
+
+CEDARMILLE 5.5
+Life from birth: in Career, press Start a new life from birth. Grow up to 5,
+then go to school: each school day is a quick quiz and counts as a year.
+Primary school ends at 11 and high school at 18 (you need 50% to graduate).
+You can leave school at 16 without a diploma. After that, college (2 years,
+$4,000 a year, free with 85% grades) and university (3 years, $12,000 a year,
+free with 90%). Adults age a year every game day.
+Licences: a scooter needs no licence (age 14 and up). Car and motorbike tests
+open at 16, the truck and bus test at 18, and a firearms licence at 21 with a
+clean record. A driving test is three checkpoints: stop at each, keep under
+the speed limit and do not crash. Three mistakes or a crash fails the test.
+In a new life you cannot drive a vehicle you have no licence for.
+Job rejections: jobs need an age, a diploma or degree and the right licence.
+You can also be turned down for being on the fugitive list, for being fired
+too often, or because the position was filled that day.
+New careers (43 in all): air traffic controller, CCTV security guard and shop
+cashier are desk jobs played in a panel. The gas industry adds a gas refinery
+operator (keep the pressure in the green), a gas station attendant (give each
+driver the right fuel) and a pipeline inspector (pickup truck).
+Things you carry: in Career buy a phone, flashlight, first aid kit, lockpick,
+crowbar, body armour, handgun or hunting rifle. Guns need a firearms licence;
+without one, or where a region bans weapons, they are illegal and the police
+fine you and take them when you are arrested. Armed guards, police, soldiers,
+rangers, farmers and safari guides earn more per job.
+House interiors: stop next to a house and press Enter house (or O). Walk with
+WASD, arrows or by tapping. In someone else's house, hold E or Space to take
+valuables or crack a safe, and walk out of the front door to escape. Watch
+out for CCTV cameras, motion sensors, alarms, guard dogs and mansion guards.
+An alarm calls the police; if they arrive while you are inside you are
+arrested (jailed if you carry a gun). Escaping after being seen starts a
+chase. In your own home you see your family. Buy home security in Career:
+CCTV, alarm, motion sensors, guard dog, safe and a daily police patrol.
+Burglars may visit homes without security.
+Stairs: houses, townhouses and villas have two floors and mansions three.
+Walk onto the stairs (marked with an up or down arrow) to change floors. The
+safe is on the top floor; the front door is on the ground floor.
+Time to go to work: when you have a job and a new day starts while you are
+off duty, your boss calls (or your alarm rings if you have no phone). Go to
+work to start your shift, call in sick, or ignore it. Missing three shifts in
+a row gets you fired, and too many sick days lower your rating.
+Jail and prison: when you are jailed you see the cell block and cannot do
+anything else. You can only walk around your cell. Level 6 and 7 sentences
+are served in State Prison with more cells and two guards. To escape, stand
+at your cell door and hold E or Space to pick the lock, then sneak to the
+exit without a guard seeing you. Getting caught adds 90 seconds. Escaping
+puts you on the fugitive list.
 
 CEDARMILLE 5.4
 Thirty new careers, for 37 in all. The job board in Career is grouped into

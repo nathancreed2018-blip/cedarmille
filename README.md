@@ -15,6 +15,16 @@ This is the original. The official site is [cedarmill.space](https://cedarmill.s
 
 New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
+## New in 5.5
+
+- **Life from birth**: grow up, go to school, college and university.
+- **Licences**: ride a scooter without one, or pass a quick driving test.
+- **Job rejections**, six new careers (desk jobs and the gas industry) and a call from your boss when it is time to go to work.
+- **Things you carry**, including licensed or illegal firearms.
+- **House interiors** with stairs, burglary, CCTV, alarms, guard dogs and home security.
+- **Jail and prison cell blocks** you can try to escape from.
+- Downloads: [5.5W for Windows](library/Cedarmille-5_5-W.py), [5.5M for Mac](library/Cedarmille-5_5-M.py), [5.5L for Linux](library/Cedarmille-5_5-L.py).
+
 ## New in 5.4
 
 - **37 careers**, including an emergency dispatcher desk job, grouped on the job board.
@@ -22,7 +32,6 @@ New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 - **Families**: partners, marriage, children who grow up, school runs and family days out.
 - **Police escorts**, a **lottery** and **lost money** to find on the roads.
 - **Sirens** for emergency vehicles. Hard mode is now **Advanced**.
-- Downloads: [5.4W for Windows](library/Cedarmille-5_4-W.py), [5.4M for Mac](library/Cedarmille-5_4-M.py), [5.4L for Linux](library/Cedarmille-5_4-L.py).
 
 ## New in 5.3.1
 
@@ -165,7 +174,7 @@ New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
 ## Windows edition
 
-Download [Cedarmille 5.4W for Windows](library/Cedarmille-5_4-W.py), [5.4M for Mac](library/Cedarmille-5_4-M.py), [5.4L for Linux](library/Cedarmille-5_4-L.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
+Download [Cedarmille 5.5W for Windows](library/Cedarmille-5_5-W.py), [5.5M for Mac](library/Cedarmille-5_5-M.py), [5.5L for Linux](library/Cedarmille-5_5-L.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
 
 ## Help
 

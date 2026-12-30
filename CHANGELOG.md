@@ -1,5 +1,35 @@
 # Changes
 
+## 5.5 · December 29, 2026
+
+**Life from birth**
+- Start a new life in Career: grow up, then go to school. Each school day is a quick quiz and counts as a year. Graduate high school at 18, then go to college and university.
+- Adults age a year every game day.
+
+**Licences**
+- Ride a scooter with no licence from age 14. Car and motorbike tests at 16, the truck and bus test at 18, and a firearms licence at 21 with a clean record.
+- A driving test is three checkpoints: stop at each, keep under the limit and do not crash.
+
+**Jobs**
+- Jobs need an age, a diploma or degree and the right licence. You can be turned down for these, for being on the fugitive list, for being fired too often, or because the position was filled.
+- Six new careers, 43 in all: air traffic controller, CCTV security guard and shop cashier (desk jobs played in a panel), and in the new gas industry group, gas refinery operator, gas station attendant and pipeline inspector.
+- Your boss calls when it is time to go to work. Go, call in sick or ignore it; three missed shifts in a row gets you fired.
+
+**Things you carry**
+- Phone, flashlight, first aid kit, lockpick, crowbar, body armour, handgun and hunting rifle. Guns need a firearms licence; illegal guns are fined and taken when you are arrested. Armed guards, police, soldiers, rangers, farmers and safari guides earn more.
+
+**House interiors**
+- Stop at a house and press Enter house (or O). Houses have two floors and mansions three, joined by stairs.
+- Take valuables and crack safes, but watch for CCTV, motion sensors, alarms, guard dogs and mansion guards. Get caught and you are arrested; escape after being seen and the police chase you.
+- In your own home you see your family. Buy CCTV, an alarm, motion sensors, a guard dog, a safe or a daily police patrol to stop burglars.
+
+**Jail and prison**
+- When jailed you see the cell block, with other inmates in their cells, and cannot do anything else. Level 6 and 7 sentences are in State Prison.
+- Pick your cell lock and sneak past the guards to escape. Getting caught adds 90 seconds; escaping puts you on the fugitive list.
+
+**Downloads**
+- 5.5W for Windows, 5.5M for Mac and 5.5L for Linux.
+
 ## 5.4 · December 29, 2026
 
 **30 new careers, 37 in all**
