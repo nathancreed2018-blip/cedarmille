@@ -19,7 +19,7 @@
 **A more realistic career**
 - Slow, medium or fast day length.
 - Income tax, utilities and phone bills, performance reviews with pay rises or warnings, retirement at 65 with a pension, savings with interest, bank loans, weekends and holidays, and career stats.
-- Seven more jobs (57 in all): doctor, lawyer, teacher, programmer, news reporter, mail carrier and army officer, plus the four Navy and Air Force jobs.
+- Eleven more jobs (54 in all): doctor, lawyer, teacher, programmer, news reporter, mail carrier, army officer, and Navy and Air Force enlisted and officer jobs.
 - More things to carry: binoculars, a police scanner, a two-way radio, handcuffs, a camera, a medical bag, a toolkit and night vision goggles.
 
 **Downloads**
