@@ -22,6 +22,11 @@
 - Eleven more jobs (54 in all): doctor, lawyer, teacher, programmer, news reporter, mail carrier, army officer, and Navy and Air Force enlisted and officer jobs.
 - More things to carry: binoculars, a police scanner, a two-way radio, handcuffs, a camera, a medical bag, a toolkit and night vision goggles.
 
+**Online multiplayer**
+- Play with friends now uses real Cedarmille accounts: sign up with an email and a player name, and confirm your email.
+- Host a room on your map and send the link: cedarmill.space/multiplayer/join/CODE. Up to 50 players see each other drive, with chat. Hosts can remove players.
+- The old chatgpt.site link is gone. Wi-Fi rooms in the Windows edition still work.
+
 **Downloads**
 - 6.0W for Windows, 6.0M for Mac and 6.0L for Linux.
 
