@@ -18573,7 +18573,7 @@ if(oc){window.openCareer50=function(){const r=oc.apply(this,arguments);const d=d
 /* ---------- the New Year Civil War ---------- */
 const today=()=>{const d=new Date();return {m:d.getMonth()+1,day:d.getDate(),y:d.getFullYear()}};
 const isSeason=()=>{const t=today();return (t.m===12&&(t.day===30||t.day===31))||(t.m===1&&t.day===1)};
-const seasonKey=()=>{const t=today();return 'cedar.nyw.'+(t.m===1?t.y-1:t.y)};
+const seasonKey=()=>{const t=today();return 'cedar.nyw2.'+(t.m===1?t.y-1:t.y)};
 const R=()=>state.regions41||[];
 const sig=()=>R().map(g=>g.name).sort().join('|');
 let war=null,nextBattle=0,nextConvoy=0,banner=null;
@@ -18917,7 +18917,7 @@ if(NY){
     w.hp[b.name]=Math.max(0,w.hp[b.name]-dmg);
     // the front line moves: the winner of each fight pushes the border into the loser's land
     const d0=spacing(),push=d0*.035*(dmg/15);a.w56=Math.min(d0*.45,(a.w56||0)+push);b.w56=Math.max(-d0*.4,(b.w56||0)-push);try{repaint()}catch{}
-    try{localStorage.setItem('cedar.nyw.'+(new Date().getMonth()===0?new Date().getFullYear()-1:new Date().getFullYear()),JSON.stringify(w))}catch{}
+    try{localStorage.setItem('cedar.nyw2.'+(new Date().getMonth()===0?new Date().getFullYear()-1:new Date().getFullYear()),JSON.stringify(w))}catch{}
     if(w.hp[b.name]<=0)setTimeout(()=>NY.conquer(a,b),20000);
   };
   setInterval(()=>{const w=NY.state();if(!w||w.winner||window.V3?.paused)return;const t=performance.now();if(t>nextOp){nextOp=t+90000+Math.random()*60000;NY.battle()}},2000);
@@ -19021,7 +19021,7 @@ window.health60={get:H,catchIll,treat,die,ILL};
 </script>
 <script id="seal53">
 (()=>{
-const EXPECT='1osaemr83l0',FANCY='𝒩𝒶𝓉𝒽𝒶𝓃 𝒞𝓇ℯℯ𝒹';
+const EXPECT='1t09tdmws9n',FANCY='𝒩𝒶𝓉𝒽𝒶𝓃 𝒞𝓇ℯℯ𝒹';
 const h53=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)};
 const code=()=>[...document.querySelectorAll('script:not([id=seal53]):not([data-dyn53])')].filter(s=>s.dataset.static53!=null).map(s=>s.textContent.replace(/\r\n?/g,'\n')).join('\u0001');
 const check=()=>{
