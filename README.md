@@ -15,13 +15,19 @@ This is the original. The official site is [cedarmill.space](https://cedarmill.s
 
 New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
+## New in 6.0.1
+
+- **Online multiplayer** with real accounts (Google or email) and join links like cedarmill.space/multiplayer/join/CODE.
+- **Start as an adult, child or baby**, NPC co-workers with a chain of command, illnesses, and bigger combined-arms wars with moving borders.
+- Downloads: [6.0.1W for Windows](library/Cedarmille-6_0_1-W.py), [6.0.1M for Mac](library/Cedarmille-6_0_1-M.py), [6.0.1L for Linux](library/Cedarmille-6_0_1-L.py).
+
 ## New in 6.0
 
 - **Ranks and command** for every job, with Army, Navy and Air Force enlisted and officer ranks, real-style units and army MOS. From the first command rank you give orders from a desk.
 - **NPC criminals**, and rare **rebellions, coups, civil wars, wars and invasions**. Senior officers can order an invasion.
 - **A more realistic career**: day length, taxes, bills, reviews, retirement, savings, loans, weekends and holidays.
 - **More jobs and things to carry.**
-- Downloads: [6.0W for Windows](library/Cedarmille-6_0-W.py), [6.0M for Mac](library/Cedarmille-6_0-M.py), [6.0L for Linux](library/Cedarmille-6_0-L.py).
+- Downloads: [6.0W](library/Cedarmille-6_0-W.py), [6.0M](library/Cedarmille-6_0-M.py), [6.0L](library/Cedarmille-6_0-L.py) are now in the archive.
 
 ## New in 5.5
 
@@ -181,7 +187,7 @@ New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
 ## Windows edition
 
-Download [Cedarmille 6.0W for Windows](library/Cedarmille-6_0-W.py), [6.0M for Mac](library/Cedarmille-6_0-M.py), [6.0L for Linux](library/Cedarmille-6_0-L.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
+Download [Cedarmille 6.0.1W for Windows](library/Cedarmille-6_0_1-W.py), [6.0.1M for Mac](library/Cedarmille-6_0_1-M.py), [6.0.1L for Linux](library/Cedarmille-6_0_1-L.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
 
 ## Help
 

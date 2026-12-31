@@ -1,5 +1,15 @@
 # Changes
 
+## 6.0.1 · December 31, 2026
+
+- Online multiplayer with real Cedarmille accounts: continue with Google, or sign up with an email. Share a join link like cedarmill.space/multiplayer/join/CODE.
+- Start a career as an adult, a child or a baby.
+- NPC co-workers fill every job, follow a chain of command, and can die for good. Commanders can consolidate units and order conscription.
+- Illnesses you can treat, or die from.
+- Bigger, longer wars with combined arms: tanks, artillery, helicopters, air strikes, warships and attacks on headquarters. Borders move and beaten states are taken over.
+- Longer game days, with 20 minutes as the default.
+- More of the fighting comes to the state you are in.
+
 ## 6.0 · December 30, 2026
 
 **Ranks and command**

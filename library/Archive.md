@@ -10,10 +10,13 @@ Open a file and choose **Download raw file**. Keep older builds in separate fold
 
 This is the original standalone Road Builder with city snapping, 14 road options, scrolling and construction costs. The creator calls this release 0.0. The original window title has no version number. The same file is listed below under Road Builder.
 
-## Previous desktop masters (52)
+## Previous desktop masters (55)
 
 Earlier releases of the Windows edition, newest first. The current version is not listed here: get it from the [library](README.md) or Downloads in the game.
 
+- [Cedarmille-6_0-W.py](Cedarmille-6_0-W.py) · 6.0W for Windows
+- [Cedarmille-6_0-M.py](Cedarmille-6_0-M.py) · 6.0M for Mac
+- [Cedarmille-6_0-L.py](Cedarmille-6_0-L.py) · 6.0L for Linux
 - [Cedarmille-5_5-W.py](Cedarmille-5_5-W.py) · 5.5W for Windows
 - [Cedarmille-5_5-M.py](Cedarmille-5_5-M.py) · 5.5M for Mac
 - [Cedarmille-5_5-L.py](Cedarmille-5_5-L.py) · 5.5L for Linux
@@ -98,6 +101,7 @@ Version numbers come from the game window. The 2.6 copy was saved as test26.py. 
 
 Every version of the game page published at cedarmill.space, recovered from the site's GitHub history. Remove the final .txt after downloading to open one in a browser. Old builds may show Unofficial, or need their original host for online rooms. Where one version was published more than once, a short hash tells the copies apart. 3.14.2 to 3.14.14 exist only as website builds.
 
+- [Cedarmille-6.0-site.html.txt](web/Cedarmille-6.0-site.html.txt) · 6.0 web edition
 - [Cedarmille-5.5-site.html.txt](web/Cedarmille-5.5-site.html.txt) · Release Cedarmille 5.5: life from birth, licences, house interiors, jail cell block
 - [Cedarmille-5.4-site.html.txt](web/Cedarmille-5.4-site.html.txt) · Release Cedarmille 5.4: 37 careers, shifts, families, police escorts, lottery
 - [Cedarmille-5.3.1-site.html.txt](web/Cedarmille-5.3.1-site.html.txt) · Cedarmille 5.3.1: emergency vehicles, fairer careers, honking

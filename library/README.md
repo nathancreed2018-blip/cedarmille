@@ -4,9 +4,9 @@
 
 ## Run the current edition
 
-1. Open [Cedarmille 6.0W](Cedarmille-6_0-W.py), [6.0M](Cedarmille-6_0-M.py), [6.0L](Cedarmille-6_0-L.py) and choose **Download raw file**.
+1. Open [Cedarmille 6.0.1W](Cedarmille-6_0_1-W.py), [6.0.1M](Cedarmille-6_0_1-M.py), [6.0.1L](Cedarmille-6_0_1-L.py) and choose **Download raw file**.
 2. On Windows with Python 3 and Tkinter installed, open a terminal in your download folder.
-3. Run `py Cedarmille-6_0-W.py` on Windows, or `python3 Cedarmille-6_0-M.py` on Mac and `python3 Cedarmille-6_0-L.py` on Linux. The game and command manual are included in the file.
+3. Run `py Cedarmille-6_0_1-W.py` on Windows, or `python3 Cedarmille-6_0_1-M.py` on Mac and `python3 Cedarmille-6_0_1-L.py` on Linux. The game and command manual are included in the file.
 
 ## Earlier versions and development snapshots
 
@@ -16,7 +16,8 @@
 
 | Python file | Notes |
 | --- | --- |
-| [6.0W](Cedarmille-6_0-W.py) · [6.0M](Cedarmille-6_0-M.py) · [6.0L](Cedarmille-6_0-L.py) | Current masters for Windows, Mac and Linux. Ranks and command, the Navy and Air Force, NPC criminals, coups, wars and invasions. |
+| [6.0.1W](Cedarmille-6_0_1-W.py) · [6.0.1M](Cedarmille-6_0_1-M.py) · [6.0.1L](Cedarmille-6_0_1-L.py) | Current masters for Windows, Mac and Linux. Online accounts and join links, NPC co-workers, illnesses and combined-arms wars. |
+| [6.0W](Cedarmille-6_0-W.py) · [6.0M](Cedarmille-6_0-M.py) · [6.0L](Cedarmille-6_0-L.py) | Ranks and command, the Navy and Air Force, NPC criminals, coups, wars and invasions. |
 | [5.5W](Cedarmille-5_5-W.py) · [5.5M](Cedarmille-5_5-M.py) · [5.5L](Cedarmille-5_5-L.py) | Life from birth, licences, house interiors and the cell block. |
 | [5.4W](Cedarmille-5_4-W.py) · [5.4M](Cedarmille-5_4-M.py) · [5.4L](Cedarmille-5_4-L.py) | 37 careers, shifts, families, police escorts and a lottery. |
 | [5.3.1W](Cedarmille-5_3_1-W.py) · [5.3.1M](Cedarmille-5_3_1-M.py) · [5.3.1L](Cedarmille-5_3_1-L.py) | Emergency vehicles can speed, fairer careers, honking. |
@@ -64,7 +65,7 @@
 
 The 3.5 files come from saved copies. The masters from 3.6.0 through the 3.10.1 preview were rebuilt from the saved version scripts. They passed the local launch check. Their exact contents may differ from earlier downloads. The 3.10.2 master was archived from the previous release. The 3.17.1 master matches the current desktop release.
 
-The manual covers 6.0 and Cedar 2. Older versions support fewer commands. Online links in older masters may open the current multiplayer service. Keep separate map backups when trying older versions.
+The manual covers 6.0.1 and Cedar 2. Older versions support fewer commands. Online links in older masters may open the current multiplayer service. Keep separate map backups when trying older versions.
 
 ## CedarComp
 
