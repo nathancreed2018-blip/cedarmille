@@ -136,6 +136,19 @@ deployed and get hazard pay on every job and order until the fighting ends.
 More things to carry: binoculars, a police scanner, a two-way radio,
 handcuffs, a camera, a medical bag, a toolkit and night vision goggles, each
 helping certain jobs or activities.
+Start as an adult, a child or a baby: when you start career mode, pick an
+adult (diploma and licences), a child of 5 at school, or a baby from birth.
+NPCs fill every position: named people hold every rank above you, shown in
+the chain of command. When you are promoted, the person above you moves on
+and you take their place. NPC co-workers drive the roads in their own
+vehicles and do their jobs: police and soldiers chase criminals, tow trucks
+clear wrecks, paramedics and firefighters attend crashes. They can be killed
+by violent criminals and armies, and nobody replaces them.
+Unit strength: your units show how many soldiers they have. Hard missions
+can cost lives, and a unit can be wiped out. Order your NCOs to consolidate
+understrength units into one, and as a senior officer (major and up) or a
+top NCO issue a conscription order to draft new troops (once a day; people
+in the region will not like it).
 A more realistic career: income tax is taken from each day's earnings
 (the first $100 is tax free; 15%, or 25% on big days), and you pay
 utilities for each home and a phone bill. Every five days you get a performance review: great ratings earn a
@@ -1705,7 +1718,7 @@ each site and role. It does not sync to a profile or other devices.
 27. News and Friends
 
 Open News on the welcome screen or map toolbar for release notes.
-Friends opens the multiplayer site. Sign in with ChatGPT, then select
+Friends opens the multiplayer site. Sign in with your Cedarmille account, then select
 Create free profile. Share your code privately. Enter a friend's code
 and choose Add friend. Refresh Friends to see requests and Accept or
 Decline. Accepted friends can exchange quick messages. Host a room
