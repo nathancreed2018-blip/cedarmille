@@ -22175,8 +22175,7 @@ if(NY){
     if(w.hp[b.name]<=0)setTimeout(()=>NY.conquer(a,b),20000);
   };
   setInterval(()=>{const w=NY.state();if(!w||w.winner||window.V3?.paused)return;const t=performance.now();if(t>nextOp){nextOp=t+90000+Math.random()*60000;NY.battle()}},2000);
-  // states slowly rebuild their strength, so the war drags on
-  setInterval(()=>{const w=NY.state();if(!w||w.winner||!w.hp||window.V3?.paused)return;for(const k of Object.keys(w.hp))if(!w.fallen.includes(k))w.hp[k]=Math.min(300,w.hp[k]+1)},60000);
+  // no recovery: damage stays, so the war always moves toward a winner
 }
 /* ---------- regular civil wars, wars, invasions and coups get the same treatment ---------- */
 setInterval(()=>{
@@ -22275,7 +22274,7 @@ window.health60={get:H,catchIll,treat,die,ILL};
 </script>
 <script id="seal53">
 (()=>{
-const EXPECT='28vgdi68xz8',FANCY='𝒩𝒶𝓉𝒽𝒶𝓃 𝒞𝓇ℯℯ𝒹';
+const EXPECT='2bhtj39bfmu',FANCY='𝒩𝒶𝓉𝒽𝒶𝓃 𝒞𝓇ℯℯ𝒹';
 const h53=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)};
 const code=()=>[...document.querySelectorAll('script:not([id=seal53]):not([data-dyn53])')].filter(s=>s.dataset.static53!=null).map(s=>s.textContent.replace(/\r\n?/g,'\n')).join('\u0001');
 const check=()=>{
