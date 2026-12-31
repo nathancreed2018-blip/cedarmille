@@ -11,6 +11,7 @@
 - More of the fighting comes to the state you are in.
 - Over 50 more army MOS, grouped by branch: light, airborne, air assault, mountain, Ranger, Stryker and mechanized infantry, mortar and anti-armor teams, snipers, light and heavy tank crews, tank destroyers, wheeled scouts, rocket artillery, Patriot and short-range air defense, bridge and construction engineers, EOD, CBRN, mechanics, cargo, fuel, cooks, ambulance medics, K-9 handlers, investigators, IT, cyber, intelligence, psychological operations and civil affairs. Each has its own vehicle and missions.
 - Enemy armies are real columns of tanks, armoured carriers, trucks and jeeps. Ramming no longer stops them: shoot them. Military vehicles fire shells; soldiers and police on duty in any other vehicle shoot with a service rifle (F or Fire weapon), which barely scratches tanks. Each vehicle destroyed pays, and wrecks burn on the road. On duty, fighting the enemy does not bring a police chase.
+- Ramming enemy and rebel vehicles damages them (and you): heavier and faster hits harder, and tanks shrug off cars. Ram a rebel roadblock fast to smash through it. Your own state's army is on your side, marked blue, and is not hurt by your shots or rams.
 
 ## 6.0 · December 30, 2026
 

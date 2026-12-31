@@ -19,7 +19,7 @@ New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
 - **Online multiplayer** with real accounts (Google or email) and join links like cedarmill.space/multiplayer/join/CODE.
 - **50 more army MOS** for light infantry, vehicle crews, maintainers and support.
-- **Enemy armies are real vehicle columns**: shoot them with your vehicle's gun or your service rifle.
+- **Enemy armies are real vehicle columns**: shoot or ram them. Your own state's army is on your side.
 - **Start as an adult, child or baby**, NPC co-workers with a chain of command, illnesses, and bigger combined-arms wars with moving borders.
 - Downloads: [6.0.1W for Windows](library/Cedarmille-6_0_1-W.py), [6.0.1M for Mac](library/Cedarmille-6_0_1-M.py), [6.0.1L for Linux](library/Cedarmille-6_0_1-L.py).
 

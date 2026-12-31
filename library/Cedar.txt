@@ -71,6 +71,8 @@ The MOS picker in the Career panel groups them by branch.
 Enemy armies are columns of tanks, carriers, trucks and jeeps. Shoot them:
 military vehicles fire shells, and on duty you can use your service rifle
 (F or Fire weapon) from any vehicle. Rifles barely scratch tanks.
+Ramming enemy and rebel vehicles damages them too, and you. Your own
+state's army is on your side and is marked blue.
 Wars now come to the state you are in more often, and air strikes on your
 state land near you.
 Online multiplayer: real Cedarmille accounts (continue with Google, or sign up
