@@ -6,6 +6,11 @@
 - Posts dig in beside towns and bases, back from the road, instead of sitting on a highway waiting to be ambushed. They show on the map with their range, and as sandbagged positions with a flag in 3D.
 - "Defend the state" posts every free unit at the bases and biggest towns of your state.
 - Defence stays in your own state: the orders your units are given, and the criminals they are sent after, are inside your state instead of hopping across the map.
+- NPC leaders give every NPC police officer, soldier and rescue crew a fixed post in their own state (a base, station or town). They stay there and only leave to deal with trouble near their post, then go back, instead of zigzagging across the map.
+- Much smarter NPC soldiers: they fight enemy columns from about 150 m away instead of ramming, shoot accurately, call for backup against big columns, pull back to recover when wounded, and never fire on their own state's army. NPC police stay clear of armies.
+- Vehicle-to-vehicle combat: army columns of different sides fire on each other when they meet, and enemy columns fire on the other side's NPC soldiers and police.
+- Every NPC vehicle, criminal and unit you send out drives in the right-hand lane along the roads, instead of down the middle or straight across country.
+- Joining the Army asks you to choose your MOS, with a search box, instead of making you 11B. Change it any time with the 🎖️ MOS button in the Career panel.
 
 ## 6.0.3 · December 31, 2026
 

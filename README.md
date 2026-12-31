@@ -20,6 +20,7 @@ New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 - **Permanent security posts**: station units at towns and bases in your state; they stay until you recall them and guard the area around them.
 - **Defend the state** posts every free unit at once, dug in beside towns and bases rather than out on the highway.
 - **Defence stays in your own state** instead of hopping around the map.
+- **NPC posts and smarter NPC soldiers**, vehicle-to-vehicle combat between columns, every vehicle in its lane, and **choose your MOS** when you join the Army.
 - Downloads: [6.1.0W for Windows](library/Cedarmille-6_1_0-W.py), [6.1.0M for Mac](library/Cedarmille-6_1_0-M.py), [6.1.0L for Linux](library/Cedarmille-6_1_0-L.py).
 
 ## New in 6.0.3
