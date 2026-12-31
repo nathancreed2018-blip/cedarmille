@@ -18705,10 +18705,122 @@ if(oc){window.openCareer50=function(){const r=oc.apply(this,arguments);const d=d
   document.querySelectorAll('button').forEach(b=>{if(b.dataset.c50)b.onclick=e=>{e.preventDefault();window.openCareer50()}});const bk=document.getElementById('bank50');if(bk)bk.onclick=()=>window.openCareer50()}
 window.npc60={npcs,chain,draftee,alive:()=>npcs.filter(n=>n.alive).length,fallen:()=>fallen};
 })();
+
+/* ---------- easter egg: the Great Invasion on January 2, 3 and 4 ---------- */
+(()=>{
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const keep=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,String(v))}catch{return null}};
+const sayT=(t,ms=6000)=>(window.war53?.say?war53.say(t,ms):status(t));
+const news=t=>{sayT(t,7000);try{window.rank56?.news?.unshift?.({t})}catch{}};
+const isSeason=()=>{const d=new Date();return d.getMonth()===0&&d.getDate()>=2&&d.getDate()<=4};
+const key=()=>'cedar.nyi.'+new Date().getFullYear();
+const R=()=>state.regions41||[];
+const sig=()=>R().map(g=>g.name).sort().join('|');
+const SIDES=[['north','the Northern Horde','❄️'],['east','the Eastern Legion','🌅'],['south','the Southern Armada','🌊'],['west','the Western Empire','🌄']];
+let inv=null,nextSpawn=0,nextReport=0,banner=null;
+function sidePoint(side){
+  const n=window.roads51?.nodes?.()||[];if(!n.length)return null;const xs=n.map(p=>p.x),ys=n.map(p=>p.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),w=x1-x0,h=y1-y0;
+  const f={north:p=>p.y-y0<h*.12,south:p=>y1-p.y<h*.12,west:p=>p.x-x0<w*.12,east:p=>x1-p.x<w*.12}[side];const c=n.filter(f);return c.length?pick(c):pick(n);
+}
+function begin(){
+  try{inv=JSON.parse(keep(key())||'null')}catch{inv=null}
+  if(!inv||inv.sig!==sig())inv={sig:sig(),fronts:SIDES.map(s=>({side:s[0],name:s[1],icon:s[2],str:12})),hits:{},occupied:{},prev:{},done:null};
+  if(inv.done){return}
+  for(const [rn,fn] of Object.entries(inv.occupied)){const g=R().find(x=>x.name===rn);if(g){g.gov='Occupied';g.laws={police:'Martial law',fines:2,sentence:2,army:true,weapons:'Banned'}}}
+  news('🚨 Easter egg! The Great Invasion: armies are pouring in from every side of the map. Stop their convoys before they take your states!');
+  window.trophies70?.bump?.('greatInvasion60',1);save();
+}
+const save=()=>{if(inv)keep(key(),JSON.stringify(inv))};
+const liveFronts=()=>inv.fronts.filter(f=>f.str>0);
+function finish(win){
+  inv.done=win?'repelled':'fallen';save();
+  if(win){for(const [rn] of Object.entries(inv.occupied)){const g=R().find(x=>x.name===rn),p=inv.prev[rn];if(g&&p){g.gov=p.gov;g.laws={...p.laws}}}news('🎖️ Victory! The Great Invasion has been driven back on every side and the occupied states are free again!');window.trophies70?.bump?.('invasionVictory60',1)}
+  else news('🏴 Every state has fallen. The Great Invasion is complete, and the land is occupied.');
+}
+setInterval(()=>{
+  if(R().length<1||!state.lines?.length)return;
+  if(!inv){if(isSeason())begin();return}
+  if(inv.done||inv.sig!==sig()){if(banner)banner.hidden=true;if(inv.sig!==sig())inv=null;return}
+  const t=performance.now(),C=window.rank56;
+  if(!window.V3?.paused&&C?.spawnCrim&&t>nextSpawn&&C.crims.filter(k=>k.inv60!=null&&!k.done).length<12){
+    nextSpawn=t+2500+Math.random()*2500;const lf=liveFronts();const free=R().filter(g=>!inv.occupied[g.name]);
+    if(lf.length&&free.length){const f=pick(lf),i=inv.fronts.indexOf(f),from=sidePoint(f.side),to=pick(free);if(from){const k=C.spawnCrim([f.icon,f.name.replace(/^the /,'')+' troops',1,.9],{x:from.x,y:from.y},{x:to.x,y:to.y});if(k){k.inv60=i;k.target60=to.name}}}
+  }
+  for(const k of C?.crims||[]){if(k.inv60==null||k.inv60c||!k.done)continue;k.inv60c=true;const f=inv.fronts[k.inv60];
+    if(k.caught){f.str=Math.max(0,f.str-1);if(f.str===0)news('🛡️ '+f.name[0].toUpperCase()+f.name.slice(1)+' has been pushed back off the map!')}
+    else{const g=R().find(x=>x.name===k.target60);if(g&&!inv.occupied[g.name]){inv.hits[g.name]=(inv.hits[g.name]||0)+1;if(inv.hits[g.name]>=3){inv.prev[g.name]={gov:g.gov,laws:{...g.laws}};inv.occupied[g.name]=f.name;g.gov='Occupied';g.laws={police:'Martial law',fines:2,sentence:2,army:true,weapons:'Banned'};news('🏴 '+g.name+' has been occupied by '+f.name+'!')}}}
+    save()}
+  if(!liveFronts().length)return finish(true);
+  if(R().every(g=>inv.occupied[g.name]))return finish(false);
+  if(!banner){banner=document.createElement('div');banner.id='nyi60';banner.style.cssText='position:fixed;left:50%;top:92px;transform:translateX(-50%);z-index:7900;background:#14213de6;color:#cfe3ff;border-radius:12px;padding:5px 14px;font:700 12px system-ui;pointer-events:none;box-shadow:0 4px 18px #0007;white-space:nowrap';document.body.appendChild(banner)}
+  banner.hidden=false;banner.textContent='🚨 Great Invasion · '+inv.fronts.map(f=>f.icon+' '+f.side+' '+(f.str>0?f.str:'✓')).join('  ')+' · occupied '+Object.keys(inv.occupied).length+'/'+R().length;
+},1000);
+window.nyi60={state:()=>inv,season:isSeason,begin,reset:()=>{keep(key(),'');inv=null}};
+})();
+
+/* ---------- easter egg: the Great Coup on January 5, 6 and 7 ---------- */
+(()=>{
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const keep=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,String(v))}catch{return null}};
+const sayT=(t,ms=6000)=>(window.war53?.say?war53.say(t,ms):status(t));
+const news=t=>{sayT(t,7000);try{window.rank56?.news?.unshift?.({t})}catch{}};
+const isSeason=()=>{const d=new Date();return d.getMonth()===0&&d.getDate()>=5&&d.getDate()<=7};
+const key=()=>'cedar.nyc.'+new Date().getFullYear();
+const R=()=>state.regions41||[];
+const sig=()=>R().map(g=>g.name).sort().join('|');
+const JUNTA=()=>pick(['General Volkov','General Harlan','General Mbeki','General Strand','Marshal Ortega']);
+const C=()=>window.career50?.get?.()||{};
+let coup=null,nextSpawn=0,banner=null;
+const save=()=>{if(coup)keep(key(),JSON.stringify(coup))};
+function begin(){
+  try{coup=JSON.parse(keep(key())||'null')}catch{coup=null}
+  if(!coup||coup.sig!==sig())coup={sig:sig(),leader:JUNTA(),str:30,hits:{},fallen:{},prev:{},done:null,side:null};
+  if(coup.done)return;
+  for(const rn of Object.keys(coup.fallen)){const g=R().find(x=>x.name===rn);if(g){g.gov='Military junta';g.laws={police:'Martial law',fines:2,sentence:2,army:true,weapons:'Banned'}}}
+  news('🪖 Easter egg! The Great Coup: '+coup.leader+' is trying to overthrow every state government. Stop the coup troops before they reach the capitals!');
+  window.trophies70?.bump?.('greatCoup60',1);save();
+  // soldiers and officers must choose a side
+  const c=C(),id=c.job||c.offJob54;if(c.on&&['soldier','officer56','navy56','navyo56','af56','afo56'].includes(id)&&!coup.side)setTimeout(()=>choose(id),2500);
+}
+function choose(id){
+  const box=document.createElement('div');box.style.cssText='position:fixed;left:50%;top:80px;transform:translateX(-50%);z-index:9300;background:#2a1010f2;color:#fff;border-radius:16px;padding:14px 18px;font:13px system-ui;max-width:min(460px,92vw);text-align:center;box-shadow:0 10px 30px #000a';
+  box.innerHTML='<div style="font:800 17px system-ui">🪖 The Great Coup</div><div style="margin:6px 0 10px">'+coup.leader+' orders every unit to march on the state capitals. Whose side are you on?</div><div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap"><button data-s="junta">Join '+coup.leader+'</button><button data-s="loyal">Defend the states</button></div>';
+  document.body.appendChild(box);
+  box.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{coup.side=b.dataset.s;if(coup.side==='junta')coup.str+=10;save();box.remove();sayT(coup.side==='junta'?'You joined the coup. If it wins, you will be rewarded. If it fails…':'You stand with the states. Stop the coup troops on the roads.',5000)});
+  setTimeout(()=>{if(box.isConnected){box.remove();coup.side='loyal';save()}},60000);
+}
+function finish(win){
+  coup.done=win?'junta':'failed';save();const c=C(),id=c.job||c.offJob54;
+  if(win){news('🏴 The Great Coup has succeeded: '+coup.leader+' now rules every state.');if(coup.side==='junta'&&c.on){c.bank=(c.bank||0)+25000;try{window.rank56?.addXP?.(id,1500)}catch{}sayT('🎖️ '+coup.leader+' rewards you with $25,000 and a promotion.',7000)}}
+  else{for(const rn of Object.keys(coup.fallen)){const g=R().find(x=>x.name===rn),p=coup.prev[rn];if(g&&p){g.gov=p.gov;g.laws={...p.laws}}}news('🏛️ The Great Coup has collapsed! '+coup.leader+' fled and every state has its government back.');window.trophies70?.bump?.('coupCrushed60',1);
+    if(coup.side==='junta'&&c.on){sayT('⛓️ You backed the losing side. You are court-martialled.',7000);c.job=null;c.offJob54=null;setTimeout(()=>window.jail74?.start?.(7),1500)}
+    else if(c.on&&coup.side==='loyal'){c.bank=(c.bank||0)+10000;sayT('🏅 Medal for defending the states, and a $10,000 reward.',6000)}}
+  try{localStorage.setItem('cedar.career50',JSON.stringify(c))}catch{}
+}
+setInterval(()=>{
+  if(R().length<1||!state.lines?.length)return;
+  if(!coup){if(isSeason())begin();return}
+  if(coup.done||coup.sig!==sig()){if(banner)banner.hidden=true;if(coup.sig!==sig())coup=null;return}
+  const t=performance.now(),RK=window.rank56;
+  if(!window.V3?.paused&&RK?.spawnCrim&&t>nextSpawn&&RK.crims.filter(k=>k.coup60&&!k.done).length<10){
+    nextSpawn=t+3000+Math.random()*3000;const free=R().filter(g=>!coup.fallen[g.name]);
+    if(free.length){const to=pick(free),base=state.lots.filter(l=>l.type==='army');const from=base.length?pick(base):(window.roads51?.nodes?.()||[])[0];if(from){const k=RK.spawnCrim(['🪖','Coup troops',1,1],{x:from.x,y:from.y},{x:to.x,y:to.y});if(k){k.coup60=true;k.target60=to.name}}}
+  }
+  for(const k of RK?.crims||[]){if(!k.coup60||k.coup60c||!k.done)continue;k.coup60c=true;
+    if(k.caught){coup.str=Math.max(0,coup.str-1)}
+    else{const g=R().find(x=>x.name===k.target60);if(g&&!coup.fallen[g.name]){coup.hits[g.name]=(coup.hits[g.name]||0)+1;if(coup.hits[g.name]>=3){coup.prev[g.name]={gov:g.gov,laws:{...g.laws}};coup.fallen[g.name]=true;g.gov='Military junta';g.laws={police:'Martial law',fines:2,sentence:2,army:true,weapons:'Banned'};news('🪖 The coup has taken '+g.name+'!')}}}
+    save()}
+  if(coup.str<=0)return finish(false);
+  if(R().every(g=>coup.fallen[g.name]))return finish(true);
+  if(!banner){banner=document.createElement('div');banner.id='nyc60';banner.style.cssText='position:fixed;left:50%;top:122px;transform:translateX(-50%);z-index:7900;background:#2a1010e6;color:#ffd6d6;border-radius:12px;padding:5px 14px;font:700 12px system-ui;pointer-events:none;box-shadow:0 4px 18px #0007;white-space:nowrap';document.body.appendChild(banner)}
+  banner.hidden=false;banner.textContent='🪖 Great Coup · '+coup.leader+' · coup strength '+coup.str+' · states taken '+Object.keys(coup.fallen).length+'/'+R().length+(coup.side?' · you: '+(coup.side==='junta'?'with the coup':'loyal'):'');
+},1000);
+window.nyc60={state:()=>coup,season:isSeason,begin,reset:()=>{keep(key(),'');coup=null}};
+})();
 </script>
 <script id="seal53">
 (()=>{
-const EXPECT='2bhzo4v9bzd',FANCY='𝒩𝒶𝓉𝒽𝒶𝓃 𝒞𝓇ℯℯ𝒹';
+const EXPECT='1gumk01l6bc',FANCY='𝒩𝒶𝓉𝒽𝒶𝓃 𝒞𝓇ℯℯ𝒹';
 const h53=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)};
 const code=()=>[...document.querySelectorAll('script:not([id=seal53]):not([data-dyn53])')].filter(s=>s.dataset.static53!=null).map(s=>s.textContent.replace(/\r\n?/g,'\n')).join('\u0001');
 const check=()=>{
