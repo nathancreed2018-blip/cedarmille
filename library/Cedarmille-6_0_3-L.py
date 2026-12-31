@@ -18631,7 +18631,7 @@ setInterval(()=>{
   // armies roll along the roads between the states
   if(!window.V3?.paused&&t>nextConvoy&&window.rank56?.spawnCrim&&window.rank56.crims.filter(k=>!k.done).length<8){nextConvoy=t+7000+Math.random()*6000;const a=alive();if(a.length>1){const from=pick(a),to=pick(a.filter(g=>g!==from));const k=window.rank56.spawnCrim(['🪖',from.name+' army',1,1],{x:from.x,y:from.y},{x:to.x,y:to.y});if(k){k.ny60=from.name;k.where=to.name}}}
   // stopping an enemy army helps the state you are in
-  for(const k of window.rank56?.crims||[]){if(!k.ny60||k.nyCounted||!k.done)continue;k.nyCounted=true;if(k.byYou){const home=myRegion();if(home&&home.name!==k.ny60&&!war.fallen.includes(home.name)){war.help[home.name]=(war.help[home.name]||0)+1;save();say('🛡️ You stopped the '+k.ny60+' army. '+home.name+' grows stronger.',3500)}}}
+  for(const k of window.rank56?.crims||[]){if(!k.ny60||k.nyCounted||!k.done)continue;k.nyCounted=true;if(k.byYou){const home=window.sideRegion60?.()||myRegion();if(home&&home.name!==k.ny60&&!war.fallen.includes(home.name)){war.help[home.name]=(war.help[home.name]||0)+1;save();say('🛡️ You stopped the '+k.ny60+' army. '+home.name+' grows stronger.',3500)}}}
   // the banner
   if(!banner){banner=document.createElement('div');banner.id='nyw60';banner.style.cssText='position:fixed;left:50%;top:62px;transform:translateX(-50%);z-index:7900;background:#3a0d0de6;color:#ffe7a3;border-radius:12px;padding:5px 14px;font:700 12px system-ui;pointer-events:none;box-shadow:0 4px 18px #0007;white-space:nowrap';document.body.appendChild(banner)}
   const a=alive(),lead=a.slice().sort((p,q)=>(war.help[q.name]||0)-(war.help[p.name]||0)||(q.rep||0)-(p.rep||0))[0];
@@ -19120,7 +19120,29 @@ const army=k=>!!k&&!k.stuck&&!k.done&&(k.ny60!=null||k.inv60!=null||!!k.coup60||
 window.army60=army;
 // your own state's army is on your side; everyone else's is the enemy
 const home=()=>{const p=state.drive?.free?.point||state.cities?.[0];return p&&window.regionAt41?.(p)};
-const allied=k=>{if(k.ny60==null)return false;const h=home();return !!h&&h.name===k.ny60};
+// the side you fight for stays the same wherever you drive; it starts as the state you are in
+const SK='cedar.side60';
+const getSide=()=>{try{return localStorage.getItem(SK)||''}catch{return ''}};
+const setSide=n=>{try{localStorage.setItem(SK,n)}catch{}};
+function side(){
+  const R=state.regions41||[];if(!R.length)return null;let n=getSide();let g=R.find(x=>x.name===n);
+  if(!g){const h=home();if(!h)return null;g=h;setSide(g.name);if(window.nyw60?.state?.())say('🔵 You are fighting for '+g.name+'. Its armies are marked blue. Tap "Your side" at the top to change.',7000)}
+  // if your state is conquered, you fight on for the state that took it over
+  const w=window.nyw60?.state?.();if(w&&w.fallen?.includes(g.name)&&g.owner56){const o=R.find(x=>x.id===g.owner56);if(o){say('🏳️ '+g.name+' has fallen. You now fight for '+o.name+'.',6000);setSide(o.name);g=o}}
+  return g;
+}
+window.sideRegion60=side;window.setSide60=setSide;
+const allied=k=>{if(k.ny60==null)return false;const g=side();return !!g&&g.name===k.ny60};
+// "Your side" chip under the war banner, to see or change your side
+let chip=null;
+setInterval(()=>{const w=window.nyw60?.state?.();const on=!!(w&&!w.winner&&document.getElementById('nyw60')&&!document.getElementById('nyw60').hidden);
+  if(!on){if(chip)chip.hidden=true;return}
+  if(!chip){chip=document.createElement('button');chip.id='side60';chip.style.cssText='position:fixed;left:50%;top:92px;transform:translateX(-50%);z-index:7900;background:#0d2a5ae6;color:#dfeaff;border:0;border-radius:10px;padding:4px 12px;font:700 12px system-ui;box-shadow:0 4px 14px #0006;cursor:pointer';document.body.appendChild(chip);
+    chip.onclick=()=>{const w=window.nyw60.state(),R=(state.regions41||[]).filter(g=>!w.fallen.includes(g.name));const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:9500;background:#0008;display:flex;align-items:center;justify-content:center';
+      o.innerHTML='<div style="background:#fff;color:#111;border-radius:14px;padding:16px;max-width:360px;font:14px system-ui"><b>Which state do you fight for?</b><p style="margin:6px 0 10px;font-size:12px;opacity:.75">Its armies are your allies (marked blue). Every other state\'s armies are the enemy.</p><div style="display:flex;flex-wrap:wrap;gap:6px">'+R.map(g=>'<button data-s="'+g.name.replace(/"/g,'')+'" style="padding:5px 10px;border-radius:8px;border:2px solid '+(side()?.name===g.name?'#2e7dff':'#0002')+';background:#f4f6fb">'+g.name+'</button>').join('')+'</div></div>';
+      o.onclick=e=>{const b=e.target.closest('[data-s]');if(b){setSide(b.dataset.s);say('🔵 You now fight for '+b.dataset.s+'.',4000)}if(b||e.target===o)o.remove()};document.body.appendChild(o)}}
+  const g=side();chip.hidden=false;chip.textContent='🔵 Your side: '+(g?g.name:'—')+' ▾';
+},1000);
 const enemy=k=>army(k)&&!allied(k);
 window.enemy60=enemy;
 
@@ -19385,7 +19407,7 @@ window.draw3d41=K=>{d3?.(K);const {object,local,box,easy}=K;
 </script>
 <script id="seal53">
 (()=>{
-const EXPECT='1u7fnah1y5o',FANCY='𝒩𝒶𝓉𝒽𝒶𝓃 𝒞𝓇ℯℯ𝒹';
+const EXPECT='jeuypkdx8s',FANCY='𝒩𝒶𝓉𝒽𝒶𝓃 𝒞𝓇ℯℯ𝒹';
 const h53=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)};
 const code=()=>[...document.querySelectorAll('script:not([id=seal53]):not([data-dyn53])')].filter(s=>s.dataset.static53!=null).map(s=>s.textContent.replace(/\r\n?/g,'\n')).join('\u0001');
 const check=()=>{
