@@ -64,6 +64,13 @@ heat wave, cold snap or tornado. Tornadoes damage buildings and trees.
 Rain forms pools that grow while it falls. Land near floods fills too.
 
 CEDARMILLE 6.0.1
+Over 50 more army MOS: light, airborne, air assault, mountain, Ranger, Stryker
+and mechanized infantry, tank and gun crews, rocket artillery, air defense,
+engineers, mechanics, fuel and cargo, medics, MPs, cyber and intelligence.
+The MOS picker in the Career panel groups them by branch.
+Enemy armies are columns of tanks, carriers, trucks and jeeps. Shoot them:
+military vehicles fire shells, and on duty you can use your service rifle
+(F or Fire weapon) from any vehicle. Rifles barely scratch tanks.
 Wars now come to the state you are in more often, and air strikes on your
 state land near you.
 Online multiplayer: real Cedarmille accounts (continue with Google, or sign up

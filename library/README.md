@@ -16,7 +16,7 @@
 
 | Python file | Notes |
 | --- | --- |
-| [6.0.1W](Cedarmille-6_0_1-W.py) · [6.0.1M](Cedarmille-6_0_1-M.py) · [6.0.1L](Cedarmille-6_0_1-L.py) | Current masters for Windows, Mac and Linux. Online accounts and join links, NPC co-workers, illnesses and combined-arms wars. |
+| [6.0.1W](Cedarmille-6_0_1-W.py) · [6.0.1M](Cedarmille-6_0_1-M.py) · [6.0.1L](Cedarmille-6_0_1-L.py) | Current masters for Windows, Mac and Linux. Online accounts and join links, 50 more army MOS, enemy armies you shoot, NPC co-workers, illnesses and combined-arms wars. |
 | [6.0W](Cedarmille-6_0-W.py) · [6.0M](Cedarmille-6_0-M.py) · [6.0L](Cedarmille-6_0-L.py) | Ranks and command, the Navy and Air Force, NPC criminals, coups, wars and invasions. |
 | [5.5W](Cedarmille-5_5-W.py) · [5.5M](Cedarmille-5_5-M.py) · [5.5L](Cedarmille-5_5-L.py) | Life from birth, licences, house interiors and the cell block. |
 | [5.4W](Cedarmille-5_4-W.py) · [5.4M](Cedarmille-5_4-M.py) · [5.4L](Cedarmille-5_4-L.py) | 37 careers, shifts, families, police escorts and a lottery. |
