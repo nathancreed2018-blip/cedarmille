@@ -1,5 +1,5 @@
 CEDARMILLE HELP
-Version 6.1.0 · https://cedarmill.space
+Version 6.1.1 · https://cedarmill.space
 ================================================
 
 Cedarmille is a road, rail and driving sandbox. Build roads, bridges, railways

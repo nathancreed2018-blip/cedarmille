@@ -1,5 +1,5 @@
 CEDAR
-Command manual for Cedarmille 6.1.0 and CedarAI
+Command manual for Cedarmille 6.1.1 and CedarAI
 ================================================
 
 VEHICLE HEIGHT AND WATER (3.14.2)
@@ -62,6 +62,22 @@ drift from west to east. This replaces the 25 to 55 minute forecasts below.
 Every few minutes an anomaly can appear: fog, thunderstorm, dust storm,
 heat wave, cold snap or tornado. Tornadoes damage buildings and trees.
 Rain forms pools that grow while it falls. Land near floods fills too.
+
+CEDARMILLE 6.1.1
+The armed forces are easy to join: press "Join the armed forces" at the top
+of the Career panel, pick the Army, Navy or Air Force, choose Enlisted or
+Officer, and tap a specialty. Every branch and path has its own specialties:
+Army MOS and officer branches, Navy ratings and officer designators, and Air
+Force AFSCs for airmen and officers, each with its own vehicle and missions.
+Search them by name, and change your specialty or branch any time with the
+same button. The armed forces never turn you down at a random interview.
+Officers need to be 20 or older with a high school diploma.
+Aging speed: adults now age 1 year every 12 game days. Change it in the
+Career panel: Fast (1 a day), Normal, Slow (1 every 36 days) or Never.
+Veteran bonus: when a life ends, the highest military rank it reached is
+remembered. Your next life that joins the armed forces starts higher (two
+ranks below in the same branch and path) with $5,000 in veteran's benefits.
+Lives that ended before this version can claim veteran status once.
 
 CEDARMILLE 6.1.0
 Security posts: commanders can station units at permanent posts in the

@@ -15,13 +15,19 @@ This is the original. The official site is [cedarmill.space](https://cedarmill.s
 
 New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
+## New in 6.1.1
+
+- **The armed forces made easy**: Army, Navy or Air Force, enlisted or officer, from one window, with specialties for every branch that you can change any time.
+- **Slower aging** with an aging speed setting, and a **veteran bonus** for your next life.
+- Downloads: [6.1.1W for Windows](library/Cedarmille-6_1_1-W.py), [6.1.1M for Mac](library/Cedarmille-6_1_1-M.py), [6.1.1L for Linux](library/Cedarmille-6_1_1-L.py).
+
 ## New in 6.1.0
 
 - **Permanent security posts**: station units at towns and bases in your state; they stay until you recall them and guard the area around them.
 - **Defend the state** posts every free unit at once, dug in beside towns and bases rather than out on the highway.
 - **Defence stays in your own state** instead of hopping around the map.
 - **NPC posts and smarter NPC soldiers**, vehicle-to-vehicle combat between columns, every vehicle in its lane, and **choose your MOS** when you join the Army.
-- Downloads: [6.1.0W for Windows](library/Cedarmille-6_1_0-W.py), [6.1.0M for Mac](library/Cedarmille-6_1_0-M.py), [6.1.0L for Linux](library/Cedarmille-6_1_0-L.py).
+- Downloads: [6.1.0W](library/Cedarmille-6_1_0-W.py), [6.1.0M](library/Cedarmille-6_1_0-M.py), [6.1.0L](library/Cedarmille-6_1_0-L.py) are now in the archive.
 
 ## New in 6.0.3
 
@@ -205,7 +211,7 @@ New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
 ## Windows edition
 
-Download [Cedarmille 6.1.0W for Windows](library/Cedarmille-6_1_0-W.py), [6.1.0M for Mac](library/Cedarmille-6_1_0-M.py), [6.1.0L for Linux](library/Cedarmille-6_1_0-L.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
+Download [Cedarmille 6.1.1W for Windows](library/Cedarmille-6_1_1-W.py), [6.1.1M for Mac](library/Cedarmille-6_1_1-M.py), [6.1.1L for Linux](library/Cedarmille-6_1_1-L.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
 
 ## Help
 

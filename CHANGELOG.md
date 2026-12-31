@@ -1,5 +1,12 @@
 # Changes
 
+## 6.1.1 · December 31, 2026
+
+- The armed forces are easy to join. "Join the armed forces" at the top of the Career panel opens one window: pick the Army, Navy or Air Force, choose Enlisted or Officer, search the specialties and tap one. The armed forces never turn you down at a random interview; officers need to be 20 or older with a high school diploma.
+- Specialties for every branch and path, each with its own vehicle and missions: 61 Army MOS, 16 Army officer branches (infantry, armor, cavalry, artillery, air defense, Special Forces, engineers, aviation, signal, intelligence, MPs, cyber, logistics, medical, JAG, civil affairs), 16 Navy ratings (including SEALs, EOD, corpsmen and Seabees), 11 Navy officer designators (including naval aviators), 15 Air Force enlisted AFSCs and 15 Air Force officer AFSCs (fighter, bomber, airlift and special operations pilots, missile crews and more). Change your specialty, path or branch any time from the same button.
+- Slower aging: adults now age 1 year every 12 game days instead of every day. New aging speed setting in the Career panel: Fast, Normal, Slow or Never.
+- Veteran bonus: when a life ends, its highest military rank is remembered. The next life that joins the armed forces starts two ranks below it in the same branch and path (lower in a different one) and gets $5,000 in veteran's benefits. Lives that ended before this version can claim veteran status once.
+
 ## 6.1.0 · December 31, 2026
 
 - Permanent security posts. In the command panel, station a unit at a town or base in your state and it stays there until you recall it. A post guards about 450 m around it: it stops criminals and rebel roadblocks, fires on enemy columns and picks off enemy infantry. Each post pays $30 and some XP every day it holds, and posts are saved with your career.
