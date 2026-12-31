@@ -18906,11 +18906,14 @@ if(NY){
   NY.battle=function(){
     const w=NY.state();if(!w||w.winner)return;w.hp=w.hp||{};
     const alive=R().filter(g=>!w.fallen.includes(g.name));if(alive.length<=1)return oldBattle();
-    const a=pick(alive),b=pick(alive.filter(g=>g!==a));
+    // about half of all fighting involves the state you are in, so the war comes to you
+    const p0=state.drive?.free?.point||null,mine=p0&&window.regionAt41?.(p0),here=mine&&alive.includes(mine)?mine:null;
+    let a=pick(alive),b=pick(alive.filter(g=>g!==a));
+    if(here&&Math.random()<.55){const other=alive.filter(g=>g!==here).sort((x,y)=>Math.hypot(x.x-here.x,x.y-here.y)-Math.hypot(y.x-here.x,y.y-here.y));const foe=pick(other.slice(0,3));if(Math.random()<.5){a=foe;b=here}else{a=here;b=foe}}
     for(const g of alive)if(w.hp[g.name]==null)w.hp[g.name]=300;
     const kind=pick(['battle','battle','air','air','navy','hq']);let dmg=0;
     if(kind==='battle'){bigBattle(a,b);dmg=12+Math.random()*16}
-    else if(kind==='air'){airStrike(b,a.name);dmg=7+Math.random()*9}
+    else if(kind==='air'){const near=b===here&&p0?{x:p0.x+(Math.random()-.5)*2500,y:p0.y+(Math.random()-.5)*2500,name:b.name}:b;airStrike(near,a.name);dmg=7+Math.random()*9}
     else if(kind==='navy'){if(naval(b,a.name))dmg=9+Math.random()*10;else{airStrike(b,a.name);dmg=7+Math.random()*9}}
     else {hqAttack(b,a.name);dmg=18+Math.random()*16}
     dmg=Math.max(2,dmg-(w.help[b.name]||0)*1.5);
@@ -19021,7 +19024,7 @@ window.health60={get:H,catchIll,treat,die,ILL};
 </script>
 <script id="seal53">
 (()=>{
-const EXPECT='1t09tdmws9n',FANCY='𝒩𝒶𝓉𝒽𝒶𝓃 𝒞𝓇ℯℯ𝒹';
+const EXPECT='28vgdi68xz8',FANCY='𝒩𝒶𝓉𝒽𝒶𝓃 𝒞𝓇ℯℯ𝒹';
 const h53=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)};
 const code=()=>[...document.querySelectorAll('script:not([id=seal53]):not([data-dyn53])')].filter(s=>s.dataset.static53!=null).map(s=>s.textContent.replace(/\r\n?/g,'\n')).join('\u0001');
 const check=()=>{
