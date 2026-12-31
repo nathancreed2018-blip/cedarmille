@@ -1,5 +1,12 @@
 # Changes
 
+## 6.1.0 · December 31, 2026
+
+- Permanent security posts. In the command panel, station a unit at a town or base in your state and it stays there until you recall it. A post guards about 450 m around it: it stops criminals and rebel roadblocks, fires on enemy columns and picks off enemy infantry. Each post pays $30 and some XP every day it holds, and posts are saved with your career.
+- Posts dig in beside towns and bases, back from the road, instead of sitting on a highway waiting to be ambushed. They show on the map with their range, and as sandbagged positions with a flag in 3D.
+- "Defend the state" posts every free unit at the bases and biggest towns of your state.
+- Defence stays in your own state: the orders your units are given, and the criminals they are sent after, are inside your state instead of hopping across the map.
+
 ## 6.0.3 · December 31, 2026
 
 - In career mode you can be killed in action. Explosions, enemy shells, rifle fire and enemy vehicles that ram you cost health, and at 0% you die. If a blast destroys your vehicle with you in it, it hurts more.

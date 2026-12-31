@@ -15,13 +15,20 @@ This is the original. The official site is [cedarmill.space](https://cedarmill.s
 
 New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
+## New in 6.1.0
+
+- **Permanent security posts**: station units at towns and bases in your state; they stay until you recall them and guard the area around them.
+- **Defend the state** posts every free unit at once, dug in beside towns and bases rather than out on the highway.
+- **Defence stays in your own state** instead of hopping around the map.
+- Downloads: [6.1.0W for Windows](library/Cedarmille-6_1_0-W.py), [6.1.0M for Mac](library/Cedarmille-6_1_0-M.py), [6.1.0L for Linux](library/Cedarmille-6_1_0-L.py).
+
 ## New in 6.0.3
 
 - **Killed in action**: in career mode, war can kill you. Tanks and armour protect you, and enemy columns fire back.
 - **Infantry** get out of their carriers and trucks and fight on foot, and squads march between the lines.
 - **Army columns follow the roads** at full size.
 - **End this life** button in Career → Health.
-- Downloads: [6.0.3W for Windows](library/Cedarmille-6_0_3-W.py), [6.0.3M for Mac](library/Cedarmille-6_0_3-M.py), [6.0.3L for Linux](library/Cedarmille-6_0_3-L.py).
+- Downloads: [6.0.3W](library/Cedarmille-6_0_3-W.py), [6.0.3M](library/Cedarmille-6_0_3-M.py), [6.0.3L](library/Cedarmille-6_0_3-L.py) are now in the archive.
 
 ## New in 6.0.1
 
@@ -197,7 +204,7 @@ New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
 ## Windows edition
 
-Download [Cedarmille 6.0.3W for Windows](library/Cedarmille-6_0_3-W.py), [6.0.3M for Mac](library/Cedarmille-6_0_3-M.py), [6.0.3L for Linux](library/Cedarmille-6_0_3-L.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
+Download [Cedarmille 6.1.0W for Windows](library/Cedarmille-6_1_0-W.py), [6.1.0M for Mac](library/Cedarmille-6_1_0-M.py), [6.1.0L for Linux](library/Cedarmille-6_1_0-L.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
 
 ## Help
 
