@@ -15,13 +15,21 @@ This is the original. The official site is [cedarmill.space](https://cedarmill.s
 
 New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
+## New in 6.0.3
+
+- **Killed in action**: in career mode, war can kill you. Tanks and armour protect you, and enemy columns fire back.
+- **Infantry** get out of their carriers and trucks and fight on foot, and squads march between the lines.
+- **Army columns follow the roads** at full size.
+- **End this life** button in Career → Health.
+- Downloads: [6.0.3W for Windows](library/Cedarmille-6_0_3-W.py), [6.0.3M for Mac](library/Cedarmille-6_0_3-M.py), [6.0.3L for Linux](library/Cedarmille-6_0_3-L.py).
+
 ## New in 6.0.1
 
 - **Online multiplayer** with real accounts (Google or email) and join links like cedarmill.space/multiplayer/join/CODE.
 - **50 more army MOS** for light infantry, vehicle crews, maintainers and support.
 - **Enemy armies are real vehicle columns**: shoot or ram them. Your own state's army is on your side.
 - **Start as an adult, child or baby**, NPC co-workers with a chain of command, illnesses, and bigger combined-arms wars with moving borders.
-- Downloads: [6.0.1W for Windows](library/Cedarmille-6_0_1-W.py), [6.0.1M for Mac](library/Cedarmille-6_0_1-M.py), [6.0.1L for Linux](library/Cedarmille-6_0_1-L.py).
+- Downloads: [6.0.1W](library/Cedarmille-6_0_1-W.py), [6.0.1M](library/Cedarmille-6_0_1-M.py), [6.0.1L](library/Cedarmille-6_0_1-L.py) are now in the archive.
 
 ## New in 6.0
 
@@ -189,7 +197,7 @@ New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
 ## Windows edition
 
-Download [Cedarmille 6.0.1W for Windows](library/Cedarmille-6_0_1-W.py), [6.0.1M for Mac](library/Cedarmille-6_0_1-M.py), [6.0.1L for Linux](library/Cedarmille-6_0_1-L.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
+Download [Cedarmille 6.0.3W for Windows](library/Cedarmille-6_0_3-W.py), [6.0.3M for Mac](library/Cedarmille-6_0_3-M.py), [6.0.3L for Linux](library/Cedarmille-6_0_3-L.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
 
 ## Help
 

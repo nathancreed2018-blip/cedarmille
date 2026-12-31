@@ -1,5 +1,14 @@
 # Changes
 
+## 6.0.3 · December 31, 2026
+
+- In career mode you can be killed in action. Explosions, enemy shells, rifle fire and enemy vehicles that ram you cost health, and at 0% you die. If a blast destroys your vehicle with you in it, it hurts more.
+- Tanks protect you best, then armoured vehicles, then other military vehicles. Body armour helps too.
+- Enemy columns fire back at soldiers and police on duty, and at anyone who attacks them.
+- Enemy carriers and trucks stop when you come near, and their infantry get out and fight on foot. Survivors climb out of destroyed vehicles, and squads march between the lines. Shoot them or run them down ($40 each).
+- Army columns follow the roads in the right-hand lane, drawn with the real vehicle models at the same size as your own vehicle. NPC vehicles that cannot reach their destination by road no longer cut across the countryside.
+- New "End this life" button in Career → Health: finish this character and carry on as one of your children, a new baby or a new adult.
+
 ## 6.0.1 · December 31, 2026
 
 - Online multiplayer with real Cedarmille accounts: continue with Google, or sign up with an email. Share a join link like cedarmill.space/multiplayer/join/CODE.
