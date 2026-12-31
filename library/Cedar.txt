@@ -101,8 +101,9 @@ Combat Team, 4th Infantry Division. As you rise you command fireteams,
 squads, platoons, companies, battalions, brigade combat teams, divisions and
 finally corps, each led by a soldier of the right rank. Officers use U.S.
 Army officer ranks.
-Day length: in Career choose slow (10 min), medium (5 min) or fast (2.5 min)
-game days.
+Day length: in Career choose how long a game day lasts: fast (2.5 min),
+medium (5 min), slow (10 min), long (20 min, the new default), very long
+(40 min) or epic (60 min).
 More jobs (54 in all, including the Navy and Air Force): doctor and lawyer (university degree), teacher and
 programmer (college), news reporter and mail carrier.
 NPC criminals: car thieves, drunk drivers, smugglers, bank robbers, armed
@@ -144,6 +145,17 @@ and you take their place. NPC co-workers drive the roads in their own
 vehicles and do their jobs: police and soldiers chase criminals, tow trucks
 clear wrecks, paramedics and firefighters attend crashes. They can be killed
 by violent criminals and armies, and nobody replaces them.
+Illness and health: in career mode you can catch a cold, the flu, food
+poisoning, a chest infection, pneumonia, a serious infection or a serious
+illness, and wrecks can break bones. Older players, homeless players and
+those working overtime get ill more often. In Career → Health rest at home,
+take medicine ($40), see a doctor ($150) or go to hospital ($2,500).
+Serious illnesses that are not treated lower your health every day, and at
+0% you die. Very old players can also pass away of old age. When you die you
+can carry on as one of your children with an inheritance, start a new life
+or start again as an adult.
+Moving borders: in wars between states the border moves as the fighting goes
+back and forth, and a conquered state becomes part of the winner.
 Unit strength: your units show how many soldiers they have. Hard missions
 can cost lives, and a unit can be wiped out. Order your NCOs to consolidate
 understrength units into one, and as a senior officer (major and up) or a

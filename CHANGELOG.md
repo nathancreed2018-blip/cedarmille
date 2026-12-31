@@ -27,6 +27,10 @@
 - NPCs fill every position: a chain of command of named people above you, and you move up into their place when promoted. NPC co-workers drive the roads and do their jobs, and they can be killed with no replacements.
 - Units have a strength. Hard missions cost lives; NCOs can consolidate understrength units, and senior commanders can issue conscription orders.
 
+- Illnesses from a cold to a serious illness, with rest, medicine, doctors and hospitals. Untreated serious illness or old age can kill you, and you can carry on as your child.
+- Wars between states now move the border back and forth, and conquered states join the winner. Civil wars and wars last much longer, with combined arms battles, air strikes, warships and attacks on state headquarters.
+- Longer game days: long (20 minutes) is the new default, with very long (40) and epic (60) options.
+
 **Online multiplayer**
 - Play with friends now uses real Cedarmille accounts: continue with Google, or sign up with an email and confirm it, then pick a player name.
 - Host a room on your map and send the link: cedarmill.space/multiplayer/join/CODE. Up to 50 players see each other drive, with chat. Hosts can remove players.
