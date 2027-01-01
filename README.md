@@ -15,11 +15,17 @@ This is the original. The official site is [cedarmill.space](https://cedarmill.s
 
 New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
+## New in 6.1.2
+
+- **Free work vehicles** for every job, and **free standard kit** in the armed forces.
+- **Machine guns** on military vehicles (hold G), and **many more things to carry**.
+- Downloads: [6.1.2W for Windows](library/Cedarmille-6_1_2-W.py), [6.1.2M for Mac](library/Cedarmille-6_1_2-M.py), [6.1.2L for Linux](library/Cedarmille-6_1_2-L.py).
+
 ## New in 6.1.1
 
 - **The armed forces made easy**: Army, Navy or Air Force, enlisted or officer, from one window, with specialties for every branch that you can change any time.
 - **Slower aging** with an aging speed setting, and a **veteran bonus** for your next life.
-- Downloads: [6.1.1W for Windows](library/Cedarmille-6_1_1-W.py), [6.1.1M for Mac](library/Cedarmille-6_1_1-M.py), [6.1.1L for Linux](library/Cedarmille-6_1_1-L.py).
+- Downloads: [6.1.1W](library/Cedarmille-6_1_1-W.py), [6.1.1M](library/Cedarmille-6_1_1-M.py), [6.1.1L](library/Cedarmille-6_1_1-L.py) are now in the archive.
 
 ## New in 6.1.0
 
@@ -211,7 +217,7 @@ New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
 ## Windows edition
 
-Download [Cedarmille 6.1.1W for Windows](library/Cedarmille-6_1_1-W.py), [6.1.1M for Mac](library/Cedarmille-6_1_1-M.py), [6.1.1L for Linux](library/Cedarmille-6_1_1-L.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
+Download [Cedarmille 6.1.2W for Windows](library/Cedarmille-6_1_2-W.py), [6.1.2M for Mac](library/Cedarmille-6_1_2-M.py), [6.1.2L for Linux](library/Cedarmille-6_1_2-L.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
 
 ## Help
 

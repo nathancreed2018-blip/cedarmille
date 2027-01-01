@@ -1,5 +1,13 @@
 # Changes
 
+## 6.1.2 · December 31, 2026
+
+- Free work vehicles for every job: you never have to buy the vehicles that fit your job. The Army gets every military ground vehicle, the Navy its amphibious and naval aviation vehicles, the Air Force its military aircraft, police their cruisers, motorcycles and armoured vehicles, firefighters their engines and air tankers, and every other job its own vehicles. Vehicles that do not fit your job (a Navy jet for an Army officer) still cost money.
+- Standard issue in the armed forces, free while you serve: body armour, combat helmet, service pistol and carbine, night vision goggles, radio, binoculars, first aid kit, IFAK, ear protection, dog tags and ration packs, plus gear for your specialty (medical bag, toolkit, handcuffs, camera, gas mask or satellite phone). Issued weapons are legal on duty. The kit is topped up each duty day and handed back when you leave.
+- Machine guns on military vehicles: tanks and fighting vehicles have a coaxial machine gun, and scouts, jeeps, carriers and trucks a roof-mounted one. Hold G or press the MG button. Great against infantry, trucks and jeeps; tanks shrug it off.
+- More things to carry: combat helmet, IFAK, ear protection, gas mask, service carbine, satellite phone (daily medevac), ration packs, multitool, fire extinguisher, GPS navigator, dog tags and sunglasses.
+- Fix: ramming an enemy column at speed now always counts, even when you drive through it fast.
+
 ## 6.1.1 · December 31, 2026
 
 - The armed forces are easy to join. "Join the armed forces" at the top of the Career panel opens one window: pick the Army, Navy or Air Force, choose Enlisted or Officer, search the specialties and tap one. The armed forces never turn you down at a random interview; officers need to be 20 or older with a high school diploma.
