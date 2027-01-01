@@ -1,5 +1,5 @@
 CEDAR
-Command manual for Cedarmille 6.3.2 and CedarAI
+Command manual for Cedarmille 6.3.3 and CedarAI
 ================================================
 
 VEHICLE HEIGHT AND WATER (3.14.2)
@@ -62,6 +62,36 @@ drift from west to east. This replaces the 25 to 55 minute forecasts below.
 Every few minutes an anomaly can appear: fog, thunderstorm, dust storm,
 heat wave, cold snap or tornado. Tornadoes damage buildings and trees.
 Rain forms pools that grow while it falls. Land near floods fills too.
+
+CEDARMILLE 6.3.3
+Units match your specialty: Army officers serve in the regiment or battalion
+of their branch (an armor officer in an Armor Regiment, an engineer officer
+in an Engineer Battalion), and divisions belong to their real corps. Naval
+aviators are in a strike fighter squadron and carrier air wing, SEALs in a
+SEAL Team, Seabees in a Naval Mobile Construction Battalion, EOD techs in an
+EOD Mobile Unit, submariners on a submarine and corpsmen at a naval
+hospital. In the Air Force, bomber, airlift, special operations, rescue,
+missile, training, security forces, maintenance, munitions, medical, civil
+engineer, logistics, communications, intelligence and operations support
+airmen each serve in a squadron and wing of that kind.
+The Armed Forces tab now opens as a panel on the left side, so you can keep
+driving and watching the map. War banners now sit on the right, out of the
+way.
+Heading-up map: in the 2D view while driving, the map turns so your vehicle
+always points up, with you near the bottom of the screen so you can see
+ahead. The compass button on the dashboard switches between Heading up and
+North up.
+Smarter orders: the order interpreter understands typos ("atack", "defned",
+misspelled towns), nicknames ("alpha company", "first platoon", "company c",
+"Captain Okafor"), "everyone except A Company", "send two companies",
+"the strongest unit", "them" and "there" for the last units and place,
+"the border", "the front", "the nearest enemy", "north of Westfield",
+"between Riverton and Eastport", "reinforce C Company", "until further
+notice" (a permanent post), several orders at once ("C Company scout
+Riverton and B Company hold Eastport"), and questions such as "status",
+"how many troops do I have", "which units are free", "who is my boss" and
+"where is the enemy". If it needs a unit or a place it asks, and you can
+just answer with the name.
 
 CEDARMILLE 6.3.2
 Armed Forces tab: a new Armed Forces button next to Career opens its own

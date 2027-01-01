@@ -1,5 +1,12 @@
 # Changes
 
+## 6.3.3 · January 1, 2027
+
+- Units match your specialty: Army officers serve in the regiment or battalion of their branch, divisions belong to their real corps, naval aviators fly with a strike fighter squadron and carrier air wing, SEALs serve in SEAL Teams, Seabees in construction battalions, EOD techs in EOD units, submariners on submarines and corpsmen at naval hospitals, and Air Force specialists serve in a squadron and wing of their kind.
+- The Armed Forces tab opens as a panel on the left side, so you can keep driving and watching the map. War banners moved to the right, out of the way.
+- Heading-up map: in the 2D view while driving, the map turns so your vehicle points up, with you near the bottom of the screen. A compass button on the dashboard switches between heading up and north up.
+- A much smarter order interpreter: typos, nicknames, "everyone except", "send two companies", "the strongest unit", "them" and "there", the border, the front, the nearest enemy, directions ("north of"), "between", "reinforce", "until further notice", several orders at once, questions such as "status", "who is my boss" and "where is the enemy", and follow-up questions when it needs a unit or a place. Units returning to base can take new orders straight away.
+
 ## 6.3.2 · January 1, 2027
 
 - A separate Armed Forces tab next to Career, in high contrast, with six tabs: Overview (branch, rank, specialty, unit, XP), Org chart, Orders, Units and posts, Operations, and Kit.

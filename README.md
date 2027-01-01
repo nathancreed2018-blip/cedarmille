@@ -15,11 +15,17 @@ This is the original. The official site is [cedarmill.space](https://cedarmill.s
 
 New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
+## New in 6.3.3
+
+- **Units that match your specialty**, the **Armed Forces tab on the side**, war banners out of the way, and a **heading-up map**.
+- A **much smarter order interpreter**.
+- Downloads: [6.3.3W for Windows](library/Cedarmille-6_3_3-W.py), [6.3.3M for Mac](library/Cedarmille-6_3_3-M.py), [6.3.3L for Linux](library/Cedarmille-6_3_3-L.py).
+
 ## New in 6.3.2
 
 - **Armed Forces tab** with a proper **org chart** and **typed or spoken orders**, in high contrast.
 - **Faster rounds**, and your **own shells can hurt you** at close range.
-- Downloads: [6.3.2W for Windows](library/Cedarmille-6_3_2-W.py), [6.3.2M for Mac](library/Cedarmille-6_3_2-M.py), [6.3.2L for Linux](library/Cedarmille-6_3_2-L.py).
+- Downloads: [6.3.2W](library/Cedarmille-6_3_2-W.py), [6.3.2M](library/Cedarmille-6_3_2-M.py), [6.3.2L](library/Cedarmille-6_3_2-L.py) are now in the archive.
 
 ## New in 6.3.1
 
@@ -236,7 +242,7 @@ New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
 ## Windows edition
 
-Download [Cedarmille 6.3.2W for Windows](library/Cedarmille-6_3_2-W.py), [6.3.2M for Mac](library/Cedarmille-6_3_2-M.py), [6.3.2L for Linux](library/Cedarmille-6_3_2-L.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
+Download [Cedarmille 6.3.3W for Windows](library/Cedarmille-6_3_3-W.py), [6.3.3M for Mac](library/Cedarmille-6_3_3-M.py), [6.3.3L for Linux](library/Cedarmille-6_3_3-L.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
 
 ## Help
 

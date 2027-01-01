@@ -4,9 +4,9 @@
 
 ## Run the current edition
 
-1. Open [Cedarmille 6.3.2W](Cedarmille-6_3_2-W.py), [6.3.2M](Cedarmille-6_3_2-M.py), [6.3.2L](Cedarmille-6_3_2-L.py) and choose **Download raw file**.
+1. Open [Cedarmille 6.3.3W](Cedarmille-6_3_3-W.py), [6.3.3M](Cedarmille-6_3_3-M.py), [6.3.3L](Cedarmille-6_3_3-L.py) and choose **Download raw file**.
 2. On Windows with Python 3 and Tkinter installed, open a terminal in your download folder.
-3. Run `py Cedarmille-6_3_2-W.py` on Windows, or `python3 Cedarmille-6_3_2-M.py` on Mac and `python3 Cedarmille-6_3_2-L.py` on Linux. The game and command manual are included in the file.
+3. Run `py Cedarmille-6_3_3-W.py` on Windows, or `python3 Cedarmille-6_3_3-M.py` on Mac and `python3 Cedarmille-6_3_3-L.py` on Linux. The game and command manual are included in the file.
 
 ## Earlier versions and development snapshots
 
@@ -16,7 +16,8 @@
 
 | Python file | Notes |
 | --- | --- |
-| [6.3.2W](Cedarmille-6_3_2-W.py) · [6.3.2M](Cedarmille-6_3_2-M.py) · [6.3.2L](Cedarmille-6_3_2-L.py) | Current masters for Windows, Mac and Linux. Armed Forces tab, org chart, typed and spoken orders, faster rounds. |
+| [6.3.3W](Cedarmille-6_3_3-W.py) · [6.3.3M](Cedarmille-6_3_3-M.py) · [6.3.3L](Cedarmille-6_3_3-L.py) | Current masters for Windows, Mac and Linux. Specialty units, side panel, heading-up map, smarter orders. |
+| [6.3.2W](Cedarmille-6_3_2-W.py) · [6.3.2M](Cedarmille-6_3_2-M.py) · [6.3.2L](Cedarmille-6_3_2-L.py) | Armed Forces tab, org chart, typed and spoken orders, faster rounds. |
 | [6.3.1W](Cedarmille-6_3_1-W.py) · [6.3.1M](Cedarmille-6_3_1-M.py) · [6.3.1L](Cedarmille-6_3_1-L.py) | Medevac helicopters, blood loss, crew positions, proper MOS vehicles, more vehicles, MOS and jobs. |
 | [6.2W](Cedarmille-6_2-W.py) · [6.2M](Cedarmille-6_2-M.py) · [6.2L](Cedarmille-6_2-L.py) | Operations, headquarters buildings, and medevac to hospital. |
 | [6.1.2W](Cedarmille-6_1_2-W.py) · [6.1.2M](Cedarmille-6_1_2-M.py) · [6.1.2L](Cedarmille-6_1_2-L.py) | Free work vehicles and standard kit, machine guns and more things to carry. |
@@ -72,7 +73,7 @@
 
 The 3.5 files come from saved copies. The masters from 3.6.0 through the 3.10.1 preview were rebuilt from the saved version scripts. They passed the local launch check. Their exact contents may differ from earlier downloads. The 3.10.2 master was archived from the previous release. The 3.17.1 master matches the current desktop release.
 
-The manual covers 6.3.2 and Cedar 2. Older versions support fewer commands. Online links in older masters may open the current multiplayer service. Keep separate map backups when trying older versions.
+The manual covers 6.3.3 and Cedar 2. Older versions support fewer commands. Online links in older masters may open the current multiplayer service. Keep separate map backups when trying older versions.
 
 ## CedarComp
 
