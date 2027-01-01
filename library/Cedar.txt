@@ -1,5 +1,5 @@
 CEDAR
-Command manual for Cedarmille 6.2 and CedarAI
+Command manual for Cedarmille 6.3.1 and CedarAI
 ================================================
 
 VEHICLE HEIGHT AND WATER (3.14.2)
@@ -62,6 +62,48 @@ drift from west to east. This replaces the 25 to 55 minute forecasts below.
 Every few minutes an anomaly can appear: fog, thunderstorm, dust storm,
 heat wave, cold snap or tornado. Tornadoes damage buildings and trees.
 Rain forms pools that grow while it falls. Land near floods fills too.
+
+CEDARMILLE 6.3.1
+Real medevac helicopter: when you are badly wounded, a medevac helicopter
+takes off from the nearest hospital and flies to you. Slow down or stop so it
+can land, climb aboard, and it flies you to hospital. Enemy columns and
+infantry near its route can shoot it down. If it is hit on the way to you, a
+second one tries 30 seconds later; if it is hit with you aboard, the crash
+can kill you. Enemy states fly medevacs to their wrecked columns too.
+Medical helicopters are protected: shooting one down is a war crime, with a
+court-martial (reduced rank, a fine and strikes) for service members and
+criminal charges and a manhunt for everyone else.
+Blood loss: serious wounds bleed, so your health keeps falling until the
+bleeding is stopped. A first aid kit slows it, an IFAK tourniquet stops it,
+and the flight medic stops it once you are aboard the medevac. Light wounds
+clot by themselves. If your health runs out before help arrives, you bleed
+to death, so time matters.
+Proper vehicles for every specialty: MOS and specialties now use the
+vehicles they really use, such as military cargo trucks, fuel tankers,
+ambulances, wreckers, armored recovery vehicles, combat engineer vehicles,
+armored bulldozers, bridge layers, mine clearing vehicles, tank
+transporters, field kitchens, communications and radar trucks, military
+police vehicles, aircraft tugs, refuelers and airfield crash tenders.
+More vehicles: a new Military engineering and support group, and a new
+Construction and farm group with excavators, bulldozers, backhoe loaders,
+road graders and rollers, forklifts, concrete pumps, snowplows, tractors and
+combine harvesters, plus aerial ladder trucks, police vans and SWAT trucks.
+More MOS: around 30 more Army MOS and 17 more Navy ratings and Air Force
+AFSCs, among them route clearance engineers, Army firefighters, tracked
+vehicle and helicopter repairers, signal and satellite operators, imagery
+analysts, linguists, Seabee builders and steelworkers, Navy divers, and Air
+Force vehicle, propulsion, pavements and weather specialists.
+Crew positions: every military vehicle has crew seats (commander, gunner,
+driver and loader in tanks; commander, gunner and driver in fighting
+vehicles; driver, gunner and passenger in trucks and jeeps). NPC crew fill
+the seats you leave: an NPC driver keeps you moving and halts to fight, an
+NPC gunner fires the machine gun and the main gun, a loader makes them fire
+faster, and the commander spots enemy columns. Tap a seat in the crew panel
+to move there. Crew members can be wounded when your vehicle is hit.
+More jobs: snowplow driver, excavator, bulldozer, road grader and roller
+operators, concrete pump operator, warehouse worker, airport ground crew,
+fire rescue crew, SWAT officer, prisoner transport officer, farm hand,
+harvest contractor, crop duster pilot and airline pilot.
 
 CEDARMILLE 6.2
 Headquarters: every state has a State Headquarters building near its

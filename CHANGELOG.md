@@ -1,5 +1,14 @@
 # Changes
 
+## 6.3.1 · January 1, 2027
+
+- A real medevac helicopter: it takes off from the nearest hospital, flies to you, lands when you slow down, and flies you to hospital. Enemy columns and infantry can shoot it down; if it is hit on the way a second one comes 30 seconds later, and if it is hit with you aboard the crash can kill you. Enemy states fly medevacs to their wrecked columns too. Shooting down a medical helicopter is a war crime: a court-martial (reduced rank, a $5,000 fine and two strikes) for service members, charges and a manhunt for everyone else.
+- Blood loss: serious wounds keep draining your health. A first aid kit slows it, an IFAK tourniquet stops it, and the flight medic stops it once you are aboard the medevac. Light wounds clot on their own. If your health runs out first, you bleed to death.
+- Crew positions: military vehicles have crew seats (commander, gunner, driver, loader and so on). NPC crew fill the seats you leave: an NPC driver keeps you moving and halts to fight, an NPC gunner fires the machine gun and main gun, a loader speeds them up, and the commander spots enemies. Crew can be wounded when your vehicle is hit.
+- Proper vehicles for every MOS and specialty instead of borrowed civilian trucks: military cargo trucks, fuel tankers, ambulances, wreckers, armored recovery vehicles, combat engineer vehicles, armored bulldozers, bridge layers, mine clearing vehicles, tank transporters, field kitchens, communications and radar trucks, military police vehicles, aircraft tugs, refuelers and airfield crash tenders.
+- 33 new vehicles in two new groups, Military engineering and support and Construction and farm (excavators, bulldozers, backhoe loaders, road graders and rollers, forklifts, concrete pumps, snowplows, tractors, combine harvesters), plus aerial ladder trucks, police vans and SWAT trucks.
+- About 45 more MOS, Navy ratings and Air Force AFSCs, and 15 new jobs: snowplow driver, excavator, bulldozer, road grader and road roller operators, concrete pump operator, warehouse worker, airport ground crew, fire rescue crew, SWAT officer, prisoner transport officer, farm hand, harvest contractor, crop duster pilot and airline pilot.
+
 ## 6.2 · January 1, 2027
 
 - Operations: commanders can plan operations from the command panel. Name it (or roll a name like "Operation Iron Falcon"), type or tick the units to send, choose a mission (attack, defend, patrol, clear, recon, or a raid on an enemy headquarters), a target and a length, and launch. Units drive out along the roads, carry out the mission, take casualties, come home and file an after-action report. Successful operations pay a bonus.

@@ -15,12 +15,18 @@ This is the original. The official site is [cedarmill.space](https://cedarmill.s
 
 New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
+## New in 6.3.1
+
+- **A real medevac helicopter** that can be shot down, and **blood loss**, so time matters.
+- **Crew positions** on military vehicles, **proper vehicles for every MOS**, 33 new vehicles, about 45 more MOS and 15 new jobs.
+- Downloads: [6.3.1W for Windows](library/Cedarmille-6_3_1-W.py), [6.3.1M for Mac](library/Cedarmille-6_3_1-M.py), [6.3.1L for Linux](library/Cedarmille-6_3_1-L.py).
+
 ## New in 6.2
 
 - **Operations**: type in your units, pick a mission and a target, give it a name and launch it.
 - **Headquarters buildings** for every state and army base, which can be attacked and destroyed.
 - **Medevac to hospital** with a hospital stay and small bills.
-- Downloads: [6.2W for Windows](library/Cedarmille-6_2-W.py), [6.2M for Mac](library/Cedarmille-6_2-M.py), [6.2L for Linux](library/Cedarmille-6_2-L.py).
+- Downloads: [6.2W](library/Cedarmille-6_2-W.py), [6.2M](library/Cedarmille-6_2-M.py), [6.2L](library/Cedarmille-6_2-L.py) are now in the archive.
 
 ## New in 6.1.2
 
@@ -224,7 +230,7 @@ New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
 ## Windows edition
 
-Download [Cedarmille 6.2W for Windows](library/Cedarmille-6_2-W.py), [6.2M for Mac](library/Cedarmille-6_2-M.py), [6.2L for Linux](library/Cedarmille-6_2-L.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
+Download [Cedarmille 6.3.1W for Windows](library/Cedarmille-6_3_1-W.py), [6.3.1M for Mac](library/Cedarmille-6_3_1-M.py), [6.3.1L for Linux](library/Cedarmille-6_3_1-L.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
 
 ## Help
 
