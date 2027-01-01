@@ -1,5 +1,5 @@
 CEDAR
-Command manual for Cedarmille 6.3.1 and CedarAI
+Command manual for Cedarmille 6.3.2 and CedarAI
 ================================================
 
 VEHICLE HEIGHT AND WATER (3.14.2)
@@ -62,6 +62,28 @@ drift from west to east. This replaces the 25 to 55 minute forecasts below.
 Every few minutes an anomaly can appear: fog, thunderstorm, dust storm,
 heat wave, cold snap or tornado. Tornadoes damage buildings and trees.
 Rain forms pools that grow while it falls. Land near floods fills too.
+
+CEDARMILLE 6.3.2
+Armed Forces tab: a new Armed Forces button next to Career opens its own
+window with six tabs, in high contrast:
+- Overview: your branch, rank, specialty, unit and XP, with buttons to join
+  or change your specialty or branch.
+- Org chart: a proper tree from the top of your chain of command, through
+  your boss, to you and every unit under you, with strength, morale, what
+  each unit is doing and the elements inside it. Tap a unit for details and
+  quick orders.
+- Orders: type an order, or press the microphone and say it, and send it.
+  Name the units (or "all units"), what to do and where, for example
+  "2nd Platoon defend Westfield", "Operation Iron Falcon: B Company raid
+  Northmark", "1st Squad patrol Riverton for 5 minutes", "post A Company at
+  Eastport", "recall everyone", "consolidate" or "conscription". Your units
+  answer on the radio log.
+- Units and posts, Operations and Kit: everything about your units, posts,
+  operations, after-action reports and issued kit in one place.
+The command panel and the chain of command are now high contrast too.
+Rounds travel faster: shells, bullets and rockets fly about 80% faster.
+Your own shells can hurt you: fire at something too close and the blast
+damages your own vehicle and wounds you, and it can destroy you.
 
 CEDARMILLE 6.3.1
 Real medevac helicopter: when you are badly wounded, a medevac helicopter

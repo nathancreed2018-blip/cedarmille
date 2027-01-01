@@ -1,5 +1,14 @@
 # Changes
 
+## 6.3.2 · January 1, 2027
+
+- A separate Armed Forces tab next to Career, in high contrast, with six tabs: Overview (branch, rank, specialty, unit, XP), Org chart, Orders, Units and posts, Operations, and Kit.
+- A proper org chart: a tree from the top of your chain of command through your boss to you and every unit under you, with strength bars, morale, what each unit is doing and the elements inside it. Tap a unit for details and quick orders.
+- Typed and spoken orders: type an order or say it into the microphone and send it, such as "2nd Platoon defend Westfield", "Operation Iron Falcon: B Company raid Northmark", "1st Squad patrol Riverton for 5 minutes", "post A Company at Eastport", "recall everyone", "consolidate" or "conscription". Units answer on a radio log.
+- High contrast for the command panel and the chain of command.
+- Rounds travel faster: shells, bullets and rockets fly about 80% faster.
+- Your own shells can hurt you: fire at something too close and the blast damages your vehicle, wounds you and can destroy you.
+
 ## 6.3.1 · January 1, 2027
 
 - A real medevac helicopter: it takes off from the nearest hospital, flies to you, lands when you slow down, and flies you to hospital. Enemy columns and infantry can shoot it down; if it is hit on the way a second one comes 30 seconds later, and if it is hit with you aboard the crash can kill you. Enemy states fly medevacs to their wrecked columns too. Shooting down a medical helicopter is a war crime: a court-martial (reduced rank, a $5,000 fine and two strikes) for service members, charges and a manhunt for everyone else.
