@@ -1,5 +1,11 @@
 # Changes
 
+## 6.2 · January 1, 2027
+
+- Operations: commanders can plan operations from the command panel. Name it (or roll a name like "Operation Iron Falcon"), type or tick the units to send, choose a mission (attack, defend, patrol, clear, recon, or a raid on an enemy headquarters), a target and a length, and launch. Units drive out along the roads, carry out the mission, take casualties, come home and file an after-action report. Successful operations pay a bonus.
+- Headquarters buildings: every state has a State Headquarters near its capital and every army base a Fort headquarters, drawn as proper buildings with wings, a courtyard and the state's flag, in 2D and 3D. Your own HQ is starred. Headquarters attacks damage the building; a destroyed HQ costs its state strength in the war and is rebuilt after about 15 minutes.
+- Medevac and hospital: when a war hit leaves you under 30% health and you carry a satellite phone, or you are on duty in the armed forces, a helicopter flies you to the nearest hospital. You recover in a hospital bed for 1 to 6 game hours, are off work meanwhile, and can sign yourself out early. Free for the armed forces, police, firefighters and paramedics; a small bill of $100 to $400 for everyone else. Then go back to work in your work vehicle or leave in your own.
+
 ## 6.1.2 · December 31, 2026
 
 - Free work vehicles for every job: you never have to buy the vehicles that fit your job. The Army gets every military ground vehicle, the Navy its amphibious and naval aviation vehicles, the Air Force its military aircraft, police their cruisers, motorcycles and armoured vehicles, firefighters their engines and air tankers, and every other job its own vehicles. Vehicles that do not fit your job (a Navy jet for an Army officer) still cost money.

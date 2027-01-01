@@ -4,9 +4,9 @@
 
 ## Run the current edition
 
-1. Open [Cedarmille 6.1.2W](Cedarmille-6_1_2-W.py), [6.1.2M](Cedarmille-6_1_2-M.py), [6.1.2L](Cedarmille-6_1_2-L.py) and choose **Download raw file**.
+1. Open [Cedarmille 6.2W](Cedarmille-6_2-W.py), [6.2M](Cedarmille-6_2-M.py), [6.2L](Cedarmille-6_2-L.py) and choose **Download raw file**.
 2. On Windows with Python 3 and Tkinter installed, open a terminal in your download folder.
-3. Run `py Cedarmille-6_1_2-W.py` on Windows, or `python3 Cedarmille-6_1_2-M.py` on Mac and `python3 Cedarmille-6_1_2-L.py` on Linux. The game and command manual are included in the file.
+3. Run `py Cedarmille-6_2-W.py` on Windows, or `python3 Cedarmille-6_2-M.py` on Mac and `python3 Cedarmille-6_2-L.py` on Linux. The game and command manual are included in the file.
 
 ## Earlier versions and development snapshots
 
@@ -16,7 +16,8 @@
 
 | Python file | Notes |
 | --- | --- |
-| [6.1.2W](Cedarmille-6_1_2-W.py) · [6.1.2M](Cedarmille-6_1_2-M.py) · [6.1.2L](Cedarmille-6_1_2-L.py) | Current masters for Windows, Mac and Linux. Free work vehicles and standard kit, machine guns and more things to carry. |
+| [6.2W](Cedarmille-6_2-W.py) · [6.2M](Cedarmille-6_2-M.py) · [6.2L](Cedarmille-6_2-L.py) | Current masters for Windows, Mac and Linux. Operations, headquarters buildings, and medevac to hospital. |
+| [6.1.2W](Cedarmille-6_1_2-W.py) · [6.1.2M](Cedarmille-6_1_2-M.py) · [6.1.2L](Cedarmille-6_1_2-L.py) | Free work vehicles and standard kit, machine guns and more things to carry. |
 | [6.1.1W](Cedarmille-6_1_1-W.py) · [6.1.1M](Cedarmille-6_1_1-M.py) · [6.1.1L](Cedarmille-6_1_1-L.py) | The armed forces made easy, slower aging and a veteran bonus. |
 | [6.1.0W](Cedarmille-6_1_0-W.py) · [6.1.0M](Cedarmille-6_1_0-M.py) · [6.1.0L](Cedarmille-6_1_0-L.py) | Permanent security posts, Defend the state, and defence inside your own state. |
 | [6.0.3W](Cedarmille-6_0_3-W.py) · [6.0.3M](Cedarmille-6_0_3-M.py) · [6.0.3L](Cedarmille-6_0_3-L.py) | Killed in action, infantry on foot, columns that follow the roads, and End this life. |
@@ -69,7 +70,7 @@
 
 The 3.5 files come from saved copies. The masters from 3.6.0 through the 3.10.1 preview were rebuilt from the saved version scripts. They passed the local launch check. Their exact contents may differ from earlier downloads. The 3.10.2 master was archived from the previous release. The 3.17.1 master matches the current desktop release.
 
-The manual covers 6.1.2 and Cedar 2. Older versions support fewer commands. Online links in older masters may open the current multiplayer service. Keep separate map backups when trying older versions.
+The manual covers 6.2 and Cedar 2. Older versions support fewer commands. Online links in older masters may open the current multiplayer service. Keep separate map backups when trying older versions.
 
 ## CedarComp
 

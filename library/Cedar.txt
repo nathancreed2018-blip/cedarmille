@@ -1,5 +1,5 @@
 CEDAR
-Command manual for Cedarmille 6.1.2 and CedarAI
+Command manual for Cedarmille 6.2 and CedarAI
 ================================================
 
 VEHICLE HEIGHT AND WATER (3.14.2)
@@ -62,6 +62,30 @@ drift from west to east. This replaces the 25 to 55 minute forecasts below.
 Every few minutes an anomaly can appear: fog, thunderstorm, dust storm,
 heat wave, cold snap or tornado. Tornadoes damage buildings and trees.
 Rain forms pools that grow while it falls. Land near floods fills too.
+
+CEDARMILLE 6.2
+Headquarters: every state has a State Headquarters building near its
+capital, and every army base a Fort headquarters, with wings, a courtyard and
+its state's flag. Your own HQ is marked with a star. Attacks on a
+headquarters damage the building; a destroyed HQ costs its state strength in
+the war and is rebuilt after about 15 minutes.
+Operations: commanders can plan operations from the Operations part of the
+command panel. Give it a name (or roll one, like Operation Iron Falcon),
+type or tick the units to send, choose a mission (attack, defend, patrol,
+clear, recon or a raid on an enemy headquarters), a target and a length,
+then launch. The units drive out along the roads, carry out the mission,
+take casualties, come home and file an after-action report. A successful
+operation pays a bonus.
+Medevac: when a war hit leaves you under 30% health and you carry a
+satellite phone, or you are on duty in the armed forces, a medevac
+helicopter flies you to the nearest hospital (once a game day). You stay in
+a hospital bed while your health climbs back to 100%: about 1 to 6 game
+hours depending on how badly you were hurt. You are off work while you
+recover and your unit carries on without you. You can sign yourself out
+early with the health you have so far. The armed forces, police,
+firefighters and paramedics pay nothing; anyone else gets a small bill of
+$100 to $400 with the flight included. When you are ready, go back to work
+in your work vehicle or leave in your own, starting from the hospital.
 
 CEDARMILLE 6.1.2
 Free work vehicles: every job can use the vehicles that fit it without
