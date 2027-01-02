@@ -1,5 +1,5 @@
 CEDAR
-Command manual for Cedarmille 6.4 and CedarAI
+Command manual for Cedarmille 6.4.1 and CedarAI
 ================================================
 
 VEHICLE HEIGHT AND WATER (3.14.2)
@@ -63,7 +63,7 @@ Every few minutes an anomaly can appear: fog, thunderstorm, dust storm,
 heat wave, cold snap or tornado. Tornadoes damage buildings and trees.
 Rain forms pools that grow while it falls. Land near floods fills too.
 
-CEDARMILLE 6.4
+CEDARMILLE 6.4.1
 Nothing covers your buttons any more. Notices on the right side of the map
 sit below the header, so the Armed Forces, Help, Forecast, Pause and Sound
 buttons can always be clicked. In the 2D
