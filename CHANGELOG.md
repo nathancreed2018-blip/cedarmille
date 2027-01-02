@@ -1,5 +1,16 @@
 # Changes
 
+## 6.4 · January 1, 2027
+
+- Nothing covers your buttons any more. In the 2D heading-up view the turning map no longer sits on top of the driving bar, the weapon bar and the dashboard, so the fire, MG, mouse aim and compass buttons work again.
+- Notices on the right side of the map sit below the header, so the Armed Forces, Help, Forecast, Pause and Sound buttons can always be clicked. The command panel stays clear of other notices and the radio, scrolls, and has a Hide button.
+- An Armed Forces button on the driving bar.
+- Mouse aim works anywhere on the screen, and aims correctly when the 2D map turns with your vehicle.
+- Mouse aim and turret rotation work together: Z and X (or a typed turret angle) turn the gun, and moving the mouse takes aim back. The service rifle in unarmed vehicles follows mouse aim too.
+- Taking a crew seat other than Driver no longer makes the vehicle drive off by itself.
+- The crew panel sits above the Getting started card, and the Armed Forces side panel fits between the weapon bar and the driving buttons.
+- A keys card (press ? or the Keys button) with every control, and a What changed since 6.0 page.
+
 ## 6.3.3 · January 1, 2027
 
 - Units match your specialty: Army officers serve in the regiment or battalion of their branch, divisions belong to their real corps, naval aviators fly with a strike fighter squadron and carrier air wing, SEALs serve in SEAL Teams, Seabees in construction battalions, EOD techs in EOD units, submariners on submarines and corpsmen at naval hospitals, and Air Force specialists serve in a squadron and wing of their kind.

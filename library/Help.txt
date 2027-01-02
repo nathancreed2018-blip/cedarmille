@@ -1,10 +1,13 @@
 CEDARMILLE HELP
-Version 6.3.3 · https://cedarmill.space
+Version 6.4 · https://cedarmill.space
 ================================================
 
 Cedarmille is a road, rail and driving sandbox. Build roads, bridges, railways
 and towns, then drive anything from a hatchback to a siege tank, a jumbo jet
 or a battleship through traffic, weather and surprises.
+
+Press ? (or the ⌨️ Keys button) for every control and a What changed since 6.0
+page.
 
 Quick help inside the game: press Help, then tap or hover any button to see
 what it does. Press Esc or Help again to finish.

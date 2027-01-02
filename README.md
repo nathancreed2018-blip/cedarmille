@@ -15,6 +15,11 @@ This is the original. The official site is [cedarmill.space](https://cedarmill.s
 
 New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
+## New in 6.4
+
+- **Nothing covers your buttons any more**, **mouse aim works everywhere**, Z and X turn the gun alongside mouse aim, crews no longer drive off by themselves, and a **keys card** with a catch-up guide (press ?).
+- Downloads: [6.4W for Windows](library/Cedarmille-6_4-W.py), [6.4M for Mac](library/Cedarmille-6_4-M.py), [6.4L for Linux](library/Cedarmille-6_4-L.py).
+
 ## New in 6.3.3
 
 - **Units that match your specialty**, the **Armed Forces tab on the side**, war banners out of the way, and a **heading-up map**.
@@ -242,7 +247,7 @@ New here? Choose **Quick tour** or **Start guided drive** on the start screen.
 
 ## Windows edition
 
-Download [Cedarmille 6.3.3W for Windows](library/Cedarmille-6_3_3-W.py), [6.3.3M for Mac](library/Cedarmille-6_3_3-M.py), [6.3.3L for Linux](library/Cedarmille-6_3_3-L.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
+Download [Cedarmille 6.4W for Windows](library/Cedarmille-6_4-W.py), [6.4M for Mac](library/Cedarmille-6_4-M.py), [6.4L for Linux](library/Cedarmille-6_4-L.py) and run it with Python 3. It also needs Microsoft Edge WebView2. See the [library](library/README.md) for steps and older versions.
 
 ## Help
 

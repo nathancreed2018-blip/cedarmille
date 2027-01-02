@@ -10,10 +10,13 @@ Open a file and choose **Download raw file**. Keep older builds in separate fold
 
 This is the original standalone Road Builder with city snapping, 14 road options, scrolling and construction costs. The creator calls this release 0.0. The original window title has no version number. The same file is listed below under Road Builder.
 
-## Previous desktop masters (79)
+## Previous desktop masters (82)
 
 Earlier releases of the Windows edition, newest first. The current version is not listed here: get it from the [library](README.md) or Downloads in the game.
 
+- [Cedarmille-6_3_3-W.py](Cedarmille-6_3_3-W.py) · 6.3.3W for Windows
+- [Cedarmille-6_3_3-M.py](Cedarmille-6_3_3-M.py) · 6.3.3M for Mac
+- [Cedarmille-6_3_3-L.py](Cedarmille-6_3_3-L.py) · 6.3.3L for Linux
 - [Cedarmille-6_3_2-W.py](Cedarmille-6_3_2-W.py) · 6.3.2W for Windows
 - [Cedarmille-6_3_2-M.py](Cedarmille-6_3_2-M.py) · 6.3.2M for Mac
 - [Cedarmille-6_3_2-L.py](Cedarmille-6_3_2-L.py) · 6.3.2L for Linux
@@ -125,6 +128,7 @@ Version numbers come from the game window. The 2.6 copy was saved as test26.py. 
 
 Every version of the game page published at cedarmill.space, recovered from the site's GitHub history. Remove the final .txt after downloading to open one in a browser. Old builds may show Unofficial, or need their original host for online rooms. Where one version was published more than once, a short hash tells the copies apart. 3.14.2 to 3.14.14 exist only as website builds.
 
+- [Cedarmille-6.3.3-site.html.txt](web/Cedarmille-6.3.3-site.html.txt) · 6.3.3 web edition
 - [Cedarmille-6.3.2-site.html.txt](web/Cedarmille-6.3.2-site.html.txt) · 6.3.2 web edition
 - [Cedarmille-6.3.1-site.html.txt](web/Cedarmille-6.3.1-site.html.txt) · 6.3.1 web edition
 - [Cedarmille-6.2-site.html.txt](web/Cedarmille-6.2-site.html.txt) · 6.2 web edition

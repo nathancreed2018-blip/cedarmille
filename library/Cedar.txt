@@ -1,5 +1,5 @@
 CEDAR
-Command manual for Cedarmille 6.3.3 and CedarAI
+Command manual for Cedarmille 6.4 and CedarAI
 ================================================
 
 VEHICLE HEIGHT AND WATER (3.14.2)
@@ -62,6 +62,29 @@ drift from west to east. This replaces the 25 to 55 minute forecasts below.
 Every few minutes an anomaly can appear: fog, thunderstorm, dust storm,
 heat wave, cold snap or tornado. Tornadoes damage buildings and trees.
 Rain forms pools that grow while it falls. Land near floods fills too.
+
+CEDARMILLE 6.4
+Nothing covers your buttons any more. Notices on the right side of the map
+sit below the header, so the Armed Forces, Help, Forecast, Pause and Sound
+buttons can always be clicked. In the 2D
+heading-up view the map no longer sits on top of the driving buttons, the
+weapon bar or the dashboard. The crew panel sits above the Getting started
+card, and the Armed Forces side panel fits between the weapon bar and the
+driving buttons.
+While driving, the 🎖️ Armed Forces button sits on the driving bar.
+Mouse aim works anywhere on the screen, not only over bare map, and it aims
+correctly when the 2D map turns with your vehicle.
+Mouse aim and turret rotation work together: Z and X (or a typed turret
+angle) turn the gun, and moving the mouse over the map takes aim back. Your
+service rifle follows mouse aim too, in unarmed vehicles such as the
+military ambulance, wrecker or bulldozer.
+If you take a crew seat other than Driver, the vehicle no longer drives off
+by itself: the NPC driver only drives when you steer.
+Keys card: press ? or the ⌨️ Keys button (on the driving bar and next to Help)
+for every control, and a What changed since 6.0 page for players who have
+been away.
+The command panel is compact and stays clear of other notices and the radio:
+it scrolls and has a Hide button.
 
 CEDARMILLE 6.3.3
 Units match your specialty: Army officers serve in the regiment or battalion
@@ -199,8 +222,8 @@ toolkit for mechanics, handcuffs for MPs, a satellite phone for pilots and
 more). Issued kit is topped up each duty day and handed back when you leave.
 More things you can carry: combat helmet (15% less war damage), IFAK (stops
 the bleeding once), ear protection and gas mask (less blast damage), service
-carbine (a stronger rifle on duty), satellite phone (a daily medevac when
-badly wounded), ration packs (+10 health each when hurt), multitool and fire
+carbine (a stronger rifle on duty), satellite phone (a daily medevac to
+hospital when badly wounded), ration packs (+10 health each when hurt), multitool and fire
 extinguisher (patch your vehicle once a day), GPS navigator (a line to your
 next stop), dog tags and sunglasses.
 
@@ -1941,7 +1964,7 @@ each site and role. It does not sync to a profile or other devices.
 27. News and Friends
 
 Open News on the welcome screen or map toolbar for release notes.
-Friends opens the multiplayer site. Sign in with your Cedarmille account, then select
+Friends opens the multiplayer site. Sign in, then select
 Create free profile. Share your code privately. Enter a friend's code
 and choose Add friend. Refresh Friends to see requests and Accept or
 Decline. Accepted friends can exchange quick messages. Host a room
@@ -2057,8 +2080,6 @@ for large programs because local browser storage has a separate quota.
 Opening a program does not run it.
 Check the contents before Run. The browser's Save code and Load code
 buttons use a separate local slot. Map files are separate JSON files.
-
-Report issue opens a public GitHub draft in a new tab. Sign in to GitHub and review it before submitting. Never share room links or private details.
 
 32. Floods and rescue (3.13.0)
 On the map, a flood grows over 28 seconds and drains in its final 35.
@@ -2629,3 +2650,4 @@ stays the same, with new land to the east.
 The Windows edition works without internet. Online rooms, the Friends page
 and the links to GitHub need a connection. The official site is
 cedarmill.space. A green badge at the top says Official Cedarmille there.
+
